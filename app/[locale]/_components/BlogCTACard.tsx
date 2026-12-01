@@ -747,12 +747,6 @@ export default function BlogCTACard({ category, slug, locale, primary }: Props) 
   if (ctas.length === 0 && !showBulk) return null;
   return (
     <>
-      {showBulk && (
-        <BulkDesignCallout
-          source={slug ? `blog/${slug}` : `blog-category/${category}`}
-          className="mt-12"
-        />
-      )}
       {ctas.length > 0 && (
     <section className="mt-12 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
       <h2 className="mb-1 text-xl font-bold text-neutral-900">
@@ -778,6 +772,12 @@ export default function BlogCTACard({ category, slug, locale, primary }: Props) 
         ))}
       </div>
     </section>
+      )}
+      {showBulk && (
+        <BulkDesignCallout
+          source={slug ? `blog/${slug}` : `blog-category/${category}`}
+          className="mt-12"
+        />
       )}
     </>
   );

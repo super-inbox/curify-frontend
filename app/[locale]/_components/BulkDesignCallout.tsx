@@ -22,6 +22,7 @@
 // and still offers /contact as the secondary route for people who want the
 // Calendly rather than the form.
 
+import { useViewTracking } from "@/services/useTracking";
 import { Layers } from "lucide-react";
 import { useTranslations } from "next-intl";
 import InlineContactCapture from "./InlineContactCapture";
@@ -44,6 +45,7 @@ type Props = {
 
 export default function BulkDesignCallout({ source, subject, className }: Props) {
   const t = useTranslations("bulkCallout");
+  const viewRef = useViewTracking(`bulk-callout:${source}:view`.slice(0, 255), "menu_link");
 
   const title = subject ? t("titleWithSubject", { subject }) : t("title");
   const leadSubject = subject
@@ -52,69 +54,30 @@ export default function BulkDesignCallout({ source, subject, className }: Props)
 
   return (
     <section
-      // ⭐ data-nosnippet — Google's own directive for "index this, but never
-      // quote it in a search result". It is the fix for a real, measured
-      // problem: this block's body is byte-identical on 1,406 template and
-      // example pages, and Google HAD been choosing it as the SERP snippet
-      // because it was the largest contiguous prose block near the top of a
-      // page whose visible text is only ~4.6KB (see commit b4684112,
-      // 2026-09-05, which fixed it by ordering the unique prose above this).
-      //
-      // On 2026-09-22 the callout moved back above "About this template" for
-      // conversion reasons, which recreates that condition. Those pages carry
-      // 48% of the site's impressions at 0.68% CTR against a 2.90% site
-      // average, so re-exposing them to a boilerplate snippet is not a
-      // four-week experiment worth running. This makes the ordering safe
-      // instead of merely watched.
-      //
-      // Applied at the component so every surface gets it — topics, blog,
-      // /tools, template detail, template example. The copy is identical
-      // everywhere, so it is never a snippet we would want anywhere.
-      //
-      // ⚠️ Affects SNIPPET SELECTION ONLY. It does not deindex the block, does
-      // not affect ranking, and does not hide anything from users.
+      // Shared commercial copy must not replace page-specific search snippets.
+      ref={viewRef}
       data-nosnippet
-      className={`rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50 via-white to-blue-50 p-6 shadow-sm sm:p-8 ${className ?? ""}`}
+      className={`rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50 via-white to-blue-50 grid gap-5 p-4 shadow-sm sm:p-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] xl:items-center xl:gap-8 ${className ?? ""}`}
     >
-      <div className="flex items-center gap-2 text-purple-700">
-        <Layers className="h-4 w-4" />
-        <span className="text-[11px] font-bold uppercase tracking-wider">
-          {t("eyebrow")}
-        </span>
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 text-purple-700">
+          <Layers className="h-4 w-4" />
+          <span className="text-[11px] font-bold uppercase tracking-wider">
+            {t("eyebrow")}
+          </span>
+        </div>
+
+        <h2 className="mt-2 text-lg font-bold leading-snug text-neutral-900">
+          {title}
+        </h2>
+
+        <p className="mt-2 text-sm leading-5 text-neutral-700">
+          {t("body")}
+        </p>
       </div>
 
-      <h2 className="mt-3 max-w-3xl text-xl font-bold leading-snug text-neutral-900 sm:text-2xl">
-        {title}
-      </h2>
-
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-neutral-700">
-        {t("body")}
-      </p>
-
-      <ul className="mt-5 grid max-w-4xl gap-2.5 sm:grid-cols-3">
-        {(["point1", "point2", "point3"] as const).map((key) => (
-          <li
-            key={key}
-            className="flex items-start gap-2 text-sm leading-6 text-neutral-700"
-          >
-            <span aria-hidden="true" className="mt-0.5 text-purple-500">
-              ✓
-            </span>
-            {t(key)}
-          </li>
-        ))}
-      </ul>
-
-      {/* t("note") — "Tell us roughly how many designs and what they're for" —
-          used to sit beside the button as helper text. It is the instruction
-          this field wants, so it is the placeholder now rather than a second
-          line of copy saying the same thing.
-          ⚠️ content_id `bulk-callout:<source>` is unchanged but its meaning
-          shifted on 2026-09-22: it was "clicked through to /contact", it is now
-          "attempted to send". Same funnel position, so the series is
-          comparable, but do not read pre-09-22 rows as form submissions. */}
       <InlineContactCapture
-        className="mt-6 max-w-2xl"
+        className="min-w-0"
         source={`bulk-cta:${source}`}
         subject={leadSubject}
         cta={t("cta")}
