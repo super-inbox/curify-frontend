@@ -385,6 +385,11 @@ export default function GenerableTemplatesSection({
                         isBusy ? "opacity-40" : "opacity-100"
                       }`}
                     />
+                    {!item.resultUrl && (
+                      <span className="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs text-neutral-700">
+                        {locale.startsWith("zh") ? "模板示例 · 非本次生成结果" : "Template sample · not generated for this query"}
+                      </span>
+                    )}
                     {isBusy && (
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-semibold text-purple-700">
                         <Loader2 className="h-7 w-7 animate-spin" />

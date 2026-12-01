@@ -214,6 +214,66 @@
         }
       },
       "expected_accepted": false
+    },
+    {
+      "id": "collection-not-legal-single-member",
+      "query": "二十四节气",
+      "locale": "zh",
+      "proposal": {
+        "template_id": "template-solar-term",
+        "params": {
+          "solar_term": "立春"
+        }
+      },
+      "expected_accepted": false
+    },
+    {
+      "id": "personal-advice-not-general-guide",
+      "query": "recommend a hairstyle for my face",
+      "locale": "en",
+      "proposal": {
+        "template_id": "template-hairstyle-guide-infographic",
+        "params": {
+          "topic": "Hairstyle Recommendation for Face Shape"
+        }
+      },
+      "expected_accepted": false
+    },
+    {
+      "id": "personal-details-supplied",
+      "query": "hairstyle guide for oval face and fine straight hair",
+      "locale": "en",
+      "proposal": {
+        "template_id": "template-hairstyle-guide-infographic",
+        "params": {
+          "topic": "Hairstyle guide for oval face and fine straight hair"
+        }
+      },
+      "expected_accepted": true
+    },
+    {
+      "id": "entity-not-literacy",
+      "query": "太阳",
+      "locale": "zh",
+      "proposal": {
+        "template_id": "template-chinese-character-learning-poster",
+        "params": {
+          "chinese_character": "太阳"
+        }
+      },
+      "expected_accepted": false
+    },
+    {
+      "id": "explicit-literacy",
+      "query": "太阳 汉字识字卡",
+      "locale": "zh",
+      "proposal": {
+        "template_id": "template-chinese-character-learning-poster",
+        "params": {
+          "chinese_character": "太阳"
+        }
+      },
+      "expected_accepted": true
     }
   ]
 }

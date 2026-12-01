@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { buildSearchGenerationPlan, type PlannerDependencies } from "../searchGenerationPlan";
-import { generationContract, parseGenerationVerdicts, structuralRejection, VALIDATION_CHECKS } from "../searchGenerationValidation";
+import { bindGenerationQuery, generationContract, parseGenerationVerdicts, structuralRejection, VALIDATION_CHECKS } from "../searchGenerationValidation";
 const education = { template_id: "template-education", params: { topic: "Jupiter" }, confidence: .95, reason: "fit" };
 const approve: PlannerDependencies["validator"] = async (_q, ps) => ps.map(p => ({ template_id: p.template_id, accepted: true, reasons: [] }));
 function deps(overrides: Partial<PlannerDependencies> = {}): PlannerDependencies {
@@ -92,4 +92,29 @@ describe("generation readiness boundary", () => {
     expect(plan.directions).toHaveLength(1);
     expect(plan.total_credits).toBe(plan.credits_per_image);
   });
+});
+
+it("rejects identity parameters that never enter the actual prompt", () => {
+  expect(structuralRejection({ template_id: "template-custom-character-card", params: {
+    gender: "Male", personality_traits: "wise", character_archetype: "Guardian", character_title: "Sun God", tags: "wise", character_name: "Inti",
+  } })).toBe("invalid_parameters");
+});
+it("requires personal input independently of runnable generic templates", () => {
+  const verdicts = parseGenerationVerdicts({ requires_personal_context: true, verdicts: [{
+    template_id: education.template_id, ...Object.fromEntries(VALIDATION_CHECKS.map(k => [k, true])),
+  }] }, [education]);
+  expect(verdicts[0]).toMatchObject({ accepted: false, reasons: ["reference_required"] });
+});
+
+it("requires an explicitly named member for closed single-item slots", () => {
+  const p = { template_id: "template-solar-term", params: { solar_term: "立春" } };
+  expect(structuralRejection(p, "zh", "二十四节气")).toBe("invalid_parameters");
+  expect(structuralRejection(p, "zh", "立春海报")).toBeNull();
+});
+
+it("carries explicit output modifiers into declared free-text subject slots", () => {
+  const p = bindGenerationQuery({ template_id: "template-industrial-design-concept-sketch", params: { product_name: "mountain bike" } }, "mountain bike 3d drawing");
+  expect(generationContract(p)?.rendered_prompt).toContain("mountain bike 3d drawing");
+  const closed = { template_id: "template-solar-term", params: { solar_term: "立春" } };
+  expect(bindGenerationQuery(closed, "二十四节气")).toEqual(closed);
 });

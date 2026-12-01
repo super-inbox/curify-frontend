@@ -12,7 +12,7 @@ import capabilityKb from "@/scripts/configs/template_capability_kb.json";
 import { getOutputIntent, INTENT_META, type OutputIntent } from "@/lib/output_intent";
 import { retrieveTemplateCandidatesForQuery } from "@/lib/searchTemplateRetrieval";
 
-const MODEL = "gpt-4o-mini";
+const MODEL = "gpt-4.1";
 const TIMEOUT_MS = 15_000;
 
 type TemplateShape = {
@@ -63,7 +63,7 @@ function buildTargetedCatalogBlob(templateIds: string[]): string {
         kb?.title ? `title=${kb.title}` : "",
         kb?.category ? `category=${kb.category}` : "",
         `required_params=[${params.join(",")}]`,
-        `actual_contract=${JSON.stringify(generationContract({ template_id: t.id, params: {} }))}`,
+        `actual_contract=${JSON.stringify((({ rendered_prompt, reference_image_provided, ...contract }) => contract)(generationContract({ template_id: t.id, params: {} })!))}`,
         kb?.description || desc,
         kb?.template_topics?.length
           ? `capabilities=[${kb.template_topics.join(", ")}]`
@@ -97,6 +97,10 @@ For the query, decide:
 - confidence in 0.0..1.0
 - short reason (<= 80 chars)
 
+Candidate parameter slots are deliberately UNFILLED; your job is to fill them. Their emptiness is not evidence of missing user input. Read every candidate's actual prompt, not just its title.
+Never invent product specifications (measurements, material choices, component counts, model properties). A product-specification presentation board requiring those details is not eligible without a user-provided design brief. Do not turn an entity into a vocabulary/character-learning lesson just because the query uses that language.
+Bare entities are valid inspiration searches: offer a compatible illustration, concept sketch or visual explanation as an optional direction without inventing a user-specific situation. Preserve the entity AND explicit requested view/format in parameter values (not just in your reason); the image generator will not receive the original query. Explicit drawings/structure diagrams require matching visual capability.
+Do not narrow collections to one member, or replace personal advice with generic instructions. Do not invent personality attributes for a factual cultural profile. For such profiles, fill an unspecified style slot with neutral educational illustration, preserving the subject culture, not an arbitrary cultural art style. Parameter values must actually occur in the rendered prompt: unused slots cannot preserve identity.
 The actual_contract base_prompt and required inputs override marketing descriptions.
 Reject semantic parameter-type mismatches and unsupported inputs. When parameter_values
 provides an allowed list, choose a valid value from it or reject that candidate; do not

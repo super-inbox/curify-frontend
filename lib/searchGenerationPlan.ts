@@ -1,4 +1,4 @@
-import { structuralRejection, validateGenerationProposals, type GenerationVerdict, type RejectionCode } from "@/lib/searchGenerationValidation";
+import { bindGenerationQuery, structuralRejection, validateGenerationProposals, type GenerationVerdict, type RejectionCode } from "@/lib/searchGenerationValidation";
 import nanoTemplates from "@/public/data/nano_templates.json";
 import capabilityKb from "@/scripts/configs/template_capability_kb.json";
 import { tsToSc } from "@/lib/zh_normalize";
@@ -190,12 +190,13 @@ export async function buildSearchGenerationPlan(
 
   const proposals: SearchGenerationDirection[] = [];
   const seen = new Set<string>();
-  for (const match of matches) {
+  for (const rawMatch of matches) {
+    const match = bindGenerationQuery(rawMatch, query);
     if (seen.has(match.template_id)) continue;
     seen.add(match.template_id);
     const reason: RejectionCode | null = !candidateIds.includes(match.template_id) ? "outside_candidates"
       : !Number.isFinite(match.confidence) || match.confidence < MIN_CONFIDENCE ? "low_confidence"
-      : structuralRejection(match, locale);
+      : structuralRejection(match, locale, query);
     if (reason) { rejected.push({ template_id: match.template_id, reasons: [reason] }); continue; }
     const direction = decorateDirection(match, locale);
     if (direction) proposals.push(direction);
