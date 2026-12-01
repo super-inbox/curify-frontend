@@ -1,3 +1,4 @@
+import { structuralRejection, validateGenerationProposals, type GenerationVerdict, type RejectionCode } from "@/lib/searchGenerationValidation";
 import nanoTemplates from "@/public/data/nano_templates.json";
 import capabilityKb from "@/scripts/configs/template_capability_kb.json";
 import { tsToSc } from "@/lib/zh_normalize";
@@ -18,6 +19,7 @@ type TemplateShape = {
   id: string;
   allow_generation?: boolean;
   requires_image_upload?: boolean;
+  image_input?: string;
   archetype?: "creation" | "consumption";
   og_image?: string;
   locales?: Record<
@@ -41,14 +43,21 @@ export type SearchGenerationDirection = {
 };
 
 export type SearchGenerationPlan = {
-  source: "similarity" | "fallback";
+  source: "similarity" | "fallback" | "none" | "error";
+  status?: "ready" | "needs_input" | "no_match" | "unavailable";
+  diagnostics?: {
+    stage: "input" | "retrieval" | "rerank" | "validation";
+    reason: string;
+    rejected: Array<{ template_id: string; reasons: RejectionCode[] }>;
+  };
   directions: SearchGenerationDirection[];
   credits_per_image: number;
   total_credits: number;
   notice?: string;
 };
 
-type PlannerDependencies = {
+export type PlannerDependencies = {
+  validator: typeof validateGenerationProposals;
   candidateRetriever: (
     query: string,
   ) => Promise<Array<{ template_id: string }>>;
@@ -80,9 +89,11 @@ function requiresReferenceImage(value: string): boolean {
   );
 }
 
-function requiredParams(templateId: string): string[] {
+function requiredParams(templateId: string, locale = "en"): string[] {
   const template = TEMPLATE_BY_ID.get(templateId);
   const localized =
+    template?.locales?.[locale]?.parameters ??
+    template?.locales?.[locale.split("-")[0]]?.parameters ??
     template?.locales?.en?.parameters ??
     Object.values(template?.locales ?? {}).find((entry) => entry?.parameters)
       ?.parameters ??
@@ -97,15 +108,17 @@ function isDirectlyGeneratable(templateId: string): boolean {
   return Boolean(
     template?.allow_generation === true &&
       !template.requires_image_upload &&
+      template.image_input !== "required" &&
       template.archetype !== "consumption",
   );
 }
 
 function decorateDirection(
   match: TemplateMatch,
+  locale = "en",
 ): SearchGenerationDirection | null {
   if (!isDirectlyGeneratable(match.template_id)) return null;
-  const required = requiredParams(match.template_id);
+  const required = requiredParams(match.template_id, locale);
   const params: Record<string, string> = {};
   for (const name of required) {
     const value = match.params[name]?.trim();
@@ -133,7 +146,7 @@ function genericFallbackDirection(
     params: { topic: query.trim() },
     confidence: MIN_CONFIDENCE,
     reason:
-      "No specialized template matched, so Curify will create a general visual explainer.",
+      "A general visual explanation is compatible with this query.",
   });
 }
 
@@ -141,57 +154,75 @@ export async function buildSearchGenerationPlan(
   query: string,
   locale = "en",
   dependencies: PlannerDependencies = {
-    candidateRetriever: retrieveTemplateCandidatesForQuery,
-    targetedReranker: rerankTemplateCandidatesForQuery,
+    candidateRetriever: (query) => retrieveTemplateCandidatesForQuery(query, { strict: true }),
+    targetedReranker: (query, ids) => rerankTemplateCandidatesForQuery(query, ids, { strict: true }),
+    validator: validateGenerationProposals,
   },
 ): Promise<SearchGenerationPlan> {
+  const rejected: Array<{ template_id: string; reasons: RejectionCode[] }> = [];
+  const empty = (status: "needs_input" | "no_match" | "unavailable", stage: "input" | "retrieval" | "rerank" | "validation", reason: string): SearchGenerationPlan => ({
+    source: status === "unavailable" ? "error" : "none", status, directions: [],
+    credits_per_image: SEARCH_GENERATION_CREDITS_PER_IMAGE, total_credits: 0,
+    diagnostics: { stage, reason, rejected },
+    notice: locale.toLowerCase().startsWith("zh")
+      ? status === "unavailable" ? "暂时无法核实生成方案，请稍后重试。"
+        : status === "needs_input" ? "请补充具体任务或必要的参考图片，再选择生成方案。"
+        : "暂未找到符合主体和任务要求的生成方案。可以补充用途或所需格式后再试。"
+      : status === "unavailable" ? "We could not verify generation directions. Please try again shortly."
+        : status === "needs_input" ? "Add the intended task or the required reference image before choosing a generation direction."
+        : "No generation direction met the subject and task requirements. Try adding the intended use or format.",
+  });
+  if (query.trim().length < 2) return empty("needs_input", "input", "insufficient_query");
   if (requiresReferenceImage(query)) {
-    return {
-      source: "similarity",
-      directions: [],
-      credits_per_image: SEARCH_GENERATION_CREDITS_PER_IMAGE,
-      total_credits: 0,
-      notice: locale.toLowerCase().startsWith("zh")
-        ? "证件照需要上传本人照片，当前搜索页仅支持无需参考图的直接生成。"
-        : "ID photos require a portrait upload; this search flow currently supports text-only generation.",
-    };
+    const plan = empty("needs_input", "input", "reference_required");
+    plan.notice = locale.toLowerCase().startsWith("zh")
+      ? "证件照需要上传本人照片，当前搜索页仅支持无需参考图的直接生成。"
+      : "ID photos require a portrait upload; this search flow currently supports text-only generation.";
+    return plan;
   }
+  let candidateIds: string[];
+  try {
+    candidateIds = [...new Set((await dependencies.candidateRetriever(query)).map(m => m.template_id))].slice(0, 18);
+  } catch { return empty("unavailable", "retrieval", "retrieval_failed"); }
+  let matches: TemplateMatch[];
+  try { matches = candidateIds.length ? await dependencies.targetedReranker(query, candidateIds) : []; }
+  catch { return empty("unavailable", "rerank", "rerank_failed"); }
 
-  const similarityMatches = await dependencies.candidateRetriever(query);
-  const candidateIds = [
-    ...new Set(similarityMatches.map((match) => match.template_id)),
-  ];
-  const reranked = await dependencies.targetedReranker(query, candidateIds);
-  const validReranked = reranked.filter(
-    (match) => match.confidence >= MIN_CONFIDENCE && decorateDirection(match),
-  );
-  const selected = validReranked;
-
+  const proposals: SearchGenerationDirection[] = [];
   const seen = new Set<string>();
-  let directions = selected
-    .filter((match) => match.confidence >= MIN_CONFIDENCE)
-    .map(decorateDirection)
-    .filter((direction): direction is SearchGenerationDirection => {
-      if (!direction || seen.has(direction.template_id)) return false;
-      seen.add(direction.template_id);
-      return true;
-    })
-    .slice(0, MAX_DIRECTIONS);
-
-  let source: SearchGenerationPlan["source"] = "similarity";
-  if (directions.length === 0) {
-    const fallback = genericFallbackDirection(query);
-    if (fallback) {
-      directions = [fallback];
-      source = "fallback";
-    }
+  for (const match of matches) {
+    if (seen.has(match.template_id)) continue;
+    seen.add(match.template_id);
+    const reason: RejectionCode | null = !candidateIds.includes(match.template_id) ? "outside_candidates"
+      : !Number.isFinite(match.confidence) || match.confidence < MIN_CONFIDENCE ? "low_confidence"
+      : structuralRejection(match, locale);
+    if (reason) { rejected.push({ template_id: match.template_id, reasons: [reason] }); continue; }
+    const direction = decorateDirection(match, locale);
+    if (direction) proposals.push(direction);
+    if (proposals.length === MAX_DIRECTIONS) break;
   }
-
+  // The fallback is only a proposal. It goes through the same gate, in the same call.
+  const fallback = proposals.some(p => p.template_id === "template-education") ? null : genericFallbackDirection(query);
+  const toValidate = [...proposals, ...(fallback ? [fallback] : [])];
+  let verdicts: GenerationVerdict[];
+  try { verdicts = await dependencies.validator(query, toValidate, locale); }
+  catch { return empty("unavailable", "validation", "validation_failed"); }
+  const approved = new Set<string>();
+  for (const proposal of toValidate) {
+    const rows = verdicts.filter(v => v.template_id === proposal.template_id);
+    const verdict = rows.length === 1 ? rows[0] : undefined;
+    if (!verdict || verdict.reasons.includes("invalid_verdict")) return empty("unavailable", "validation", "validation_invalid_response");
+    if (verdict.accepted && verdict.reasons.length === 0) approved.add(proposal.template_id);
+    else rejected.push({ template_id: proposal.template_id, reasons: verdict.reasons.length ? verdict.reasons : ["invalid_verdict"] });
+  }
+  let directions = proposals.filter(p => approved.has(p.template_id));
+  let source: SearchGenerationPlan["source"] = "similarity";
+  if (!directions.length && fallback && approved.has(fallback.template_id)) { directions = [fallback]; source = "fallback"; }
+  if (!directions.length) return empty(rejected.some(r => r.reasons.length === 1 && r.reasons[0] === "reference_required") ? "needs_input" : "no_match", "validation", "no_compatible_direction");
   return {
-    source,
-    directions,
+    source, status: "ready", directions,
     credits_per_image: SEARCH_GENERATION_CREDITS_PER_IMAGE,
-    total_credits:
-      directions.length * SEARCH_GENERATION_CREDITS_PER_IMAGE,
+    total_credits: directions.length * SEARCH_GENERATION_CREDITS_PER_IMAGE,
+    diagnostics: { stage: "validation", reason: "validated", rejected },
   };
 }

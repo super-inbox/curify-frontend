@@ -1,0 +1,95 @@
+import { describe, expect, it, vi } from "vitest";
+import { buildSearchGenerationPlan, type PlannerDependencies } from "../searchGenerationPlan";
+import { generationContract, parseGenerationVerdicts, structuralRejection, VALIDATION_CHECKS } from "../searchGenerationValidation";
+const education = { template_id: "template-education", params: { topic: "Jupiter" }, confidence: .95, reason: "fit" };
+const approve: PlannerDependencies["validator"] = async (_q, ps) => ps.map(p => ({ template_id: p.template_id, accepted: true, reasons: [] }));
+function deps(overrides: Partial<PlannerDependencies> = {}): PlannerDependencies {
+  return { candidateRetriever: async () => [education], targetedReranker: async () => [education], validator: approve, ...overrides };
+}
+
+describe("generation readiness boundary", () => {
+  it("does not display a high-confidence rerank when the task audit rejects it, including its fallback", async () => {
+    const cuts = { ...education, template_id: "template-anatomy-cut-guide", params: { animal_name: "polar bear" } };
+    const plan = await buildSearchGenerationPlan("what do polar bears eat", "en", deps({
+      candidateRetriever: async () => [cuts], targetedReranker: async () => [cuts],
+      validator: async (q, ps) => {
+        expect(q).toBe("what do polar bears eat");
+        expect(ps.map(p => p.template_id)).toEqual([cuts.template_id, "template-education"]);
+        return ps.map(p => ({ template_id: p.template_id, accepted: false, reasons: ["task_mismatch"] }));
+      },
+    }));
+    expect(plan).toMatchObject({ status: "no_match", source: "none", directions: [], total_credits: 0 });
+    expect(plan.diagnostics?.rejected).toHaveLength(2);
+  });
+  it("can offer a compatible explainer only after independent approval", async () => {
+    const plan = await buildSearchGenerationPlan("what do polar bears eat", "en", deps({
+      candidateRetriever: async () => [],
+      validator: async (q, ps) => { expect(ps[0].params.topic).toBe(q); return approve(q, ps); },
+    }));
+    expect(plan).toMatchObject({ source: "fallback", status: "ready" });
+  });
+  it("does not force an explainer for an explicit drawing task", async () => {
+    const plan = await buildSearchGenerationPlan("mountain bike 3d drawing", "en", deps({
+      candidateRetriever: async () => [],
+      validator: async (_q, ps) => ps.map(p => ({ template_id: p.template_id, accepted: false, reasons: ["constraint_mismatch"] })),
+    }));
+    expect(plan.total_credits).toBe(0);
+    expect(plan.directions).toEqual([]);
+  });
+  it.each(["retrieval", "rerank", "validation"] as const)("does not disguise %s failure as missing content", async stage => {
+    const broken = async () => { throw new Error("private user data must not escape"); };
+    const plan = await buildSearchGenerationPlan("Jupiter", "en", deps({ [stage === "retrieval" ? "candidateRetriever" : stage === "rerank" ? "targetedReranker" : "validator"]: broken }));
+    expect(plan).toMatchObject({ source: "error", status: "unavailable", directions: [], total_credits: 0, diagnostics: { stage } });
+    expect(JSON.stringify(plan)).not.toContain("private user data");
+  });
+  it("rejects missing or duplicate validator verdicts", async () => {
+    for (const validator of [async () => [], async () => [
+      { template_id: education.template_id, accepted: true, reasons: [] },
+      { template_id: education.template_id, accepted: true, reasons: [] },
+    ]] as PlannerDependencies["validator"][]) {
+      expect((await buildSearchGenerationPlan("Jupiter", "en", deps({ validator }))).status).toBe("unavailable");
+    }
+  });
+  it("cannot smuggle a non-candidate ID through the reranker", async () => {
+    const plan = await buildSearchGenerationPlan("Jupiter", "en", deps({ targetedReranker: async () => [{ ...education, template_id: "template-solar-term", params: { solar_term: "sun" } }] }));
+    expect(plan.diagnostics?.rejected).toContainEqual({ template_id: "template-solar-term", reasons: ["outside_candidates"] });
+    expect(plan.directions.map(d => d.template_id)).not.toContain("template-solar-term");
+  });
+  it("blocks a reference-dependent template even with an empty parameter schema", async () => {
+    const hair = { ...education, template_id: "template-hairstyle-color-recommendation", params: {} };
+    expect(structuralRejection(hair)).toBe("reference_required");
+    const validator = vi.fn(approve);
+    const plan = await buildSearchGenerationPlan("hairstyle balding", "en", deps({ candidateRetriever: async () => [hair], targetedReranker: async () => [hair], validator }));
+    expect(plan.diagnostics?.rejected[0].reasons).toEqual(["reference_required"]);
+    expect(validator.mock.calls[0][1].some(p => p.template_id === hair.template_id)).toBe(false);
+  });
+  it("enforces catalog slot domains without query-specific routing", () => {
+    for (const value of ["sun", "二十四节气", "Spring Festival", "unknown"]) {
+      expect(structuralRejection({ template_id: "template-solar-term", params: { solar_term: value } })).toBe("invalid_parameters");
+    }
+    for (const value of ["冬至", "Dongzhi", "Winter Solstice", "Dongzhi (Winter Solstice)"]) {
+      expect(structuralRejection({ template_id: "template-solar-term", params: { solar_term: value } })).toBeNull();
+    }
+  });
+  it("supplies the actual meat-cut prompt and typed country schema instead of marketing reasons", () => {
+    expect(generationContract({ template_id: "template-anatomy-cut-guide", params: { animal_name: "polar bear" } })?.base_prompt).toContain("meat cuts");
+    const c = generationContract({ template_id: "template-country-dos-and-donts-infographic", params: { country_name: "workplace culture" } });
+    expect(c?.parameter_schema[0]).toMatchObject({ name: "country_name", label: "Country Name" });
+    expect(c?.base_prompt).toContain("country flag");
+    expect(c?.reference_image_provided).toBe(false);
+  });
+  it("requires five explicit true booleans, never truthy strings or incomplete model JSON", () => {
+    const good = { template_id: education.template_id, ...Object.fromEntries(VALIDATION_CHECKS.map(k => [k, true])) };
+    expect(parseGenerationVerdicts({ verdicts: [good] }, [education])[0].accepted).toBe(true);
+    for (const verdicts of [[], [good, good], [{ ...good, task_preserved: "true" }], [{ template_id: education.template_id }]]) {
+      expect(parseGenerationVerdicts({ verdicts }, [education])[0]).toMatchObject({ accepted: false, reasons: ["invalid_verdict"] });
+    }
+    expect(parseGenerationVerdicts({ verdicts: [{ ...good, task_preserved: false }] }, [education])[0].reasons).toEqual(["task_mismatch"]);
+  });
+  it("counts credits only for approved directions and preserves a correct recommendation", async () => {
+    const bad = { ...education, template_id: "template-solar-term", params: { solar_term: "Jupiter" } };
+    const plan = await buildSearchGenerationPlan("Jupiter", "en", deps({ candidateRetriever: async () => [education, bad], targetedReranker: async () => [education, bad], validator: async (_q, ps) => ps.map(p => ({ template_id: p.template_id, accepted: p.template_id === education.template_id, reasons: p.template_id === education.template_id ? [] : ["invalid_parameters"] })) }));
+    expect(plan.directions).toHaveLength(1);
+    expect(plan.total_credits).toBe(plan.credits_per_image);
+  });
+});

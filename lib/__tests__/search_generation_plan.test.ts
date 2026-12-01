@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildSearchGenerationPlan } from "../searchGenerationPlan";
+import type { PlannerDependencies } from "../searchGenerationPlan";
+const approve: PlannerDependencies["validator"] = async (_q, ps) => ps.map(p => ({ template_id: p.template_id, accepted: true, reasons: [] }));
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 
 describe("search generation planner", () => {
@@ -7,6 +9,7 @@ describe("search generation planner", () => {
     "routes an evaluation query through the regular similarity planner: %s",
     async (query) => {
       const plan = await buildSearchGenerationPlan(query, "en", {
+        validator: approve,
         candidateRetriever: async (receivedQuery) => {
           expect(receivedQuery).toBe(query);
           return [
@@ -41,7 +44,8 @@ describe("search generation planner", () => {
 
   it("uses the targeted candidate reranker for ordinary queries", async () => {
     const plan = await buildSearchGenerationPlan("beginner astronomy", "en", {
-      candidateRetriever: async () => [
+      validator: approve,
+        candidateRetriever: async () => [
         {
           template_id: "template-education",
         },
@@ -72,7 +76,8 @@ describe("search generation planner", () => {
 
   it("uses the generic fallback when the reranker omits required params", async () => {
     const plan = await buildSearchGenerationPlan("classroom chemistry", "en", {
-      candidateRetriever: async () => [
+      validator: approve,
+        candidateRetriever: async () => [
         {
           template_id: "template-education",
         },
@@ -99,6 +104,7 @@ describe("search generation planner", () => {
       "unmatched niche concept",
       "en",
       {
+        validator: approve,
         candidateRetriever: async () => [],
         targetedReranker: async () => [],
       },
@@ -118,7 +124,8 @@ describe("search generation planner", () => {
 
   it("explains when a query requires a reference portrait", async () => {
     const plan = await buildSearchGenerationPlan("证件照", "zh", {
-      candidateRetriever: async () => {
+      validator: approve,
+        candidateRetriever: async () => {
         throw new Error("matcher should not run");
       },
       targetedReranker: async () => {

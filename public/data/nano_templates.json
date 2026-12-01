@@ -1823,6 +1823,7 @@
   },
   {
     "id": "template-solar-term",
+    "generation_constraints": {"parameter_values": {"solar_term": ["立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至", "小寒", "大寒", "Lichun (Start of Spring)", "Lichun", "Start of Spring", "Yushui (Rain Water)", "Yushui", "Rain Water", "Jingzhe (Awakening of Insects)", "Jingzhe", "Awakening of Insects", "Chunfen (Spring Equinox)", "Chunfen", "Spring Equinox", "Qingming (Pure Brightness)", "Qingming", "Pure Brightness", "Guyu (Grain Rain)", "Guyu", "Grain Rain", "Lixia (Start of Summer)", "Lixia", "Start of Summer", "Xiaoman (Grain Full)", "Xiaoman", "Grain Full", "Mangzhong (Grain in Ear)", "Mangzhong", "Grain in Ear", "Xiazhi (Summer Solstice)", "Xiazhi", "Summer Solstice", "Xiaoshu (Minor Heat)", "Xiaoshu", "Minor Heat", "Dashu (Major Heat)", "Dashu", "Major Heat", "Liqiu (Start of Autumn)", "Liqiu", "Start of Autumn", "Chushu (End of Heat)", "Chushu", "End of Heat", "Bailu (White Dew)", "Bailu", "White Dew", "Qiufen (Autumn Equinox)", "Qiufen", "Autumn Equinox", "Hanlu (Cold Dew)", "Hanlu", "Cold Dew", "Shuangjiang (Frost Descent)", "Shuangjiang", "Frost Descent", "Lidong (Start of Winter)", "Lidong", "Start of Winter", "Xiaoxue (Minor Snow)", "Xiaoxue", "Minor Snow", "Daxue (Major Snow)", "Daxue", "Major Snow", "Dongzhi (Winter Solstice)", "Dongzhi", "Winter Solstice", "Xiaohan (Minor Cold)", "Xiaohan", "Minor Cold", "Dahan (Major Cold)", "Dahan", "Major Cold"]}},
     "locales": {
       "zh": {
         "base_prompt": "（Chinese Traditional Culture Designer）你是一位顶尖传统节气视觉设计师，擅长把\"单个节气\"做成复古国风高信息密度图解式展板。根据用户指定的【{solar_term}】，生成一张\"A3竖版节气全景知识图解海报\"：中央放置该节气核心视觉元素的高清复古插画；四周均匀环绕历史文化内涵、太阳黄经/交节时间、三候物候细节、传统习俗场景、农事活动/养生智慧小标签，并用国风纹样线条/箭头建立连接，形成百科海报式科普设计。整体为高质量2D插画：清晰复古线稿+节气专属传统色调上色，米色/仿古宣纸风背景；注释为方正字迹-行书（标题）+微软雅黑（正文），字号适配A3尺寸，留白清晰，信息分区明确（全程科普表达，贴合节气文化内核）。直接出图，节气为【{solar_term}】。",
@@ -9438,7 +9439,7 @@
     "rank_score": 90,
     "creation_date": "2026-05-01",
     "allow_generation": true,
-    "image_input": "optional",
+    "image_input": "required",
     "use_cases": [
       "for-photographers"
     ]

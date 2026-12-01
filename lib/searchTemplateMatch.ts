@@ -5,6 +5,7 @@
 // the returned IDs, and fills every required generation parameter.
 
 import OpenAI from "openai";
+import { generationContract } from "@/lib/searchGenerationValidation";
 import nanoTemplates from "@/public/data/nano_templates.json";
 import enNano from "@/messages/en/nano.json";
 import capabilityKb from "@/scripts/configs/template_capability_kb.json";
@@ -62,6 +63,7 @@ function buildTargetedCatalogBlob(templateIds: string[]): string {
         kb?.title ? `title=${kb.title}` : "",
         kb?.category ? `category=${kb.category}` : "",
         `required_params=[${params.join(",")}]`,
+        `actual_contract=${JSON.stringify(generationContract({ template_id: t.id, params: {} }))}`,
         kb?.description || desc,
         kb?.template_topics?.length
           ? `capabilities=[${kb.template_topics.join(", ")}]`
@@ -95,6 +97,11 @@ For the query, decide:
 - confidence in 0.0..1.0
 - short reason (<= 80 chars)
 
+The actual_contract base_prompt and required inputs override marketing descriptions.
+Reject semantic parameter-type mismatches and unsupported inputs. When parameter_values
+provides an allowed list, choose a valid value from it or reject that candidate; do not
+coerce a different concept into the nearest allowed value. Do not turn a
+question about a subject into a different relationship or a related activity.
 Treat subject compatibility as a hard gate. Then evaluate explicit style,
 format/layout, audience, and artifact modifiers. A shared word or shared layout
 does not compensate for a mismatched core subject. Return fewer candidates, or
@@ -204,6 +211,7 @@ export async function matchTemplatesForQuery(
 export async function rerankTemplateCandidatesForQuery(
   query: string,
   candidateIds: string[],
+  options: { strict?: boolean } = {},
 ): Promise<TemplateMatch[]> {
   const trimmed = query.trim();
   const allowedIds = [...new Set(candidateIds)]
@@ -212,7 +220,7 @@ export async function rerankTemplateCandidatesForQuery(
   if (trimmed.length < 2 || allowedIds.length === 0) return [];
 
   const client = getClient();
-  if (!client) return [];
+  if (!client) { if (options.strict) throw new Error("rerank_unavailable"); return []; }
 
   const catalog = buildTargetedCatalogBlob(allowedIds);
   if (!catalog) return [];
@@ -222,7 +230,7 @@ export async function rerankTemplateCandidatesForQuery(
 
   const allowed = new Set(allowedIds);
   let lastError: unknown;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < (options.strict ? 1 : 3); attempt += 1) {
     try {
       const res = await client.chat.completions.create({
         model: MODEL,
@@ -251,7 +259,8 @@ export async function rerankTemplateCandidatesForQuery(
         .replace(/```\s*$/i, "")
         .trim();
       const parsed = JSON.parse(cleaned);
-      const matches = Array.isArray(parsed?.matches) ? parsed.matches : [];
+      if (!Array.isArray(parsed?.matches)) throw new Error("invalid_rerank_response");
+      const matches = parsed.matches;
       const cleanedMatches: TemplateMatch[] = [];
       const seen = new Set<string>();
       for (const m of matches) {
@@ -283,10 +292,12 @@ export async function rerankTemplateCandidatesForQuery(
         cacheSet(cacheKey, cleanedMatches);
         return cleanedMatches;
       }
+      if (options.strict) return [];
     } catch (error) {
       lastError = error;
     }
   }
+  if (lastError && options.strict) throw new Error("rerank_failed");
   if (lastError) {
     console.error("[search-template-rerank] failed after retry", lastError);
   }

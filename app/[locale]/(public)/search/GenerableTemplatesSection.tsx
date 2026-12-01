@@ -60,7 +60,7 @@ type Copy = {
 const EN_COPY: Copy = {
   title: (query) => `Generate “${query}” yourself`,
   description:
-    "Curify turns your search into a few generation-ready visual directions.",
+    "Curify checks your subject, task and required inputs before offering generation directions.",
   loading: "Planning visual directions…",
   noDirections: "No reliable generation direction was found for this search yet.",
   generate: "Generate yourself",
@@ -87,7 +87,7 @@ const EN_COPY: Copy = {
 
 const ZH_COPY: Copy = {
   title: (query) => `生成“${query}”`,
-  description: "Curify 会把搜索词转换成少量可直接生成的视觉方向。",
+  description: "Curify 会先核对主体、任务和所需输入，再提供生成方向。",
   loading: "正在规划视觉方向…",
   noDirections: "暂时没有找到足够可靠、可直接生成的视觉方向。",
   generate: "自己生成",
