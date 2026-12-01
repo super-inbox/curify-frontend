@@ -401,11 +401,6 @@ export default function ToolGenericClient({
           <InlineContactCapture source={`custom:tool/${slug}`} subject={t("sample.subject")} cta={t("sample.cta")} note={t("sample.note")} trackingId={`custom-request:tool/${slug}`} />
         </section>
       )}
-      {BULK_CALLOUT_TOOLS.has(slug) && (
-        <section className="mt-16">
-          <BulkDesignCallout source={`tool/${slug}`} />
-        </section>
-      )}
 
       {slug === "product-photo-retouching-service" && (locale === "en" || locale === "zh") && <BatchProductCaseLink locale={locale} />}
 
@@ -582,6 +577,12 @@ export default function ToolGenericClient({
       </section>
 
       }
+
+      {BULK_CALLOUT_TOOLS.has(slug) && (
+        <section className="mt-16">
+          <BulkDesignCallout source={`tool/${slug}`} />
+        </section>
+      )}
 
       {/* P0 #1c — sibling tools in the same group. Reuses ToolsGrid in a
           2-up layout to match the rest of the page width. */}

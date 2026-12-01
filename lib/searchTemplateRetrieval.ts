@@ -22,6 +22,7 @@ type TemplateShape = {
   id: string;
   allow_generation?: boolean;
   requires_image_upload?: boolean;
+  image_input?: string;
   archetype?: "creation" | "consumption";
   og_image?: string;
   locales?: Record<
@@ -104,6 +105,7 @@ function isDirectlyGeneratable(template: TemplateShape): boolean {
   return Boolean(
     template.allow_generation === true &&
       !template.requires_image_upload &&
+      template.image_input !== "required" &&
       template.archetype !== "consumption",
   );
 }
@@ -493,6 +495,7 @@ function cacheSet(key: string, candidates: RetrievedTemplateCandidate[]) {
 
 export async function retrieveTemplateCandidatesForQuery(
   query: string,
+  options: { strict?: boolean } = {},
 ): Promise<RetrievedTemplateCandidate[]> {
   const trimmed = query.trim();
   if (trimmed.length < 2) return [];
@@ -501,7 +504,7 @@ export async function retrieveTemplateCandidatesForQuery(
   if (cached) return cached;
 
   const openai = getClient();
-  if (!openai) return [];
+  if (!openai) { if (options.strict) throw new Error("retrieval_unavailable"); return []; }
 
   try {
     const [intent, templates] = await Promise.all([
@@ -521,6 +524,7 @@ export async function retrieveTemplateCandidatesForQuery(
     cacheSet(cacheKey, candidates);
     return candidates;
   } catch {
+    if (options.strict) throw new Error("retrieval_failed");
     return [];
   }
 }

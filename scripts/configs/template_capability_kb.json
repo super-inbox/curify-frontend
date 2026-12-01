@@ -5644,7 +5644,7 @@
       "template_id": "template-industrial-design-concept-sketch",
       "title": "Industrial Design Concept Sketch | Curify AI",
       "category": "Industrial Design Concept Sketches",
-      "description": "Generate technical blueprint-style concept sketches for futuristic product designs with engineering annotations.",
+      "description": "Generate illustrative industrial concept sketches of existing or imagined objects, including requested perspective/3D and multi-view drawings. No reference image required. Preserve the object; do not invent manufacturing specifications.",
       "param_names": [
         "product_name"
       ],
@@ -13135,7 +13135,7 @@
       "template_id": "template-space-planet-fact-infographic",
       "title": "Space Planet Fact Infographic Generator",
       "category": "Planet Fact Infographic",
-      "description": "Cinematic planet fact poster — photorealistic planet image, glowing title, and labeled sections covering atmosphere, surface, moons, rotation.",
+      "description": "Generate a planet fact infographic or, when requested, a labeled scientific internal-structure, layered or cutaway diagram. Preserve the planet and requested view; distinguish scientific models from direct observations.",
       "param_names": [
         "planet_name"
       ],

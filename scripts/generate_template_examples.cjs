@@ -344,6 +344,7 @@ async function main() {
       }
 
       const basePrompt =
+        templateObj.locales?.[entry.locale]?.base_prompt ||
         templateObj.base_prompt ||
         templateObj.locales?.en?.base_prompt ||
         templateObj.locales?.zh?.base_prompt || "";

@@ -24,10 +24,21 @@ export async function POST(request: Request) {
   }
 
   try {
+    const started = Date.now();
     const plan = await buildSearchGenerationPlan(query, locale);
+    // Bounded metadata only: queries, params and model responses can contain private input.
+    const rejectionCounts: Record<string, number> = {};
+    for (const rejected of plan.diagnostics?.rejected ?? []) {
+      for (const reason of rejected.reasons) rejectionCounts[reason] = (rejectionCounts[reason] ?? 0) + 1;
+    }
+    console.info("[search-generation-plan]", {
+      status: plan.status, source: plan.source, stage: plan.diagnostics?.stage,
+      reason: plan.diagnostics?.reason, direction_count: plan.directions.length,
+      rejection_counts: rejectionCounts, elapsed_ms: Date.now() - started,
+    });
     return NextResponse.json(plan);
-  } catch (error) {
-    console.error("[search-generation-plan]", error);
+  } catch {
+    console.error("[search-generation-plan]", { status: "unavailable", reason: "unexpected_failure" });
     return NextResponse.json(
       { error: "unable to build generation plan" },
       { status: 500 },

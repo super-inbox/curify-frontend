@@ -1072,6 +1072,42 @@
       "source": "user-example-metadata-2026-11-26",
       "expected": "thin",
       "expected_templates": "thin"
+    },
+    {
+      "query": "mountain bike 3d drawing",
+      "source": "visual-qa-content-drop-2026-12-01",
+      "expected": "thin",
+      "expected_templates": "thin"
+    },
+    {
+      "query": "山地车3D绘图",
+      "source": "visual-qa-content-drop-2026-12-01",
+      "expected": "thin",
+      "expected_templates": "thin"
+    },
+    {
+      "query": "Jupiter structure diagram",
+      "source": "visual-qa-content-drop-2026-12-01",
+      "expected": "thin",
+      "expected_templates": "thin"
+    },
+    {
+      "query": "木星结构图",
+      "source": "visual-qa-content-drop-2026-12-01",
+      "expected": "thin",
+      "expected_templates": "thin"
+    },
+    {
+      "query": "秘鲁太阳神印蒂 人物档案",
+      "source": "visual-qa-content-drop-2026-12-01",
+      "expected": "thin",
+      "expected_templates": "thin"
+    },
+    {
+      "query": "Inti profile",
+      "source": "visual-qa-content-drop-2026-12-01",
+      "expected": "thin",
+      "expected_templates": "thin"
     }
   ]
 }

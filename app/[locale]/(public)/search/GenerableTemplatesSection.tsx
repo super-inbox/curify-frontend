@@ -60,7 +60,7 @@ type Copy = {
 const EN_COPY: Copy = {
   title: (query) => `Generate “${query}” yourself`,
   description:
-    "Curify turns your search into a few generation-ready visual directions.",
+    "Curify checks your subject, task and required inputs before offering generation directions.",
   loading: "Planning visual directions…",
   noDirections: "No reliable generation direction was found for this search yet.",
   generate: "Generate yourself",
@@ -87,7 +87,7 @@ const EN_COPY: Copy = {
 
 const ZH_COPY: Copy = {
   title: (query) => `生成“${query}”`,
-  description: "Curify 会把搜索词转换成少量可直接生成的视觉方向。",
+  description: "Curify 会先核对主体、任务和所需输入，再提供生成方向。",
   loading: "正在规划视觉方向…",
   noDirections: "暂时没有找到足够可靠、可直接生成的视觉方向。",
   generate: "自己生成",
@@ -385,6 +385,11 @@ export default function GenerableTemplatesSection({
                         isBusy ? "opacity-40" : "opacity-100"
                       }`}
                     />
+                    {!item.resultUrl && (
+                      <span className="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs text-neutral-700">
+                        {locale.startsWith("zh") ? "模板示例 · 非本次生成结果" : "Template sample · not generated for this query"}
+                      </span>
+                    )}
                     {isBusy && (
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-semibold text-purple-700">
                         <Loader2 className="h-7 w-7 animate-spin" />
