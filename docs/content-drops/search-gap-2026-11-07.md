@@ -8,7 +8,7 @@ Read-only production aggregates for Oct 31–Nov 6 inclusive, Asia/Shanghai (UTC
 
 46 zero-card-click candidate queries: **40 public queries inspected completely**, 6 privacy exceptions (one local image path, two source URLs, two pasted ASL gloss passages, one other private input). 243 visible cards were reviewed across 26 image-result queries; the remaining 14 public queries had tools or empty/help pages. No minimum-frequency cutoff. Default English-site live replay; original visitor locale and past dynamic rewrites cannot be reconstructed from this aggregate. Thumbnail review checks broad subject, legibility and link alignment, not full factual certification of historic images.
 
-See [every query and its first ten cards](../search-audits/2026-11-07/review.md), [per-result grades](../search-audits/2026-11-07/query-audit.json) and [remaining content briefs](../search-audits/2026-11-07/content-briefs.json). All live test tracking requests were intercepted, so replay did not change production statistics.
+See [every query and its first ten cards](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-07/review.md), [per-result grades](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-07/query-audit.json) and [remaining content briefs](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-07/content-briefs.json). All live test tracking requests were intercepted, so replay did not change production statistics.
 
 ## Changes
 
@@ -17,7 +17,7 @@ See [every query and its first ten cards](../search-audits/2026-11-07/review.md)
 - Normalize kazahkstan, weaather and seasons, llaveros. Route wc-portugal through the existing World Cup country route.
 - Task/help entry points: my videos/my workplace → workspace; generic translate → tool choices; Spanish video requests → workflow/help guidance; upload-duration question → explanation. Local file paths get upload instructions without echoing them or invoking rewriting. Slide-link import is not promised. Ambiguous combine gets clarification.
 - New content: template-science-education-infographic-how-a-kite-flies-20261107 under the existing science-education template. Bilingual force labels and short English reading, visually checked for direction/text. Original image and preview watermarked and uploaded; both CDN URLs returned 200 image/jpeg. Fills 风筝 and reading about kite.
-- Installed weekly skill now requires complete 5–10-result review, visual/catalog evidence, explicit exception counts, per-result grades and before/after tests. [Versioned snapshot](../search-audits/2026-11-07/weekly-skill-snapshot.md).
+- Installed weekly skill now requires complete 5–10-result review, visual/catalog evidence, explicit exception counts, per-result grades and before/after tests. [Versioned snapshot](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-07/weekly-skill-snapshot.md).
 
 ## Remaining work
 

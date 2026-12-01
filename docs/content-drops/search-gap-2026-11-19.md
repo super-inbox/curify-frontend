@@ -27,7 +27,7 @@ Filtering loads current backend bot regex and test-account list without logging 
 
 47 query/locale/context combinations; 44 with zero result-card interaction. **33 public zero-card contexts + 3 clicked controls reviewed**, 237 primary result cards, 11 privacy/sensitivity exceptions. No frequency cutoff. The initial automatic public-query heuristic needed manual tightening; raw strings, identities and pasted inputs were not committed or replayed. Replay used a hardcoded generic-topic allowlist with tracking requests intercepted. An initial broader replay was rejected by automatic approval review before execution; the manually reviewed, file-independent allowlist was accepted.
 
-See [full ledger](../search-audits/2026-11-19/query-audit.json) and [readable per-query review](../search-audits/2026-11-19/review.md). Redirect destinations were inspected. First ten primary cards (all when fewer) were graded exact/useful-adjacent/off-intent; ambiguous пакет remains unresolved. Screenshots inspected thumbnails, broad composition and legibility, not full factual certification of historical images. Topic galleries and template rails were noted qualitatively; their complete per-card audit is not claimed. Rewrites were live and changed between runs. Initial unloaded paper-bag thumbnails loaded on retry: no permanent broken-image claim.
+See [full ledger](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-19/query-audit.json) and [readable per-query review](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-19/review.md). Redirect destinations were inspected. First ten primary cards (all when fewer) were graded exact/useful-adjacent/off-intent; ambiguous пакет remains unresolved. Screenshots inspected thumbnails, broad composition and legibility, not full factual certification of historical images. Topic galleries and template rails were noted qualitatively; their complete per-card audit is not claimed. Rewrites were live and changed between runs. Initial unloaded paper-bag thumbnails loaded on retry: no permanent broken-image claim.
 
 ## Priority changes delivered
 
@@ -43,7 +43,7 @@ The constraints are bounded to observed queries, not a claim to fix semantic ret
 
 ## Richness, appeal and external evidence
 
-The installed weekly skill now requires intent decomposition, use-case/style/material/format coverage, visual execution and presentation review, Pinterest/Bing benchmarking, and actionable content-opportunity briefs. [Versioned snapshot](../search-audits/2026-11-19/weekly-skill-snapshot.md).
+The installed weekly skill now requires intent decomposition, use-case/style/material/format coverage, visual execution and presentation review, Pinterest/Bing benchmarking, and actionable content-opportunity briefs. [Versioned snapshot](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-19/weekly-skill-snapshot.md).
 
 Two design clusters were selected for a small batch, not mass generation from isolated terms:
 - **Paper bags:** literal bags missing. Supply meaningful variation: natural kraft + bold cobalt/yellow bakery branding versus matte plum + botanical linework + rope-handled tea gifting. Both show front/side structure and readable identity at thumbnail size. Fictional brands; conceptual mockups, not production dielines or print-ready deliverables.

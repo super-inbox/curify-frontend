@@ -1,10 +1,12 @@
 # Search + Content — Umbrella Tracker
 
+> **Audit storage (2026-12-01):** All search audit reports, ledgers, screenshots and briefs now live in [visual-search-adhoc/search-audits](https://github.com/super-inbox/visual-search-adhoc/tree/main/search-audits). Write future reviews there; keep production code/content indexes/tests in this repository.
+
 _Last updated: 2026-11-07 (complete zero-click quality audit). Owner: jay._
 
 ## 2026-11-07 — full zero-click result-quality audit
 
-[Cycle summary](./content-drops/search-gap-2026-11-07.md) and [all-query ledger with thumbnail evidence](./search-audits/2026-11-07/review.md): 40 public queries reviewed, 6 privacy exceptions. Fixed task/help routing, observed subject drift and two hidden existing gallery matches; added one kite science example. Five remaining content briefs are explicitly not generated. Every future weekly cycle must audit all zero-click queries, not only frequent samples. The personal skill has been updated; its versioned snapshot is alongside the ledger.
+[Cycle summary](./content-drops/search-gap-2026-11-07.md) and [all-query ledger with thumbnail evidence](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-07/review.md): 40 public queries reviewed, 6 privacy exceptions. Fixed task/help routing, observed subject drift and two hidden existing gallery matches; added one kite science example. Five remaining content briefs are explicitly not generated. Every future weekly cycle must audit all zero-click queries, not only frequent samples. The personal skill has been updated; its versioned snapshot is alongside the ledger.
 
 
 ## 2026-11-05 — weekly search review
@@ -883,7 +885,7 @@ Added `template-asl-short-phrase-sequence` with I love you, Thank you and Please
 ### Search gap check-in — 2026-11-26 (partial; targeted fix)
 
 [Report](content-drops/search-gap-2026-11-26.md) and
-[user bad case SEARCH-20261126-01](search-audits/badcases/2026-11-26-bracelet-three-view.md).
+[user bad case SEARCH-20261126-01](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/badcases/2026-11-26-bracelet-three-view.md).
 PR #612 merged November 19; merge alone does not verify production deployment or outcomes.
 Fresh November 19–25 versus November 12–18 analytics are blocked by database timeout;
 built-in browser unavailable, so actual-result and Pinterest/Bing visual audits remain open.
@@ -893,4 +895,4 @@ completed core analysis remains November 7; this is not a completed weekly analy
 
 ### November 26 follow-up: public sample audit + serpentine content drop
 
-[Updated report](content-drops/search-gap-2026-11-26.md) now separates morning deployment, recovered rolling public sample, content drop and remaining analytics blockers. All 33 safe queries / 211 cards in the available sample were reviewed, including 23 legacy-zero-card-click queries; 170 destinations returned 200. [Intent and per-card evidence](search-audits/2026-11-26/public-query-ledger.json) and [competitor/brief ledger](search-audits/2026-11-26/content-opportunities.md) persist the decisions. P1 entity+format/typo fixes and one serpentine template with three differentiated examples are prepared for review on `codex/search-gap-20261126`, together with Jensen expression metadata. Six timeline assets are on CDN; website deployment and downstream outcomes pending merge. Full Nov 19–25 vs Nov 12–18 analytics remains blocked by verified TLS timeout; legacy rolling API is incomplete. Last full review date is not advanced. Next run must finish the missing evidence and verify this deployment before another batch.
+[Updated report](content-drops/search-gap-2026-11-26.md) now separates morning deployment, recovered rolling public sample, content drop and remaining analytics blockers. All 33 safe queries / 211 cards in the available sample were reviewed, including 23 legacy-zero-card-click queries; 170 destinations returned 200. [Intent and per-card evidence](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-26/public-query-ledger.json) and [competitor/brief ledger](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-26/content-opportunities.md) persist the decisions. P1 entity+format/typo fixes and one serpentine template with three differentiated examples are prepared for review on `codex/search-gap-20261126`, together with Jensen expression metadata. Six timeline assets are on CDN; website deployment and downstream outcomes pending merge. Full Nov 19–25 vs Nov 12–18 analytics remains blocked by verified TLS timeout; legacy rolling API is incomplete. Last full review date is not advanced. Next run must finish the missing evidence and verify this deployment before another batch.
