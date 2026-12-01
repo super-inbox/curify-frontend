@@ -9,7 +9,7 @@ vi.mock('next-intl/server',()=>({getTranslations:async(arg:any)=>{
 vi.mock('@/services/nanoPrompts',()=>({nanoPromptsService:{listByTag:async()=>[],getByTag:async()=>[],getNanoPromptsByTag:async()=>[]}}));
 vi.mock('@/app/[locale]/(public)/search/SearchResultsClient',()=>({default:()=>null}));
 vi.mock('@/lib/searchRewrite',()=>({getMultiQueryPaths:async()=>({rewrites:['fitness infographic','travel seoul'],decomposition:{}}),flattenPaths:()=>['fitness infographic','travel seoul']}));
-import Page from '@/app/[locale]/(public)/search/page';
+import {buildSearchResults as Page} from '@/lib/searchResults.server';
 import {matchToolIntent} from '@/lib/searchIndex';
 
 const page = async(q:string):Promise<any> => Page({params:Promise.resolve({locale:'en'}),searchParams:Promise.resolve({q})});

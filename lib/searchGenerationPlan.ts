@@ -1,3 +1,8 @@
+import {unstable_cache} from "next/cache";
+import {createHash} from "node:crypto";
+import {createAsyncResultCache} from "./asyncResultCache";
+import {GENERATION_VALIDATION_PROMPT} from "./searchGenerationValidation";
+import {TEMPLATE_DOCUMENTS_HASH, TEMPLATE_RETRIEVAL_CACHE_CONTRACT} from "./searchTemplateRetrieval";
 import { bindGenerationQuery, structuralRejection, validateGenerationProposals, type GenerationVerdict, type RejectionCode } from "@/lib/searchGenerationValidation";
 import nanoTemplates from "@/public/data/nano_templates.json";
 import capabilityKb from "@/scripts/configs/template_capability_kb.json";
@@ -5,6 +10,7 @@ import { tsToSc } from "@/lib/zh_normalize";
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 import {
   rerankTemplateCandidatesForQuery,
+  TEMPLATE_RERANK_CACHE_CONTRACT,
   type TemplateMatch,
 } from "@/lib/searchTemplateMatch";
 import { retrieveTemplateCandidatesForQuery } from "@/lib/searchTemplateRetrieval";
@@ -150,7 +156,7 @@ function genericFallbackDirection(
   });
 }
 
-export async function buildSearchGenerationPlan(
+async function buildUncachedSearchGenerationPlan(
   query: string,
   locale = "en",
   dependencies: PlannerDependencies = {
@@ -226,4 +232,32 @@ export async function buildSearchGenerationPlan(
     total_credits: directions.length * SEARCH_GENERATION_CREDITS_PER_IMAGE,
     diagnostics: { stage: "validation", reason: "validated", rejected },
   };
+}
+
+// Cache only fully audited outcomes. Version includes catalog, retrieval documents,
+// validator contract, and a code revision for planner/reranker behavior.
+const planVersion = createHash('sha256').update(JSON.stringify(nanoTemplates))
+  .update(TEMPLATE_DOCUMENTS_HASH).update(GENERATION_VALIDATION_PROMPT)
+  .update(TEMPLATE_RETRIEVAL_CACHE_CONTRACT).update(TEMPLATE_RERANK_CACHE_CONTRACT)
+  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update('planner-latency-v1').digest('hex');
+class UnavailablePlan extends Error { constructor(public plan:SearchGenerationPlan) {super('plan_unavailable');} }
+const sharedPlan = unstable_cache(async (query:string, locale:string) => {
+  const plan = await buildUncachedSearchGenerationPlan(query, locale);
+  if (plan.status === 'unavailable') throw new UnavailablePlan(plan);
+  return plan;
+}, ['validated-search-plan', planVersion], {revalidate:600});
+const cachedPlan = createAsyncResultCache<SearchGenerationPlan>(600_000,128);
+export async function buildSearchGenerationPlan(query:string, locale='en', dependencies?:PlannerDependencies):Promise<SearchGenerationPlan> {
+  // Explicit dependency injection is deliberately uncached (tests/review tracing).
+  if (dependencies) return buildUncachedSearchGenerationPlan(query, locale, dependencies);
+  const q=query.trim();
+  return cachedPlan(JSON.stringify([planVersion,q,locale]), async()=>{
+    try {return await sharedPlan(q,locale);}
+    catch(error) {
+      if (error instanceof UnavailablePlan) return error.plan;
+      // CLI profiling has no Next incremental cache. The full audited path
+      // remains available if the shared cache infrastructure is unavailable.
+      return buildUncachedSearchGenerationPlan(q,locale);
+    }
+  }, plan=>plan.status!=='unavailable');
 }

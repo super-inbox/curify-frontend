@@ -1,5 +1,6 @@
 "use client";
 
+import { prefetchSearchGenerationPlan } from "@/lib/searchPlanClient";
 import { sourceVideoUrl } from "@/lib/searchQuality";
 import { withSearchAttribution } from "@/lib/search-attribution";
 
@@ -57,6 +58,10 @@ export default function SearchBar({ locale }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const navigateToSearch = (value: string) => {
+    prefetchSearchGenerationPlan(value, locale);
+    router.push(`${locale === 'en' ? '' : `/${locale}`}/search?q=${encodeURIComponent(value)}`);
+  };
   const { track } = useTracking();
   const t = useTranslations("topics");
 
@@ -199,7 +204,7 @@ export default function SearchBar({ locale }: Props) {
     setQuery("");
     if (href) router.push(withSearchAttribution(toolDestination(href, locale), label || q));
     else if (searchFallback) {
-      router.push(`/${locale}/search?q=${encodeURIComponent(queryStr ?? slug)}`);
+      navigateToSearch(queryStr ?? slug);
       // Bypass Next.js Router Cache so a stale empty-result RSC payload
       // from a pre-deploy attempt doesn't get served on the same query.
       router.refresh();
@@ -242,7 +247,7 @@ export default function SearchBar({ locale }: Props) {
     setOpen(false);
     setQuery("");
     if (sourceVideoUrl(q)) {
-      router.push(`/${locale}/search?q=${encodeURIComponent(q)}`);
+      navigateToSearch(q);
       router.refresh();
       return;
     }
@@ -256,14 +261,14 @@ export default function SearchBar({ locale }: Props) {
     if (toolHref) { router.push(withSearchAttribution(toolHref, q)); return; }
     if (exact && !exact.href?.startsWith("/tools") && (exact.slug === q || exact.label.toLowerCase() === q || exactLocalized === q)) {
       if (exact.searchFallback) {
-        router.push(`/${locale}/search?q=${encodeURIComponent(q)}`);
+        navigateToSearch(q);
         router.refresh();
       } else {
         router.push(withSearchAttribution(exact.href ? `/${locale}${exact.href}` : `/${locale}/topics/${exact.slug}`, q));
       }
 
     } else {
-      router.push(`/${locale}/search?q=${encodeURIComponent(q)}`);
+      navigateToSearch(q);
       router.refresh();
     }
   };

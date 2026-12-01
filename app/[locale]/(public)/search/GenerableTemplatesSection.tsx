@@ -18,6 +18,7 @@ import {
   modalAtom,
   topUpContextAtom,
 } from "@/app/atoms/atoms";
+import { getSearchGenerationPlan } from "@/lib/searchPlanClient";
 import { toCdnUrl } from "@/app/[locale]/_components/CdnImage";
 import { toSlug } from "@/lib/nano_pure";
 import type {
@@ -169,21 +170,9 @@ export default function GenerableTemplatesSection({
     setPlan(null);
     setItems([]);
     setError(null);
-    fetch("/api/search-generation-plan", {
-      method: "POST",
-      cache: "no-store",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query, locale }),
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        const data = (await response.json()) as SearchGenerationPlan & {
-          error?: string;
-        };
-        if (!response.ok) throw new Error(data.error || copy.planningFailed);
-        return data;
-      })
+    getSearchGenerationPlan(query, locale)
       .then((nextPlan) => {
+        if (controller.signal.aborted) return;
         setPlan(nextPlan);
         setItems(initialItems(nextPlan.directions));
       })
