@@ -117,7 +117,7 @@ export default function InlineContactCapture({
       setBody("");
       setRole("");
     } catch {
-      if (source.startsWith("business:")) trackAction({ contentId: `${trackingId}:error`.slice(0, 255), contentType: "menu_link" }, "click");
+      if (source.startsWith("business:") || source.startsWith("bulk-cta:")) trackAction({ contentId: `${trackingId}:error`.slice(0, 255), contentType: "menu_link" }, "click");
       setStatus("error");
     } finally {
       submitting.current = false;
@@ -138,7 +138,7 @@ export default function InlineContactCapture({
 
   return (
     <form onSubmit={handleSubmit} className={className} onFocusCapture={() => {
-      if (started.current || !source.startsWith("business:")) return;
+      if (started.current || !(source.startsWith("business:") || source.startsWith("bulk-cta:"))) return;
       started.current = true;
       trackAction({ contentId: `${trackingId}:start`.slice(0, 255), contentType: "menu_link" }, "click");
     }}>

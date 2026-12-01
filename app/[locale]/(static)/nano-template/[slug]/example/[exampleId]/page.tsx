@@ -510,17 +510,6 @@ export default async function NanoExampleDetailPage({
         }
       />
 
-      {/* Bulk callout, directly under the reproduce workbench. This page is the
-          one surface where the reader has just seen a single finished image AND
-          the panel that makes one more — which is exactly where "I need forty
-          of these" occurs to them. It was the last template surface without it
-          (template detail, topics and blog all had it since 08-27).
-          No `subject`: the example title is a full sentence on many templates
-          and reads badly inside "Need the whole {subject} set". */}
-      <section className="mt-8">
-        <BulkDesignCallout source={`template-example/${slug}`} />
-      </section>
-
       {/* Prev / next within the template's examples — kept for crawl +
           navigation now that the hero's overlay arrows are gone. */}
       {prevNext && (
@@ -580,6 +569,8 @@ export default async function NanoExampleDetailPage({
           showReproduce={false}
           showOtherTemplates={true}
         />
+
+        <BulkDesignCallout className="mt-8" source={`template-example/${slug}`} />
 
         {/* VerticalPageSchema — Pillar 1 authored domain-knowledge block
             (example-level: MBTI type breakdown, strengths, career fit, etc.). */}

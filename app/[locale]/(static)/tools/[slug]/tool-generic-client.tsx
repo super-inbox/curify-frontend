@@ -381,11 +381,6 @@ export default function ToolGenericClient({
           <InlineContactCapture source={`custom:tool/${slug}`} subject={t("sample.subject")} cta={t("sample.cta")} note={t("sample.note")} trackingId={`custom-request:tool/${slug}`} />
         </section>
       )}
-      {BULK_CALLOUT_TOOLS.has(slug) && (
-        <section className="mt-16">
-          <BulkDesignCallout source={`tool/${slug}`} />
-        </section>
-      )}
 
       {t.has("qualityResource.title" as never) && (
         <aside className="mt-10 rounded-xl border border-neutral-200 bg-neutral-50 p-5">
@@ -558,6 +553,12 @@ export default function ToolGenericClient({
           )}
         </div>
       </section>
+
+      {BULK_CALLOUT_TOOLS.has(slug) && (
+        <section className="mt-16">
+          <BulkDesignCallout source={`tool/${slug}`} />
+        </section>
+      )}
 
       {/* P0 #1c — sibling tools in the same group. Reuses ToolsGrid in a
           2-up layout to match the rest of the page width. */}

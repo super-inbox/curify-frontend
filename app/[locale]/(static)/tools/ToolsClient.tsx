@@ -60,16 +60,6 @@ export default function ToolsClient() {
           </div>
         </section>
 
-        {/* Bulk-production CTA. Directly under the tool grid, because the
-            reader has just seen twenty-three single-shot tools and "I need
-            four hundred of these" is exactly the thought the grid provokes.
-            /tools is the hub every tool page links back to, and it was the
-            one high-traffic surface the callout still did not render on after
-            the 09-22 pass added it to /tools/[slug]. */}
-        <section className="w-full mb-20">
-          <BulkDesignCallout source="tools-index" />
-        </section>
-
         {/* Products & Services */}
         <section className="w-full mb-20">
           <div className="text-center mb-12">
@@ -156,6 +146,10 @@ export default function ToolsClient() {
             <UseCaseChipsRow />
           </div>
         </section>
+        <section className="w-full mb-12">
+          <BulkDesignCallout source="tools-index" />
+        </section>
+
       </div>
 
       {/* ✅ Modal must be rendered in the same component tree where modalAtom is set */}
