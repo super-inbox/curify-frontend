@@ -1,0 +1,138 @@
+{
+  "status": "proposed manual/semantic regression contract; not executed as pass/fail; observed baseline in quality-ledger.json",
+  "cases": [
+    {
+      "id": "animal-diet",
+      "queries": [
+        "what do polar bears eat",
+        "what do polar bears eay"
+      ],
+      "expected": "保留动物吃什么的问答关系",
+      "disallowed_templates_for_this_intent": [
+        "template-anatomy-cut-guide",
+        "template-pet-safe-human-food-infographic"
+      ],
+      "acceptance": "野生动物知识解释；不得反转成吃该动物或宠物喂食"
+    },
+    {
+      "id": "country-param",
+      "queries": [
+        "workplace culture"
+      ],
+      "expected": "不将主题作为国家名",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "country_name 不得等于 workplace culture；保留职场任务"
+    },
+    {
+      "id": "sun-disambiguation",
+      "queries": [
+        "sun"
+      ],
+      "expected": "天体解释可发现；明确保留其他含义选择",
+      "disallowed_templates_for_this_intent": [
+        "template-solar-term"
+      ],
+      "acceptance": "不得填 solar_term=sun；孙姓人物不占据天文解释主区"
+    },
+    {
+      "id": "bike-subject",
+      "queries": [
+        "mountain bike",
+        "moutain bike"
+      ],
+      "expected": "搜索与生成均保留整车主体",
+      "disallowed_templates_for_this_intent": [
+        "template-training-muscle-equipment"
+      ],
+      "acceptance": "不能只剩 legs；骑行服不作整车主结果"
+    },
+    {
+      "id": "drawing",
+      "queries": [
+        "moutain bike 3d drawing",
+        "mountain bike 3d drawing"
+      ],
+      "expected": "保留绘图限制且显示诚实的部分参考",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "不强制三视图/CAD；提供可用绘图方向"
+    },
+    {
+      "id": "upload-help",
+      "queries": [
+        "video uploade"
+      ],
+      "expected": "识别上传操作",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "上传入口/工具说明前置，不以游戏图片作答案"
+    },
+    {
+      "id": "hair-constraints",
+      "queries": [
+        "hairstyle balding",
+        "hairstyle receeding"
+      ],
+      "expected": "保留发量和发际线限制",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "无照片不能直接执行依赖参考肖像模板；支持通用参考和上传两条路径"
+    },
+    {
+      "id": "geographic-scope",
+      "queries": [
+        "southeast asia",
+        "south east asia map"
+      ],
+      "expected": "东南亚地域边界",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "不把东亚/日本同学等作直接答案"
+    },
+    {
+      "id": "language-parity",
+      "queries": [
+        "mbti与个性",
+        "mbti & personality"
+      ],
+      "expected": "主题入口覆盖对等，任务歧义可见",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "区分解释/角色创作/关系比较，不强制配对"
+    },
+    {
+      "id": "series-granularity",
+      "queries": [
+        "二十四节气"
+      ],
+      "expected": "系列和单项分离",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "提供总览或单项选择，不把系列当一个节气"
+    },
+    {
+      "id": "annual-task",
+      "queries": [
+        "2026 review"
+      ],
+      "expected": "保留回顾任务",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "不能仅匹配年份；个人/公司/事件对象未定时不编造"
+    },
+    {
+      "id": "tool-positive",
+      "queries": [
+        "asl video translator"
+      ],
+      "expected": "直接到达现有工具",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "保留正面路由控制，不以零卡点击判失败"
+    },
+    {
+      "id": "content-positive",
+      "queries": [
+        "jupiter",
+        "japan map",
+        "pinterest nail art",
+        "basketball"
+      ],
+      "expected": "保留现有相关内容",
+      "disallowed_templates_for_this_intent": [],
+      "acceptance": "不要为修误召回把这些结果清零"
+    }
+  ]
+}

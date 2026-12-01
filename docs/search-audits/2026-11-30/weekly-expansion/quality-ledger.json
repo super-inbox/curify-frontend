@@ -1,0 +1,4015 @@
+{
+  "grade_note": "Editorial against stated working interpretation; does not certify facts or user intent. Empty/redirect pages have null rates, not 0/10. Topic-page grades reflect the original query.",
+  "rows": [
+    {
+      "query": "amigos",
+      "cluster": "relationships",
+      "counts": {
+        "searches": 1,
+        "no_results": 1,
+        "result_clicks": 0,
+        "users": 2
+      },
+      "destination": "https://www.curify-ai.com/search?q=amigos",
+      "observedAt": "2026-11-30T14:44:26.868Z",
+      "interpretation_note": "歧义词/多语言召回待查；无示例，不能确定缺内容",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "amigos"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "vtol racing bike",
+      "cluster": "vehicle-design",
+      "counts": {
+        "searches": 1,
+        "no_results": 1,
+        "result_clicks": 1,
+        "users": 2
+      },
+      "destination": "https://www.curify-ai.com/search?q=vtol%20racing%20bike",
+      "observedAt": "2026-11-30T14:44:26.884Z",
+      "interpretation_note": "概念车辆被生成器解释成运动比较/技巧；缺少车辆设计意图",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-two-column-sports-comparison-infographic",
+                "title": "two column sports comparison infographic",
+                "params": {
+                  "sports_compare_topic": "VTOL Racing Bike vs Traditional Racing Bike"
+                },
+                "confidence": 0.75,
+                "reason": "Direct comparison of racing bike types.",
+                "og_image": "/images/nano_insp_preview/template-two-column-sports-comparison-infographic-cheap-expensive-badminton-rackets-prev.jpg"
+              },
+              {
+                "template_id": "template-sports-technique-guide",
+                "title": "Vintage Sports Technique Guide",
+                "params": {
+                  "sport_type": "VTOL Racing"
+                },
+                "confidence": 0.65,
+                "reason": "Technique guide for a specific sport type.",
+                "og_image": "/images/nano_insp_preview/template-sports-technique-guide-judo-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    },
+    {
+      "query": "what do polar bears eat",
+      "cluster": "animal-diet",
+      "counts": {
+        "searches": 1,
+        "no_results": 1,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=what%20do%20polar%20bears%20eat",
+      "observedAt": "2026-11-30T14:44:26.889Z",
+      "interpretation_note": "问题任务丢失：推荐肉类分割和宠物食品；野生动物饮食不是这两种任务",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-anatomy-cut-guide",
+                "title": "Animal Anatomy & Meat Cut Guide Poster",
+                "params": {
+                  "animal_name": "polar bear"
+                },
+                "confidence": 0.75,
+                "reason": "Animal anatomy guide fits polar bear topic.",
+                "og_image": "/images/nano_insp_preview/template-anatomy-cut-guide-beef-cuts-prev.jpg"
+              },
+              {
+                "template_id": "template-pet-safe-human-food-infographic",
+                "title": "What Foods Can Pets Eat? Visual Safety Guide for Owners",
+                "params": {
+                  "pet_name": "polar bear"
+                },
+                "confidence": 0.65,
+                "reason": "Infographic on safe foods can relate to polar bear diet.",
+                "og_image": "/images/nano_insp_preview/template-pet-safe-human-food-infographic-cat-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    },
+    {
+      "query": "mbti与个性",
+      "cluster": "mbti",
+      "counts": {
+        "searches": 3,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 2
+      },
+      "destination": "https://www.curify-ai.com/search?q=mbti%E4%B8%8E%E4%B8%AA%E6%80%A7",
+      "observedAt": "2026-11-30T14:44:44.272Z",
+      "interpretation_note": "仅幻想角色卡；中文与英文入口/覆盖不一致",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/custom-character-card/example/template-custom-character-card-esfp-radiant-fireworks-female",
+          "title": "esfp radiant fireworks female",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-custom-character-card-esfp-radiant-fireworks-female-prev.jpg",
+          "screenshot": "week-5-0.jpg",
+          "rank": 1,
+          "grade": "useful_adjacent",
+          "basis": "仅幻想角色卡；中文与英文入口/覆盖不一致"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/custom-character-card/example/template-custom-character-card-infj-ethereal-healer-female",
+          "title": "infj ethereal healer female",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-custom-character-card-infj-ethereal-healer-female-prev.jpg",
+          "screenshot": "week-5-1.jpg",
+          "rank": 2,
+          "grade": "useful_adjacent",
+          "basis": "仅幻想角色卡；中文与英文入口/覆盖不一致"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/custom-character-card/example/template-custom-character-card-infj-silent-night-watchman-male",
+          "title": "infj silent night watchman male",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-custom-character-card-infj-silent-night-watchman-male-prev.jpg",
+          "screenshot": "week-5-2.jpg",
+          "rank": 3,
+          "grade": "useful_adjacent",
+          "basis": "仅幻想角色卡；中文与英文入口/覆盖不一致"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-mbti-personality-compatibility-infographic",
+                "title": "Nano Banana Prompt: MBTI Personality Compatibility Infographic Generator | Curify AI",
+                "params": {
+                  "topic": "mbti与个性"
+                },
+                "confidence": 0.85,
+                "reason": "Directly addresses MBTI and personality compatibility.",
+                "og_image": "/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-istp-esfj-prev.jpg"
+              },
+              {
+                "template_id": "template-mbti-comparison-infographic",
+                "title": "MBTI Personality Comparison Meme Infographic",
+                "params": {
+                  "topic": "mbti与个性"
+                },
+                "confidence": 0.75,
+                "reason": "Humorous comparison of MBTI types related to personality.",
+                "og_image": "/images/nano_insp_preview/template-mbti-group-comparison-infographic-problem-solving-prev.jpg"
+              },
+              {
+                "template_id": "template-mbti-group-comparison-infographic",
+                "title": "MBTI Group Scenario Comparison Infographic",
+                "params": {
+                  "topic": "mbti与个性"
+                },
+                "confidence": 0.7,
+                "reason": "Explores group dynamics of MBTI types in personality contexts.",
+                "og_image": "/images/nano_insp_preview/template-mbti-group-comparison-infographic-group-chat-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 15
+          }
+        }
+      ]
+    },
+    {
+      "query": "what do polar bears eay",
+      "cluster": "animal-diet",
+      "counts": {
+        "searches": 1,
+        "no_results": 1,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=what%20do%20polar%20bears%20eay",
+      "observedAt": "2026-11-30T14:44:44.261Z",
+      "interpretation_note": "笔误变体仍推荐肉类分割模板",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-anatomy-cut-guide",
+                "title": "Animal Anatomy & Meat Cut Guide Poster",
+                "params": {
+                  "animal_name": "polar bear"
+                },
+                "confidence": 0.75,
+                "reason": "Relevant animal anatomy and dietary information.",
+                "og_image": "/images/nano_insp_preview/template-anatomy-cut-guide-beef-cuts-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "jupiter",
+      "cluster": "astronomy",
+      "counts": {
+        "searches": 3,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=jupiter",
+      "observedAt": "2026-11-30T14:44:44.266Z",
+      "interpretation_note": "直接天文科普示例及匹配模板；单张不自动构成缺口",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/space-planet-fact-infographic/example/template-space-planet-fact-infographic-jupiter",
+          "title": "Jupiter",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-space-planet-fact-infographic-jupiter-prev.jpg",
+          "screenshot": "week-4-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "直接天文科普示例及匹配模板；单张不自动构成缺口"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "exact_at_10": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-space-planet-fact-infographic",
+                "title": "Space Planet Fact Infographic Generator",
+                "params": {
+                  "planet_name": "jupiter"
+                },
+                "confidence": 0.95,
+                "reason": "Direct match for planet facts.",
+                "og_image": "/images/nano_insp_preview/template-space-planet-fact-infographic-saturn-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "asl · american sign language",
+      "cluster": "asl",
+      "counts": {
+        "searches": 2,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/tools/asl-video-translator?from_search=asl%20%C2%B7%20american%20sign%20language",
+      "observedAt": "2026-11-30T14:45:00.799Z",
+      "interpretation_note": "跳 ASL 工具；宽泛学习诉求应保留主题探索选择",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": []
+    },
+    {
+      "query": "couple",
+      "cluster": "relationships",
+      "counts": {
+        "searches": 2,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/relationship?from_search=couple",
+      "observedAt": "2026-11-30T14:45:00.633Z",
+      "interpretation_note": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/east-asian-culture-comparison-infographic/example/template-east-asian-culture-comparison-infographic-wedding-traditions",
+          "title": "Wedding Traditions — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-wedding-traditions-prev.jpg",
+          "screenshot": "week-6-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-personality-compatibility-infographic/example/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility",
+          "title": "INTJ & ENFP Compatibility — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility-prev.jpg",
+          "screenshot": "week-6-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-in-love-infographic/example/template-mbti-in-love-infographic-entj",
+          "title": "Entj — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-in-love-infographic-entj-prev.jpg",
+          "screenshot": "week-6-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/personal-journey-wolf-path-illustration/example/template-personal-journey-wolf-path-illustration-love",
+          "title": "Love — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-personal-journey-wolf-path-illustration-love-prev.jpg",
+          "screenshot": "week-6-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/9-traits-info-grid/example/template-9-traits-info-grid-emotional-stability",
+          "title": "Emotional Stability — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-9-traits-info-grid-emotional-stability-prev.jpg",
+          "screenshot": "week-6-4.jpg",
+          "rank": 5,
+          "grade": "useful_adjacent",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/relationship-advice-infographic/example/template-relationship-advice-infographic-business-partnership",
+          "title": "Business Partnership — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-relationship-advice-infographic-business-partnership-prev.jpg",
+          "screenshot": "week-6-5.jpg",
+          "rank": 6,
+          "grade": "useful_adjacent",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/english-dialogue-scene/example/template-english-dialogue-scene-english-korean-making-plans-with-a-friend",
+          "title": "Making Plans with a Friend, en ko — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-english-dialogue-scene-english-korean-making-plans-with-a-friend-prev.jpg",
+          "screenshot": "week-6-6.jpg",
+          "rank": 7,
+          "grade": "useful_adjacent",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-relationship-infographic/example/template-mbti-relationship-infographic-entj-infp",
+          "title": "Entj Infp — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-relationship-infographic-entj-infp-prev.jpg",
+          "screenshot": "week-6-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-animal/example/template-mbti-animal-love",
+          "title": "Love — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-animal-zh-love-prev.jpg",
+          "screenshot": "week-6-8.jpg",
+          "rank": 9,
+          "grade": "useful_adjacent",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-contrast/example/template-mbti-contrast-love-ENFJ-vs-ISTP-meeting-parents",
+          "title": "love ENFJ vs ISTP meeting parents — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-contrast-zh-love-ENFJ-vs-ISTP-meeting-parents-prev.jpg",
+          "screenshot": "week-6-9.jpg",
+          "rank": 10,
+          "grade": "useful_adjacent",
+          "basis": "跳关系专题；爱情/配对有覆盖，但混商务与朋友，需子任务分流"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 4,
+        "denominator": 5,
+        "value": 0.8
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 5,
+        "denominator": 10,
+        "value": 0.5
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "mountain bike",
+      "cluster": "vehicle-design",
+      "counts": {
+        "searches": 2,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=mountain%20bike",
+      "observedAt": "2026-11-30T14:45:02.870Z",
+      "interpretation_note": "整车直接，骑行服非主体；生成主体丢失",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/bilingual-object-structure-labeling/example/template-bilingual-object-structure-labeling-mountain-bike",
+          "title": "Mountain Bike",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-bilingual-object-structure-labeling-mountain-bike-prev.jpg",
+          "screenshot": "week-8-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "整车直接，骑行服非主体；生成主体丢失"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fashion-ecommerce/example/template-fashion-ecommerce-cycling-jersey-aerodynamic",
+          "title": "Aerodynamic and breathable cycling jersey for road and mountain biking",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fashion-ecommerce-cycling-jersey-aerodynamic-prev.jpg",
+          "screenshot": "week-8-1.jpg",
+          "rank": 2,
+          "grade": "off_intent",
+          "basis": "整车直接，骑行服非主体；生成主体丢失"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "useful_at_5": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "exact_at_10": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "useful_at_10": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-training-muscle-equipment",
+                "title": "Training Muscle & Equipment Guide | Nano Banana",
+                "params": {
+                  "muscle_group": "legs"
+                },
+                "confidence": 0.75,
+                "reason": "Relevant for fitness and biking training.",
+                "og_image": "/images/nano_insp_preview/template-training-muscle-equipment-arm-day-prev.jpg"
+              },
+              {
+                "template_id": "template-high-saturation-sports-equipment-segment-card",
+                "title": "high saturation sports equipment segment card",
+                "params": {
+                  "sports_category_info": "mountain biking equipment"
+                },
+                "confidence": 0.7,
+                "reason": "Focuses on sports equipment, suitable for biking.",
+                "og_image": "/images/nano_insp_preview/template-high-saturation-sports-equipment-segment-card-tennis-volleyball-soccer-baseball-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    },
+    {
+      "query": "intj",
+      "cluster": "mbti",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/mbti-intj?from_search=intj",
+      "observedAt": "2026-11-30T14:45:16.053Z",
+      "interpretation_note": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-ghibli/example/template-mbti-ghibli-baron-humbert-von-gikkingen",
+          "title": "baron humbert von gikkingen — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-ghibli-baron-humbert-von-gikkingen-prev.jpg",
+          "screenshot": "week-9-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-nba/example/template-mbti-nba-alexia-putellas",
+          "title": "Alexia Putellas — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-nba-alexia-putellas-prev.jpg",
+          "screenshot": "week-9-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-group-anime-character-poster/example/template-mbti-group-anime-character-poster-analysts",
+          "title": "Analysts Group (INTJ, INTP, ENTJ, ENTP) — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-group-anime-character-poster-analysts-prev.jpg",
+          "screenshot": "week-9-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-in-love-infographic/example/template-mbti-in-love-infographic-intj",
+          "title": "Intj — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-in-love-infographic-intj-prev.jpg",
+          "screenshot": "week-9-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-stereotype-vs-reality-infographic/example/template-mbti-stereotype-vs-reality-infographic-intj",
+          "title": "Intj — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-stereotype-vs-reality-infographic-intj-prev.jpg",
+          "screenshot": "week-9-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/friends-character-mbti/example/template-friends-character-mbti-ross-geller",
+          "title": "Ross Geller — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-friends-character-mbti-ross-geller-prev.jpg",
+          "screenshot": "week-9-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-marvel/example/template-mbti-marvel-mister-sinister",
+          "title": "Mister Sinister — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-marvel-en-mister-sinister-prev.jpg",
+          "screenshot": "week-9-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-breakingbad/example/template-mbti-breakingbad-gus-fring",
+          "title": "Gus Fring — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-breakingbad-en-gus-fring-prev.jpg",
+          "screenshot": "week-9-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-marvel/example/template-mbti-marvel-moondragon",
+          "title": "Moondragon — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-marvel-en-moondragon-prev.jpg",
+          "screenshot": "week-9-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-breakingbad/example/template-mbti-breakingbad-walter-white",
+          "title": "Walter White — INTJ",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-breakingbad-en-walter-white-prev.jpg",
+          "screenshot": "week-9-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "类型相关；角色归类是创意解释，事实/心理结论未验证；需要概念说明入口"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "japan map",
+      "cluster": "maps-travel-culture",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=japan%20map",
+      "observedAt": "2026-11-30T14:45:17.248Z",
+      "interpretation_note": "商业分布/插画/立体地图三种方向；地理文字准确性尚未逐项核查",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/national-theme-map-infographic/example/template-national-theme-map-infographic-made-in-japan",
+          "title": "Made In Japan",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-national-theme-map-infographic-made-in-japan-prev.jpg",
+          "screenshot": "week-10-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "商业分布/插画/立体地图三种方向；地理文字准确性尚未逐项核查"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/watercolor-world-map-illustration/example/template-watercolor-world-map-illustration-japan",
+          "title": "Japan",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-watercolor-world-map-illustration-japan-prev.jpg",
+          "screenshot": "week-10-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "商业分布/插画/立体地图三种方向；地理文字准确性尚未逐项核查"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/3d-region-landmark-map/example/template-3d-region-landmark-map-japan",
+          "title": "Japan",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-3d-region-landmark-map-japan-prev.jpg",
+          "screenshot": "week-10-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "商业分布/插画/立体地图三种方向；地理文字准确性尚未逐项核查"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "exact_at_10": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-whimsical-travel-map",
+                "title": "Whimsical Travel Map Generator | Nano Banana",
+                "params": {
+                  "country_name": "Japan"
+                },
+                "confidence": 0.85,
+                "reason": "Whimsical map fits Japan theme well.",
+                "og_image": "/images/nano_insp_preview/template-whimsical-travel-map-thailand-prev.jpg"
+              },
+              {
+                "template_id": "template-national-theme-map-infographic",
+                "title": "National Theme Map Infographic | Nano Banana",
+                "params": {
+                  "country": "Japan",
+                  "theme": "Culture"
+                },
+                "confidence": 0.75,
+                "reason": "Infographic suitable for Japan's cultural theme.",
+                "og_image": "/images/nano_insp_preview/template-national-theme-map-infographic-made-in-china-prev.jpg"
+              },
+              {
+                "template_id": "template-world-travel-map-illustration",
+                "title": "Nano Banana Prompt: World Travel Map Illustration Generator | Curify AI",
+                "params": {
+                  "country": "Japan"
+                },
+                "confidence": 0.7,
+                "reason": "Illustrated travel guide map for Japan.",
+                "og_image": "/images/nano_insp_preview/template-world-travel-map-illustration-united-states-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 15
+          }
+        }
+      ]
+    },
+    {
+      "query": "love",
+      "cluster": "relationships",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/relationship?from_search=love",
+      "observedAt": "2026-11-30T14:45:20.031Z",
+      "interpretation_note": "关系专题有覆盖；商务合作不应占恋爱主区",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/east-asian-culture-comparison-infographic/example/template-east-asian-culture-comparison-infographic-wedding-traditions",
+          "title": "Wedding Traditions — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-wedding-traditions-prev.jpg",
+          "screenshot": "week-11-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-personality-compatibility-infographic/example/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility",
+          "title": "INTJ & ENFP Compatibility — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility-prev.jpg",
+          "screenshot": "week-11-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-in-love-infographic/example/template-mbti-in-love-infographic-entj",
+          "title": "Entj — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-in-love-infographic-entj-prev.jpg",
+          "screenshot": "week-11-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/personal-journey-wolf-path-illustration/example/template-personal-journey-wolf-path-illustration-love",
+          "title": "Love — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-personal-journey-wolf-path-illustration-love-prev.jpg",
+          "screenshot": "week-11-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/9-traits-info-grid/example/template-9-traits-info-grid-emotional-stability",
+          "title": "Emotional Stability — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-9-traits-info-grid-emotional-stability-prev.jpg",
+          "screenshot": "week-11-4.jpg",
+          "rank": 5,
+          "grade": "useful_adjacent",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/relationship-advice-infographic/example/template-relationship-advice-infographic-business-partnership",
+          "title": "Business Partnership — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-relationship-advice-infographic-business-partnership-prev.jpg",
+          "screenshot": "week-11-5.jpg",
+          "rank": 6,
+          "grade": "useful_adjacent",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/english-dialogue-scene/example/template-english-dialogue-scene-english-korean-making-plans-with-a-friend",
+          "title": "Making Plans with a Friend, en ko — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-english-dialogue-scene-english-korean-making-plans-with-a-friend-prev.jpg",
+          "screenshot": "week-11-6.jpg",
+          "rank": 7,
+          "grade": "useful_adjacent",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-relationship-infographic/example/template-mbti-relationship-infographic-entj-infp",
+          "title": "Entj Infp — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-relationship-infographic-entj-infp-prev.jpg",
+          "screenshot": "week-11-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-animal/example/template-mbti-animal-love",
+          "title": "Love — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-animal-zh-love-prev.jpg",
+          "screenshot": "week-11-8.jpg",
+          "rank": 9,
+          "grade": "useful_adjacent",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-contrast/example/template-mbti-contrast-love-ENFJ-vs-ISTP-meeting-parents",
+          "title": "love ENFJ vs ISTP meeting parents — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-contrast-zh-love-ENFJ-vs-ISTP-meeting-parents-prev.jpg",
+          "screenshot": "week-11-9.jpg",
+          "rank": 10,
+          "grade": "useful_adjacent",
+          "basis": "关系专题有覆盖；商务合作不应占恋爱主区"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 4,
+        "denominator": 5,
+        "value": 0.8
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 5,
+        "denominator": 10,
+        "value": 0.5
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "mbti & personality",
+      "cluster": "mbti",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/mbti?from_search=mbti%20%26%20personality",
+      "observedAt": "2026-11-30T14:45:31.778Z",
+      "interpretation_note": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-ghibli/example/template-mbti-ghibli-ashitaka",
+          "title": "Ashitaka — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-ghibli-ashitaka-prev.jpg",
+          "screenshot": "week-12-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-nba/example/template-mbti-nba-kevendurant",
+          "title": "Kevendurant, Kevin Durant — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-nba-en-kevendurant-prev.jpg",
+          "screenshot": "week-12-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-personality-compatibility-infographic/example/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility",
+          "title": "INTJ & ENFP Compatibility — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility-prev.jpg",
+          "screenshot": "week-12-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-group-anime-character-poster/example/template-mbti-group-anime-character-poster-analysts",
+          "title": "Analysts Group (INTJ, INTP, ENTJ, ENTP) — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-group-anime-character-poster-analysts-prev.jpg",
+          "screenshot": "week-12-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-naruto/example/template-mbti-naruto-gaara",
+          "title": "Gaara — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-naruto-gaara-prev.jpg",
+          "screenshot": "week-12-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-group-comparison-infographic/example/template-mbti-group-comparison-infographic-group-chat-dynamics",
+          "title": "Group Chat Dynamics — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-group-comparison-infographic-group-chat-dynamics-prev.jpg",
+          "screenshot": "week-12-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/harry-potter-mbti-infographic/example/template-harry-potter-mbti-infographic-enfj-harry-potter",
+          "title": "Enfj Harry Potter — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-harry-potter-mbti-infographic-enfj-harry-potter-prev.jpg",
+          "screenshot": "week-12-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/pop-culture-matching-chart/example/template-pop-culture-matching-chart-soccer-positions-mbti",
+          "title": "Soccer Positions — MBTI personality matched to roles: striker, midfielder, defender, goalkeeper, wing back, false 9, defensi…",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-pop-culture-matching-chart-soccer-positions-mbti-prev.jpg",
+          "screenshot": "week-12-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-in-love-infographic/example/template-mbti-in-love-infographic-entj",
+          "title": "Entj — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-in-love-infographic-entj-prev.jpg",
+          "screenshot": "week-12-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-stereotype-vs-reality-infographic/example/template-mbti-stereotype-vs-reality-infographic-enfp",
+          "title": "Enfp — MBTI & Personality",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-stereotype-vs-reality-infographic-enfp-prev.jpg",
+          "screenshot": "week-12-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "英文跳专题且方向多于中文；人物角色型内容占主导，不能等同科学解释"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "moutain bike",
+      "cluster": "vehicle-design",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=moutain%20bike",
+      "observedAt": "2026-11-30T14:45:33.611Z",
+      "interpretation_note": "示例纠错有效；planner 却 fallback，两个管线不一致",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/bilingual-object-structure-labeling/example/template-bilingual-object-structure-labeling-mountain-bike",
+          "title": "Mountain Bike",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-bilingual-object-structure-labeling-mountain-bike-prev.jpg",
+          "screenshot": "week-13-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "示例纠错有效；planner 却 fallback，两个管线不一致"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fashion-ecommerce/example/template-fashion-ecommerce-cycling-jersey-aerodynamic",
+          "title": "Aerodynamic and breathable cycling jersey for road and mountain biking",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fashion-ecommerce-cycling-jersey-aerodynamic-prev.jpg",
+          "screenshot": "week-13-1.jpg",
+          "rank": 2,
+          "grade": "off_intent",
+          "basis": "示例纠错有效；planner 却 fallback，两个管线不一致"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "useful_at_5": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "exact_at_10": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "useful_at_10": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "moutain bike"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "moutain bike 3d drawing",
+      "cluster": "vehicle-design",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=moutain%20bike%203d%20drawing",
+      "observedAt": "2026-11-30T14:45:36.593Z",
+      "interpretation_note": "零示例及科普fallback；需要部分透视参考和可用绘图模板",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "moutain bike 3d drawing"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "pinterest nail art",
+      "cluster": "appearance-reference",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=pinterest%20nail%20art",
+      "observedAt": "2026-11-30T14:45:48.773Z",
+      "interpretation_note": "三张完成效果和三张步骤图；有内容但成品风格偏花卉，适合增加结构/材质差异",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fashion-nail-art-design/example/template-fashion-nail-art-design-sunflower",
+          "title": "Sunflower nails, amber gel with gold foil tips",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fashion-nail-art-design-sunflower-prev.jpg",
+          "screenshot": "week-15-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "三张完成效果和三张步骤图；有内容但成品风格偏花卉，适合增加结构/材质差异"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fashion-nail-art-design/example/template-fashion-nail-art-design-rose",
+          "title": "Rose nails, burgundy gel with glitter ombré",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fashion-nail-art-design-rose-prev.jpg",
+          "screenshot": "week-15-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "三张完成效果和三张步骤图；有内容但成品风格偏花卉，适合增加结构/材质差异"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fashion-nail-art-design/example/template-fashion-nail-art-design-tropical-flower",
+          "title": "Tropical flower nails, coral gel with hibiscus motifs",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fashion-nail-art-design-tropical-flower-prev.jpg",
+          "screenshot": "week-15-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "三张完成效果和三张步骤图；有内容但成品风格偏花卉，适合增加结构/材质差异"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/beauty-step-by-step-guide/example/template-beauty-step-by-step-guide-daisy-nail-art",
+          "title": "Daisy Nail Art",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-beauty-step-by-step-guide-daisy-nail-art-prev.jpg",
+          "screenshot": "week-15-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "三张完成效果和三张步骤图；有内容但成品风格偏花卉，适合增加结构/材质差异"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/beauty-step-by-step-guide/example/template-beauty-step-by-step-guide-nail-art",
+          "title": "Nail Art",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-beauty-step-by-step-guide-nail-art-prev.jpg",
+          "screenshot": "week-15-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "三张完成效果和三张步骤图；有内容但成品风格偏花卉，适合增加结构/材质差异"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/beauty-step-by-step-guide/example/template-beauty-step-by-step-guide-classic-french-manicure",
+          "title": "Classic French Manicure",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-beauty-step-by-step-guide-classic-french-manicure-prev.jpg",
+          "screenshot": "week-15-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "三张完成效果和三张步骤图；有内容但成品风格偏花卉，适合增加结构/材质差异"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-fashion-nail-art-design",
+                "title": "Themed Nail Art Design Generator",
+                "params": {
+                  "theme": "pinterest nail art"
+                },
+                "confidence": 0.85,
+                "reason": "Direct match for nail art theme.",
+                "og_image": "/images/nano_insp_preview/template-fashion-nail-art-design-tropical-flower-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "pose",
+      "cluster": "appearance-reference",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=pose",
+      "observedAt": "2026-11-30T14:45:51.205Z",
+      "interpretation_note": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/ip-character-expression-sheet/example/template-ip-character-expression-sheet-bluey",
+          "title": "Bluey",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-ip-character-expression-sheet-bluey-prev.jpg",
+          "screenshot": "week-16-0.jpg",
+          "rank": 1,
+          "grade": "useful_adjacent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/ip-character-expression-sheet/example/template-ip-character-expression-sheet-kuromi",
+          "title": "Kuromi",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-ip-character-expression-sheet-kuromi-prev.jpg",
+          "screenshot": "week-16-1.jpg",
+          "rank": 2,
+          "grade": "useful_adjacent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/ip-character-expression-sheet/example/template-ip-character-expression-sheet-luffy",
+          "title": "Luffy",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-ip-character-expression-sheet-luffy-prev.jpg",
+          "screenshot": "week-16-2.jpg",
+          "rank": 3,
+          "grade": "useful_adjacent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/ip-character-sprite-emoji-sheet/example/template-ip-character-sprite-emoji-sheet-curi-ai-robot-poses-views-icons",
+          "title": "curi ai robot poses views icons",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-ip-character-sprite-emoji-sheet-curi-ai-robot-poses-views-icons-prev.jpg",
+          "screenshot": "week-16-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/brand-ip-mascot-design-board/example/template-brand-ip-mascot-design-board-coca-cola-fizz",
+          "title": "Coca Cola Fizz",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-brand-ip-mascot-design-board-coca-cola-fizz-prev.jpg",
+          "screenshot": "week-16-4.jpg",
+          "rank": 5,
+          "grade": "useful_adjacent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/soccer-star-comic-retro-poster-card/example/template-soccer-star-comic-retro-poster-card-leo-messi",
+          "title": "Leo Messi",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-soccer-star-comic-retro-poster-card-leo-messi-prev.jpg",
+          "screenshot": "week-16-5.jpg",
+          "rank": 6,
+          "grade": "useful_adjacent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/original-character-sticker-pack/example/template-original-character-sticker-pack-messi",
+          "title": "Messi",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-original-character-sticker-pack-messi-prev.jpg",
+          "screenshot": "week-16-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/original-character-sticker-pack/example/template-original-character-sticker-pack-big-ben",
+          "title": "Big Ben",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-original-character-sticker-pack-big-ben-prev.jpg",
+          "screenshot": "week-16-7.jpg",
+          "rank": 8,
+          "grade": "off_intent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/original-character-sticker-pack/example/template-original-character-sticker-pack-eiffel-tower",
+          "title": "Eiffel Tower",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-original-character-sticker-pack-eiffel-tower-prev.jpg",
+          "screenshot": "week-16-8.jpg",
+          "rank": 9,
+          "grade": "off_intent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/studio-digital-backdrop-scene/example/template-studio-digital-backdrop-scene-navy-korean-poppy",
+          "title": "Navy Korean magazine set, six frames from one spec, deep navy minimalist Korean fashion magazine studio, a large cream paint…",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-studio-digital-backdrop-scene-navy-korean-poppy-prev.jpg",
+          "screenshot": "week-16-9.jpg",
+          "rank": 10,
+          "grade": "useful_adjacent",
+          "basis": "姿势/表情/转面/建筑混合；先区分人物摄影、绘画姿势、IP姿态"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 2,
+        "denominator": 10,
+        "value": 0.2
+      },
+      "useful_at_10": {
+        "numerator": 8,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "pose"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "relationships",
+      "cluster": "relationships",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/relationship?from_search=relationships",
+      "observedAt": "2026-11-30T14:45:54.246Z",
+      "interpretation_note": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/east-asian-culture-comparison-infographic/example/template-east-asian-culture-comparison-infographic-wedding-traditions",
+          "title": "Wedding Traditions — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-wedding-traditions-prev.jpg",
+          "screenshot": "week-17-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-personality-compatibility-infographic/example/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility",
+          "title": "INTJ & ENFP Compatibility — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility-prev.jpg",
+          "screenshot": "week-17-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-in-love-infographic/example/template-mbti-in-love-infographic-entj",
+          "title": "Entj — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-in-love-infographic-entj-prev.jpg",
+          "screenshot": "week-17-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/personal-journey-wolf-path-illustration/example/template-personal-journey-wolf-path-illustration-love",
+          "title": "Love — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-personal-journey-wolf-path-illustration-love-prev.jpg",
+          "screenshot": "week-17-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/9-traits-info-grid/example/template-9-traits-info-grid-emotional-stability",
+          "title": "Emotional Stability — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-9-traits-info-grid-emotional-stability-prev.jpg",
+          "screenshot": "week-17-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/relationship-advice-infographic/example/template-relationship-advice-infographic-business-partnership",
+          "title": "Business Partnership — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-relationship-advice-infographic-business-partnership-prev.jpg",
+          "screenshot": "week-17-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/english-dialogue-scene/example/template-english-dialogue-scene-english-korean-making-plans-with-a-friend",
+          "title": "Making Plans with a Friend, en ko — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-english-dialogue-scene-english-korean-making-plans-with-a-friend-prev.jpg",
+          "screenshot": "week-17-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-relationship-infographic/example/template-mbti-relationship-infographic-entj-infp",
+          "title": "Entj Infp — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-relationship-infographic-entj-infp-prev.jpg",
+          "screenshot": "week-17-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-animal/example/template-mbti-animal-love",
+          "title": "Love — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-animal-zh-love-prev.jpg",
+          "screenshot": "week-17-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-contrast/example/template-mbti-contrast-love-ENFJ-vs-ISTP-meeting-parents",
+          "title": "love ENFJ vs ISTP meeting parents — Relationships",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-contrast-zh-love-ENFJ-vs-ISTP-meeting-parents-prev.jpg",
+          "screenshot": "week-17-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "关系广义下可用；子任务和语言混合，需分组；不据零点击断言缺内容"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "s",
+      "cluster": "unresolved-sensitive",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=s",
+      "observedAt": "2026-11-30T14:46:10.688Z",
+      "interpretation_note": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/species/example/template-species-baiji",
+          "title": "Baiji",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-species-zh-baiji-prev.jpg",
+          "screenshot": "week-18-0.jpg",
+          "rank": 1,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/species/example/template-species-giant-panda",
+          "title": "Giant Panda",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-species-zh-giant-panda-prev.jpg",
+          "screenshot": "week-18-1.jpg",
+          "rank": 2,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/weather/example/template-weather-nanjing",
+          "title": "Nanjing",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-weather-zh-nanjing-prev.jpg",
+          "screenshot": "week-18-2.jpg",
+          "rank": 3,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/weather/example/template-weather-wuhan",
+          "title": "Wuhan",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-weather-zh-wuhan-prev.jpg",
+          "screenshot": "week-18-3.jpg",
+          "rank": 4,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/evolution/example/template-evolution-transportation",
+          "title": "Transportation",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-evolution-zh-transportation-prev.jpg",
+          "screenshot": "week-18-4.jpg",
+          "rank": 5,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/herbal/example/template-herbal-angelica",
+          "title": "Angelica",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-herbal-zh-angelica-prev.jpg",
+          "screenshot": "week-18-5.jpg",
+          "rank": 6,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/food/example/template-food-italian-pasta",
+          "title": "Italian Pasta",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-food-zh-italian-pasta-prev.jpg",
+          "screenshot": "week-18-6.jpg",
+          "rank": 7,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/food/example/template-food-sukiyaki",
+          "title": "Sukiyaki",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-food-zh-sukiyaki-prev.jpg",
+          "screenshot": "week-18-7.jpg",
+          "rank": 8,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/food/example/template-food-thai-basil-chicken-rice",
+          "title": "thai basil chicken rice",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-food-zh-thai-basil-chicken-rice-prev.jpg",
+          "screenshot": "week-18-8.jpg",
+          "rank": 9,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-dongzhi",
+          "title": "Dongzhi",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-dongzhi-prev.jpg",
+          "screenshot": "week-18-9.jpg",
+          "rank": 10,
+          "grade": "unresolved",
+          "basis": "单字符意图不足，展示泛内容不可视作成功，也不应生成科普"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "s"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "south east asia map",
+      "cluster": "maps-travel-culture",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=south%20east%20asia%20map",
+      "observedAt": "2026-11-30T14:46:13.523Z",
+      "interpretation_note": "已有直接地图；country 参数接 region 需要能力核验，不能凭字段非空通过",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/watercolor-world-map-illustration/example/template-watercolor-world-map-illustration-southeast-asia",
+          "title": "Southeast Asia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-watercolor-world-map-illustration-southeast-asia-prev.jpg",
+          "screenshot": "week-20-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "已有直接地图；country 参数接 region 需要能力核验，不能凭字段非空通过"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "exact_at_10": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-3d-region-landmark-map",
+                "title": "3D Region Landmark Map Generator | Nano Banana",
+                "params": {
+                  "region_name": "South East Asia"
+                },
+                "confidence": 0.85,
+                "reason": "Photorealistic map fits the region query.",
+                "og_image": "/images/nano_insp_preview/template-3d-region-landmark-map-egypt-prev.jpg"
+              },
+              {
+                "template_id": "template-whimsical-travel-map",
+                "title": "Whimsical Travel Map Generator | Nano Banana",
+                "params": {
+                  "country_name": "South East Asia"
+                },
+                "confidence": 0.75,
+                "reason": "Illustrated map captures cultural highlights.",
+                "og_image": "/images/nano_insp_preview/template-whimsical-travel-map-thailand-prev.jpg"
+              },
+              {
+                "template_id": "template-world-travel-map-illustration",
+                "title": "Nano Banana Prompt: World Travel Map Illustration Generator | Curify AI",
+                "params": {
+                  "country": "South East Asia"
+                },
+                "confidence": 0.7,
+                "reason": "Hand-drawn style map suitable for travel.",
+                "og_image": "/images/nano_insp_preview/template-world-travel-map-illustration-united-states-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 15
+          }
+        }
+      ]
+    },
+    {
+      "query": "southeast asia",
+      "cluster": "maps-travel-culture",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=southeast%20asia",
+      "observedAt": "2026-11-30T14:46:11.526Z",
+      "interpretation_note": "东南亚地图直接；东亚/日本等尾部越界",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/watercolor-world-map-illustration/example/template-watercolor-world-map-illustration-southeast-asia",
+          "title": "Southeast Asia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-watercolor-world-map-illustration-southeast-asia-prev.jpg",
+          "screenshot": "week-19-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "东南亚地图直接；东亚/日本等尾部越界"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/international-event-promotional-poster/example/template-international-event-promotional-poster-nagoya-2026-asian-games",
+          "title": "Nagoya 2026 Asian Games — Japan multi sport showcase",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-international-event-promotional-poster-nagoya-2026-asian-games-prev.jpg",
+          "screenshot": "week-19-1.jpg",
+          "rank": 2,
+          "grade": "off_intent",
+          "basis": "东南亚地图直接；东亚/日本等尾部越界"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/theme-overview-poster/example/template-theme-overview-poster-traditional-costumes-asia",
+          "title": "Traditional Costumes Asia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-theme-overview-poster-traditional-costumes-asia-prev.jpg",
+          "screenshot": "week-19-2.jpg",
+          "rank": 3,
+          "grade": "useful_adjacent",
+          "basis": "东南亚地图直接；东亚/日本等尾部越界"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/watercolor-world-map-illustration/example/template-watercolor-world-map-illustration-asia",
+          "title": "Asia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-watercolor-world-map-illustration-asia-prev.jpg",
+          "screenshot": "week-19-3.jpg",
+          "rank": 4,
+          "grade": "useful_adjacent",
+          "basis": "东南亚地图直接；东亚/日本等尾部越界"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/global-city-walkability-infographic-card/example/template-global-city-walkability-infographic-card-walkable-asian-metros",
+          "title": "Most walkable Asian metropolises: Tokyo Japan, Singapore, Seoul Korea, Hong Kong China — dense urban cores with world class…",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-global-city-walkability-infographic-card-walkable-asian-metros-prev.jpg",
+          "screenshot": "week-19-4.jpg",
+          "rank": 5,
+          "grade": "useful_adjacent",
+          "basis": "东南亚地图直接；东亚/日本等尾部越界"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hsk-bilingual-reading-text-lesson-poster/example/template-hsk-bilingual-reading-text-lesson-poster-hsk2-my-japanese-classmate",
+          "title": "HSK2 我的日本同学 My Japanese Classmate · Asia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hsk-bilingual-reading-text-lesson-poster-hsk2-my-japanese-classmate-watercolor-v2-prev.jpg",
+          "screenshot": "week-19-5.jpg",
+          "rank": 6,
+          "grade": "off_intent",
+          "basis": "东南亚地图直接；东亚/日本等尾部越界"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/east-asian-culture-comparison-infographic/example/template-east-asian-culture-comparison-infographic-summer-festivals",
+          "title": "How East Asia Spends Summer: Japan, Korea & China Summer Traditions, summer festivals",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-summer-festivals-prev.jpg",
+          "screenshot": "week-19-6.jpg",
+          "rank": 7,
+          "grade": "off_intent",
+          "basis": "东南亚地图直接；东亚/日本等尾部越界"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "useful_at_5": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.143
+      },
+      "useful_at_10": {
+        "numerator": 4,
+        "denominator": 7
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "southeast asia"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "travel posters & maps",
+      "cluster": "maps-travel-culture",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/travel?from_search=travel%20posters%20%26%20maps",
+      "observedAt": "2026-11-30T14:46:37.089Z",
+      "interpretation_note": "专题整体可用；HSK阅读任务应另分组",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/travel/example/template-travel-beijing",
+          "title": "Beijing — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-travel-zh-beijing-prev.jpg",
+          "screenshot": "week-22-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/watercolor-world-map-illustration/example/template-watercolor-world-map-illustration-africa",
+          "title": "Africa — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-watercolor-world-map-illustration-africa-prev.jpg",
+          "screenshot": "week-22-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/world-landmark-vintage-info-poster/example/template-world-landmark-vintage-info-poster-colosseum",
+          "title": "Colosseum — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-world-landmark-vintage-info-poster-colosseum-prev.jpg",
+          "screenshot": "week-22-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hsk-bilingual-reading-text-lesson-poster/example/template-hsk-bilingual-reading-text-lesson-poster-hsk2-my-first-weekend-in-beijing",
+          "title": "HSK2 我在北京的周末 My Weekend in Beijing — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hsk-bilingual-reading-text-lesson-poster-hsk2-my-first-weekend-in-beijing-watercolor-v2-prev.jpg",
+          "screenshot": "week-22-3.jpg",
+          "rank": 4,
+          "grade": "useful_adjacent",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/country-souvenirs-watercolor/example/template-country-souvenirs-watercolor-brazil",
+          "title": "Brazil — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-country-souvenirs-watercolor-brazil-prev.jpg",
+          "screenshot": "week-22-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/whimsical-travel-map/example/template-whimsical-travel-map-australia",
+          "title": "Australia — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-whimsical-travel-map-australia-prev.jpg",
+          "screenshot": "week-22-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/tourist-spot-watercolor-map-infographic/example/template-tourist-spot-watercolor-map-infographic-central-park",
+          "title": "Central Park — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-tourist-spot-watercolor-map-infographic-central-park-prev.jpg",
+          "screenshot": "week-22-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/3d-region-landmark-map/example/template-3d-region-landmark-map-egypt",
+          "title": "Egypt — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-3d-region-landmark-map-egypt-prev.jpg",
+          "screenshot": "week-22-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/vintage-travel-scrapbook-poster/example/template-vintage-travel-scrapbook-poster-langkawi",
+          "title": "Langkawi — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-vintage-travel-scrapbook-poster-langkawi-prev.jpg",
+          "screenshot": "week-22-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/watercolor-travel-journal-collage/example/template-watercolor-travel-journal-collage-coastal-vibe",
+          "title": "Coastal Vibe — Travel Posters & Maps",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-watercolor-travel-journal-collage-coastal-vibe-prev.jpg",
+          "screenshot": "week-22-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "专题整体可用；HSK阅读任务应另分组"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 4,
+        "denominator": 5,
+        "value": 0.8
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "sun",
+      "cluster": "astronomy",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=sun",
+      "observedAt": "2026-11-30T14:46:36.614Z",
+      "interpretation_note": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/cartoon-character-map-learning-card/example/template-cartoon-character-map-learning-card-havoc-in-heaven",
+          "title": "Havoc in Heaven大闹天宫, page 4, 3 core characters: Jade Emperor (left), Sun Wukong (middle main), Erlang Shen (right). Relation…",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-cartoon-character-map-learning-card-havoc-in-heaven-prev.jpg",
+          "screenshot": "week-21-0.jpg",
+          "rank": 1,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/character/example/template-character-sun-wukong-the-monkey-king",
+          "title": "Sun Wukong the Monkey King, Journey to the West",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-character-sun-wukong-the-monkey-king-prev.jpg",
+          "screenshot": "week-21-1.jpg",
+          "rank": 2,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/player-vintage-stats-card-poster/example/template-player-vintage-stats-card-poster-sun-wen-china",
+          "title": "Sun Wen — China national team — FIFA Player of the 20th Century, Women's World Cup 1999 finalist",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-player-vintage-stats-card-poster-sun-wen-china-prev.jpg",
+          "screenshot": "week-21-2.jpg",
+          "rank": 3,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/character-analysis/example/template-character-analysis-sun-wukong",
+          "title": "Sun Wukong, Chinese Classical Art",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-character-analysis-zh-sun-wukong-prev.jpg",
+          "screenshot": "week-21-3.jpg",
+          "rank": 4,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/custom-character-card/example/template-custom-character-card-enfp-fiery-little-sun-male",
+          "title": "enfp fiery little sun male",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-custom-character-card-enfp-fiery-little-sun-male-prev.jpg",
+          "screenshot": "week-21-4.jpg",
+          "rank": 5,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/then-vs-now-comparison-infographic/example/template-then-vs-now-comparison-infographic-sun-wukong-arc",
+          "title": "Sun Wukong before and after the Journey to the West — from rebellious Stone Monkey defying Heaven to enlightened Buddha pilg…",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-then-vs-now-comparison-infographic-sun-wukong-arc-prev.jpg",
+          "screenshot": "week-21-5.jpg",
+          "rank": 6,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/character/example/template-character-academic-sun-wukong",
+          "title": "Academic Sun Wukong",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-character-zh-academic-sun-wukong-prev.jpg",
+          "screenshot": "week-21-6.jpg",
+          "rank": 7,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-nba/example/template-mbti-nba-sun-wen",
+          "title": "Sun Wen",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-nba-sun-wen-prev.jpg",
+          "screenshot": "week-21-7.jpg",
+          "rank": 8,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/chinese-classic-character-mbti/example/template-chinese-classic-character-mbti-sun-quan",
+          "title": "Sun Quan, 孙权",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-chinese-classic-character-mbti-sun-quan-prev.jpg",
+          "screenshot": "week-21-8.jpg",
+          "rank": 9,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-dongzhi",
+          "title": "Dongzhi",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-dongzhi-prev.jpg",
+          "screenshot": "week-21-9.jpg",
+          "rank": 10,
+          "grade": "off_intent",
+          "basis": "按天体太阳的工作假设评级；孙姓/孙悟空占据结果，生成误用节气"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-solar-term",
+                "title": "Nano Banana Prompt: Twenty-Four Solar Terms Knowledge Poster Generator | Curify AI",
+                "params": {
+                  "solar_term": "sun"
+                },
+                "confidence": 0.75,
+                "reason": "Directly relates to solar term knowledge.",
+                "og_image": "/images/nano_insp_preview/template-solar-term-zh-dongzhi-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "video uploade",
+      "cluster": "product-help",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=video%20uploade",
+      "observedAt": "2026-11-30T14:46:37.598Z",
+      "interpretation_note": "操作帮助被当视频/游戏主题检索；需要上传工作流入口",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/ip-character-expression-sheet/example/template-ip-character-expression-sheet-mario",
+          "title": "Mario",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-ip-character-expression-sheet-mario-prev.jpg",
+          "screenshot": "week-23-0.jpg",
+          "rank": 1,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hsk-bilingual-reading-text-lesson-poster/example/template-hsk-bilingual-reading-text-lesson-poster-hsk2-a-video-call-with-home",
+          "title": "HSK2 和家人视频聊天 A Video Call Home",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hsk-bilingual-reading-text-lesson-poster-hsk2-a-video-call-with-home-watercolor-v2-prev.jpg",
+          "screenshot": "week-23-1.jpg",
+          "rank": 2,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fandom-character-grid-poster/example/template-fandom-character-grid-poster-video-game-heroes",
+          "title": "Video Game Heroes",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fandom-character-grid-poster-video-game-heroes-prev.jpg",
+          "screenshot": "week-23-2.jpg",
+          "rank": 3,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/history-timeline-infographic/example/template-history-timeline-infographic-video-games-evolution",
+          "title": "Video Games Evolution",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-history-timeline-infographic-video-games-evolution-prev.jpg",
+          "screenshot": "week-23-3.jpg",
+          "rank": 4,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fandom-character-grid-poster/example/template-fandom-character-grid-poster-genshin-impact",
+          "title": "Genshin Impact",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fandom-character-grid-poster-genshin-impact-prev.jpg",
+          "screenshot": "week-23-4.jpg",
+          "rank": 5,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fandom-character-grid-poster/example/template-fandom-character-grid-poster-genshin-fontaine",
+          "title": "Genshin Impact — Fontaine Region Characters",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fandom-character-grid-poster-genshin-fontaine-prev.jpg",
+          "screenshot": "week-23-5.jpg",
+          "rank": 6,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/pop-culture-matching-chart/example/template-pop-culture-matching-chart-genshin-impact",
+          "title": "Genshin Impact",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-pop-culture-matching-chart-genshin-impact-prev.jpg",
+          "screenshot": "week-23-6.jpg",
+          "rank": 7,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/pop-culture-matching-chart/example/template-pop-culture-matching-chart-genshin-archons",
+          "title": "Genshin Impact Archons",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-pop-culture-matching-chart-genshin-archons-prev.jpg",
+          "screenshot": "week-23-7.jpg",
+          "rank": 8,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-generic/example/template-mbti-generic-genshin-impact",
+          "title": "MBTI personalities as Genshin Impact characters, Genshin Impact main playable characters",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-generic-genshin-impact-prev.jpg",
+          "screenshot": "week-23-8.jpg",
+          "rank": 9,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-generic/example/template-mbti-generic-genshin-by-element",
+          "title": "MBTI personalities grouped by Genshin Impact element / vision, Genshin Impact playable characters grouped by element — Pyro,…",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-generic-genshin-by-element-prev.jpg",
+          "screenshot": "week-23-9.jpg",
+          "rank": 10,
+          "grade": "off_intent",
+          "basis": "操作帮助被当视频/游戏主题检索；需要上传工作流入口"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "video uploade"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "vtol uav racing bike",
+      "cluster": "vehicle-design",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=vtol%20uav%20racing%20bike",
+      "observedAt": "2026-11-30T14:46:57.751Z",
+      "interpretation_note": "现有无人机概念板是部分结构参考，不是骑行概念主体的完整答案",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/industrial-design-concept-sketch/example/template-industrial-design-concept-sketch-vtol-uav-drone",
+          "title": "Vtol Uav Drone",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-industrial-design-concept-sketch-vtol-uav-drone-prev.jpg",
+          "screenshot": "week-24-0.jpg",
+          "rank": 1,
+          "grade": "useful_adjacent",
+          "basis": "现有无人机概念板是部分结构参考，不是骑行概念主体的完整答案"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "vtol uav racing bike"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "二十四节气",
+      "cluster": "culture-history",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=%E4%BA%8C%E5%8D%81%E5%9B%9B%E8%8A%82%E6%B0%94",
+      "observedAt": "2026-11-30T14:47:00.613Z",
+      "interpretation_note": "三个单节气示例是系列子集，非24节气总览；把全系列填单节气模板有粒度冲突",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-dongzhi",
+          "title": "Dongzhi",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-dongzhi-prev.jpg",
+          "screenshot": "week-26-0.jpg",
+          "rank": 1,
+          "grade": "useful_adjacent",
+          "basis": "三个单节气示例是系列子集，非24节气总览；把全系列填单节气模板有粒度冲突"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-guyu",
+          "title": "Guyu",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-guyu-prev.jpg",
+          "screenshot": "week-26-1.jpg",
+          "rank": 2,
+          "grade": "useful_adjacent",
+          "basis": "三个单节气示例是系列子集，非24节气总览；把全系列填单节气模板有粒度冲突"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-qingming",
+          "title": "Qingming",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-qingming-prev.jpg",
+          "screenshot": "week-26-2.jpg",
+          "rank": 3,
+          "grade": "useful_adjacent",
+          "basis": "三个单节气示例是系列子集，非24节气总览；把全系列填单节气模板有粒度冲突"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-solar-term",
+                "title": "Nano Banana Prompt: Twenty-Four Solar Terms Knowledge Poster Generator | Curify AI",
+                "params": {
+                  "solar_term": "二十四节气"
+                },
+                "confidence": 0.95,
+                "reason": "Direct match for solar term topic.",
+                "og_image": "/images/nano_insp_preview/template-solar-term-zh-dongzhi-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "workplace culture",
+      "cluster": "culture-history",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=workplace%20culture",
+      "observedAt": "2026-11-30T14:46:59.577Z",
+      "interpretation_note": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/east-asian-culture-comparison-infographic/example/template-east-asian-culture-comparison-infographic-workplace-culture",
+          "title": "Workplace Culture",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-workplace-culture-prev.jpg",
+          "screenshot": "week-25-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/east-asian-culture-comparison-infographic/example/template-east-asian-culture-comparison-infographic-family-values-structure",
+          "title": "Family Values Structure",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-family-values-structure-prev.jpg",
+          "screenshot": "week-25-1.jpg",
+          "rank": 2,
+          "grade": "useful_adjacent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/east-asian-culture-comparison-infographic/example/template-east-asian-culture-comparison-infographic-festival-celebrations",
+          "title": "Festival Celebrations",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-festival-celebrations-prev.jpg",
+          "screenshot": "week-25-2.jpg",
+          "rank": 3,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/national-culture-history-infographic/example/template-national-culture-history-infographic-china",
+          "title": "China",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-national-culture-history-infographic-china-prev.jpg",
+          "screenshot": "week-25-3.jpg",
+          "rank": 4,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/national-culture-history-infographic/example/template-national-culture-history-infographic-italy",
+          "title": "Italy",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-national-culture-history-infographic-italy-prev.jpg",
+          "screenshot": "week-25-4.jpg",
+          "rank": 5,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/national-culture-history-infographic/example/template-national-culture-history-infographic-japan",
+          "title": "Japan",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-national-culture-history-infographic-japan-prev.jpg",
+          "screenshot": "week-25-5.jpg",
+          "rank": 6,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-dongzhi",
+          "title": "Dongzhi",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-dongzhi-prev.jpg",
+          "screenshot": "week-25-6.jpg",
+          "rank": 7,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-guyu",
+          "title": "Guyu",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-guyu-prev.jpg",
+          "screenshot": "week-25-7.jpg",
+          "rank": 8,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/solar-term/example/template-solar-term-qingming",
+          "title": "Qingming",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-solar-term-zh-qingming-prev.jpg",
+          "screenshot": "week-25-8.jpg",
+          "rank": 9,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/travel/example/template-travel-kuala-lumpur",
+          "title": "Kuala Lumpur",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-travel-kuala-lumpur-prev.jpg",
+          "screenshot": "week-25-9.jpg",
+          "rank": 10,
+          "grade": "off_intent",
+          "basis": "首张直接相关；文化尾部宽泛；country_name=workplace culture 参数类型错误"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 1,
+        "denominator": 5,
+        "value": 0.2
+      },
+      "useful_at_5": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 1,
+        "denominator": 10,
+        "value": 0.1
+      },
+      "useful_at_10": {
+        "numerator": 2,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-east-asian-culture-comparison-infographic",
+                "title": "Nano Banana Prompt: East Asian Culture Comparison Infographic | Curify AI",
+                "params": {
+                  "topic": "workplace culture"
+                },
+                "confidence": 0.85,
+                "reason": "Fits topic with cultural comparison focus.",
+                "og_image": "/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-wedding-traditions-prev.jpg"
+              },
+              {
+                "template_id": "template-country-dos-and-donts-infographic",
+                "title": "Cultural Dos and Don'ts Travel Infographic",
+                "params": {
+                  "country_name": "workplace culture"
+                },
+                "confidence": 0.7,
+                "reason": "Covers cultural etiquette relevant to workplace.",
+                "og_image": "/images/nano_insp_preview/template-country-dos-and-donts-infographic-japan-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    },
+    {
+      "query": "2026 review",
+      "cluster": "seasonal-review",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=2026%20review",
+      "observedAt": "2026-11-30T14:47:15.019Z",
+      "interpretation_note": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/world-cup-team-sticker-poster/example/template-world-cup-team-sticker-poster-argentina",
+          "title": "Argentina National Team",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-world-cup-team-sticker-poster-argentina-prev.jpg",
+          "screenshot": "week-27-0.jpg",
+          "rank": 1,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/international-event-promotional-poster/example/template-international-event-promotional-poster-nagoya-2026-asian-games",
+          "title": "Nagoya 2026 Asian Games — Japan multi sport showcase",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-international-event-promotional-poster-nagoya-2026-asian-games-prev.jpg",
+          "screenshot": "week-27-1.jpg",
+          "rank": 2,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/international-event-promotional-poster/example/template-international-event-promotional-poster-coachella-2026",
+          "title": "Coachella Valley Music and Arts Festival 2026",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-international-event-promotional-poster-coachella-2026-prev.jpg",
+          "screenshot": "week-27-2.jpg",
+          "rank": 3,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/all-sports-tournament-schedule-infographic/example/template-all-sports-tournament-schedule-infographic-fifa-world-cup-2026-group-draw-poster",
+          "title": "fifa world cup 2026 group draw poster",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-all-sports-tournament-schedule-infographic-fifa-world-cup-2026-group-draw-poster-prev.jpg",
+          "screenshot": "week-27-3.jpg",
+          "rank": 4,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/all-sports-tournament-schedule-infographic/example/template-all-sports-tournament-schedule-infographic-fifa-world-cup-2026-round-of-32-prediction-poster",
+          "title": "fifa world cup 2026 round of 32 prediction poster",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-all-sports-tournament-schedule-infographic-fifa-world-cup-2026-round-of-32-prediction-poster-prev.jpg",
+          "screenshot": "week-27-4.jpg",
+          "rank": 5,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/international-event-promotional-poster/example/template-international-event-promotional-poster-beijing-798-art-season-2026",
+          "title": "beijing 798 art season 2026",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-international-event-promotional-poster-beijing-798-art-season-2026-prev.jpg",
+          "screenshot": "week-27-5.jpg",
+          "rank": 6,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/universal-event-split-schedule-flyer-poster/example/template-universal-event-split-schedule-flyer-poster-fifa-world-cup-2026-opening-ceremony",
+          "title": "fifa world cup 2026 opening ceremony",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-universal-event-split-schedule-flyer-poster-fifa-world-cup-2026-opening-ceremony-prev.jpg",
+          "screenshot": "week-27-6.jpg",
+          "rank": 7,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/group-team-vertical-banner-country-poster/example/template-group-team-vertical-banner-country-poster-wc-2026-group-a",
+          "title": "2026 World Cup Group A: Mexico, Poland, Saudi Arabia, Argentina — North American host opener group",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-group-team-vertical-banner-country-poster-wc-2026-group-a-prev.jpg",
+          "screenshot": "week-27-7.jpg",
+          "rank": 8,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/group-team-vertical-banner-country-poster/example/template-group-team-vertical-banner-country-poster-wc-2026-group-c",
+          "title": "2026 World Cup Group C: Brazil, Senegal, Iran, Australia — Brazil's Selecao chase the sixth star",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-group-team-vertical-banner-country-poster-wc-2026-group-c-prev.jpg",
+          "screenshot": "week-27-8.jpg",
+          "rank": 9,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/group-team-vertical-banner-country-poster/example/template-group-team-vertical-banner-country-poster-group-a-portugal-jamaica-uzbekistan-colombia",
+          "title": "group a portugal jamaica uzbekistan colombia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-group-team-vertical-banner-country-poster-group-a-portugal-jamaica-uzbekistan-colombia-prev.jpg",
+          "screenshot": "week-27-9.jpg",
+          "rank": 10,
+          "grade": "off_intent",
+          "basis": "按年度回顾意图，含2026的赛事海报不能代替回顾；具体回顾对象仍未定"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "2026 review"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "anime",
+      "cluster": "anime",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/anime?from_search=anime",
+      "observedAt": "2026-11-30T14:47:17.249Z",
+      "interpretation_note": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-ghibli/example/template-mbti-ghibli-ashitaka",
+          "title": "Ashitaka — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-ghibli-ashitaka-prev.jpg",
+          "screenshot": "week-29-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-group-anime-character-poster/example/template-mbti-group-anime-character-poster-analysts",
+          "title": "Analysts Group (INTJ, INTP, ENTJ, ENTP) — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-group-anime-character-poster-analysts-prev.jpg",
+          "screenshot": "week-29-1.jpg",
+          "rank": 2,
+          "grade": "useful_adjacent",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-naruto/example/template-mbti-naruto-gaara",
+          "title": "Gaara — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-naruto-gaara-prev.jpg",
+          "screenshot": "week-29-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/anime-crew-vintage-newspaper-character-infographic-poster/example/template-anime-crew-vintage-newspaper-character-infographic-poster-attack-on-titan-survey-corps",
+          "title": "attack on titan survey corps — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-anime-crew-vintage-newspaper-character-infographic-poster-attack-on-titan-survey-corps-prev.jpg",
+          "screenshot": "week-29-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/pop-culture-matching-chart/example/template-pop-culture-matching-chart-ghibli-birth-month-seasons",
+          "title": "ghibli birth month seasons — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-pop-culture-matching-chart-ghibli-birth-month-seasons-prev.jpg",
+          "screenshot": "week-29-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-generic/example/template-mbti-generic-naruto-kakashihatake",
+          "title": "Naruto Kakashihatake, Kakashi Hatake — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-generic-en-naruto-kakashihatake-prev.jpg",
+          "screenshot": "week-29-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/manga-artist-infographic-poster/example/template-manga-artist-infographic-poster-akira-toriyama",
+          "title": "Akira Toriyama — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-manga-artist-infographic-poster-akira-toriyama-prev.jpg",
+          "screenshot": "week-29-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/media-theme-wallpaper-poster/example/template-media-theme-wallpaper-poster-friends",
+          "title": "Friends — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-media-theme-wallpaper-poster-friends-prev.jpg",
+          "screenshot": "week-29-7.jpg",
+          "rank": 8,
+          "grade": "off_intent",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/celebrity-movie-group-poster/example/template-celebrity-movie-group-poster-chiikawa-characters",
+          "title": "Chiikawa Characters — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-celebrity-movie-group-poster-chiikawa-characters-prev.jpg",
+          "screenshot": "week-29-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/character-multi-panel-comic-strip-poster/example/template-character-multi-panel-comic-strip-poster-captain-tsubasa",
+          "title": "Captain Tsubasa — Anime",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-character-multi-panel-comic-strip-poster-captain-tsubasa-prev.jpg",
+          "screenshot": "week-29-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "动漫专题整体相关；Friends 真人剧等跨类，MBTI压过纯风格探索"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 4,
+        "denominator": 5,
+        "value": 0.8
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 8,
+        "denominator": 10,
+        "value": 0.8
+      },
+      "useful_at_10": {
+        "numerator": 9,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "历史",
+      "cluster": "culture-history",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=%E5%8E%86%E5%8F%B2",
+      "observedAt": "2026-11-30T14:47:17.213Z",
+      "interpretation_note": "五张明确历史，神话文学需语境，体育对比非主历史叙事",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/evolution/example/template-evolution-transportation",
+          "title": "Transportation",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-evolution-zh-transportation-prev.jpg",
+          "screenshot": "week-28-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/cultural-relic-retro-infographic/example/template-cultural-relic-retro-infographic-portugal-jeronimos-monastery",
+          "title": "Jeronimos Monastery",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-cultural-relic-retro-infographic-portugal-jeronimos-monastery-prev.jpg",
+          "screenshot": "week-28-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/evolution/example/template-evolution-british-industrial-revolution",
+          "title": "British Industrial Revolution",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-evolution-en-british-industrial-revolution-prev.jpg",
+          "screenshot": "week-28-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/guofeng-scroll/example/template-guofeng-scroll-chinese-figure-fengshenbang",
+          "title": "Chinese Figure Fengshenbang",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-guofeng-scroll-zh-chinese-figure-fengshenbang-prev.jpg",
+          "screenshot": "week-28-3.jpg",
+          "rank": 4,
+          "grade": "useful_adjacent",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/guofeng-scroll/example/template-guofeng-scroll-chinese-figure-water-margin",
+          "title": "chinese figure water margin",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-guofeng-scroll-zh-chinese-figure-water-margin-prev.jpg",
+          "screenshot": "week-28-4.jpg",
+          "rank": 5,
+          "grade": "useful_adjacent",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/battle/example/template-battle-timduncan-kevingarnett",
+          "title": "Timduncan Kevingarnett, Tim Duncan, Kevin Garnett",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-battle-en-timduncan-kevingarnett-prev.jpg",
+          "screenshot": "week-28-5.jpg",
+          "rank": 6,
+          "grade": "off_intent",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/battle/example/template-battle-hakeem-olajuwon-vs-kareem-abdul-jabbar",
+          "title": "hakeem olajuwon vs kareem abdul jabbar",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-battle-en-hakeem-olajuwon-vs-kareem-abdul-jabbar-prev.jpg",
+          "screenshot": "week-28-6.jpg",
+          "rank": 7,
+          "grade": "off_intent",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/battle/example/template-battle-curry-vs-rayallen",
+          "title": "Curry Vs Rayallen, Stephen Curry, Ray Allen",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-battle-en-curry-vs-rayallen-prev.jpg",
+          "screenshot": "week-28-7.jpg",
+          "rank": 8,
+          "grade": "off_intent",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/clothing-evolution-poster/example/template-clothing-evolution-poster-egyptian",
+          "title": "Egyptian",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-clothing-evolution-poster-egyptian-prev.jpg",
+          "screenshot": "week-28-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/clothing-evolution-poster/example/template-clothing-evolution-poster-iranian",
+          "title": "Iranian",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-clothing-evolution-poster-iranian-prev.jpg",
+          "screenshot": "week-28-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "五张明确历史，神话文学需语境，体育对比非主历史叙事"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 3,
+        "denominator": 5,
+        "value": 0.6
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 5,
+        "denominator": 10,
+        "value": 0.5
+      },
+      "useful_at_10": {
+        "numerator": 7,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-history-timeline-infographic",
+                "title": "History Timeline Maker: Visual Evolution Posters for Any Topic",
+                "params": {
+                  "timeline_topic": "历史"
+                },
+                "confidence": 0.85,
+                "reason": "Directly matches the historical topic.",
+                "og_image": "/images/nano_insp_preview/template-history-timeline-infographic-prev.jpg"
+              },
+              {
+                "template_id": "template-yellow-themed-illustrated-timeline-infographic",
+                "title": "Yellow Themed Illustrated Timeline Infographic",
+                "params": {
+                  "topic": "历史"
+                },
+                "confidence": 0.75,
+                "reason": "Educational timeline suitable for history.",
+                "og_image": "/images/nano_insp_preview/template-yellow-themed-illustrated-timeline-infographic-architecture-history-prev.jpg"
+              },
+              {
+                "template_id": "template-evolution-timeline-infographic",
+                "title": "Evolution Timeline Educational Infographic",
+                "params": {
+                  "topic": "历史"
+                },
+                "confidence": 0.65,
+                "reason": "Can adapt to historical evolution context.",
+                "og_image": "/images/nano_insp_preview/template-evolution-timeline-infographic-bicycles-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 15
+          }
+        }
+      ]
+    },
+    {
+      "query": "asl video translator",
+      "cluster": "asl",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/tools/asl-video-translator?from_search=asl%20video%20translator",
+      "observedAt": "2026-11-30T14:47:32.300Z",
+      "interpretation_note": "已直接进入ASL工具，零搜索卡点击不是失败；未执行上传翻译",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": []
+    },
+    {
+      "query": "australia",
+      "cluster": "maps-travel-culture",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/australia?from_search=australia",
+      "observedAt": "2026-11-30T14:47:33.536Z",
+      "interpretation_note": "地域专题有地图、美食、行程等；日期/赛事事实未背书",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/travel/example/template-travel-australia-great-barrier-reef-australia",
+          "title": "Great Barrier Reef, Australia, 12/10 12/18 — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-travel-australia-great-barrier-reef-australia-prev.jpg",
+          "screenshot": "week-31-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/cuisine-food-vocab-poster/example/template-cuisine-food-vocab-poster-australian",
+          "title": "Australian, Australian Cuisine — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-cuisine-food-vocab-poster-australian-prev.jpg",
+          "screenshot": "week-31-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/watercolor-world-map-illustration/example/template-watercolor-world-map-illustration-oceania",
+          "title": "Oceania — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-watercolor-world-map-illustration-oceania-prev.jpg",
+          "screenshot": "week-31-2.jpg",
+          "rank": 3,
+          "grade": "useful_adjacent",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/whimsical-travel-map/example/template-whimsical-travel-map-australia",
+          "title": "Australia — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-whimsical-travel-map-australia-prev.jpg",
+          "screenshot": "week-31-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/3d-region-landmark-map/example/template-3d-region-landmark-map-australia",
+          "title": "Australia — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-3d-region-landmark-map-australia-prev.jpg",
+          "screenshot": "week-31-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/vintage-travel-scrapbook-poster/example/template-vintage-travel-scrapbook-poster-sydney",
+          "title": "Sydney — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-vintage-travel-scrapbook-poster-sydney-prev.jpg",
+          "screenshot": "week-31-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/celebrity-movie-group-poster/example/template-celebrity-movie-group-poster-australia-2026-world-cup-squad",
+          "title": "Australia 2026 World Cup squad — Aaron Mooy, Mat Ryan, Mathew Leckie, Awer Mabil, Mitchell Duke, Harry Souttar — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-celebrity-movie-group-poster-australia-2026-world-cup-squad-prev.jpg",
+          "screenshot": "week-31-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/regional-alcoholic-drinks-infographic/example/template-regional-alcoholic-drinks-infographic-australian",
+          "title": "Australian — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-regional-alcoholic-drinks-infographic-australian-prev.jpg",
+          "screenshot": "week-31-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/food/example/template-food-kangaroo-steak",
+          "title": "Kangaroo Steak — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-food-en-kangaroo-steak-prev.jpg",
+          "screenshot": "week-31-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/city-miniature/example/template-city-miniature-australia-sydney",
+          "title": "Sydney — Australia",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-city-miniature-australia-sydney-prev.jpg",
+          "screenshot": "week-31-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "地域专题有地图、美食、行程等；日期/赛事事实未背书"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 4,
+        "denominator": 5,
+        "value": 0.8
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "basketball",
+      "cluster": "basketball",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=basketball",
+      "observedAt": "2026-11-30T14:47:34.126Z",
+      "interpretation_note": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/sports-ball-evolution-infographic/example/template-sports-ball-evolution-infographic-basketball",
+          "title": "Basketball",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-sports-ball-evolution-infographic-basketball-prev.jpg",
+          "screenshot": "week-32-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/sport-rules-handdrawn-infographic/example/template-sport-rules-handdrawn-infographic-basketball",
+          "title": "Basketball",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-sport-rules-handdrawn-infographic-basketball-prev.jpg",
+          "screenshot": "week-32-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/pro-athlete-stat-infographic-poster/example/template-pro-athlete-stat-infographic-poster-stephen-curry-basketball-es",
+          "title": "stephen curry basketball es",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-pro-athlete-stat-infographic-poster-stephen-curry-basketball-es-prev.jpg",
+          "screenshot": "week-32-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/pro-athlete-stat-infographic-poster/example/template-pro-athlete-stat-infographic-poster-stephen-curry-basketball-en",
+          "title": "stephen curry basketball en",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-pro-athlete-stat-infographic-poster-stephen-curry-basketball-en-prev.jpg",
+          "screenshot": "week-32-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/celebrity-movie-group-poster/example/template-celebrity-movie-group-poster-basketball-legends-1",
+          "title": "Basketball Legends 1",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-celebrity-movie-group-poster-basketball-legends-1-prev.jpg",
+          "screenshot": "week-32-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/sports-court-shot-trajectory-analysis-infographic/example/template-sports-court-shot-trajectory-analysis-infographic-basketball-shot-chart",
+          "title": "Basketball Shot Chart",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-sports-court-shot-trajectory-analysis-infographic-basketball-shot-chart-prev.jpg",
+          "screenshot": "week-32-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-generic/example/template-mbti-generic-Basketball-Kobe-Bryant-Stephen-Curry-Kevin-Durant-Tim-Duncan",
+          "title": "Basketball en Kobe Bryant Stephen Curry Kevin Durant Tim Duncan",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-generic-Basketball-en-Kobe-Bryant-Stephen-Curry-Kevin-Durant-Tim-Duncan-prev.jpg",
+          "screenshot": "week-32-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-generic/example/template-mbti-generic-Basketball-Michael-Jordan-LeBron-James-Kawhi-Leonard-Shaquille-ONeal",
+          "title": "Basketball en Michael Jordan LeBron James Kawhi Leonard Shaquille ONeal, Shaquille O'Neal",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-generic-Basketball-en-Michael-Jordan-LeBron-James-Kawhi-Leonard-Shaquille-ONeal-prev.jpg",
+          "screenshot": "week-32-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/warmup-routine/example/template-warmup-routine-basketball",
+          "title": "Basketball",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-warmup-routine-basketball-prev.jpg",
+          "screenshot": "week-32-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/sports-trophy-infographic/example/template-sports-trophy-infographic-larry-obrien-nba-trophy",
+          "title": "Larry O'Brien NBA Championship Trophy",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-sports-trophy-infographic-larry-obrien-nba-trophy-prev.jpg",
+          "screenshot": "week-32-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "已有多任务多样性；planner通用fallback与现有专用能力不一致，须诊断"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "fallback",
+            "directions": [
+              {
+                "template_id": "template-education",
+                "title": "Nano Banana Prompt: Subject Knowledge Infographic Poster Generator | Curify AI",
+                "params": {
+                  "topic": "basketball"
+                },
+                "confidence": 0.6,
+                "reason": "No specialized template matched, so Curify will create a general visual explainer.",
+                "og_image": "/images/nano_insp_preview/template-education-zh-conservation-of-energy-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 5
+          }
+        }
+      ]
+    },
+    {
+      "query": "christmas",
+      "cluster": "seasonal-review",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=christmas",
+      "observedAt": "2026-11-30T14:47:48.176Z",
+      "interpretation_note": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/brand-vi-full-visual-pack-mockup/example/template-brand-vi-full-visual-pack-mockup-christmas-party-event",
+          "title": "Christmas Party Event",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-brand-vi-full-visual-pack-mockup-christmas-party-event-prev.jpg",
+          "screenshot": "week-33-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/musical-score-illustrated-art-poster/example/template-musical-score-illustrated-art-poster-jingle-bells-christmas-cartoon",
+          "title": "jingle bells christmas cartoon",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-musical-score-illustrated-art-poster-jingle-bells-christmas-cartoon-prev.jpg",
+          "screenshot": "week-33-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/musical-score-illustrated-art-poster/example/template-musical-score-illustrated-art-poster-russian-christmas-song-yolochka",
+          "title": "russian christmas song yolochka",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-musical-score-illustrated-art-poster-russian-christmas-song-yolochka-prev.jpg",
+          "screenshot": "week-33-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/chikawa-monthly-calendar-vertical-poster/example/template-chikawa-monthly-calendar-vertical-poster-december-christmas-dinner",
+          "title": "December Christmas Dinner",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-chikawa-monthly-calendar-vertical-poster-december-christmas-dinner-prev.jpg",
+          "screenshot": "week-33-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/musical-score-illustrated-art-poster/example/template-musical-score-illustrated-art-poster-v-lesu-rodilas-yolochka-winter-forest",
+          "title": "v lesu rodilas yolochka winter forest",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-musical-score-illustrated-art-poster-v-lesu-rodilas-yolochka-winter-forest-prev.jpg",
+          "screenshot": "week-33-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/word-scene/example/template-word-scene-santa-claus-christmas",
+          "title": "Santa Claus Christmas, en zh",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-word-scene-zh-santa-claus-christmas-prev.jpg",
+          "screenshot": "week-33-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/vocabulary/example/template-vocabulary-christmas-en-zh",
+          "title": "En Zh, Christmas",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-vocabulary-christmas-en-zh-prev.jpg",
+          "screenshot": "week-33-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "有活动、歌曲、日历、词汇等；不同语言需标识；不据单次零点击批量补"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 7,
+        "denominator": 7
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-watercolor-theme-collage-illustration",
+                "title": "Watercolor Themed Collage Illustration",
+                "params": {
+                  "theme_name": "Christmas"
+                },
+                "confidence": 0.85,
+                "reason": "Perfect for cozy Christmas-themed collage.",
+                "og_image": "/images/nano_insp_preview/template-watercolor-theme-collage-illustration-autumn-harvest-prev.jpg"
+              },
+              {
+                "template_id": "template-chocolate-giftbox-packaging",
+                "title": "chocolate giftbox packaging",
+                "params": {
+                  "occasion": "Christmas",
+                  "brand_name": "Holiday Treats",
+                  "ribbon_color": "Red",
+                  "box_pattern": "Snowflakes",
+                  "compartment_contents": "Assorted Chocolates"
+                },
+                "confidence": 0.75,
+                "reason": "Ideal for Christmas gift packaging.",
+                "og_image": "/images/nano_insp_preview/template-chocolate-giftbox-packaging-winter-holiday-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    },
+    {
+      "query": "costume australia",
+      "cluster": "maps-travel-culture",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 1,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=costume%20australia",
+      "observedAt": "2026-11-30T14:47:49.742Z",
+      "interpretation_note": "零示例；生成擅自选Australian Aboriginal族群，地区不等于单一民族",
+      "cards": [],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_5": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "useful_at_10": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-costume",
+                "title": "Nano Banana Prompt: Traditional Costume Science Popularization Illustration Generator | Curify AI",
+                "params": {
+                  "costume_style": "Australia"
+                },
+                "confidence": 0.75,
+                "reason": "Fits traditional costume theme for Australia.",
+                "og_image": "/images/nano_insp_preview/template-costume-zh-ming-dynasty-dragon-robe-prev.jpg"
+              },
+              {
+                "template_id": "template-ethnic-costume-deconstruction-board",
+                "title": "Traditional Ethnic Costume Visual Guide: Heritage Deconstruction Boards",
+                "params": {
+                  "ethnic_group": "Australian Aboriginal"
+                },
+                "confidence": 0.7,
+                "reason": "Covers traditional costumes of an ethnic group in Australia.",
+                "og_image": "/images/nano_insp_preview/template-ethnic-costume-deconstruction-board-yi-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    },
+    {
+      "query": "enfp",
+      "cluster": "mbti",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/topics/mbti-enfp?from_search=enfp",
+      "observedAt": "2026-11-30T14:47:50.647Z",
+      "interpretation_note": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-ghibli/example/template-mbti-ghibli-howl",
+          "title": "Howl — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-ghibli-howl-prev.jpg",
+          "screenshot": "week-35-0.jpg",
+          "rank": 1,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-nba/example/template-mbti-nba-derrickrose",
+          "title": "Derrickrose, Derrick Rose — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-nba-en-derrickrose-prev.jpg",
+          "screenshot": "week-35-1.jpg",
+          "rank": 2,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-personality-compatibility-infographic/example/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility",
+          "title": "INTJ & ENFP Compatibility — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-intj-enfp-compatibility-prev.jpg",
+          "screenshot": "week-35-2.jpg",
+          "rank": 3,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-stereotype-vs-reality-infographic/example/template-mbti-stereotype-vs-reality-infographic-enfp",
+          "title": "Enfp — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-stereotype-vs-reality-infographic-enfp-prev.jpg",
+          "screenshot": "week-35-3.jpg",
+          "rank": 4,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-relationship-infographic/example/template-mbti-relationship-infographic-intj-enfp-1",
+          "title": "Intj Enfp 1 — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-relationship-infographic-intj-enfp-1-prev.jpg",
+          "screenshot": "week-35-4.jpg",
+          "rank": 5,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-marvel/example/template-mbti-marvel-spider-man",
+          "title": "Spider Man — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-marvel-en-spider-man-prev.jpg",
+          "screenshot": "week-35-5.jpg",
+          "rank": 6,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/zhenhuan-mbti-character-analysis/example/template-zhenhuan-mbti-character-analysis-enfp-xinguiren",
+          "title": "Enfp Xinguiren — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-zhenhuan-mbti-character-analysis-enfp-xinguiren-prev.jpg",
+          "screenshot": "week-35-6.jpg",
+          "rank": 7,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-breakingbad/example/template-mbti-breakingbad-jesse-pinkman",
+          "title": "Jesse Pinkman — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-breakingbad-en-jesse-pinkman-prev.jpg",
+          "screenshot": "week-35-7.jpg",
+          "rank": 8,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-ghibli/example/template-mbti-ghibli-kiki",
+          "title": "Kiki — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-ghibli-kiki-prev.jpg",
+          "screenshot": "week-35-8.jpg",
+          "rank": 9,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/mbti-personality-compatibility-infographic/example/template-mbti-personality-compatibility-infographic-intj-enfp",
+          "title": "Intj Enfp — ENFP",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-intj-enfp-prev.jpg",
+          "screenshot": "week-35-9.jpg",
+          "rank": 10,
+          "grade": "exact",
+          "basis": "类型相关创意/关系图丰富；需概念与创意分层，不把人格推断当事实"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "useful_at_5": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "useful_at_10": {
+        "numerator": 10,
+        "denominator": 10
+      },
+      "planner": []
+    },
+    {
+      "query": "hairstyle balding",
+      "cluster": "appearance-reference",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=hairstyle%20balding",
+      "observedAt": "2026-11-30T14:48:04.985Z",
+      "interpretation_note": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fashion-before-after-outfit-annotation-card/example/template-fashion-before-after-outfit-annotation-card-bridal-hairstyle",
+          "title": "Bridal Hairstyle",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fashion-before-after-outfit-annotation-card-bridal-hairstyle-prev.jpg",
+          "screenshot": "week-36-0.jpg",
+          "rank": 1,
+          "grade": "off_intent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-color-recommendation/example/template-hairstyle-color-recommendation-long-hair-women",
+          "title": "Long Hair Women",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-color-recommendation-long-hair-women-prev.jpg",
+          "screenshot": "week-36-1.jpg",
+          "rank": 2,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-color-recommendation/example/template-hairstyle-color-recommendation-oval-face-men",
+          "title": "Oval Face Men",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-color-recommendation-oval-face-men-prev.jpg",
+          "screenshot": "week-36-2.jpg",
+          "rank": 3,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-color-recommendation/example/template-hairstyle-color-recommendation-oval-face-women",
+          "title": "Oval Face Women",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-color-recommendation-oval-face-women-prev.jpg",
+          "screenshot": "week-36-3.jpg",
+          "rank": 4,
+          "grade": "off_intent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-guide-infographic/example/template-hairstyle-guide-infographic-mens-wavy-hair-six-cuts",
+          "title": "Men’s Wavy Hair: 6 Haircut Ideas and Simple Styling Tips, Men’s Wavy Hair: Six Cuts",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-guide-infographic-mens-wavy-hair-six-cuts-prev.jpg",
+          "screenshot": "week-36-4.jpg",
+          "rank": 5,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-guide-infographic/example/template-hairstyle-guide-infographic-men-s-wavy-hair-guide",
+          "title": "Men's Wavy Hair Guide",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-guide-infographic-men-s-wavy-hair-guide-prev.jpg",
+          "screenshot": "week-36-5.jpg",
+          "rank": 6,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-guide-infographic/example/template-hairstyle-guide-infographic-asian-mens-textured-crops-six-cuts",
+          "title": "Asian Men’s Textured Crops: 6 Short Haircut Ideas, Asian Men’s Textured Crops: Six Haircuts",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-guide-infographic-asian-mens-textured-crops-six-cuts-prev.jpg",
+          "screenshot": "week-36-6.jpg",
+          "rank": 7,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/beauty-step-by-step-guide/example/template-beauty-step-by-step-guide-hairstyle-tutorial",
+          "title": "Hairstyle Tutorial",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-beauty-step-by-step-guide-hairstyle-tutorial-prev.jpg",
+          "screenshot": "week-36-7.jpg",
+          "rank": 8,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实稀疏发量约束；可复用guide，reference模板空参数还缺图"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 3,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-hairstyle-guide-infographic",
+                "title": "Nano Banana Prompt: Hairstyle Guide Infographic Generator | Curify AI",
+                "params": {
+                  "topic": "balding hairstyles"
+                },
+                "confidence": 0.85,
+                "reason": "Directly addresses hairstyle for balding.",
+                "og_image": "/images/nano_insp_preview/template-hairstyle-guide-infographic-women-asian-wavy-prev.jpg"
+              },
+              {
+                "template_id": "template-hairstyle-color-recommendation",
+                "title": "hairstyle color recommendation",
+                "params": {},
+                "confidence": 0.65,
+                "reason": "Generic template can suggest styles for balding.",
+                "og_image": "/images/nano_insp_preview/template-hairstyle-color-recommendation-oval-face-women-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    },
+    {
+      "query": "hairstyle receeding",
+      "cluster": "appearance-reference",
+      "counts": {
+        "searches": 1,
+        "no_results": 0,
+        "result_clicks": 0,
+        "users": 1
+      },
+      "destination": "https://www.curify-ai.com/search?q=hairstyle%20receeding",
+      "observedAt": "2026-11-30T14:48:06.610Z",
+      "interpretation_note": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理",
+      "cards": [
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-color-recommendation/example/template-hairstyle-color-recommendation-long-hair-women",
+          "title": "Long Hair Women",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-color-recommendation-long-hair-women-prev.jpg",
+          "screenshot": "week-37-0.jpg",
+          "rank": 1,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-color-recommendation/example/template-hairstyle-color-recommendation-oval-face-men",
+          "title": "Oval Face Men",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-color-recommendation-oval-face-men-prev.jpg",
+          "screenshot": "week-37-1.jpg",
+          "rank": 2,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-color-recommendation/example/template-hairstyle-color-recommendation-oval-face-women",
+          "title": "Oval Face Women",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-color-recommendation-oval-face-women-prev.jpg",
+          "screenshot": "week-37-2.jpg",
+          "rank": 3,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/fashion-before-after-outfit-annotation-card/example/template-fashion-before-after-outfit-annotation-card-bridal-hairstyle",
+          "title": "Bridal Hairstyle",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-fashion-before-after-outfit-annotation-card-bridal-hairstyle-prev.jpg",
+          "screenshot": "week-37-3.jpg",
+          "rank": 4,
+          "grade": "off_intent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-guide-infographic/example/template-hairstyle-guide-infographic-mens-wavy-hair-six-cuts",
+          "title": "Men’s Wavy Hair: 6 Haircut Ideas and Simple Styling Tips, Men’s Wavy Hair: Six Cuts",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-guide-infographic-mens-wavy-hair-six-cuts-prev.jpg",
+          "screenshot": "week-37-4.jpg",
+          "rank": 5,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-guide-infographic/example/template-hairstyle-guide-infographic-asian-mens-textured-crops-six-cuts",
+          "title": "Asian Men’s Textured Crops: 6 Short Haircut Ideas, Asian Men’s Textured Crops: Six Haircuts",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-guide-infographic-asian-mens-textured-crops-six-cuts-prev.jpg",
+          "screenshot": "week-37-5.jpg",
+          "rank": 6,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/hairstyle-guide-infographic/example/template-hairstyle-guide-infographic-men-wavy-medium",
+          "title": "Men's Wavy Medium Hair Guide",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-hairstyle-guide-infographic-men-wavy-medium-prev.jpg",
+          "screenshot": "week-37-6.jpg",
+          "rank": 7,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        },
+        {
+          "url": "https://www.curify-ai.com/en/nano-template/beauty-step-by-step-guide/example/template-beauty-step-by-step-guide-hairstyle-tutorial",
+          "title": "Hairstyle Tutorial",
+          "image": "https://cdn.curify-ai.com/images/nano_insp_preview/template-beauty-step-by-step-guide-hairstyle-tutorial-prev.jpg",
+          "screenshot": "week-37-7.jpg",
+          "rank": 8,
+          "grade": "useful_adjacent",
+          "basis": "通用发型并未落实后移发际线；拼写与限定语保留、针对性示例均需处理"
+        }
+      ],
+      "exact_at_5": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "useful_at_5": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "exact_at_10": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "useful_at_10": {
+        "numerator": 7,
+        "denominator": 8
+      },
+      "planner": [
+        {
+          "status": 200,
+          "body": {
+            "source": "similarity",
+            "directions": [
+              {
+                "template_id": "template-hairstyle-guide-infographic",
+                "title": "Nano Banana Prompt: Hairstyle Guide Infographic Generator | Curify AI",
+                "params": {
+                  "topic": "receding hairstyle"
+                },
+                "confidence": 0.85,
+                "reason": "Directly addresses hairstyle for receding hairlines.",
+                "og_image": "/images/nano_insp_preview/template-hairstyle-guide-infographic-women-asian-wavy-prev.jpg"
+              },
+              {
+                "template_id": "template-hairstyle-color-recommendation",
+                "title": "hairstyle color recommendation",
+                "params": {},
+                "confidence": 0.65,
+                "reason": "Can suggest colors for hairstyles, relevant to receding styles.",
+                "og_image": "/images/nano_insp_preview/template-hairstyle-color-recommendation-oval-face-women-prev.jpg"
+              }
+            ],
+            "credits_per_image": 5,
+            "total_credits": 10
+          }
+        }
+      ]
+    }
+  ]
+}
