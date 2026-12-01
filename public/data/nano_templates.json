@@ -394,7 +394,7 @@
       "whimsical",
       "soft-light"
     ],
-    "rank_score": 134.4,
+    "rank_score": 131.1,
     "base_rank_score": 120,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-travel.mp4",
@@ -772,7 +772,7 @@
       "vibrant",
       "whimsical"
     ],
-    "rank_score": 82.7,
+    "rank_score": 82.25,
     "base_rank_score": 80,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-character.mp4",
@@ -921,7 +921,7 @@
       "whimsical",
       "digital-canvas"
     ],
-    "rank_score": 80.75,
+    "rank_score": 80.3,
     "base_rank_score": 80,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-character-analysis.mp4",
@@ -979,7 +979,7 @@
       "dynamic",
       "modern"
     ],
-    "rank_score": 84.65,
+    "rank_score": 80.15,
     "base_rank_score": 80,
     "allow_generation": true,
     "creation_date": "2026-04-04",
@@ -1823,7 +1823,108 @@
   },
   {
     "id": "template-solar-term",
-    "generation_constraints": {"parameter_values": {"solar_term": ["立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至", "小寒", "大寒", "Lichun (Start of Spring)", "Lichun", "Start of Spring", "Yushui (Rain Water)", "Yushui", "Rain Water", "Jingzhe (Awakening of Insects)", "Jingzhe", "Awakening of Insects", "Chunfen (Spring Equinox)", "Chunfen", "Spring Equinox", "Qingming (Pure Brightness)", "Qingming", "Pure Brightness", "Guyu (Grain Rain)", "Guyu", "Grain Rain", "Lixia (Start of Summer)", "Lixia", "Start of Summer", "Xiaoman (Grain Full)", "Xiaoman", "Grain Full", "Mangzhong (Grain in Ear)", "Mangzhong", "Grain in Ear", "Xiazhi (Summer Solstice)", "Xiazhi", "Summer Solstice", "Xiaoshu (Minor Heat)", "Xiaoshu", "Minor Heat", "Dashu (Major Heat)", "Dashu", "Major Heat", "Liqiu (Start of Autumn)", "Liqiu", "Start of Autumn", "Chushu (End of Heat)", "Chushu", "End of Heat", "Bailu (White Dew)", "Bailu", "White Dew", "Qiufen (Autumn Equinox)", "Qiufen", "Autumn Equinox", "Hanlu (Cold Dew)", "Hanlu", "Cold Dew", "Shuangjiang (Frost Descent)", "Shuangjiang", "Frost Descent", "Lidong (Start of Winter)", "Lidong", "Start of Winter", "Xiaoxue (Minor Snow)", "Xiaoxue", "Minor Snow", "Daxue (Major Snow)", "Daxue", "Major Snow", "Dongzhi (Winter Solstice)", "Dongzhi", "Winter Solstice", "Xiaohan (Minor Cold)", "Xiaohan", "Minor Cold", "Dahan (Major Cold)", "Dahan", "Major Cold"]}},
+    "generation_constraints": {
+      "parameter_values": {
+        "solar_term": [
+          "立春",
+          "雨水",
+          "惊蛰",
+          "春分",
+          "清明",
+          "谷雨",
+          "立夏",
+          "小满",
+          "芒种",
+          "夏至",
+          "小暑",
+          "大暑",
+          "立秋",
+          "处暑",
+          "白露",
+          "秋分",
+          "寒露",
+          "霜降",
+          "立冬",
+          "小雪",
+          "大雪",
+          "冬至",
+          "小寒",
+          "大寒",
+          "Lichun (Start of Spring)",
+          "Lichun",
+          "Start of Spring",
+          "Yushui (Rain Water)",
+          "Yushui",
+          "Rain Water",
+          "Jingzhe (Awakening of Insects)",
+          "Jingzhe",
+          "Awakening of Insects",
+          "Chunfen (Spring Equinox)",
+          "Chunfen",
+          "Spring Equinox",
+          "Qingming (Pure Brightness)",
+          "Qingming",
+          "Pure Brightness",
+          "Guyu (Grain Rain)",
+          "Guyu",
+          "Grain Rain",
+          "Lixia (Start of Summer)",
+          "Lixia",
+          "Start of Summer",
+          "Xiaoman (Grain Full)",
+          "Xiaoman",
+          "Grain Full",
+          "Mangzhong (Grain in Ear)",
+          "Mangzhong",
+          "Grain in Ear",
+          "Xiazhi (Summer Solstice)",
+          "Xiazhi",
+          "Summer Solstice",
+          "Xiaoshu (Minor Heat)",
+          "Xiaoshu",
+          "Minor Heat",
+          "Dashu (Major Heat)",
+          "Dashu",
+          "Major Heat",
+          "Liqiu (Start of Autumn)",
+          "Liqiu",
+          "Start of Autumn",
+          "Chushu (End of Heat)",
+          "Chushu",
+          "End of Heat",
+          "Bailu (White Dew)",
+          "Bailu",
+          "White Dew",
+          "Qiufen (Autumn Equinox)",
+          "Qiufen",
+          "Autumn Equinox",
+          "Hanlu (Cold Dew)",
+          "Hanlu",
+          "Cold Dew",
+          "Shuangjiang (Frost Descent)",
+          "Shuangjiang",
+          "Frost Descent",
+          "Lidong (Start of Winter)",
+          "Lidong",
+          "Start of Winter",
+          "Xiaoxue (Minor Snow)",
+          "Xiaoxue",
+          "Minor Snow",
+          "Daxue (Major Snow)",
+          "Daxue",
+          "Major Snow",
+          "Dongzhi (Winter Solstice)",
+          "Dongzhi",
+          "Winter Solstice",
+          "Xiaohan (Minor Cold)",
+          "Xiaohan",
+          "Minor Cold",
+          "Dahan (Major Cold)",
+          "Dahan",
+          "Major Cold"
+        ]
+      }
+    },
     "locales": {
       "zh": {
         "base_prompt": "（Chinese Traditional Culture Designer）你是一位顶尖传统节气视觉设计师，擅长把\"单个节气\"做成复古国风高信息密度图解式展板。根据用户指定的【{solar_term}】，生成一张\"A3竖版节气全景知识图解海报\"：中央放置该节气核心视觉元素的高清复古插画；四周均匀环绕历史文化内涵、太阳黄经/交节时间、三候物候细节、传统习俗场景、农事活动/养生智慧小标签，并用国风纹样线条/箭头建立连接，形成百科海报式科普设计。整体为高质量2D插画：清晰复古线稿+节气专属传统色调上色，米色/仿古宣纸风背景；注释为方正字迹-行书（标题）+微软雅黑（正文），字号适配A3尺寸，留白清晰，信息分区明确（全程科普表达，贴合节气文化内核）。直接出图，节气为【{solar_term}】。",
@@ -2041,7 +2142,7 @@
       "vintage",
       "composition"
     ],
-    "rank_score": 80,
+    "rank_score": 80.3,
     "base_rank_score": 80,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-what-if-history.mp4",
@@ -2188,7 +2289,7 @@
       "whimsical",
       "digital-canvas"
     ],
-    "rank_score": 80,
+    "rank_score": 80.3,
     "base_rank_score": 80,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-mbti-animal.mp4",
@@ -2700,7 +2801,7 @@
       "playful",
       "dynamic"
     ],
-    "rank_score": 80,
+    "rank_score": 80.15,
     "base_rank_score": 80,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-guofeng-scroll.mp4",
@@ -3445,7 +3546,7 @@
       "minimalist",
       "art-prints"
     ],
-    "rank_score": 90.2,
+    "rank_score": 89.9,
     "use_cases": [
       "for-creators"
     ],
@@ -3657,7 +3758,7 @@
       "posters",
       "3d"
     ],
-    "rank_score": 80,
+    "rank_score": 80.15,
     "base_rank_score": 80,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-mbti-marvel.mp4",
@@ -3848,7 +3949,7 @@
       "gold",
       "metallic"
     ],
-    "rank_score": 100.15,
+    "rank_score": 100,
     "base_rank_score": 100,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-mbti-nba.mp4",
@@ -4338,7 +4439,7 @@
       "bold",
       "whimsical"
     ],
-    "rank_score": 91.35,
+    "rank_score": 91.05,
     "use_cases": [
       "for-creators"
     ],
@@ -5288,7 +5389,7 @@
       "vibrant",
       "whimsical"
     ],
-    "rank_score": 80.45,
+    "rank_score": 80.3,
     "base_rank_score": 80,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-series-travel.mp4",
@@ -5645,7 +5746,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-custom-character-card--prev.jpg",
-    "rank_score": 90,
+    "rank_score": 90.15,
     "topics": [
       "character",
       "mbti",
@@ -5936,7 +6037,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-daily-essentials-learning-card-school-supplies-prev.jpg",
-    "rank_score": 85.7,
+    "rank_score": 80.15,
     "topics": [
       "language",
       "vocabulary",
@@ -6033,7 +6134,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-theme-overview-poster-tcm-clearing-heat-herbs-prev.jpg",
-    "rank_score": 103.3,
+    "rank_score": 102.85,
     "topics": [
       "design",
       "posters",
@@ -6075,7 +6176,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-cuisine-food-vocab-poster-beijing-prev.jpg",
-    "rank_score": 100,
+    "rank_score": 100.15,
     "topics": [
       "language",
       "food",
@@ -6105,7 +6206,9 @@
   },
   {
     "id": "template-industrial-design-concept-sketch",
-    "generation_constraints": {"query_context_parameter": "product_name"},
+    "generation_constraints": {
+      "query_context_parameter": "product_name"
+    },
     "locales": {
       "en": {
         "base_prompt": "Create an illustrative industrial concept drawing of {product_name}. Preserve the requested object and requested perspective or 3D view. Use a vertical 3:4 black-grid drawing sheet with carefully drawn white and metallic linework. Use one large, coherent three-quarter perspective drawing. Add extra views only if explicitly requested. Show coherent geometry and connections, not an exploded redesign. The only text is a short object title and the exact footer specified below. Do not include component labels, callout arrows, adjectives, specifications or other captions. Do not print the parameter wrapper or instructions as the title. No uploaded reference is required. No numeric dimensions, scale bars, dates, author signatures, material claims, model specifications, performance claims, technical-specification panels or invented measurements. Do not invent mechanical features. Keep text sparse, correctly spelled and easy to read. Label the footer exactly: \"Illustrative concept — not a manufacturing drawing\". For objects with moving assemblies, maintain coherent component connections in every view. Do not redesign an existing object as futuristic unless explicitly requested.",
@@ -6125,7 +6228,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-industrial-design-concept-sketch-humanoid-robot-prev.jpg",
-    "rank_score": 53.75,
+    "rank_score": 51.8,
     "topics": [
       "design",
       "mockups",
@@ -6175,7 +6278,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-varieties-food-poster-salad-prev.jpg",
-    "rank_score": 100.15,
+    "rank_score": 100,
     "topics": [
       "lifestyle",
       "food",
@@ -6365,7 +6468,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-clothing-evolution-poster--prev.jpg",
-    "rank_score": 93.15,
+    "rank_score": 91.2,
     "base_rank_score": 90,
     "topics": [
       "design",
@@ -6522,7 +6625,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-stick-figure-vocab-body-movement-verbs-set1-prev.jpg",
-    "rank_score": 71.65,
+    "rank_score": 71.05,
     "base_rank_score": 70,
     "topics": [
       "language",
@@ -6682,7 +6785,7 @@
       "whimsical"
     ],
     "base_rank_score": 70,
-    "rank_score": 70.3,
+    "rank_score": 70,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-chinese-classic-character-mbti.mp4",
     "creation_date": "2026-04-20",
@@ -6735,7 +6838,7 @@
       "composition"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90.6,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-friends-character-mbti.mp4",
     "creation_date": "2026-04-20",
@@ -6780,7 +6883,7 @@
       "vintage"
     ],
     "base_rank_score": 90,
-    "rank_score": 95.4,
+    "rank_score": 91.95,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-poetry-ink-wash-illustration.mp4",
     "creation_date": "2026-04-20",
@@ -7085,7 +7188,7 @@
       "professional",
       "mood-board"
     ],
-    "rank_score": 95.1,
+    "rank_score": 93.3,
     "base_rank_score": 90,
     "requires_image_upload": true,
     "allow_generation": true,
@@ -7672,7 +7775,7 @@
       "social-media-posts",
       "study-sheets"
     ],
-    "rank_score": 70.15,
+    "rank_score": 70,
     "base_rank_score": 70,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-lifestyle-info-card.mp4",
@@ -7718,7 +7821,7 @@
       "modern",
       "vintage"
     ],
-    "rank_score": 70.15,
+    "rank_score": 70.3,
     "base_rank_score": 70,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-historical-event-map-illustration.mp4",
@@ -8002,7 +8105,7 @@
       "digital-canvas",
       "posters"
     ],
-    "rank_score": 90.75,
+    "rank_score": 92.25,
     "base_rank_score": 90,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-figure-principles-infographic.mp4",
@@ -8154,7 +8257,7 @@
       "kids-learning",
       "bilingual"
     ],
-    "rank_score": 81.8,
+    "rank_score": 81.65,
     "base_rank_score": 80,
     "intro_video_url": "/video/template_intro/template-language-word-comparison-educational-poster.mp4",
     "creation_date": "2026-04-26",
@@ -8204,7 +8307,7 @@
       "vibrant",
       "whimsical"
     ],
-    "rank_score": 83.3,
+    "rank_score": 83.6,
     "base_rank_score": 80,
     "intro_video_url": "/video/template_intro/template-world-travel-map-illustration.mp4",
     "creation_date": "2026-04-27",
@@ -8244,7 +8347,7 @@
       "professional",
       "illustration"
     ],
-    "rank_score": 94.5,
+    "rank_score": 95.1,
     "base_rank_score": 90,
     "intro_video_url": "/video/template_intro/template-east-asian-culture-comparison-infographic.mp4",
     "creation_date": "2026-04-27",
@@ -8904,7 +9007,7 @@
       "soft",
       "illustration"
     ],
-    "rank_score": 91.2,
+    "rank_score": 91.5,
     "base_rank_score": 90,
     "allow_generation": true,
     "creation_date": "2026-04-29",
@@ -9242,7 +9345,7 @@
       "warm"
     ],
     "base_rank_score": 90,
-    "rank_score": 90,
+    "rank_score": 90.15,
     "intro_video_url": "/video/template_intro/template-verb-action-learning-cards.mp4",
     "creation_date": "2026-04-30",
     "allow_generation": true,
@@ -9398,7 +9501,7 @@
       "soft"
     ],
     "base_rank_score": 90,
-    "rank_score": 93,
+    "rank_score": 93.75,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-english-phrasal-verb.mp4",
     "creation_date": "2026-05-01",
@@ -9653,7 +9756,9 @@
   },
   {
     "id": "template-chinese-character-learning-poster",
-    "generation_constraints": {"requires_explicit_language_learning": true},
+    "generation_constraints": {
+      "requires_explicit_language_learning": true
+    },
     "locales": {
       "en": {
         "base_prompt": "(Chinese Daily Character Learning Poster Creator) Create a cute educational infographic for the Chinese character '{chinese_character}'. Layout: 1. Top: Title '每日一字' (Daily Character) with Pinyin. 2. Center: Large Chinese character '{chinese_character}' in a circle, with its meaning below. 3. 5 radial branches from the center, each showing a common compound word with Pinyin, English translation, and a simple matching cartoon illustration. Style: Clean white background, friendly watercolor cartoon art, soft colors, clear kid-friendly fonts, no clutter, 4K ultra HD, direct image generation. Subject: 'Chinese character learning poster for {chinese_character}'",
@@ -9809,7 +9914,7 @@
       "social-media-posts"
     ],
     "base_rank_score": 90,
-    "rank_score": 91.65,
+    "rank_score": 90,
     "allow_generation": true,
     "intro_video_url": "/video/template_intro/template-chinese-verb-opposite-infographic.mp4",
     "creation_date": "2026-05-03",
@@ -10008,7 +10113,7 @@
       "composition"
     ],
     "base_rank_score": 90,
-    "rank_score": 90,
+    "rank_score": 90.15,
     "intro_video_url": "/video/template_intro/template-ethnic-costume-deconstruction-board.mp4",
     "creation_date": "2026-05-04",
     "allow_generation": true,
@@ -10135,7 +10240,7 @@
       "pastel"
     ],
     "base_rank_score": 80,
-    "rank_score": 82.25,
+    "rank_score": 82.1,
     "intro_video_url": "/video/template_intro/template-travel-packing-guide-infographic.mp4",
     "creation_date": "2026-05-05",
     "allow_generation": true,
@@ -10269,7 +10374,7 @@
       "bold"
     ],
     "base_rank_score": 80,
-    "rank_score": 85.4,
+    "rank_score": 81.2,
     "creation_date": "2026-05-05",
     "allow_generation": true,
     "image_input": "none"
@@ -10316,7 +10421,7 @@
       "soft"
     ],
     "base_rank_score": 80,
-    "rank_score": 80.75,
+    "rank_score": 80,
     "intro_video_url": "/video/template_intro/template-weird-science-facts-infographic.mp4",
     "creation_date": "2026-05-06",
     "allow_generation": true,
@@ -10570,7 +10675,7 @@
       "dynamic"
     ],
     "base_rank_score": 90,
-    "rank_score": 98.55,
+    "rank_score": 97.65,
     "intro_video_url": "/video/template_intro/template-artist-biography-infographic.mp4",
     "creation_date": "2026-05-06",
     "allow_generation": true,
@@ -10666,7 +10771,7 @@
       "posters"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.75,
+    "rank_score": 91.5,
     "creation_date": "2026-05-07",
     "allow_generation": true,
     "use_cases": [
@@ -10761,7 +10866,7 @@
       "professional"
     ],
     "base_rank_score": 90,
-    "rank_score": 97.5,
+    "rank_score": 90.9,
     "creation_date": "2026-05-07",
     "allow_generation": true,
     "use_cases": [
@@ -10935,7 +11040,7 @@
       "modern"
     ],
     "base_rank_score": 90,
-    "rank_score": 91.35,
+    "rank_score": 92.25,
     "creation_date": "2026-05-09",
     "allow_generation": true,
     "use_cases": [
@@ -10985,7 +11090,7 @@
       "whimsical"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.45,
+    "rank_score": 90.3,
     "creation_date": "2026-05-09",
     "allow_generation": true,
     "batch": true,
@@ -11033,7 +11138,7 @@
       "bold"
     ],
     "base_rank_score": 90,
-    "rank_score": 90,
+    "rank_score": 90.15,
     "creation_date": "2026-05-09",
     "allow_generation": true,
     "batch": true,
@@ -11273,7 +11378,9 @@
   },
   {
     "id": "template-space-planet-fact-infographic",
-    "generation_constraints": {"query_context_parameter": "planet_name"},
+    "generation_constraints": {
+      "query_context_parameter": "planet_name"
+    },
     "locales": {
       "en": {
         "base_prompt": "Create an educational illustration of {planet_name}. The input includes the planet identity and may specify an intended view. Preserve both. For a structure, interior, layer or cutaway request: draw ONE coherent spherical cutaway, with a small number of clear leader lines identifying the main physical regions. Show transitions rather than floating disconnected shells. Do not add general-statistics cards, moon lists, orbital diagrams, rings, numerical values, composition percentages or unrelated facts. Label uncertain interior features as models. For gas giants, avoid an Earth-like solid crust or a confidently solid rocky ball: depict the current scientific model with a gradual, diffuse inner region rather than a sharp core boundary. Use only established qualitative region names; never invent numbers or units. Put the exact note \"Schematic model — not to scale; interior structure is inferred\" below the diagram. For a bare planet without a requested view, create a concise qualitative fact poster with a few well-established features, no unsupported numerical statistics. Style: clear scientific educational illustration, restrained starfield, natural planetary colors, legible typography, 3:4 portrait. No reference image is required.",
@@ -11315,7 +11422,7 @@
       "composition"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90.3,
     "creation_date": "2026-05-10",
     "allow_generation": true,
     "use_cases": [
@@ -12051,7 +12158,7 @@
       "playful"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.3,
+    "rank_score": 90.9,
     "creation_date": "2026-05-14",
     "allow_generation": true,
     "image_input": "none"
@@ -12191,7 +12298,7 @@
       "composition"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90,
     "creation_date": "2026-05-16",
     "use_cases": [
       "for-designers"
@@ -12285,7 +12392,7 @@
       "kids-learning"
     ],
     "base_rank_score": 90,
-    "rank_score": 96,
+    "rank_score": 95.85,
     "creation_date": "2026-05-16",
     "use_cases": [
       "for-designers",
@@ -12433,7 +12540,7 @@
       "natural-light"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90,
     "creation_date": "2026-05-16",
     "use_cases": [
       "for-designers"
@@ -12483,7 +12590,7 @@
       "whimsical"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90,
     "creation_date": "2026-05-16",
     "use_cases": [
       "for-publishers"
@@ -12552,7 +12659,7 @@
       "composition"
     ],
     "base_rank_score": 90,
-    "rank_score": 91.35,
+    "rank_score": 90.3,
     "creation_date": "2026-05-19",
     "use_cases": [
       "for-creators",
@@ -12606,7 +12713,7 @@
       "cartoon"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.45,
+    "rank_score": 90.75,
     "creation_date": "2026-05-19",
     "use_cases": [
       "for-creators"
@@ -12866,7 +12973,7 @@
       "cozy"
     ],
     "base_rank_score": 90,
-    "rank_score": 90,
+    "rank_score": 90.45,
     "creation_date": "2026-05-19",
     "use_cases": [
       "for-creators",
@@ -13077,7 +13184,7 @@
       "bold"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.75,
+    "rank_score": 90.45,
     "creation_date": "2026-05-19",
     "use_cases": [
       "for-parents",
@@ -13183,7 +13290,7 @@
       "illustration"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90.3,
     "creation_date": "2026-05-21",
     "use_cases": [
       "for-creators",
@@ -13390,7 +13497,7 @@
       "illustration"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.9,
+    "rank_score": 93.45,
     "creation_date": "2026-05-23",
     "use_cases": [
       "for-creators",
@@ -13504,7 +13611,7 @@
       "vintage"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90,
     "creation_date": "2026-05-24",
     "use_cases": [
       "for-creators",
@@ -13554,7 +13661,7 @@
       "warm"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.15,
+    "rank_score": 90.6,
     "creation_date": "2026-05-24",
     "use_cases": [
       "for-creators",
@@ -13861,7 +13968,7 @@
       "minimalist"
     ],
     "base_rank_score": 90,
-    "rank_score": 91.2,
+    "rank_score": 90,
     "creation_date": "2026-05-26",
     "use_cases": [
       "for-creators",
@@ -13960,7 +14067,7 @@
       "illustration"
     ],
     "base_rank_score": 90,
-    "rank_score": 91.35,
+    "rank_score": 90.6,
     "creation_date": "2026-05-26",
     "use_cases": [
       "for-creators",
@@ -14323,7 +14430,7 @@
       "digital-canvas"
     ],
     "base_rank_score": 85,
-    "rank_score": 85.15,
+    "rank_score": 85,
     "creation_date": "2026-05-28",
     "allow_generation": true,
     "batch": true,
@@ -14476,7 +14583,7 @@
       "modern"
     ],
     "base_rank_score": 92,
-    "rank_score": 92.45,
+    "rank_score": 92.3,
     "creation_date": "2026-05-28",
     "allow_generation": true,
     "batch": true,
@@ -14656,7 +14763,7 @@
       "professional"
     ],
     "base_rank_score": 85,
-    "rank_score": 96.25,
+    "rank_score": 95.2,
     "creation_date": "2026-05-29",
     "allow_generation": true,
     "batch": true,
@@ -15061,7 +15168,7 @@
       "composition",
       "social-media-posts"
     ],
-    "rank_score": 80.3,
+    "rank_score": 80.45,
     "base_rank_score": 80,
     "batch": true,
     "allow_generation": true,
@@ -15368,7 +15475,7 @@
       "for-marketers"
     ],
     "base_rank_score": 90,
-    "rank_score": 90.45,
+    "rank_score": 90.6,
     "creation_date": "2026-06-04",
     "allow_generation": true,
     "image_input": "optional"
@@ -15900,7 +16007,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-brand-ip-mascot-design-board-curify-ai-curi-prev.jpg",
-    "rank_score": 90.45,
+    "rank_score": 90.3,
     "creation_date": "2026-06-06",
     "base_rank_score": 90,
     "topics": [
@@ -16045,7 +16152,7 @@
       "mockups",
       "digital-canvas"
     ],
-    "rank_score": 91.8,
+    "rank_score": 92.1,
     "creation_date": "2026-06-07",
     "base_rank_score": 90,
     "use_cases": [
@@ -16076,7 +16183,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-sports-ball-evolution-infographic-rugby-prev.jpg",
-    "rank_score": 91.2,
+    "rank_score": 91.35,
     "creation_date": "2026-06-07",
     "base_rank_score": 90,
     "topics": [
@@ -16216,7 +16323,7 @@
       "minimalist",
       "study-sheets"
     ],
-    "rank_score": 90.75,
+    "rank_score": 90.3,
     "creation_date": "2026-06-08",
     "base_rank_score": 90,
     "allow_generation": true,
@@ -16343,7 +16450,7 @@
       "modern",
       "composition"
     ],
-    "rank_score": 90.45,
+    "rank_score": 90.15,
     "creation_date": "2026-06-09",
     "base_rank_score": 90,
     "allow_generation": true,
@@ -16383,7 +16490,7 @@
       "composition",
       "digital-canvas"
     ],
-    "rank_score": 90.15,
+    "rank_score": 90,
     "creation_date": "2026-06-09",
     "base_rank_score": 90,
     "use_cases": [
@@ -16557,7 +16664,7 @@
       "kids-learning",
       "cartoon"
     ],
-    "rank_score": 92.85,
+    "rank_score": 94.5,
     "creation_date": "2026-06-10",
     "base_rank_score": 90,
     "allow_generation": true,
@@ -17117,7 +17224,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-vintage-musical-instrument-technical-illustration-poster-piano-violin-organ-trumpet-prev.jpg",
-    "rank_score": 90.15,
+    "rank_score": 90,
     "topics": [
       "design",
       "posters",
@@ -17158,7 +17265,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-pro-athlete-stat-infographic-poster-novak-djokovic-tennis-prev.jpg",
-    "rank_score": 90,
+    "rank_score": 90.3,
     "topics": [
       "sports",
       "posters",
@@ -17385,7 +17492,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-sports-court-shot-trajectory-analysis-infographic-tennis-serve-trajectory-prev.jpg",
-    "rank_score": 90.3,
+    "rank_score": 90.6,
     "topics": [
       "sports",
       "posters",
@@ -17556,7 +17663,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-historical-figure-biography-vintage-infographic-michael-jackson-prev.jpg",
-    "rank_score": 92.7,
+    "rank_score": 92.25,
     "topics": [
       "learning",
       "history",
@@ -17684,7 +17791,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-exam-vocabulary-two-column-list-poster-ielts-synonym-vocab-prev.jpg",
-    "rank_score": 90.15,
+    "rank_score": 90,
     "topics": [
       "language",
       "vocabulary",
@@ -17772,7 +17879,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-kid-friendly-grid-fun-fact-infographic-animal-facts-prev.jpg",
-    "rank_score": 93,
+    "rank_score": 92.85,
     "topics": [
       "learning",
       "science",
@@ -17906,7 +18013,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-fruit-commercial-lifestyle-infographic-poster-grapes-prev.jpg",
-    "rank_score": 113.45,
+    "rank_score": 107.3,
     "topics": [
       "lifestyle",
       "food",
@@ -17994,7 +18101,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-musical-score-illustrated-art-poster-chopin-ballet-dance-scene-prev.jpg",
-    "rank_score": 107.9,
+    "rank_score": 107.45,
     "topics": [
       "design",
       "posters",
@@ -18036,7 +18143,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-vintage-collage-fashion-collection-poster-srd-new-accessory-collection-prev.jpg",
-    "rank_score": 107.15,
+    "rank_score": 107,
     "topics": [
       "lifestyle",
       "fashion",
@@ -18086,7 +18193,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-kpop-idol-profile-vintage-passport-poster-illit-yunah-prev.jpg",
-    "rank_score": 111.55,
+    "rank_score": 111.7,
     "topics": [
       "character",
       "portrait",
@@ -18171,7 +18278,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-men-lifestyle-step-guide-infographic-poster-mens-glow-skin-routine-prev.jpg",
-    "rank_score": 90,
+    "rank_score": 90.3,
     "base_rank_score": 90,
     "topics": [
       "lifestyle",
@@ -18214,7 +18321,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-ballroom-dance-step-vintage-tutorial-infographic-swing-rock-triple-step-prev.jpg",
-    "rank_score": 90.6,
+    "rank_score": 90.45,
     "base_rank_score": 90,
     "topics": [
       "learning",
@@ -18297,7 +18404,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-kids-origami-step-tutorial-infographic-butterfly-prev.jpg",
-    "rank_score": 90.6,
+    "rank_score": 90.3,
     "base_rank_score": 90,
     "topics": [
       "learning",
@@ -18659,7 +18766,7 @@
       "bold",
       "brand"
     ],
-    "rank_score": 90.15,
+    "rank_score": 90,
     "creation_date": "2026-07-02",
     "base_rank_score": 90,
     "use_cases": [
@@ -19007,7 +19114,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-football-star-chibi-sticker-set-haaland-man-city-prev.jpg",
-    "rank_score": 90.9,
+    "rank_score": 92.25,
     "base_rank_score": 90,
     "topics": [
       "character",
@@ -19147,7 +19254,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-english-confusing-word-pair-educational-poster-accept-vs-except-prev.jpg",
-    "rank_score": 90.15,
+    "rank_score": 90,
     "base_rank_score": 90,
     "topics": [
       "language",
@@ -19426,7 +19533,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-hsk-bilingual-reading-text-lesson-poster-hsk1-day-at-school-prev.jpg",
-    "rank_score": 92.1,
+    "rank_score": 92.55,
     "base_rank_score": 90,
     "topics": [
       "study-sheets",
@@ -19587,7 +19694,7 @@
       "vibrant"
     ],
     "base_rank_score": 90,
-    "rank_score": 96.45,
+    "rank_score": 93.45,
     "creation_date": "2026-07-11",
     "allow_generation": true,
     "use_cases": [
@@ -19840,7 +19947,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-kids-bilingual-cartoon-learning-card-peppa-pig-prev.jpg",
-    "rank_score": 90,
+    "rank_score": 90.45,
     "base_rank_score": 90,
     "topics": [
       "flashcards",
@@ -20121,7 +20228,7 @@
       }
     },
     "og_image": "/images/nano_insp_preview/template-minimalist-product-design-presentation-board-wave-portable-speaker-prev.jpg",
-    "rank_score": 90.15,
+    "rank_score": 90,
     "base_rank_score": 90,
     "topics": [
       "posters",
@@ -20772,7 +20879,7 @@
       "cosmetics",
       "luxury"
     ],
-    "rank_score": 90.15,
+    "rank_score": 90,
     "base_rank_score": 90,
     "allow_generation": true,
     "creation_date": "2026-07-28",
@@ -21772,7 +21879,7 @@
       "illustration"
     ],
     "base_rank_score": 90,
-    "rank_score": 109,
+    "rank_score": 103,
     "creation_date": "2026-11-26",
     "allow_generation": true,
     "image_input": "none"
