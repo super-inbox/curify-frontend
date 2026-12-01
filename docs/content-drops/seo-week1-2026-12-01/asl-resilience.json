@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "mode": "desktop",
+      "events": 2,
+      "http": 200,
+      "errors": [],
+      "blocked": [],
+      "layout": {
+        "width": 1366,
+        "scroll": 1366
+      },
+      "article": true,
+      "headCanonical": true,
+      "resourceCards": 8,
+      "ctaCount": 3,
+      "relatedArticles": 3
+    },
+    {
+      "mode": "mobile",
+      "events": 1,
+      "http": 200,
+      "errors": [],
+      "blocked": [],
+      "layout": {
+        "width": 390,
+        "scroll": 390
+      },
+      "article": true,
+      "headCanonical": true,
+      "resourceCards": 8,
+      "ctaCount": 3,
+      "relatedArticles": 3
+    },
+    {
+      "mode": "no-javascript",
+      "events": 0,
+      "http": 200,
+      "errors": [],
+      "blocked": [],
+      "layout": {
+        "width": 1366,
+        "scroll": 1366
+      },
+      "article": true,
+      "headCanonical": true,
+      "resourceCards": 8,
+      "ctaCount": 3,
+      "relatedArticles": 3
+    },
+    {
+      "mode": "removed-app-dependencies",
+      "events": 1,
+      "http": 200,
+      "errors": [],
+      "blocked": [],
+      "layout": {
+        "width": 1366,
+        "scroll": 1366
+      },
+      "article": true,
+      "headCanonical": true,
+      "resourceCards": 8,
+      "ctaCount": 3,
+      "relatedArticles": 3
+    },
+    {
+      "mode": "blocked-framework-scripts",
+      "events": 1,
+      "http": 200,
+      "errors": [],
+      "blocked": [
+        "/_next/static/chunks/webpack-a349cbd60d423d5b.js",
+        "/_next/static/chunks/21966867-848a1153dc2e88cc.js",
+        "/_next/static/chunks/4602-13410178b1a1be1f.js",
+        "/_next/static/chunks/main-app-8329e7a171c5ea95.js"
+      ],
+      "layout": {
+        "width": 1366,
+        "scroll": 1366
+      },
+      "article": true,
+      "headCanonical": true,
+      "resourceCards": 8,
+      "ctaCount": 3,
+      "relatedArticles": 3
+    },
+    {
+      "mode": "blocked-analytics",
+      "events": 0,
+      "http": 200,
+      "errors": [],
+      "blocked": [
+        "/editorial-tracking.js"
+      ],
+      "layout": {
+        "width": 1366,
+        "scroll": 1366
+      },
+      "article": true,
+      "headCanonical": true,
+      "resourceCards": 8,
+      "ctaCount": 3,
+      "relatedArticles": 3
+    }
+  ],
+  "zhFallback": "noindex, english canonical"
+}

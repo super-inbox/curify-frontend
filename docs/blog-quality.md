@@ -3,6 +3,10 @@
 _For stable writing patterns + the pre-publish checklist, see **`docs/blog-writing-guidelines.md`**. This doc is the running progress log + ad-hoc audits + priority queues; guidelines doc is the reference._
 
 
+## SEO week-one review - 2026-12-01 (not deployed)
+
+Packaging guide refreshed with scoped translations and factual capability boundaries; new industrial concept-review draft follows the six-step/FAQ/hero/two-CTA/related convention. ASL resources gains matching visual chrome while retaining isolated SSR. See [delivery and validation record](content-drops/seo-week1-content-2026-12-01.md). Existing packaging URL retained; unsupported timer removed from title. No production release or indexing submission claimed.
+
 _Last updated: 2026-06-11 (5-post bundled ship — 2 travel T1 + 3 flashcard triad; combined ~31,260 vol/mo addressable; commit `082b66f2`; hero CVR upgrade extended via `heroLink` field). Owner: jay. Update after every push that touches blog content, `BlogCTACard.tsx`, `GenericBlogContent.tsx`, or `content-formatters.ts`._
 
 ## Recent batch ships (2026-06-10 → 2026-06-11)
