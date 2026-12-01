@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import ExampleImagesGrid from "@/app/[locale]/(static)/nano-template/[slug]/ExampleImagesGrid";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
 import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
+import { prefetchSearchGenerationPlan } from "@/lib/searchPlanClient";
 import GenerableTemplatesSection from "./GenerableTemplatesSection";
 import TopicStrip, { type TopicStripItem } from "@/app/[locale]/_components/TopicStrip";
 import { resolveTopicPath } from "@/lib/topic_path_overrides";
@@ -34,9 +35,13 @@ type InspRecord = {
   locales?: Record<string, { title?: string; category?: string }>;
 };
 
-type Props = {
+export type SearchResultsProps = {
   query: string;
   locale: string;
+  enrichmentPending?: boolean;
+  expansionFailed?: boolean;
+  requestedWithin?: string;
+  requestedIntent?: string;
   inspirations: InspRecord[];
   relatedTopics: SuggestionEntry[];
   matchedTemplates: NanoInspirationCardType[];
@@ -98,7 +103,7 @@ function chipBarePath(s: SuggestionEntry): string {
   return resolveTopicPath(s.slug);
 }
 
-export default function SearchResultsClient({
+function SearchResultsView({
   query,
   locale,
   inspirations,
@@ -109,7 +114,9 @@ export default function SearchResultsClient({
   pathsUsed = 1,
   intentChips = [],
   withinSlug,
-}: Props) {
+  enrichmentPending = false,
+  expansionFailed = false,
+}: SearchResultsProps) {
   const [input, setInput] = useState(query);
   const router = useRouter();
   const t = useTranslations("topics");
@@ -208,7 +215,7 @@ export default function SearchResultsClient({
   const { track } = useTracking();
   useEffect(() => {
     const q = query.trim();
-    if (!q) return;
+    if (!q || enrichmentPending || expansionFailed) return;
     // Crawler-pollution guard (2026-07-09): chip-narrow (?within=) result
     // pages are crawlable — bots follow the "Explore further" chip <Link>s
     // and this effect would otherwise fire a phantom SEARCH/noresult on
@@ -231,7 +238,7 @@ export default function SearchResultsClient({
       }
       if (!humanNarrow) return;
     }
-    // Server-side LLM rewrite runs BEFORE these arrays are populated, so
+    // Only emit quality markers after enrichment finishes successfully, so
     // totalResults already reflects the post-rewrite count. We fire the
     // no-result / low-result events only when the rewrite either was not
     // applied or did not recover the query — the admin's failing-query
@@ -275,7 +282,7 @@ export default function SearchResultsClient({
         actionType: "search",
       });
     }
-  }, [query, totalResults, usedRewrites.length, withinSlug, pathsUsed, track]);
+  }, [query, totalResults, usedRewrites.length, withinSlug, pathsUsed, track, enrichmentPending, expansionFailed]);
 
   return (
     <div className="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-8">
@@ -318,22 +325,7 @@ export default function SearchResultsClient({
           : `No results for "${query}"`}
       </p>
 
-      {!hasResults ? (
-        <>
-          {/* With no examples, generation becomes the primary recovery path. */}
-          <GenerableTemplatesSection query={query} locale={locale} />
-          <div className="py-12">
-            <p className="mb-4 text-center text-neutral-400">
-              Try browsing a topic instead:
-            </p>
-            <TopicStrip
-              items={relatedTopicStripItems}
-              locale={locale}
-              trackPrefix="search-empty-strip"
-            />
-          </div>
-        </>
-      ) : (
+      {hasResults && (
         <>
           {/* Intent chip row — Pinterest-style "Explore further" derived
               from the output-type tags on matched templates. Sits ABOVE
@@ -421,7 +413,7 @@ export default function SearchResultsClient({
 
           {/* Keep the creation action directly after the inspiration examples:
               browse first, then generate the searched idea in place. */}
-          <GenerableTemplatesSection query={query} locale={locale} />
+
 
           {/* Templates rail (middle): renders the matched template cards
               with the same component the topic page uses. */}
@@ -466,6 +458,8 @@ export default function SearchResultsClient({
         </>
       )}
 
+      <GenerableTemplatesSection key="generation" query={query} locale={locale} />
+
       {/* Related-query strip — moved to the bottom so the page leads
           with actual results / the rewrite hint, and the "what else
           could I look at" fork sits as a soft footer for users who
@@ -482,4 +476,34 @@ export default function SearchResultsClient({
       )}
     </div>
   );
+}
+
+/** Background enrichment updates the existing view, preserving generation state. */
+export default function SearchResultsClient(initial: SearchResultsProps) {
+  const key = JSON.stringify([initial.query, initial.locale, initial.requestedWithin, initial.requestedIntent]);
+  const [settled, setSettled] = useState<{key:string; props?:SearchResultsProps; failed?:boolean} | null>(null);
+  const pending = Boolean(initial.enrichmentPending && settled?.key !== key);
+  useEffect(() => {
+    if (!initial.enrichmentPending) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20_000);
+    let active = true;
+    prefetchSearchGenerationPlan(initial.query, initial.locale);
+    fetch('/api/search-results', {
+      method:'POST', headers:{'Content-Type':'application/json'}, signal:controller.signal,
+      body:JSON.stringify({query:initial.query,locale:initial.locale,within:initial.requestedWithin,intent:initial.requestedIntent}),
+    }).then(async response => {
+      if (!response.ok) throw new Error('search_enrichment_unavailable');
+      const props = await response.json() as SearchResultsProps;
+      if (props.query !== initial.query || props.locale !== initial.locale) throw new Error('stale_search_response');
+      if (active) setSettled({key,props});
+    }).catch(() => {if (active) setSettled({key,failed:true});}).finally(()=>clearTimeout(timer));
+    return () => {active=false;clearTimeout(timer);controller.abort();};
+  }, [key, initial.enrichmentPending, initial.query, initial.locale, initial.requestedWithin, initial.requestedIntent]);
+  const state = settled?.key === key ? settled : null;
+  return <>
+    {pending && <p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{initial.locale.startsWith('zh') ? '正在补充相关结果，已有结果可立即使用。' : 'Finding additional results. You can use the results below now.'}</p>}
+    {state?.failed && <p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{initial.locale.startsWith('zh') ? '补充结果暂不可用，已保留原始搜索结果。' : 'Additional results are unavailable. Your original results are still available.'}</p>}
+    <SearchResultsView key={key} {...(state?.props ?? initial)} enrichmentPending={pending} expansionFailed={state?.failed} />
+  </>;
 }

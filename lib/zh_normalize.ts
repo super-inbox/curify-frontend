@@ -67,6 +67,7 @@ const TS_TO_SC_PAIRS: Array<[string, string]> = [
 ];
 
 const TS_TO_SC_MAP = new Map<string, string>(TS_TO_SC_PAIRS);
+const TS_TO_SC_PATTERN = new RegExp(`[${[...TS_TO_SC_MAP.keys()].join("")}]`, "gu");
 
 /**
  * Convert a string from Traditional Chinese to Simplified Chinese on a
@@ -76,9 +77,5 @@ const TS_TO_SC_MAP = new Map<string, string>(TS_TO_SC_PAIRS);
  */
 export function tsToSc(input: string): string {
   if (!input) return input;
-  let out = "";
-  for (const ch of input) {
-    out += TS_TO_SC_MAP.get(ch) ?? ch;
-  }
-  return out;
+  return input.replace(TS_TO_SC_PATTERN, ch => TS_TO_SC_MAP.get(ch)!);
 }
