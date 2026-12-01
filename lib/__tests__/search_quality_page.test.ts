@@ -189,10 +189,11 @@ it.each(['手链','bracelet design','bracelet perspective drawing','bracelet 3D 
 });
 
 it.each(['mountain bike','moutain bike'])('retains the actual mountain bike for %s',async q=>{
- const r=await page(q);expect(r.props.inspirations[0]?.id).toBe('template-bilingual-object-structure-labeling-mountain-bike');
+ const r=await page(q);expect(r.props.inspirations.slice(0,5).map((x:any)=>x.id)).toContain('template-bilingual-object-structure-labeling-mountain-bike');
+ expect(['template-bilingual-object-structure-labeling-mountain-bike','template-industrial-design-concept-sketch-mountain-bike-3d-20261201-v3']).toContain(r.props.inspirations[0]?.id);
  expect(r.props.inspirations.some((x:any)=>/mountain-walk|mountain-flora|mountain-lake/.test(x.id))).toBe(false);
 });
-it.each(['belgium map','angus young','mode im alten rom','costume australia','moutain bike 3d drawing'])('does not substitute another entity for %s',async q=>{
+it.each(['belgium map','angus young','mode im alten rom','costume australia'])('does not substitute another entity for %s',async q=>{
  const r=await page(q);expect(r.props.inspirations).toHaveLength(0);
 });
 it.each([
@@ -225,4 +226,17 @@ it.each(['Jensen Huang', '黄仁勋', 'Jensen Huang expression sheet', '黄仁�
  expect(template.image_input).toBe('required');
  expect(template.locales.en.base_prompt).toContain('{character_name}');
  expect(template.locales.en.parameters[0].placeholder).not.toContain('Jensen');
+});
+
+it.each([
+ ['mountain bike 3d drawing', 'template-industrial-design-concept-sketch-mountain-bike-3d-20261201-v3'],
+ ['moutain bike 3d drawing', 'template-industrial-design-concept-sketch-mountain-bike-3d-20261201-v3'],
+ ['山地车3D绘图', 'template-industrial-design-concept-sketch-mountain-bike-3d-20261201-v3'],
+ ['Jupiter structure diagram', 'template-space-planet-fact-infographic-jupiter-structure-20261201-v2'],
+ ['木星结构图', 'template-space-planet-fact-infographic-jupiter-structure-20261201-v2'],
+ ['秘鲁太阳神印蒂 人物档案', 'template-character-analysis-inti-profile-20261201-v2'],
+ ['Inti profile', 'template-character-analysis-inti-profile-20261201-v2'],
+])('retrieves the visually reviewed example: %s', async (q, id) => {
+ const result = await page(q);
+ expect(result.props.inspirations.slice(0, 5).map((r:any) => r.id)).toContain(id);
 });
