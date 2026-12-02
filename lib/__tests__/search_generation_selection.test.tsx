@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import React from 'react';
+import {buildNanoH1} from '@/lib/templateDisplayName';
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {render, screen, fireEvent, waitFor, cleanup, act} from '@testing-library/react';
 const mock = vi.hoisted(()=>({plan:vi.fn(),batch:vi.fn(),profile:vi.fn(),set:vi.fn(),track:vi.fn(),user:{non_expiring_credits:100}}));
 vi.mock('@/lib/searchPlanClient',()=>({getSearchGenerationPlan:mock.plan}));
+vi.mock('next-intl',()=>({useTranslations:()=>Object.assign((key:string)=>key,{has:()=>false})}));
 vi.mock('jotai',()=>({useAtom:()=>[mock.user,mock.set],useSetAtom:()=>mock.set}));
 vi.mock('@/app/atoms/atoms',()=>({drawerAtom:0,userAtom:1,modalAtom:2,topUpContextAtom:3}));
 vi.mock('@/app/[locale]/_components/CdnImage',()=>({toCdnUrl:(x:string)=>x}));
@@ -68,4 +70,14 @@ describe('selectable search generation cards',()=>{
    await waitFor(()=>expect(screen.getAllByRole('link',{name:'Download'})).toHaveLength(2));
    expect(screen.getAllByRole('checkbox')).toHaveLength(4);
  });
+});
+
+describe('template display names',()=>{
+ it.each([
+ ['Nano Banana Prompt: Food Packaging | Curify AI','Food Packaging'],
+ ['Nano Banana 提示词:食品包装设计生成器 | Curify AI','食品包装设计生成器'],
+ ['Nano Banana 提示詞：食品包裝 | Curify Studio','食品包裝'],
+ ['Character Expression Sheet | Curify AI | Curify Studio','Character Expression Sheet'],
+ ['Nano Banana Sculpture','Nano Banana Sculpture'],
+ ])('cleans presentation decorations: %s',(title,expected)=>expect(buildNanoH1(title,'Template')).toBe(expected));
 });

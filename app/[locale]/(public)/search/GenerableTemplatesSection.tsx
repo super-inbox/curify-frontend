@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { buildNanoH1 } from "@/lib/templateDisplayName";
 import { useAtom, useSetAtom } from "jotai";
 import {
   AlertCircle,
@@ -156,6 +158,7 @@ export default function GenerableTemplatesSection({
   query: string;
   locale: string;
 }) {
+  const templateNames = useTranslations("nano");
   const copy = useMemo(() => copyForLocale(locale), [locale]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [retryVersion, setRetryVersion] = useState(0);
@@ -380,6 +383,8 @@ export default function GenerableTemplatesSection({
         <>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
             {items.map((item) => {
+              const titleKey = `${item.template_id}.title`;
+              const displayName = buildNanoH1(templateNames.has(titleKey) ? templateNames(titleKey) : item.title, item.title);
               const preview =
                 item.resultUrl ??
                 item.og_image ??
@@ -396,7 +401,7 @@ export default function GenerableTemplatesSection({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={toCdnUrl(preview)}
-                      alt={item.title}
+                      alt={displayName}
                       onError={event => {
                         const fallback = new URL("/template-preview-unavailable.svg", window.location.origin).href;
                         if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
@@ -446,13 +451,13 @@ export default function GenerableTemplatesSection({
                       </a>
                     )}
                   </div>
-                  <h3 className="px-3 pt-2 text-sm font-bold text-neutral-900 line-clamp-2" title={`${item.title} — ${item.reason}`}>
-                    {item.title}
+                  <h3 className="px-3 pt-2 text-sm font-bold text-neutral-900 line-clamp-2" title={`${displayName} — ${item.reason}`}>
+                    {displayName}
                   </h3>
                   <div className="flex items-center justify-between gap-1 px-3 py-2">
                     <label className="relative z-20 flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
                       <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning}
-                        aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${item.title}`}
+                        aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${displayName}`}
                         onChange={event => setSelectedIds(current => event.target.checked
                           ? [...current, item.template_id] : current.filter(id => id !== item.template_id))}
                         className="h-4 w-4 accent-purple-600" />
@@ -460,7 +465,7 @@ export default function GenerableTemplatesSection({
                     </label>
                     <Link
                       href={`/${locale}/nano-template/${toSlug(item.template_id)}?${new URLSearchParams(item.params).toString()}#reproduce`}
-                      aria-label={`${copy.customize} ${item.title}`}
+                      aria-label={`${copy.customize} ${displayName}`}
                       className="inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white after:absolute after:inset-0 after:z-10 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-purple-600"
                     >
                       {copy.customize}
