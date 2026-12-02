@@ -29,3 +29,24 @@ Canonical audit: https://github.com/super-inbox/visual-search-adhoc/blob/main/se
 The user confirmed replenishing credits restored recommendations. Independent post-refill production ranking verification remains separate from that report.
 
 Generate Yourself now sits before Examples and renders only after at least one candidate is loaded. The planner/reranker allow up to four validated candidates (no padding). Cards share the example grid breakpoints and 3:4 preview ratio. Selection starts empty; the selected count drives credit estimates, balance checks, confirmation and the actual generation batch. Unselected cards remain visible, batch updates use template IDs, and selection is disabled while generating. Loading, empty and unavailable plans render no section, superseding the earlier outage retry UI visibility.
+
+## Browser QA — December 2, 2026
+
+Tested the PR branch locally in headless Chrome at 1440×1100 and 390×844 using real recommendation responses. Vercel preview requires sign-in; this is not deployed verification. Held each real response: no section appeared until release, then all three appeared above Examples.
+
+| Query | Candidates | Selection credits | Disabled when empty |
+| --- | ---: | --- | --- |
+| 哑铃 | 2 | 0 → 5 → 10 → 5 → 0 | Yes |
+| 山地车 3D 绘图 | 1 | 0 → 5 → 0 | Yes |
+| 木星结构图 | 1 | 0 → 5 → 0 | Yes |
+
+Fixed oversized footers by matching example caption styling, clamping titles, compacting controls and preventing mobile credit-label wrapping. Both card types measure 207.66px wide with identical 205.66×274.20px previews. Total heights remain content-dependent (~368px generation versus ~388px observed Examples), not forced identical heights.
+
+No paid generation. Browser signed out; authenticated batch submission covered by unit tests only. Fifty focused tests passed after footer restructuring. Initial cold development compilation exceeded the client deadline; these results are warmed reruns.
+
+Outstanding content findings:
+- 哑铃 returns vocabulary-learning templates: intent-quality regression, separate from this UI change.
+- Mountain-bike recommendation selects Industrial Design Concept Sketch, but its catalog preview `/images/nano_insp_preview/template-industrial-design-concept-sketch-humanoid-robot-prev.jpg` returns HTTP 404 on the CDN.
+- Jupiter selects Space Planet Fact Infographic Generator; the Saturn preview is labeled as a generic template sample, not the generated result.
+
+Screenshots and measurements retained locally: `/private/tmp/search-selection-browser-evidence/`. They include development UI and are not production evidence.

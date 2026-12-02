@@ -390,7 +390,7 @@ export default function GenerableTemplatesSection({
               return (
                 <article
                   key={item.template_id}
-                  className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${selectedIds.includes(item.template_id) ? "border-purple-600 ring-2 ring-purple-400" : "border-neutral-200"}`}
+                  className={`overflow-hidden rounded-3xl border bg-white shadow-sm ${selectedIds.includes(item.template_id) ? "border-purple-600 ring-2 ring-purple-400" : "border-neutral-200"}`}
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -442,31 +442,27 @@ export default function GenerableTemplatesSection({
                       </a>
                     )}
                   </div>
-                  <div className="p-3">
-                    <label className="mb-2 flex cursor-pointer items-center gap-2 text-sm font-semibold text-purple-700">
+                  <h3 className="px-3 pt-2 text-sm font-bold text-neutral-900 line-clamp-2" title={`${item.title} — ${item.reason}`}>
+                    {item.title}
+                  </h3>
+                  <div className="flex items-center justify-between gap-1 px-3 py-2">
+                    <label className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
                       <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning}
                         aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${item.title}`}
                         onChange={event => setSelectedIds(current => event.target.checked
                           ? [...current, item.template_id] : current.filter(id => id !== item.template_id))}
                         className="h-4 w-4 accent-purple-600" />
-                      {plan.credits_per_image} {copy.creditsEach}
+                      {plan.credits_per_image} {locale.startsWith("zh") ? "积分" : "credits"}
                     </label>
-                    <h3 className="font-bold text-neutral-900">{item.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-neutral-500">
-                      {item.reason}
-                    </p>
-                    {item.error && (
-                      <p className="mt-2 text-xs text-red-600" role="status">
-                        {item.error}
-                      </p>
-                    )}
                     <Link
                       href={`/${locale}/nano-template/${toSlug(item.template_id)}?${new URLSearchParams(item.params).toString()}#reproduce`}
-                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-purple-700 hover:text-purple-900"
+                      className="inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white"
                     >
-                      {copy.customize} <ExternalLink className="h-3 w-3" />
+                      {copy.customize}
                     </Link>
                   </div>
+                  {item.error && <p className="px-3 pb-2 text-xs text-red-600" role="status">{item.error}</p>}
+
                 </article>
               );
             })}
