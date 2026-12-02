@@ -307,3 +307,5 @@ export async function rerankTemplateCandidatesForQuery(
   }
   return [];
 }
+
+export const TEMPLATE_RERANK_CACHE_CONTRACT = MODEL + SYSTEM_PROMPT;

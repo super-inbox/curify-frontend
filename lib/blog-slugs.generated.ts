@@ -27,6 +27,7 @@ export const BLOG_SLUGS: ReadonlySet<string> = new Set([
   "ai-engineering-hard-truth",
   "ai-event-card-manus-vs-genspark-vs-curify",
   "ai-faceless-channel-pipeline",
+  "ai-industrial-design-concept-review",
   "ai-last-mile-problem",
   "ai-makeover-templates",
   "ai-packaging-design-guide",

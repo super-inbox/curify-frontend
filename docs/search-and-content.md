@@ -27,6 +27,10 @@ _Last updated: 2026-11-07 (complete zero-click quality audit). Owner: jay._
 
 **When adding a tool:** add its registry entry and useful task aliases, add positive and content-confusion cases to the saved evaluation set, then run the tool eval. Coverage fails when a registry tool has no expected destination in the set. Do not use `status === "create"` as a discoverability filter.
 
+## 2026-12-02 · Buffett bilingual content drop
+
+Six reviewed examples across life, Munger partnership and Gates philanthropy, with separate English/Chinese artwork, aliases and complete template parameters. Updated canonical inspiration search index and persistent content eval; fixed multi-person relationship leakage through the existing subject gate. 12 CDN assets verified, 331 search/tool tests and TypeScript pass. [Release record](content-drops/buffett-bilingual-2026-12-02.md). Delivery branch: `codex/seo-week1-content-20261201`; deployment not yet verified. This is a targeted content release, not a new full gap-analysis cycle. Larger Search/Design Agent strategy lives in `super-inbox/agentic-adhoc`, not frontend production docs.
+
 ## Why this doc exists
 
 Search quality, content tagging, content production, and upstream demand-sensing each have their own runbook (`docs/search-quality.md`, `docs/batch-generation.md`, plus pieces in `curify-studio`), but the work is interlocking — a recall fix in search can be a tag fix, a tag refactor can change what gets generated next, and the upstream proposals pipeline feeds the content drop. This doc is the **orchestration layer** that names the threads, points to the runbooks, and tracks cross-thread priorities so we don't lose context jumping between them.

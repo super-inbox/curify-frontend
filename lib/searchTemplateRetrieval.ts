@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import precomputed from "@/lib/generated/search-template-embeddings.json";
 import OpenAI from "openai";
 import nanoTemplates from "@/public/data/nano_templates.json";
 import enNano from "@/messages/en/nano.json";
@@ -154,6 +156,12 @@ function buildTemplateDocuments(): TemplateDocument[] {
 }
 
 const TEMPLATE_DOCUMENTS = buildTemplateDocuments();
+export const TEMPLATE_DOCUMENTS_HASH = createHash('sha256').update(JSON.stringify(TEMPLATE_DOCUMENTS)).digest('hex');
+export function getTemplateDocumentsForBuild() { return TEMPLATE_DOCUMENTS; }
+export function hasCurrentTemplateEmbeddings() {
+  return precomputed.model === EMBEDDING_MODEL && precomputed.documentsHash === TEMPLATE_DOCUMENTS_HASH &&
+    precomputed.entries.length === TEMPLATE_DOCUMENTS.length;
+}
 
 const INTENT_PROMPT = `Analyze a user's image-generation search query for semantic retrieval.
 
@@ -369,6 +377,18 @@ async function embedTexts(openai: OpenAI, inputs: string[]): Promise<number[][]>
 
 function getTemplateIndex(openai: OpenAI): Promise<EmbeddedTemplate[]> {
   if (templateIndexPromise) return templateIndexPromise;
+  if (hasCurrentTemplateEmbeddings()) {
+    const entries = precomputed.entries as Array<{template_id:string; vector:string}>;
+    const vectors = new Map(entries.map(entry => {
+      const bytes = Buffer.from(entry.vector, 'base64');
+      if (bytes.byteLength !== 1536 * 4) return [entry.template_id, [] as number[]] as const;
+      return [entry.template_id, Array.from(new Float32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4))] as const;
+    }));
+    if (TEMPLATE_DOCUMENTS.every(doc => vectors.get(doc.template_id)?.length === 1536)) {
+      templateIndexPromise = Promise.resolve(TEMPLATE_DOCUMENTS.map(doc => ({...doc, embedding:vectors.get(doc.template_id)!})));
+      return templateIndexPromise;
+    }
+  }
   templateIndexPromise = embedTexts(
     openai,
     TEMPLATE_DOCUMENTS.map((document) => document.text),
@@ -530,3 +550,5 @@ export async function retrieveTemplateCandidatesForQuery(
 }
 
 export const DIRECT_TEMPLATE_DOCUMENT_COUNT = TEMPLATE_DOCUMENTS.length;
+
+export const TEMPLATE_RETRIEVAL_CACHE_CONTRACT = INTENT_MODEL + EMBEDDING_MODEL + INTENT_PROMPT;

@@ -1,9 +1,29 @@
 [
   {
+    "slug": "ai-industrial-design-concept-review",
+    "title": "AI Industrial Design: Review a Concept Sketch",
+    "date": "December 1, 2026",
+    "lastmod": "2026-12-01",
+    "readTime": "7 min read",
+    "tag": "Industrial Design",
+    "category": "design-branding",
+    "locales": [
+      "en"
+    ],
+    "image": "/images/nano_insp/template-industrial-design-concept-sketch-mountain-bike-3d-20261201-v3.jpg",
+    "heroLink": "/nano-template/industrial-design-concept-sketch/example/template-industrial-design-concept-sketch-mountain-bike-3d-20261201-v3",
+    "metaDescription": "Review AI industrial design sketches using a mountain-bike example. Follow six steps to remove invented specs and separate concept visuals from engineering.",
+    "relatedLinks": [
+      "character-turnaround-sheet-guide",
+      "ai-packaging-design-guide",
+      "dieline-generator-guide"
+    ]
+  },
+  {
     "slug": "asl-resources",
     "title": "ASL Resources: Free Lessons, Dictionaries and Practice",
     "date": "November 25, 2026",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-01",
     "readTime": "7 min read",
     "tag": "ASL Resources",
     "image": "/illustrations/asl-evaluation-workflow.svg",
@@ -3136,7 +3156,7 @@
   },
   {
     "slug": "ai-packaging-design-guide",
-    "title": "AI Packaging Design: From Brief to Mockup Set in 30 Minutes",
+    "title": "AI Packaging Design: From Brief to a Mockup Set",
     "date": "July 21, 2026",
     "readTime": "8 min read",
     "tag": "Packaging Design",
@@ -3144,13 +3164,12 @@
     "heroLink": "/nano-template/food-product-packaging-design/example/template-food-product-packaging-design-organic-rolled-oats",
     "category": "merch-pod",
     "relatedLinks": [
-      "ai-makeover-templates",
+      "dieline-generator-guide",
       "ip-merch-design-ai-workflow",
-      "ai-sticker-design-guide",
-      "ai-die-cut-sticker-design"
+      "ai-industrial-design-concept-review"
     ],
-    "lastmod": "2026-07-21",
-    "metaDescription": "AI packaging design — generate food packaging, IP merchandise mockups, gift box sets, and full brand VI packs in 30 minutes with Curify's prompt templates. Free templates, print-ready output.",
+    "lastmod": "2026-12-01",
+    "metaDescription": "Create AI packaging design concepts, compare mockup directions and review a coordinated set. Know what needs artwork, a dieline and a printer-approved proof.",
     "nanoTemplates": [
       {
         "groupKey": "packaging-popular-food-product-packaging-design-organic-rolled-oats",
@@ -3159,7 +3178,7 @@
           "topic": "Organic Rolled Oats"
         },
         "category": "design",
-        "description": "Organic Rolled Oats — front-of-pack mockup with USDA certification and ingredient strip",
+        "description": "Generated oats packaging concept; label details require independent verification",
         "image_urls": [
           "/images/nano_insp/template-food-product-packaging-design-organic-rolled-oats.jpg"
         ],
@@ -3219,7 +3238,7 @@
           "brand_category_info": "mika cat bakery"
         },
         "category": "kawaii",
-        "description": "Mika Cat Bakery — full brand VI system from logo through packaging + signage",
+        "description": "Generated bakery brand presentation concept, not an approved identity specification",
         "image_urls": [
           "/images/nano_insp/template-brand-vi-full-visual-pack-mockup-mika-cat-bakery.jpg"
         ],

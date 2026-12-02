@@ -150,10 +150,15 @@ export async function generateMetadata({
   // Per-locale canonical + hreflang, derived from params (NOT request headers),
   // so the output is identical whether this page is prerendered or dynamic.
   // Matches what the shared layout previously emitted for /blog/<slug>.
+  const authoredLocales = blogsData.find(blog => blog.slug === slug)?.locales;
+  const isUnauthoredFallback = !!authoredLocales && !authoredLocales.includes(locale);
+  const canonicalLocale = isUnauthoredFallback ? (authoredLocales.includes("en") ? "en" : authoredLocales[0]) : locale;
   const alternates = {
-    canonical: getCanonicalUrl(locale, `/blog/${slug}`),
-    languages: getLanguagesMap(`/blog/${slug}`),
+    canonical: getCanonicalUrl(canonicalLocale, `/blog/${slug}`),
+    languages: getLanguagesMap(`/blog/${slug}`, authoredLocales ?? routing.locales),
   };
+  const editorialRobots = authoredLocales ? { index: !isUnauthoredFallback, follow: true } : undefined;
+  const metadataTitle = (title: string) => ["ai-packaging-design-guide", "ai-industrial-design-concept-review"].includes(slug) ? `${title} | Curify Studio` : title;
 
   try {
     const t = await getTranslations({ locale, namespace: `blog.${blogConfig.namespace}` });
@@ -175,9 +180,10 @@ export async function generateMetadata({
     }
     
     const metadata: Metadata = {
-      title: t(blogConfig.titleKey),
+      title: metadataTitle(t(blogConfig.titleKey)),
       description: t(blogConfig.descriptionKey),
       alternates,
+      robots: editorialRobots,
     };
     
     // Add SEO keywords if available
@@ -197,9 +203,10 @@ export async function generateMetadata({
       const t = await getTranslations({ locale: 'en', namespace: `blog.${blogConfig.namespace}` });
       
       const metadata: Metadata = {
-        title: t(blogConfig.titleKey),
+        title: metadataTitle(t(blogConfig.titleKey)),
         description: t(blogConfig.descriptionKey),
         alternates,
+        robots: editorialRobots,
       };
       
       // Add SEO keywords if available
@@ -219,6 +226,7 @@ export async function generateMetadata({
         title: slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
         description: "Learn more about AI-powered content creation tools",
         alternates,
+        robots: editorialRobots,
       };
     }
   }
@@ -690,6 +698,7 @@ export default async function BlogPostPage({
           right above this have been stripped from the content components. */}
       {blogConfig.category && (
         <BlogCTACard
+          primary={["ai-packaging-design-guide", "ai-industrial-design-concept-review"].includes(slug) ? { label: safeT("ctaText"), description: safeT("ctaDescription", safeT("intro")), href: `/${locale}/nano-template/${slug === "ai-packaging-design-guide" ? "food-product-packaging-design" : "industrial-design-concept-sketch"}` } : undefined}
           category={blogConfig.category}
           slug={slug}
           locale={locale}

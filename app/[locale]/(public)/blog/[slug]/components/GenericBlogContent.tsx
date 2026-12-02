@@ -22,6 +22,8 @@ export default function GenericBlogContent({
 }: GenericBlogContentProps) {
   // Optional hero + CTA block activates when i18n provides heroImage + heroCtaText + heroCtaHref.
   // Pattern ported from mbti-character-generator (33% engagement vs 0% for plain GenericBlogContent).
+  const reviewedDesignGuide = ["ai-packaging-design-guide", "ai-industrial-design-concept-review"].includes(slug);
+  const designTarget = slug === "ai-packaging-design-guide" ? "/nano-template/food-product-packaging-design" : "/nano-template/industrial-design-concept-sketch";
   const hasHero = hasKey("heroImage") && hasKey("heroCtaText") && hasKey("heroCtaHref");
 
   return (
@@ -60,10 +62,10 @@ export default function GenericBlogContent({
         </section>
       )}
 
-      <p className="text-lg font-semibold text-blue-600 mb-4">
-        {hasKey("intro") ? safeT("intro") : "Introduction"}
-      </p>
+      {reviewedDesignGuide ? <div className="text-lg font-semibold text-blue-600 mb-4" dangerouslySetInnerHTML={{ __html: formatContent(safeT("intro")) }} /> : <p className="text-lg font-semibold text-blue-600 mb-4">{hasKey("intro") ? safeT("intro") : "Introduction"}</p>}
       
+      {reviewedDesignGuide && <a data-blog-cta="hero" href={locale === "en" ? designTarget : `/${locale}${designTarget}`} className="inline-flex rounded-lg bg-blue-600 px-5 py-3 font-semibold !text-white !no-underline">{safeT("ctaText")} <span aria-hidden="true"> →</span></a>}
+
       <section>
         <h2 className="text-2xl font-bold mb-4">{hasKey("whatIsTitle") ? safeT("whatIsTitle") : "What is this?"}</h2>
         <div
@@ -122,6 +124,7 @@ export default function GenericBlogContent({
                   <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: formatContent(safeT("step5Content")) }} />
                 </div>
               )}
+              {reviewedDesignGuide && hasKey("step6Title") && <div className="p-4 bg-blue-50 rounded-lg"><h3 className="font-semibold mb-2">{safeT("step6Title")}</h3><div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: formatContent(safeT("step6Content")) }} /></div>}
             </div>
           ) : (
             <div
@@ -273,6 +276,8 @@ export default function GenericBlogContent({
           }} 
         />
       </section>
+
+      {reviewedDesignGuide && hasKey("faqTitle") && <section data-design-guide-faq aria-label={safeT("faqTitle")}><h2 className="text-2xl font-bold mb-4">{safeT("faqTitle")}</h2><dl className="space-y-5">{[1,2,3,4,5,6].map(i => <div key={i}><dt className="text-lg font-semibold">{safeT(`faq${i}Q`)}</dt><dd className="mt-2 leading-8">{safeT(`faq${i}A`)}</dd></div>)}</dl></section>}
 
       {(hasKey("conclusionTitle") || hasKey("conclusionContent")) && (
         <section>

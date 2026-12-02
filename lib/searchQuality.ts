@@ -47,6 +47,15 @@ export function retrievalQuery(query: string): string {
 export function subjectGroups(query: string): string[][] {
   const q = query.toLowerCase();
   const groups: string[][] = productThreeViewGroups(query);
+  // A relationship request must retain every named participant, across all
+  // retrieval/rewrite paths. Short "gates" is only a person in Buffett context
+  // (otherwise it can mean an architectural gate). These are catalog entity
+  // aliases, not an exact-query routing override.
+  if (/\bbuffett\b|巴菲特/.test(q)) {
+    groups.push(['warren buffett', 'buffett', '巴菲特']);
+    if (/\bmunger\b|芒格/.test(q)) groups.push(['charlie munger', 'munger', '芒格']);
+    if (/\bgates\b|盖茨/.test(q)) groups.push(['bill gates', 'gates', '盖茨']);
+  }
   // Full-name searches only: “Dali” alone can legitimately mean the city.
   const exact = q.trim().replace(/\s+/g, ' ');
   // Evidence-bounded constraints from the full zero-click audit.

@@ -20,9 +20,10 @@ const resources = [
  {id:'atomic',name:'Atomic Hands',href:'https://atomichands.com/',use:'Exploring STEM content through ASL',access:'Public website resources; workshops and other services have separate arrangements.',body:'Atomic Hands develops ASL-centered STEM resources and encourages community participation in science. Choose a topic your learners already care about, then use its material as a starting point for discussion. Follow the original resource links and check permission before redistributing any content.'},
 ];
 export default function AslResources() {
- return <><article lang="en" className="mx-auto max-w-7xl px-4 py-10 text-neutral-800 [&>*]:mx-auto [&>*]:max-w-3xl [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:my-4 [&_p]:leading-8 [&_a]:text-indigo-700 [&_a]:underline [&_li]:my-2">
- <p className="text-sm">Jay Wang / Curify · Resources checked November 25, 2026</p>
- <h1 className="text-3xl font-bold leading-tight md:text-5xl">{title}</h1>
+ return <><article lang="en" className="mx-auto max-w-6xl px-4 pb-12 pt-4 text-[18px] leading-8 text-neutral-800 md:px-8 lg:px-10 xl:ml-16 xl:mr-64 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_p]:my-4 [&_p]:leading-8 [&_a]:text-blue-600 [&_a]:underline [&_li]:my-2">
+ <a href="/blog" className="mb-4 inline-flex text-xs font-semibold uppercase tracking-wide !no-underline">ASL &amp; accessibility</a>
+ <p className="text-sm text-gray-500">Jay Wang / Curify · Resources checked November 25, 2026</p>
+ <h1 className="text-3xl font-bold leading-tight md:text-4xl">{title}</h1>
  <p>Start with the task you want to accomplish: follow a course, understand a sign in context, practice with someone, or prepare a lesson. This guide groups ASL resources by those jobs so you can choose a next step without opening a dozen unrelated lists.</p>
  <p>Prioritize learning from Deaf instructors and fluent signers. Dictionaries and self-study exercises can support that learning, but a list of signs does not supply feedback on your own signing. This page is an editorial selection, not an expert certification or an affiliation with the organizations listed.</p>
  <EditorialHero slug={slug} locale="en"/>
@@ -47,8 +48,8 @@ export default function AslResources() {
  <p>For our own engineering context, <a href="/blog/building-asl-video-translator">building an ASL video translator</a> documents experiments, failures and evaluation limits. Keep three questions separate: whether a teaching resource is useful, whether a learner understands a passage, and whether a model recovered its meaning.</p>
  <h2 id="video-review">When you need English text from an ASL video</h2>
  <p>A learning resource helps you study the language. If you already have signing footage and need an English draft, the <a href="/tools/asl-video-translator">Curify ASL video translator</a> is a separate workflow. It is experimental and may produce fluent English that misreads the signing. Review meaning and timing with a fluent ASL reviewer before relying on the output; it is not a way to grade a learner or certify accessibility.</p>
- <div><a data-blog-cta="inline" href="/tools/asl-video-translator" className="inline-flex rounded-xl bg-purple-700 px-5 py-3 font-semibold !text-white !no-underline">Review the ASL video translation workflow →</a></div>
+ <div><a data-blog-cta="inline" href="/tools/asl-video-translator" className="inline-flex rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 font-semibold !text-white !no-underline">Review the ASL video translation workflow →</a></div>
  <h2>Sources and maintenance</h2>
  <p>This selection began with a community resource document and <a href="https://www.reddit.com/r/asl/comments/5xrtiu/the_free_asl_resources_and_faq_thread/">the r/asl free-resources thread</a>. We checked the linked official pages for the descriptions above and wrote new summaries; the source list’s longer teaching advice and statistics are not reproduced here. Original materials belong to their respective owners. Access, pricing and course dates can change; check the provider before enrolling or purchasing. No endorsement of Curify by these providers is implied.</p>
- </article><div className="mx-auto max-w-5xl px-4"><EditorialFooter slug={slug} locale="en"/></div></>;
+ </article><div className="mx-auto max-w-6xl px-4 md:px-8 lg:px-10 xl:ml-16 xl:mr-64"><EditorialFooter slug={slug} locale="en"/></div></>;
 }
