@@ -1,0 +1,260 @@
+{
+  "videos": [
+    {
+      "id": "hsk3-remembering-warren-buffett",
+      "duration": 44.066667,
+      "audio_duration": 41.565,
+      "full_decode": "pass",
+      "width": 960,
+      "height": 1280,
+      "fps": 30,
+      "mean_volume_db": -20.4,
+      "motion": "slow upward scroll",
+      "motion_frames_differ": true,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-25%",
+      "sha256": "c05e9d5399ba56625838ce1e5412941ebccc3adcf74b0518ee5ce9f598824520"
+    },
+    {
+      "id": "hsk3-bill-gates-and-buffett-friendship",
+      "duration": 45.566667,
+      "audio_duration": 43.052,
+      "full_decode": "pass",
+      "width": 960,
+      "height": 1280,
+      "fps": 30,
+      "mean_volume_db": -20.4,
+      "motion": "slow upward scroll",
+      "motion_frames_differ": true,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-25%",
+      "sha256": "864fe903514f7375d08b33864533275d1e1a05d80d6b5ce36102a26eb1643d29"
+    },
+    {
+      "id": "hsk2-winter-snow-skating-and-skiing",
+      "duration": 40.066667,
+      "audio_duration": 37.58,
+      "full_decode": "pass",
+      "width": 960,
+      "height": 1280,
+      "fps": 30,
+      "mean_volume_db": -20.5,
+      "motion": "slow upward scroll",
+      "motion_frames_differ": true,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-25%",
+      "sha256": "0417bb800bcd726477f2bed7903df60dffead768f44d441a4ec089f819679a93"
+    },
+    {
+      "id": "hsk2-thanksgiving-thank-you-to-family",
+      "duration": 45.866667,
+      "audio_duration": 43.352,
+      "full_decode": "pass",
+      "width": 960,
+      "height": 1280,
+      "fps": 30,
+      "mean_volume_db": -20.2,
+      "motion": "slow upward scroll",
+      "motion_frames_differ": true,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-25%",
+      "sha256": "b9c8872840ff404a60a1aefbf92ca7e566c1c8e7689b00fc3e11c0215f70d68a"
+    }
+  ],
+  "visual_review": {
+    "hsk3-bill-gates-and-buffett-friendship": {
+      "status": "pass",
+      "sha256": "2a478e6a96e4aac01647fe850fd354a69c18d26552ec4d5372b1db71389a4192",
+      "review": "Visually reviewed all eight Chinese sentences, pinyin tones/alignment, eight Chinese/pinyin/English vocabulary cards, title, scene and footer; approved watercolor template preserved."
+    },
+    "hsk3-remembering-warren-buffett": {
+      "status": "pass",
+      "sha256": "226a55c7f64d9dbb490a97571a46743da0e0d5899340220dd37e1e55ece4c6ff",
+      "review": "Visually reviewed all eight Chinese sentences, pinyin tones/alignment, eight Chinese/pinyin/English vocabulary cards, title, scene and footer; approved watercolor template preserved."
+    },
+    "hsk2-thanksgiving-thank-you-to-family": {
+      "status": "pass",
+      "sha256": "c9b945335c83eeb4bae86cba2f378837bce13948cd7c80d624de8b87d9718878",
+      "review": "Visually reviewed all eight Chinese sentences, pinyin tones/alignment, eight Chinese/pinyin/English vocabulary cards, title, scene and footer; approved watercolor template preserved."
+    },
+    "hsk2-winter-snow-skating-and-skiing": {
+      "status": "pass",
+      "sha256": "4a0e01f4df35475d24bf740b4d3b27154336086352fc8562c92932c42075b6bc",
+      "review": "Visually reviewed all eight Chinese sentences, pinyin tones/alignment, eight Chinese/pinyin/English vocabulary cards, title, scene and footer; approved watercolor template preserved."
+    }
+  },
+  "source_text": {
+    "cards": 4,
+    "sentences": 32,
+    "glossary_entries": 32,
+    "alignment_or_reading_errors": [],
+    "tone_exceptions_to_review": [
+      [
+        "hsk3-remembering-warren-buffett",
+        3,
+        "欢",
+        "huan"
+      ],
+      [
+        "hsk3-remembering-warren-buffett",
+        3,
+        "识",
+        "shi"
+      ],
+      [
+        "hsk3-remembering-warren-buffett",
+        4,
+        "事",
+        "shi"
+      ],
+      [
+        "hsk3-remembering-warren-buffett",
+        4,
+        "西",
+        "xi"
+      ],
+      [
+        "hsk3-remembering-warren-buffett",
+        7,
+        "个",
+        "ge"
+      ],
+      [
+        "hsk3-remembering-warren-buffett",
+        12,
+        "识",
+        "shi"
+      ],
+      [
+        "hsk3-bill-gates-and-buffett-friendship",
+        1,
+        "识",
+        "shi"
+      ],
+      [
+        "hsk3-bill-gates-and-buffett-friendship",
+        3,
+        "欢",
+        "huan"
+      ],
+      [
+        "hsk3-bill-gates-and-buffett-friendship",
+        3,
+        "欢",
+        "huan"
+      ],
+      [
+        "hsk3-bill-gates-and-buffett-friendship",
+        4,
+        "友",
+        "you"
+      ],
+      [
+        "hsk3-bill-gates-and-buffett-friendship",
+        4,
+        "上",
+        "shang"
+      ],
+      [
+        "hsk3-bill-gates-and-buffett-friendship",
+        7,
+        "友",
+        "you"
+      ],
+      [
+        "hsk2-winter-snow-skating-and-skiing",
+        3,
+        "友",
+        "you"
+      ],
+      [
+        "hsk2-winter-snow-skating-and-skiing",
+        4,
+        "友",
+        "you"
+      ],
+      [
+        "hsk2-winter-snow-skating-and-skiing",
+        5,
+        "上",
+        "shang"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        0,
+        "友",
+        "you"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        1,
+        "上",
+        "shang"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        2,
+        "说",
+        "shuo"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        3,
+        "友",
+        "you"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        4,
+        "友",
+        "you"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        6,
+        "爸",
+        "ba"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        6,
+        "妈",
+        "ma"
+      ],
+      [
+        "hsk2-thanksgiving-thank-you-to-family",
+        7,
+        "谢",
+        "xie"
+      ]
+    ],
+    "level_note": "HSK2–3 practice targets; proper names and thematic extension vocabulary are glossed. Not an official vocabulary-only syllabus.",
+    "manual_tone_review": "Pass: all listed exceptions are contextual neutral tones. 一日 and 一九九一年 retain yī as calendar/date readings; 一位 yí, 一生/一起/一边/一直 yì use sandhi. 长 in 成长 is zhǎng; 得 in 滑得 is neutral de."
+  },
+  "fact_check": {
+    "verified_on": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
+        "supports": "Buffett death December 1 2026 US local time, age 96; lifelong learning, teaching and family. Final narrator reaction is fictional."
+      },
+      {
+        "url": "https://www.gatesnotes.com/25-Years-of-Learning-and-Laughter",
+        "supports": "1991 first meeting, long first conversation, learning and laughter, calls and mailed articles. Historical recollection dated July 5 2016; simplified paraphrase, no verbatim quotations."
+      },
+      {
+        "url": "https://tollbit.forbes.com/sites/forbeswealthteam/article/bill-gates",
+        "supports": "Gates previously ranked richest person."
+      }
+    ],
+    "level_note": "HSK2/3 practice difficulty with glossed thematic extension vocabulary, not official exam-only vocabulary.",
+    "attachment_role": "User screenshot used as topic context, not as authority replacing primary-source verification."
+  },
+  "cdn_assets_verified": 12,
+  "existing_records_unchanged": true,
+  "new_entries": 4,
+  "locales": 10,
+  "search_before": "PASS=113 WARN=44 FAIL=0",
+  "search_after": "PASS=113 WARN=44 FAIL=0",
+  "i18n_check": "exit 0"
+}
