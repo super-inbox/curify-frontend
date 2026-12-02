@@ -19,12 +19,17 @@ const directions=Array.from({length:5},(_,i)=>({template_id:`template-${i}`,titl
 const plan={status:'ready',directions,credits_per_image:5,total_credits:25};
 afterEach(()=>{cleanup();vi.clearAllMocks();});
 describe('selectable search generation cards',()=>{
- it('appears only after at least one candidate loads and caps cards at four',async()=>{
+ it('shows a loading heading without generation controls, then caps cards at four',async()=>{
    let resolve!:(p:any)=>void;
    mock.plan.mockReturnValue(new Promise(r=>{resolve=r;}));
    const {container}=render(<Section query="dumbbell" locale="en"/>);
-   expect(container.innerHTML).toBe('');
+   expect(screen.getByRole('heading',{name:'Generate “dumbbell” yourself'})).toBeTruthy();
+   expect(screen.getByRole('status').textContent).toBe('Matching templates…');
+   expect(screen.queryByRole('button')).toBeNull();
+   expect(screen.queryByRole('checkbox')).toBeNull();
+   expect(screen.queryByText(/Total:/)).toBeNull();
    await act(async()=>resolve(plan));
+   expect(screen.queryByRole('status')).toBeNull();
    expect(screen.getAllByRole('checkbox')).toHaveLength(4);
    expect(screen.queryByText('Option 4')).toBeNull();
  });

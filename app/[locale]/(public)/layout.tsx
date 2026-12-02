@@ -71,6 +71,14 @@ export default async function PublicLocaleLayout({
     blogArticleNamespacesForPath(pathname)
   );
 
+  // Search cards need localized names, not the large template descriptions.
+  if (pathname?.replace(/^\/[a-z]{2}(?=\/)/, "").startsWith("/search")) {
+    const nano = messages.nano as Record<string, {title?: string}> | undefined;
+    clientMessages.nano = Object.fromEntries(Object.entries(nano ?? {})
+      .filter(([, entry]) => typeof entry.title === "string")
+      .map(([id, entry]) => [id, {title: entry.title}]));
+  }
+
   return (
     <SiteShell locale={locale} clientMessages={clientMessages}>
       {children}

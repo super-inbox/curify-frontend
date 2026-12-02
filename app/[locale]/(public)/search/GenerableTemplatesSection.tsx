@@ -66,7 +66,7 @@ const EN_COPY: Copy = {
   title: (query) => `Generate “${query}” yourself`,
   description:
     "Choose templates to generate your idea. Credits update with your selection.",
-  loading: "Planning visual directions…",
+  loading: "Matching templates…",
   noDirections: "No reliable generation direction was found for this search yet.",
   generate: "Generate yourself",
   retry: "Retry recommendations",
@@ -95,7 +95,7 @@ const EN_COPY: Copy = {
 const ZH_COPY: Copy = {
   title: (query) => `生成“${query}”`,
   description: "选择模板生成你的创意，所需积分随选择实时更新。",
-  loading: "正在规划视觉方向…",
+  loading: "正在匹配模板…",
   noDirections: "暂时没有找到足够可靠、可直接生成的视觉方向。",
   generate: "自己生成",
   retry: "重试模板推荐",
@@ -159,7 +159,9 @@ export default function GenerableTemplatesSection({
   locale: string;
 }) {
   const templateNames = useTranslations("nano");
-  const copy = useMemo(() => copyForLocale(locale), [locale]);
+  const generationText = useTranslations("searchGeneration");
+  const loadingText = generationText.has("matchingTemplates") ? generationText("matchingTemplates") : EN_COPY.loading;
+  const copy = useMemo(() => ({...copyForLocale(locale), loading: loadingText}), [locale, loadingText]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [retryVersion, setRetryVersion] = useState(0);
   const [plan, setPlan] = useState<SearchGenerationPlan | null>(null);
@@ -322,17 +324,17 @@ export default function GenerableTemplatesSection({
   const knownCredits = user ? totalCredits(user) : null;
   const hasCompleted = completedCount > 0;
 
-  if (isPlanning || !plan?.directions.length) return null;
+  if (!isPlanning && !plan?.directions.length) return null;
 
   return (
-    <section aria-label={copy.title(query)} className="mb-10">
+    <section aria-label={copy.title(query)} aria-busy={isPlanning} className="mb-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold text-neutral-900">
               {copy.title(query)}
             </h2>
-            <button
+            {!isPlanning && <button
               type="button"
               disabled={
                 isPlanning ||
@@ -355,13 +357,13 @@ export default function GenerableTemplatesSection({
                   : plan?.status === "unavailable"
                     ? copy.unavailable
                     : `${user ? copy.generate : copy.signIn}${plan ? ` · ${selectedCredits}` : ""}`}
-            </button>
+            </button>}
           </div>
-          <p className="mt-1 max-w-2xl text-sm text-neutral-600">
+          {!isPlanning && <p className="mt-1 max-w-2xl text-sm text-neutral-600">
             {copy.description}
-          </p>
+          </p>}
         </div>
-        {plan && plan.directions.length > 0 && (
+        {!isPlanning && plan && plan.directions.length > 0 && (
           <div className="shrink-0 rounded-xl border border-purple-100 bg-white/90 px-3 py-2 text-xs text-neutral-600">
             <div>
               {plan.credits_per_image} {copy.creditsEach}
@@ -375,8 +377,8 @@ export default function GenerableTemplatesSection({
       </div>
 
       {isPlanning ? (
-        <div className="mt-6 flex items-center gap-2 text-sm text-neutral-500">
-          <Loader2 className="h-4 w-4 animate-spin" />
+        <div role="status" aria-live="polite" className="mt-3 flex items-center gap-2 text-sm text-neutral-500">
+          <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" />
           {copy.loading}
         </div>
       ) : plan && plan.directions.length > 0 ? (
