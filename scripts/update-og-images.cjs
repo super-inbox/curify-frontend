@@ -3,15 +3,14 @@
  *
  * Purpose:
  * Automatically populate `og_image` for EN locales in nano_template_seo.json
- * using one inspiration image from nano_inspiration.json.
+ * using the reviewed canonical template_preview_assets.json manifest.
  *
  * Selection rule:
- *   preview_image_url > image_url
- *   first image found per template
+ *   The reviewed manifest URL, after remote verification.
  *
  * Files expected:
  *   public/data/nano_template_seo.json
- *   public/data/nano_inspiration.json
+ *   public/data/template_preview_assets.json
  *
  * -----------------------------
  * HOW TO RUN
@@ -41,45 +40,14 @@ const seoPath = path.join(
   "nano_template_seo.json"
 );
 
-const inspPath = path.join(
-  process.cwd(),
-  "public",
-  "data",
-  "nano_inspiration.json"
-);
-
-if (!fs.existsSync(seoPath)) {
-  console.error("❌ nano_template_seo.json not found");
-  process.exit(1);
-}
-
-if (!fs.existsSync(inspPath)) {
-  console.error("❌ nano_inspiration.json not found");
-  process.exit(1);
-}
-
+const manifestPath = path.join(process.cwd(), "public/data/template_preview_assets.json");
+if (!fs.existsSync(seoPath)) throw new Error("nano_template_seo.json not found");
+const {spawnSync} = require("node:child_process");
+const check = spawnSync(process.execPath, [path.join(__dirname, "validate_template_preview_assets.cjs"), "--remote"], {stdio:"inherit"});
+if (check.status !== 0) process.exit(check.status ?? 1);
 const seoJson = JSON.parse(fs.readFileSync(seoPath, "utf8"));
-const inspJson = JSON.parse(fs.readFileSync(inspPath, "utf8"));
-
-const templatePreviewMap = new Map();
-
-/**
- * Build template -> preview image mapping
- */
-for (const item of inspJson) {
-  const templateId = item.template_id;
-
-  if (!templateId) continue;
-  if (templatePreviewMap.has(templateId)) continue;
-
-  const preview =
-    item?.asset?.preview_image_url ||
-    item?.asset?.image_url;
-
-  if (!preview) continue;
-
-  templatePreviewMap.set(templateId, preview);
-}
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const templatePreviewMap = new Map(Object.entries(manifest.templates).map(([id, entry]) => [id, entry.url]));
 
 let updated = 0;
 

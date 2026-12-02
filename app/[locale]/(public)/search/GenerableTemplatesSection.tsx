@@ -397,6 +397,10 @@ export default function GenerableTemplatesSection({
                     <img
                       src={toCdnUrl(preview)}
                       alt={item.title}
+                      onError={event => {
+                        const fallback = new URL("/template-preview-unavailable.svg", window.location.origin).href;
+                        if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
+                      }}
                       className={`h-full w-full object-cover transition-opacity ${
                         isBusy ? "opacity-40" : "opacity-100"
                       }`}

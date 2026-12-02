@@ -120,7 +120,7 @@ it("carries explicit output modifiers into declared free-text subject slots", ()
 });
 
 describe('language-only template contracts', () => {
-  const cases = [
+  const cases: Array<{template_id: string; params: Record<string, string>}> = [
     {template_id:'template-detailed-vocab-flashcard',params:{chinese_word:'哑铃'}},
     {template_id:'template-bilingual-chinese-vocabulary-word-card-poster',params:{chinese_vocab_word:'哑铃'}},
   ];

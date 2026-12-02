@@ -1,0 +1,2806 @@
+{
+  "version": 1,
+  "templates": {
+    "template-herbal": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-herbal-zh-caulis-spatholobi-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-herbal-caulis-spatholobi"
+      }
+    },
+    "template-evolution": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-evolution-zh-currency-forms-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-evolution-currency-forms"
+      }
+    },
+    "template-travel": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-travel-zh-xishuangbanna-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-travel-xishuangbanna"
+      }
+    },
+    "template-architecture": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-architecture-zh-empire-state-building-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-architecture-empire-state-building"
+      }
+    },
+    "template-species": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-species-zh-baiji-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-species-baiji"
+      }
+    },
+    "template-character": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-character-zh-academic-journey-to-the-west 1-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-character-academic-journey-to-the-west-1"
+      }
+    },
+    "template-recipe": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-recipe-zh-sweet-and-sour-ribs-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-recipe-sweet-and-sour-ribs"
+      }
+    },
+    "template-character-analysis": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-character-analysis-zh-sha-wujing-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-character-analysis-sha-wujing"
+      }
+    },
+    "template-weather": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-weather-zh-beijing-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-weather-beijing"
+      }
+    },
+    "template-education": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-education-space-solar-system-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-education-space-solar-system"
+      }
+    },
+    "template-intangible-heritage": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-intangible-heritage-zh-anshun-opera-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-intangible-heritage-anshun-opera"
+      }
+    },
+    "template-education-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-education-card-zh-resource-environmental-carrying-capacity-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-education-card-resource-environmental-carrying-capacity"
+      }
+    },
+    "template-costume": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-costume-zh-ming-dynasty-dragon-robe-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-costume-ming-dynasty-dragon-robe"
+      }
+    },
+    "template-book-series": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-book-series-Journey-to-the-West 3-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-book-series-Journey-to-the-West 3"
+      }
+    },
+    "template-word-scene": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-word-scene-zh-student-dinosaur-jungle-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-word-scene-student-dinosaur-jungle"
+      }
+    },
+    "template-cultural-relic-retro-infographic": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Intended preview has no verified source; do not substitute another subject."
+      }
+    },
+    "template-dog-breed-retro-infographic": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Intended preview has no verified source; do not substitute another subject."
+      }
+    },
+    "template-food": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-food-zh-bak-kut-teh-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-food-bak-kut-teh"
+      }
+    },
+    "template-solar-term": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-solar-term-zh-dongzhi-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-solar-term-dongzhi"
+      }
+    },
+    "template-fruit": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fruit-en-chilean-cherries-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fruit-chilean-cherries"
+      }
+    },
+    "template-what-if-history": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-what-if-history-zh-ming-renaissance-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-what-if-history-ming-renaissance"
+      }
+    },
+    "template-character-comparison": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Intended preview has no verified source; do not substitute another subject."
+      }
+    },
+    "template-mbti-animal": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-animal-zh-supermarket 4-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-animal-supermarket 4"
+      }
+    },
+    "template-battle": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-battle-zh-hanxin-baiqi.jpg 1-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-battle-hanxin-baiqi.jpg 1"
+      }
+    },
+    "template-fashion-ecommerce": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fashion-ecommerce-zh-jeans-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fashion-ecommerce-jeans"
+      }
+    },
+    "template-mbti-contrast": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-contrast-zh-INFJ vs ESFJ-home-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-contrast-INFJ vs ESFJ-home"
+      }
+    },
+    "template-guofeng-scroll": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-guofeng-scroll-zh-chinese-figure-water-margin-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-guofeng-scroll-chinese-figure-water-margin"
+      }
+    },
+    "template-species-science": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-species-science-zh-hawksbill-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-species-science-hawksbill"
+      }
+    },
+    "template-city-miniature": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-city-miniature-zh-shanghai-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-city-miniature-shanghai"
+      }
+    },
+    "template-hotspot-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-hotspot-card-zh-solid-state-battery-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-hotspot-card-solid-state-battery"
+      }
+    },
+    "template-constellation-steampunk": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-constellation-steampunk-zh-libra-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-constellation-steampunk-libra"
+      }
+    },
+    "template-mbti-generic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-generic-employee-en-estp-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-generic-employee-en-estp"
+      }
+    },
+    "template-mbti-marvel": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-marvel-en-rogue-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-marvel-rogue"
+      }
+    },
+    "template-mbti-nba": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-nba-en-kobebryant-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-nba-kobebryant"
+      }
+    },
+    "template-mbti-siliconvalley": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-siliconvalley-en-jobs-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-siliconvalley-jobs"
+      }
+    },
+    "template-mbti-breakingbad": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-breakingbad-en-walter-white-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-breakingbad-walter-white"
+      }
+    },
+    "template-sports-battle": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sports-battle-kobe-rayallen-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sports-battle-kobe-rayallen"
+      }
+    },
+    "template-mbti-naruto": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-naruto-naruto-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-naruto-naruto"
+      }
+    },
+    "template-mbti-yellowstone": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-yellowstone-johndutton-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-yellowstone-johndutton"
+      }
+    },
+    "template-mbti-ghibli": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-ghibli-ponyo-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-ghibli-ponyo"
+      }
+    },
+    "template-vocabulary": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vocabulary-banana-ripeness-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vocabulary-banana-ripeness"
+      }
+    },
+    "template-series-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-series-infographic-microsoft-ai-dilemma-01-cover-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-series-infographic-microsoft-ai-dilemma-01-cover"
+      }
+    },
+    "template-english-top5-phrases": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-top5-phrases-greetings-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-top5-phrases-greetings"
+      }
+    },
+    "template-english-error-correction": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-error-correction-preposition-mistakes-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-error-correction-preposition-mistakes"
+      }
+    },
+    "template-english-dialogue-scene": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-dialogue-scene-shopping-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-dialogue-scene-shopping"
+      }
+    },
+    "template-movie-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-movie-poster-la-la-land-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-movie-poster-la-la-land"
+      }
+    },
+    "template-series-travel": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-series-travel-russia-01-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-series-travel-russia-01"
+      }
+    },
+    "template-fat-loss-plan": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Original recovered but visual QA found extreme weight-loss claims; content review required."
+      }
+    },
+    "template-child-hobby-skill": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-child-hobby-skill-6yo-boy-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-child-hobby-skill-6yo-boy"
+      }
+    },
+    "template-detailed-vocab-flashcard": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-detailed-vocab-flashcard-dog-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-detailed-vocab-flashcard-dog"
+      }
+    },
+    "template-custom-character-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-custom-character-card-enfp-fiery-little-sun-male-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-custom-character-card-enfp-fiery-little-sun-male"
+      }
+    },
+    "template-detective-conan": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-detective-conan-conan-edogawa-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-detective-conan-conan-edogawa"
+      }
+    },
+    "template-children-english-vocab-spelling": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-children-english-vocab-spelling-weather-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-children-english-vocab-spelling-weather"
+      }
+    },
+    "template-daily-essentials-learning-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-daily-essentials-learning-card-school-supplies-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-daily-essentials-learning-card-school-supplies"
+      }
+    },
+    "template-native-english-expressions": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-native-english-expressions-time-related-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-native-english-expressions-time-related"
+      }
+    },
+    "template-theme-overview-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-theme-overview-poster-tcm-clearing-heat-herbs-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-theme-overview-poster-tcm-clearing-heat-herbs"
+      }
+    },
+    "template-cuisine-food-vocab-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cuisine-food-vocab-poster-beijing-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cuisine-food-vocab-poster-beijing"
+      }
+    },
+    "template-industrial-design-concept-sketch": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot-prev.jpg",
+      "source": {
+        "kind": "origin_asset",
+        "path": "/images/nano_insp_preview/template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot-prev.jpg",
+        "full_image_url": "/images/nano_insp/template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot.jpg"
+      }
+    },
+    "template-varieties-food-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-varieties-food-poster-salad-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-varieties-food-poster-salad"
+      }
+    },
+    "template-warmup-routine": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-warmup-routine-gym-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-warmup-routine-gym"
+      }
+    },
+    "template-group-vocab-category": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-group-vocab-category-sports-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-group-vocab-category-sports"
+      }
+    },
+    "template-city-mbti": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-city-mbti-beijing-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-city-mbti-beijing"
+      }
+    },
+    "template-clothing-evolution-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-clothing-evolution-poster-chinese-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-clothing-evolution-poster-chinese"
+      }
+    },
+    "template-soft-decoration-design-guide": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-soft-decoration-design-guide-biophilic-living-room-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-soft-decoration-design-guide-biophilic-living-room"
+      }
+    },
+    "template-home-organization-before-after": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-home-organization-before-after-living-room-shelf-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-home-organization-before-after-living-room-shelf"
+      }
+    },
+    "template-stick-figure-vocab": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-stick-figure-vocab-body-movement-verbs-set1-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-stick-figure-vocab-body-movement-verbs-set1"
+      }
+    },
+    "template-nostalgic-first-item-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-nostalgic-first-item-poster-camera-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-nostalgic-first-item-poster-camera"
+      }
+    },
+    "template-tool-ai-category": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-tool-ai-category-content-creation-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-tool-ai-category-content-creation"
+      }
+    },
+    "template-chinese-classic-character-mbti": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chinese-classic-character-mbti-guan-yu-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chinese-classic-character-mbti-guan-yu"
+      }
+    },
+    "template-friends-character-mbti": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-friends-character-mbti-chandler-bing-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-friends-character-mbti-chandler-bing"
+      }
+    },
+    "template-poetry-ink-wash-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-poetry-ink-wash-illustration-river-snow-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-poetry-ink-wash-illustration-river-snow"
+      }
+    },
+    "template-financial-habit-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-financial-habit-infographic-poster-debt-habits-part-1-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-financial-habit-infographic-poster-debt-habits-part-1"
+      }
+    },
+    "template-bilingual-object-structure-labeling": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-bilingual-object-structure-labeling-apple-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-bilingual-object-structure-labeling-apple"
+      }
+    },
+    "template-interior-design-mood-board-generator": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-interior-design-mood-board-generator-living-room-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-interior-design-mood-board-generator-living-room"
+      }
+    },
+    "template-fashion-before-after-outfit-annotation-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fashion-before-after-outfit-annotation-card-wedding-dress-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fashion-before-after-outfit-annotation-card-wedding-dress"
+      }
+    },
+    "template-pain-relief-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-pain-relief-infographic-back-pain-yoga-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-pain-relief-infographic-back-pain-yoga"
+      }
+    },
+    "template-equipment-muscle-guide": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-equipment-muscle-guide-leg-press-lat-pulldown-chest-press-cable-row-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-equipment-muscle-guide-leg-press-lat-pulldown-chest-press-cable-row"
+      }
+    },
+    "template-kids-vocabulary-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kids-vocabulary-poster-vegetables-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kids-vocabulary-poster-vegetables"
+      }
+    },
+    "template-beauty-step-by-step-guide": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-beauty-step-by-step-guide-hairstyle-tutorial-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-beauty-step-by-step-guide-hairstyle-tutorial"
+      }
+    },
+    "template-3d-region-landmark-map": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-3d-region-landmark-map-egypt-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-3d-region-landmark-map-egypt"
+      }
+    },
+    "template-whimsical-travel-map": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-whimsical-travel-map-thailand-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-whimsical-travel-map-thailand"
+      }
+    },
+    "template-pop-culture-matching-chart": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-pop-culture-matching-chart-ghibli-birth-month-seasons-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-pop-culture-matching-chart-ghibli-birth-month-seasons"
+      }
+    },
+    "template-training-muscle-equipment": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-training-muscle-equipment-arm-day-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-training-muscle-equipment-arm-day"
+      }
+    },
+    "template-posture-correctness-comparison": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-posture-correctness-comparison-squat-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-posture-correctness-comparison-squat"
+      }
+    },
+    "template-personality-choice-quiz-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-personality-choice-quiz-card-female-body-types-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-personality-choice-quiz-card-female-body-types"
+      }
+    },
+    "template-lifestyle-info-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-lifestyle-info-card-coffee-brewing-guide-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-lifestyle-info-card-coffee-brewing-guide"
+      }
+    },
+    "template-historical-event-map-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-historical-event-map-illustration-trojan-war-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-historical-event-map-illustration-trojan-war"
+      }
+    },
+    "template-national-theme-map-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-national-theme-map-infographic-made-in-china-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-national-theme-map-infographic-made-in-china"
+      }
+    },
+    "template-fandom-character-grid-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fandom-character-grid-poster-anime-protagonists-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fandom-character-grid-poster-anime-protagonists"
+      }
+    },
+    "template-cartoon-character-profile-card-kawaii-style": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cartoon-character-profile-card-kawaii-style-adventurer-max-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cartoon-character-profile-card-kawaii-style-adventurer-max"
+      }
+    },
+    "template-cartoon-english-vocabulary-flashcards": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cartoon-english-vocabulary-flashcards-weather-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cartoon-english-vocabulary-flashcards-weather"
+      }
+    },
+    "template-figure-principles-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-figure-principles-infographic-albert-einstein-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-figure-principles-infographic-albert-einstein"
+      }
+    },
+    "template-book-recommendation-grid-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-book-recommendation-grid-poster-fantasy-adventures-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-book-recommendation-grid-poster-fantasy-adventures"
+      }
+    },
+    "template-organ-health-food-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-organ-health-food-guide-infographic-stomach-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-organ-health-food-guide-infographic-stomach"
+      }
+    },
+    "template-language-word-comparison-educational-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-language-word-comparison-educational-poster-dou-ye-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-language-word-comparison-educational-poster-dou-ye"
+      }
+    },
+    "template-world-travel-map-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-world-travel-map-illustration-united-states-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-world-travel-map-illustration-united-states"
+      }
+    },
+    "template-east-asian-culture-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-east-asian-culture-comparison-infographic-wedding-traditions-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-east-asian-culture-comparison-infographic-wedding-traditions"
+      }
+    },
+    "template-watercolor-painting-tutorial-guide": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-watercolor-painting-tutorial-guide-mushrooms-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-watercolor-painting-tutorial-guide-mushrooms"
+      }
+    },
+    "template-personal-journey-wolf-path-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-personal-journey-wolf-path-illustration-finance-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-personal-journey-wolf-path-illustration-finance"
+      }
+    },
+    "template-multilingual-vocabulary-poster-watercolor": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-multilingual-vocabulary-poster-watercolor-animals-pinyin-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-multilingual-vocabulary-poster-watercolor-animals-pinyin"
+      }
+    },
+    "template-premium-recipe-card-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-premium-recipe-card-infographic-cheesy-bacon-burger-bites-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-premium-recipe-card-infographic-cheesy-bacon-burger-bites"
+      }
+    },
+    "template-zhenhuan-mbti-character-analysis": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Intended preview has no verified source; do not substitute another subject."
+      }
+    },
+    "template-quote-poster-generator": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-quote-poster-generator-shawshank-redemption-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-quote-poster-generator-shawshank-redemption"
+      }
+    },
+    "template-science-education-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-science-education-infographic-ocean-zones-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-science-education-infographic-ocean-zones"
+      }
+    },
+    "template-world-landmark-vintage-info-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-world-landmark-vintage-info-poster-eiffel-tower-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-world-landmark-vintage-info-poster-eiffel-tower"
+      }
+    },
+    "template-princess-pearl-mbti-character-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-princess-pearl-mbti-character-card-infj-ziwei-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-princess-pearl-mbti-character-card-infj-ziwei"
+      }
+    },
+    "template-CVC-english-word-coloring-flower-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-CVC-english-word-coloring-flower-card-ap-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-CVC-english-word-coloring-flower-card-ap"
+      }
+    },
+    "template-weird-cold-knowledge-popular-science-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-weird-cold-knowledge-popular-science-card-tardigrades-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-weird-cold-knowledge-popular-science-card-tardigrades"
+      }
+    },
+    "template-country-top10-travel-destinations": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-country-top10-travel-destinations-france-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-country-top10-travel-destinations-france"
+      }
+    },
+    "template-book-minimalist": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-book-minimalist-gardening-beginners-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-book-minimalist-gardening-beginners"
+      }
+    },
+    "template-verb-action-learning-cards": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-verb-action-learning-cards-body-expressions-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-verb-action-learning-cards-body-expressions"
+      }
+    },
+    "template-pet-care-guide": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-pet-care-guide-labrador-3yo-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-pet-care-guide-labrador-3yo"
+      }
+    },
+    "template-9-traits-info-grid": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-9-traits-info-grid-wealthy-women-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-9-traits-info-grid-wealthy-women"
+      }
+    },
+    "template-english-phrasal-verb": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-phrasal-verb-look-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-phrasal-verb-look"
+      }
+    },
+    "template-hairstyle-color-recommendation": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-hairstyle-color-recommendation-oval-face-women-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-hairstyle-color-recommendation-oval-face-women"
+      }
+    },
+    "template-country-souvenirs-watercolor": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-country-souvenirs-watercolor-mexico-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-country-souvenirs-watercolor-mexico"
+      }
+    },
+    "template-pet-safe-human-food-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-pet-safe-human-food-infographic-cat-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-pet-safe-human-food-infographic-cat"
+      }
+    },
+    "template-phonics-consonant-blend": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-phonics-consonant-blend-gr-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-phonics-consonant-blend-gr"
+      }
+    },
+    "template-media-theme-wallpaper-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-media-theme-wallpaper-poster-friends-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-media-theme-wallpaper-poster-friends"
+      }
+    },
+    "template-chinese-character-learning-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chinese-character-learning-poster-ren-en-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chinese-character-learning-poster-ren-en"
+      }
+    },
+    "template-mbti-relationship-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-relationship-infographic-intj-enfp-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-relationship-infographic-intj-enfp"
+      }
+    },
+    "template-chinese-verb-opposite-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chinese-verb-opposite-infographic-daily-words-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chinese-verb-opposite-infographic-daily-words"
+      }
+    },
+    "template-ai-outfit-try-on-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ai-outfit-try-on-poster-preppy-academia-female-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ai-outfit-try-on-poster-preppy-academia-female"
+      }
+    },
+    "template-lifestyle-watercolor-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-lifestyle-watercolor-infographic-morning-routine-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-lifestyle-watercolor-infographic-morning-routine"
+      }
+    },
+    "template-gardening-how-to-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-gardening-how-to-infographic-bell-peppers-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-gardening-how-to-infographic-bell-peppers"
+      }
+    },
+    "template-ethnic-costume-deconstruction-board": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ethnic-costume-deconstruction-board-yi-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ethnic-costume-deconstruction-board-yi"
+      }
+    },
+    "template-animation-studio-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-animation-studio-comparison-infographic-pixar-vs-dreamworks-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-animation-studio-comparison-infographic-pixar-vs-dreamworks"
+      }
+    },
+    "template-travel-packing-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-travel-packing-guide-infographic-3day-weekend-getaway-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-travel-packing-guide-infographic-3day-weekend-getaway"
+      }
+    },
+    "template-history-timeline-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-history-timeline-infographic-coffee-history-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-history-timeline-infographic-coffee-history"
+      }
+    },
+    "template-word-origins-map-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-word-origins-map-infographic-animals-nature-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-word-origins-map-infographic-animals-nature"
+      }
+    },
+    "template-then-vs-now-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-then-vs-now-comparison-infographic-childhood-snacks-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-then-vs-now-comparison-infographic-childhood-snacks"
+      }
+    },
+    "template-weird-science-facts-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-weird-science-facts-infographic-plant-facts-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-weird-science-facts-infographic-plant-facts"
+      }
+    },
+    "template-vintage-ultimate-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-ultimate-guide-infographic-coffee-brewing-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-ultimate-guide-infographic-coffee-brewing"
+      }
+    },
+    "template-artist-biography-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-artist-biography-infographic-claude-monet-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-artist-biography-infographic-claude-monet"
+      }
+    },
+    "template-celebrity-filmography-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-celebrity-filmography-infographic-brad-pitt-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-celebrity-filmography-infographic-brad-pitt"
+      }
+    },
+    "template-harry-potter-mbti-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-harry-potter-mbti-infographic-enfj-harry-potter-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-harry-potter-mbti-infographic-enfj-harry-potter"
+      }
+    },
+    "template-educational-topic-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-educational-topic-infographic-ocean-mysteries-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-educational-topic-infographic-ocean-mysteries"
+      }
+    },
+    "template-fashion-inspired-gown-design-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fashion-inspired-gown-design-sheet-ice-crystal-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fashion-inspired-gown-design-sheet-ice-crystal"
+      }
+    },
+    "template-historical-figure-vs-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-historical-figure-vs-infographic-wright-brothers-vs-alberto-santos-dumont-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-historical-figure-vs-infographic-wright-brothers-vs-alberto-santos-dumont"
+      }
+    },
+    "template-relationship-advice-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-relationship-advice-infographic-teacher-student-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-relationship-advice-infographic-teacher-student"
+      }
+    },
+    "template-fashion-nail-art-design": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fashion-nail-art-design-tropical-flower-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fashion-nail-art-design-tropical-flower"
+      }
+    },
+    "template-room-vocabulary-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-room-vocabulary-infographic-bathroom-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-room-vocabulary-infographic-bathroom"
+      }
+    },
+    "template-english-word-difference-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-word-difference-infographic-basic-verbs-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-word-difference-infographic-basic-verbs"
+      }
+    },
+    "template-personal-fashion-outfit-style-variations": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-personal-fashion-outfit-style-variations-women-1-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-personal-fashion-outfit-style-variations-women-1"
+      }
+    },
+    "template-chinese-idiom-learning-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chinese-idiom-learning-card-jing-di-zhi-wa-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chinese-idiom-learning-card-jing-di-zhi-wa"
+      }
+    },
+    "template-weather-education-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-weather-education-infographic-cloudy-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-weather-education-infographic-cloudy"
+      }
+    },
+    "template-product-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-product-poster-aroma-diffuser-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-product-poster-aroma-diffuser"
+      }
+    },
+    "template-mbti-stereotype-vs-reality-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-stereotype-vs-reality-infographic-isfj-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-stereotype-vs-reality-infographic-isfj"
+      }
+    },
+    "template-space-planet-fact-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-space-planet-fact-infographic-saturn-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-space-planet-fact-infographic-saturn"
+      }
+    },
+    "template-emotion-vs-emotion-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-emotion-vs-emotion-illustration-anxious-excited-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-emotion-vs-emotion-illustration-anxious-excited"
+      }
+    },
+    "template-ielts-3-to-9-vocabulary-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ielts-3-to-9-vocabulary-poster-adverbs-conjunctions-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ielts-3-to-9-vocabulary-poster-adverbs-conjunctions"
+      }
+    },
+    "template-kids-opposite-concept-education": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kids-opposite-concept-education-comparison-concepts-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kids-opposite-concept-education-comparison-concepts"
+      }
+    },
+    "template-celebrity-movie-group-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-celebrity-movie-group-poster-argentina-2026-world-cup-squad-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-celebrity-movie-group-poster-argentina-2026-world-cup-squad"
+      }
+    },
+    "template-english-vocabulary-upgrade": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-vocabulary-upgrade-informal-to-formal-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-vocabulary-upgrade-informal-to-formal"
+      }
+    },
+    "template-lifestyle-photo-grid": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-lifestyle-photo-grid-city-fashion-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-lifestyle-photo-grid-city-fashion"
+      }
+    },
+    "template-chinese-radical-learning": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chinese-radical-learning-fire-radical-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chinese-radical-learning-fire-radical"
+      }
+    },
+    "template-houseplant-care-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-houseplant-care-guide-infographic-pothos-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-houseplant-care-guide-infographic-pothos"
+      }
+    },
+    "template-historical-figure-educational": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-historical-figure-educational-scientists-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-historical-figure-educational-scientists"
+      }
+    },
+    "template-cultural-festival-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cultural-festival-poster-dragon-boat-festival-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cultural-festival-poster-dragon-boat-festival"
+      }
+    },
+    "template-nutrition-food-guide-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-nutrition-food-guide-poster-antioxidant-rich-foods-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-nutrition-food-guide-poster-antioxidant-rich-foods"
+      }
+    },
+    "template-sports-technique-guide": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sports-technique-guide-judo-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sports-technique-guide-judo"
+      }
+    },
+    "template-anatomy-cut-guide": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-anatomy-cut-guide-beef-cuts-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-anatomy-cut-guide-beef-cuts"
+      }
+    },
+    "template-home-lifestyle-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-home-lifestyle-guide-infographic-fitness-routine-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-home-lifestyle-guide-infographic-fitness-routine"
+      }
+    },
+    "template-vintage-travel-scrapbook-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-travel-scrapbook-poster-riga-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-travel-scrapbook-poster-riga"
+      }
+    },
+    "template-national-culture-history-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-national-culture-history-infographic-china-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-national-culture-history-infographic-china"
+      }
+    },
+    "template-watercolor-world-map-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-watercolor-world-map-illustration-south-america-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-watercolor-world-map-illustration-south-america"
+      }
+    },
+    "template-watercolor-theme-collage-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-watercolor-theme-collage-illustration-autumn-harvest-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-watercolor-theme-collage-illustration-autumn-harvest"
+      }
+    },
+    "template-vintage-stamp-collection-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-stamp-collection-illustration-forest-botanicals-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-stamp-collection-illustration-forest-botanicals"
+      }
+    },
+    "template-watercolor-travel-journal-collage": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-watercolor-travel-journal-collage-coastal-vibe-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-watercolor-travel-journal-collage-coastal-vibe"
+      }
+    },
+    "template-manga-artist-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-manga-artist-infographic-poster-akira-toriyama-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-manga-artist-infographic-poster-akira-toriyama"
+      }
+    },
+    "template-food-photo-doodle-sticker-overlay": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-food-photo-doodle-sticker-overlay-brunch-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-food-photo-doodle-sticker-overlay-brunch"
+      }
+    },
+    "template-mbti-in-love-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-in-love-infographic-intp-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-in-love-infographic-intp"
+      }
+    },
+    "template-flowing-journey-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-flowing-journey-infographic-career-journey-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-flowing-journey-infographic-career-journey"
+      }
+    },
+    "template-regional-names-old-money-style": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-regional-names-old-money-style-western-male-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-regional-names-old-money-style-western-male"
+      }
+    },
+    "template-regional-alcoholic-drinks-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-regional-alcoholic-drinks-infographic-korean-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-regional-alcoholic-drinks-infographic-korean"
+      }
+    },
+    "template-fashion-shape-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fashion-shape-guide-infographic-glasses-for-face-shape-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fashion-shape-guide-infographic-glasses-for-face-shape"
+      }
+    },
+    "template-country-dos-and-donts-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-country-dos-and-donts-infographic-japan-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-country-dos-and-donts-infographic-japan"
+      }
+    },
+    "template-slang-week-recap-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-slang-week-recap-infographic-ghosting-sus-salty-flex-rizz-delulu-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-slang-week-recap-infographic-ghosting-sus-salty-flex-rizz-delulu"
+      }
+    },
+    "template-food-recipe-tip-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-food-recipe-tip-infographic-brunch-balance-guide-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-food-recipe-tip-infographic-brunch-balance-guide"
+      }
+    },
+    "template-music-style-visual-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-music-style-visual-infographic-rock-star-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-music-style-visual-infographic-rock-star"
+      }
+    },
+    "template-kids-theme-fill-in-worksheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kids-theme-fill-in-worksheet-introduce-myself-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kids-theme-fill-in-worksheet-introduce-myself"
+      }
+    },
+    "template-wine-variety-intro-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-wine-variety-intro-infographic-red-wine-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-wine-variety-intro-infographic-red-wine"
+      }
+    },
+    "template-finance-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-finance-comparison-infographic-saving-vs-investing-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-finance-comparison-infographic-saving-vs-investing"
+      }
+    },
+    "template-mbti-group-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-group-comparison-infographic-group-chat-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-group-comparison-infographic-group-chat"
+      }
+    },
+    "template-mbti-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-comparison-infographic-problem-solving-styles-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-comparison-infographic-problem-solving-styles"
+      }
+    },
+    "template-cartoon-action-visual-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cartoon-action-visual-guide-infographic-dance-styles-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cartoon-action-visual-guide-infographic-dance-styles"
+      }
+    },
+    "template-historical-figure-profile-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-historical-figure-profile-infographic-famous-painters-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-historical-figure-profile-infographic-famous-painters"
+      }
+    },
+    "template-product-theme-promotional-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-product-theme-promotional-poster-summer-snack-festival-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-product-theme-promotional-poster-summer-snack-festival"
+      }
+    },
+    "template-pet-life-journey-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-pet-life-journey-infographic-cat-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-pet-life-journey-infographic-cat"
+      }
+    },
+    "template-life-journey-curve-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-life-journey-curve-infographic-career-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-life-journey-curve-infographic-career"
+      }
+    },
+    "template-lifestyle-habit-infographic": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Intended preview has no verified source; do not substitute another subject."
+      }
+    },
+    "template-english-grammar-wordlist-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-grammar-wordlist-infographic-20-common-homonyms-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-grammar-wordlist-infographic-20-common-homonyms"
+      }
+    },
+    "template-english-homograph-educational-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-homograph-educational-poster-affect-converse-skied-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-homograph-educational-poster-affect-converse-skied"
+      }
+    },
+    "template-cultural-travel-journey-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cultural-travel-journey-infographic-andean-weaving-culture-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cultural-travel-journey-infographic-andean-weaving-culture"
+      }
+    },
+    "template-english-grammar-lesson": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-grammar-lesson-compound-words-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-grammar-lesson-compound-words"
+      }
+    },
+    "template-evolution-timeline-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-evolution-timeline-infographic-bicycles-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-evolution-timeline-infographic-bicycles"
+      }
+    },
+    "template-historical-evolution-timeline-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-historical-evolution-timeline-infographic-romance-culture-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-historical-evolution-timeline-infographic-romance-culture"
+      }
+    },
+    "template-generation-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-generation-comparison-infographic-demographic-generations-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-generation-comparison-infographic-demographic-generations"
+      }
+    },
+    "template-tourist-spot-watercolor-map-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-tourist-spot-watercolor-map-infographic-central-park-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-tourist-spot-watercolor-map-infographic-central-park"
+      }
+    },
+    "template-dual-character-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-dual-character-comparison-infographic-dad-vs-mom-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-dual-character-comparison-infographic-dad-vs-mom"
+      }
+    },
+    "template-best-cities-travel-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-best-cities-travel-infographic-coffee-lovers-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-best-cities-travel-infographic-coffee-lovers"
+      }
+    },
+    "template-self-care-illustration-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-self-care-illustration-poster-depression-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-self-care-illustration-poster-depression"
+      }
+    },
+    "template-top10-visual-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-top10-visual-guide-infographic-fashion-styles-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-top10-visual-guide-infographic-fashion-styles"
+      }
+    },
+    "template-dessert-color-lab-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-dessert-color-lab-infographic-mystic-purple-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-dessert-color-lab-infographic-mystic-purple"
+      }
+    },
+    "template-food-product-packaging-design": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-food-product-packaging-design-pasta-sauce-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-food-product-packaging-design-pasta-sauce"
+      }
+    },
+    "template-educational-career-field-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-educational-career-field-infographic-sustainable-energy-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-educational-career-field-infographic-sustainable-energy"
+      }
+    },
+    "template-lunar-new-year-red-envelope-set": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-lunar-new-year-red-envelope-set-koi-fish-prosperity-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-lunar-new-year-red-envelope-set-koi-fish-prosperity"
+      }
+    },
+    "template-mbti-personality-compatibility-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-personality-compatibility-infographic-istp-esfj-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-personality-compatibility-infographic-istp-esfj"
+      }
+    },
+    "template-professional-category-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-professional-category-guide-infographic-coffee-brewing-guide-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-professional-category-guide-infographic-coffee-brewing-guide"
+      }
+    },
+    "template-mbti-group-anime-character-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mbti-group-anime-character-poster-sentinels-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mbti-group-anime-character-poster-sentinels"
+      }
+    },
+    "template-self-help-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-self-help-infographic-poster-get-unstuck-in-life-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-self-help-infographic-poster-get-unstuck-in-life"
+      }
+    },
+    "template-hairstyle-guide-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-hairstyle-guide-infographic-women-asian-wavy-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-hairstyle-guide-infographic-women-asian-wavy"
+      }
+    },
+    "template-self-help-book-visual-summary-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-self-help-book-visual-summary-infographic-the-mountain-is-you-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-self-help-book-visual-summary-infographic-the-mountain-is-you"
+      }
+    },
+    "template-world-cup-team-sticker-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-world-cup-team-sticker-poster-spain-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-world-cup-team-sticker-poster-spain"
+      }
+    },
+    "template-yellow-themed-illustrated-journey-infographic": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Intended preview has no verified source; do not substitute another subject."
+      }
+    },
+    "template-sports-trophy-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sports-trophy-infographic-fifa-world-cup-trophy-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sports-trophy-infographic-fifa-world-cup-trophy"
+      }
+    },
+    "template-football-tournament-group-stage-bracket-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-football-tournament-group-stage-bracket-infographic-fifa-world-cup-2026-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-football-tournament-group-stage-bracket-infographic-fifa-world-cup-2026"
+      }
+    },
+    "template-international-event-promotional-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-international-event-promotional-poster-beijing-798-art-season-2026-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-international-event-promotional-poster-beijing-798-art-season-2026"
+      }
+    },
+    "template-player-vintage-stats-card-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-player-vintage-stats-card-poster-usa-matt-turner-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-player-vintage-stats-card-poster-usa-matt-turner"
+      }
+    },
+    "template-yellow-themed-illustrated-timeline-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-yellow-themed-illustrated-timeline-infographic-architecture-history-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-yellow-themed-illustrated-timeline-infographic-architecture-history"
+      }
+    },
+    "template-fashion-style-outfit-breakdown-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fashion-style-outfit-breakdown-infographic-streetwear-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fashion-style-outfit-breakdown-infographic-streetwear"
+      }
+    },
+    "template-annual-event-calendar-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-annual-event-calendar-infographic-rv-resort-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-annual-event-calendar-infographic-rv-resort"
+      }
+    },
+    "template-soccer-star-comic-retro-poster-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-soccer-star-comic-retro-poster-card-cristiano-ronaldo-portugal-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-soccer-star-comic-retro-poster-card-cristiano-ronaldo-portugal"
+      }
+    },
+    "template-all-sports-tournament-schedule-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-all-sports-tournament-schedule-infographic-fifa-world-cup-2026-group-draw-poster-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-all-sports-tournament-schedule-infographic-fifa-world-cup-2026-group-draw-poster"
+      }
+    },
+    "template-universal-event-split-schedule-flyer-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-universal-event-split-schedule-flyer-poster-fifa-world-cup-2026-opening-ceremony-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-universal-event-split-schedule-flyer-poster-fifa-world-cup-2026-opening-ceremony"
+      }
+    },
+    "template-global-city-walkability-infographic-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-global-city-walkability-infographic-card-third-group-8cities-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-global-city-walkability-infographic-card-third-group-8cities"
+      }
+    },
+    "template-sports-team-mbti-character-card-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sports-team-mbti-character-card-poster-brazil-esfp-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sports-team-mbti-character-card-poster-brazil-esfp"
+      }
+    },
+    "template-group-team-vertical-banner-country-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-group-team-vertical-banner-country-poster-group-a-portugal-jamaica-uzbekistan-colombia-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-group-team-vertical-banner-country-poster-group-a-portugal-jamaica-uzbekistan-colombia"
+      }
+    },
+    "template-ip-creative-cultural-goods-mockup-set": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ip-creative-cultural-goods-mockup-set-blessing-dragon-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ip-creative-cultural-goods-mockup-set-blessing-dragon"
+      }
+    },
+    "template-ip-gift-box-stationery-set-mockup": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ip-gift-box-stationery-set-mockup-busan-boogi-duck-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ip-gift-box-stationery-set-mockup-busan-boogi-duck"
+      }
+    },
+    "template-ip-character-sprite-emoji-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ip-character-sprite-emoji-sheet-graduation-alpaca-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ip-character-sprite-emoji-sheet-graduation-alpaca"
+      }
+    },
+    "template-ip-emoji-sticker-sheet-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ip-emoji-sticker-sheet-poster-empress-cow-cat-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ip-emoji-sticker-sheet-poster-empress-cow-cat"
+      }
+    },
+    "template-brand-ip-mascot-design-board": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-brand-ip-mascot-design-board-curify-ai-curi-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-brand-ip-mascot-design-board-curify-ai-curi"
+      }
+    },
+    "template-football-team-all-time-lineup-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-football-team-all-time-lineup-poster-brazil-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-football-team-all-time-lineup-poster-brazil"
+      }
+    },
+    "template-ip-character-design-specification-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ip-character-design-specification-sheet-panda-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ip-character-design-specification-sheet-panda"
+      }
+    },
+    "template-sports-ball-evolution-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sports-ball-evolution-infographic-rugby-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sports-ball-evolution-infographic-rugby"
+      }
+    },
+    "template-disney-character-color-grid-art": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-disney-character-color-grid-art-orange-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-disney-character-color-grid-art-orange"
+      }
+    },
+    "template-asl-sign-language-tutorial-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-asl-sign-language-tutorial-infographic-mother-father-location-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-asl-sign-language-tutorial-infographic-mother-father-location"
+      }
+    },
+    "template-educational-topic-cheat-sheet-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-educational-topic-cheat-sheet-poster-chemistry-d-block-elements-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-educational-topic-cheat-sheet-poster-chemistry-d-block-elements"
+      }
+    },
+    "template-figure-to-abstract-portrait-series": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-figure-to-abstract-portrait-series-kandinsky-abstract-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-figure-to-abstract-portrait-series-kandinsky-abstract"
+      }
+    },
+    "template-crafting-step-by-step-tutorial-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-crafting-step-by-step-tutorial-infographic-cricut-svg-upload-guide-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-crafting-step-by-step-tutorial-infographic-cricut-svg-upload-guide"
+      }
+    },
+    "template-disney-character-costume-themed-grid-collection": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-disney-character-costume-themed-grid-collection-mickey-minnie-costumes-set1-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-disney-character-costume-themed-grid-collection-mickey-minnie-costumes-set1"
+      }
+    },
+    "template-city-landmark-fridge-magnet-collection": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-city-landmark-fridge-magnet-collection-yangzhou-landmarks-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-city-landmark-fridge-magnet-collection-yangzhou-landmarks"
+      }
+    },
+    "template-museum-gift-themed-merchandise-collection-display": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-museum-gift-themed-merchandise-collection-display-van-gogh-mystery-box-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-museum-gift-themed-merchandise-collection-display-van-gogh-mystery-box"
+      }
+    },
+    "template-football-themed-ball-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-football-themed-ball-infographic-soccer-rules-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-football-themed-ball-infographic-soccer-rules"
+      }
+    },
+    "template-sport-rules-handdrawn-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sport-rules-handdrawn-infographic-table-tennis-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sport-rules-handdrawn-infographic-table-tennis"
+      }
+    },
+    "template-character-multi-panel-comic-strip-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-character-multi-panel-comic-strip-poster-slam-dunk-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-character-multi-panel-comic-strip-poster-slam-dunk"
+      }
+    },
+    "template-brand-vi-full-visual-pack-mockup": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-brand-vi-full-visual-pack-mockup-christmas-party-event-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-brand-vi-full-visual-pack-mockup-christmas-party-event"
+      }
+    },
+    "template-football-player-graffiti-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-football-player-graffiti-poster-messi-inter-miami-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-football-player-graffiti-poster-messi-inter-miami"
+      }
+    },
+    "template-vintage-football-jersey-intro-watercolor-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-football-jersey-intro-watercolor-poster-barcelona-99-00-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-football-jersey-intro-watercolor-poster-barcelona-99-00"
+      }
+    },
+    "template-brand-ip-full-design-board": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-brand-ip-full-design-board-capybara-jiangyuan-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-brand-ip-full-design-board-capybara-jiangyuan"
+      }
+    },
+    "template-theme-color-palette-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-theme-color-palette-card-flamingo-ocean-sunset-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-theme-color-palette-card-flamingo-ocean-sunset"
+      }
+    },
+    "template-isometric-business-process-roadmap-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-isometric-business-process-roadmap-infographic-product-development-process-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-isometric-business-process-roadmap-infographic-product-development-process"
+      }
+    },
+    "template-person-self-portrait-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-person-self-portrait-infographic-poster-rock-bassist-musician-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-person-self-portrait-infographic-poster-rock-bassist-musician"
+      }
+    },
+    "template-disney-dual-character-intro-book-spread": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-disney-dual-character-intro-book-spread-woody-buzz-toy-story-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-disney-dual-character-intro-book-spread-woody-buzz-toy-story"
+      }
+    },
+    "template-popular-science-health-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-popular-science-health-infographic-poster-sugar-free-food-misunderstanding-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-popular-science-health-infographic-poster-sugar-free-food-misunderstanding"
+      }
+    },
+    "template-custom-ip-character-profile-poster-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-custom-ip-character-profile-poster-card-nicoco-healing-girl-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-custom-ip-character-profile-poster-card-nicoco-healing-girl"
+      }
+    },
+    "template-vintage-musical-instrument-technical-illustration-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-musical-instrument-technical-illustration-poster-piano-violin-organ-trumpet-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-musical-instrument-technical-illustration-poster-piano-violin-organ-trumpet"
+      }
+    },
+    "template-pro-athlete-stat-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-pro-athlete-stat-infographic-poster-novak-djokovic-tennis-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-pro-athlete-stat-infographic-poster-novak-djokovic-tennis"
+      }
+    },
+    "template-sports-league-qb-team-order-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sports-league-qb-team-order-infographic-nhl-east-founding-year-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sports-league-qb-team-order-infographic-nhl-east-founding-year"
+      }
+    },
+    "template-high-saturation-sports-equipment-segment-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-high-saturation-sports-equipment-segment-card-tennis-volleyball-soccer-baseball-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-high-saturation-sports-equipment-segment-card-tennis-volleyball-soccer-baseball"
+      }
+    },
+    "template-two-column-sports-comparison-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-two-column-sports-comparison-infographic-cheap-expensive-badminton-rackets-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-two-column-sports-comparison-infographic-cheap-expensive-badminton-rackets"
+      }
+    },
+    "template-wc-fan-outfit-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-wc-fan-outfit-poster-japan-scarf-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-wc-fan-outfit-poster-japan-scarf"
+      }
+    },
+    "template-sports-court-shot-trajectory-analysis-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-sports-court-shot-trajectory-analysis-infographic-tennis-serve-trajectory-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-sports-court-shot-trajectory-analysis-infographic-tennis-serve-trajectory"
+      }
+    },
+    "template-classical-famous-painting-analysis-cartoon-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-classical-famous-painting-analysis-cartoon-infographic-mona-lisa-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-classical-famous-painting-analysis-cartoon-infographic-mona-lisa"
+      }
+    },
+    "template-chikawa-monthly-calendar-vertical-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chikawa-monthly-calendar-vertical-poster-july-star-bamboo-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chikawa-monthly-calendar-vertical-poster-july-star-bamboo"
+      }
+    },
+    "template-historical-figure-biography-vintage-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-historical-figure-biography-vintage-infographic-michael-jackson-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-historical-figure-biography-vintage-infographic-michael-jackson"
+      }
+    },
+    "template-musical-instrument-technical-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-musical-instrument-technical-infographic-poster-fender-stratocaster-guitar-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-musical-instrument-technical-infographic-poster-fender-stratocaster-guitar"
+      }
+    },
+    "template-kawaii-cartoon-ip-profile-grid-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kawaii-cartoon-ip-profile-grid-infographic-chiikawa-korean-intro-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kawaii-cartoon-ip-profile-grid-infographic-chiikawa-korean-intro"
+      }
+    },
+    "template-exam-vocabulary-two-column-list-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-exam-vocabulary-two-column-list-poster-ielts-synonym-vocab-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-exam-vocabulary-two-column-list-poster-ielts-synonym-vocab"
+      }
+    },
+    "template-health-tips-six-method-cartoon-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-health-tips-six-method-cartoon-poster-mental-health-mood-boost-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-health-tips-six-method-cartoon-poster-mental-health-mood-boost"
+      }
+    },
+    "template-kid-friendly-grid-fun-fact-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kid-friendly-grid-fun-fact-infographic-animal-facts-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kid-friendly-grid-fun-fact-infographic-animal-facts"
+      }
+    },
+    "template-nature-ecology-double-page-book-spread-infographic": {
+      "state": "unavailable",
+      "url": "/template-preview-unavailable.svg",
+      "source": {
+        "kind": "unavailable",
+        "reason": "Intended preview has no verified source; do not substitute another subject."
+      }
+    },
+    "template-classic-spirits-cocktail-recipe-grid-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-classic-spirits-cocktail-recipe-grid-poster-whiskey-cocktails-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-classic-spirits-cocktail-recipe-grid-poster-whiskey-cocktails"
+      }
+    },
+    "template-fruit-commercial-lifestyle-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fruit-commercial-lifestyle-infographic-poster-grapes-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fruit-commercial-lifestyle-infographic-poster-grapes"
+      }
+    },
+    "template-educational-flashcard-ontology-mindmap-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-educational-flashcard-ontology-mindmap-infographic-dinosaur-bilingual-mindmap-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-educational-flashcard-ontology-mindmap-infographic-dinosaur-bilingual-mindmap"
+      }
+    },
+    "template-musical-score-illustrated-art-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-musical-score-illustrated-art-poster-chopin-ballet-dance-scene-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-musical-score-illustrated-art-poster-chopin-ballet-dance-scene"
+      }
+    },
+    "template-vintage-collage-fashion-collection-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-collage-fashion-collection-poster-srd-new-accessory-collection-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-collage-fashion-collection-poster-srd-new-accessory-collection"
+      }
+    },
+    "template-kpop-idol-profile-vintage-passport-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kpop-idol-profile-vintage-passport-poster-illit-yunah-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kpop-idol-profile-vintage-passport-poster-illit-yunah"
+      }
+    },
+    "template-full-year-12-month-cartoon-character-calendar-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-full-year-12-month-cartoon-character-calendar-poster-crayon-shinchan-2026-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-full-year-12-month-cartoon-character-calendar-poster-crayon-shinchan-2026"
+      }
+    },
+    "template-men-lifestyle-step-guide-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-men-lifestyle-step-guide-infographic-poster-mens-glow-skin-routine-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-men-lifestyle-step-guide-infographic-poster-mens-glow-skin-routine"
+      }
+    },
+    "template-ballroom-dance-step-vintage-tutorial-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ballroom-dance-step-vintage-tutorial-infographic-swing-rock-triple-step-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ballroom-dance-step-vintage-tutorial-infographic-swing-rock-triple-step"
+      }
+    },
+    "template-anime-crew-vintage-newspaper-character-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-anime-crew-vintage-newspaper-character-infographic-poster-attack-on-titan-survey-corps-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-anime-crew-vintage-newspaper-character-infographic-poster-attack-on-titan-survey-corps"
+      }
+    },
+    "template-kids-origami-step-tutorial-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kids-origami-step-tutorial-infographic-poster-butterfly-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kids-origami-step-tutorial-infographic-poster-butterfly"
+      }
+    },
+    "template-vintage-fruit-market-label-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-fruit-market-label-poster-lemon-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-fruit-market-label-poster-lemon"
+      }
+    },
+    "template-original-character-daily-life-grid": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-original-character-daily-life-grid-bronze-worker-mythical-beast-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-original-character-daily-life-grid-bronze-worker-mythical-beast"
+      }
+    },
+    "template-original-character-sticker-pack": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-original-character-sticker-pack-bronze-worker-mythical-beast-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-original-character-sticker-pack-bronze-worker-mythical-beast"
+      }
+    },
+    "template-modernized-artifact-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-modernized-artifact-poster-bronze-ding-corporate-executive-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-modernized-artifact-poster-bronze-ding-corporate-executive"
+      }
+    },
+    "template-chinese-ancient-bronze-cultural-creative-product-technical-design-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chinese-ancient-bronze-cultural-creative-product-technical-design-sheet-beast-phone-stand-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chinese-ancient-bronze-cultural-creative-product-technical-design-sheet-beast-phone-stand"
+      }
+    },
+    "template-brand-identity-moodboard-visual-system-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-brand-identity-moodboard-visual-system-poster-golden-crust-bakery-prev.jpg",
+      "source": {
+        "kind": "catalog_asset",
+        "path": "/images/nano_insp_preview/template-brand-identity-moodboard-visual-system-poster-golden-crust-bakery-prev.jpg"
+      }
+    },
+    "template-wc-knockout-matchup-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-wc-knockout-matchup-poster-brazil-vs-japan-prev.jpg",
+      "source": {
+        "kind": "catalog_asset",
+        "path": "/images/nano_insp_preview/template-wc-knockout-matchup-poster-brazil-vs-japan-prev.jpg"
+      }
+    },
+    "template-celebrity-meme-sticker-merchandise-collection-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-celebrity-meme-sticker-merchandise-collection-poster-andrew-tate-topg-prev.jpg",
+      "source": {
+        "kind": "catalog_asset",
+        "path": "/images/nano_insp_preview/template-celebrity-meme-sticker-merchandise-collection-poster-andrew-tate-topg-prev.jpg"
+      }
+    },
+    "template-layered-systems-architecture": {
+      "state": "ready",
+      "url": "/images/nano_insp/template-layered-systems-architecture-aiml-orchestration.jpg",
+      "source": {
+        "kind": "catalog_asset",
+        "path": "/images/nano_insp/template-layered-systems-architecture-aiml-orchestration.jpg"
+      }
+    },
+    "template-amazon-long-scroll-product-infographic-template": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-amazon-long-scroll-product-infographic-template-smart-hydration-water-bottle-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-amazon-long-scroll-product-infographic-template-smart-hydration-water-bottle"
+      }
+    },
+    "template-eco-farm-food-uniform-product-label": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-eco-farm-food-uniform-product-label-arabica-coffee-beans-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-eco-farm-food-uniform-product-label-arabica-coffee-beans"
+      }
+    },
+    "template-luxury-vintage-gem-necklace-design-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-luxury-vintage-gem-necklace-design-sheet-lotus-pond-mother-of-pearl-aqua-gem-pendant-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-luxury-vintage-gem-necklace-design-sheet-lotus-pond-mother-of-pearl-aqua-gem-pendant"
+      }
+    },
+    "template-football-star-chibi-sticker-set": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-football-star-chibi-sticker-set-haaland-man-city-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-football-star-chibi-sticker-set-haaland-man-city"
+      }
+    },
+    "template-world-cup-premium-gold-text-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-world-cup-premium-gold-text-poster-modric-cristiano-hug-farewell-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-world-cup-premium-gold-text-poster-modric-cristiano-hug-farewell"
+      }
+    },
+    "template-japanese-traditional-music-instrument-info-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-japanese-traditional-music-instrument-info-poster-koto-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-japanese-traditional-music-instrument-info-poster-koto"
+      }
+    },
+    "template-english-confusing-word-pair-educational-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-english-confusing-word-pair-educational-poster-accept-vs-except-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-english-confusing-word-pair-educational-poster-accept-vs-except"
+      }
+    },
+    "template-vietnam-traditional-handicraft-village-curved-wave-art-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vietnam-traditional-handicraft-village-curved-wave-art-poster-brass-instrument-village-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vietnam-traditional-handicraft-village-curved-wave-art-poster-brass-instrument-village"
+      }
+    },
+    "template-mechanical-keycap-mini-diorama-3d-art-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-mechanical-keycap-mini-diorama-3d-art-poster-esc-programmer-cyber-hut-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-mechanical-keycap-mini-diorama-3d-art-poster-esc-programmer-cyber-hut"
+      }
+    },
+    "template-one-piece-valentine-flat-magazine-character-card-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-one-piece-valentine-flat-magazine-character-card-poster-luffy-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-one-piece-valentine-flat-magazine-character-card-poster-luffy"
+      }
+    },
+    "template-amazon-product-six-grid-infographic-listing-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-amazon-product-six-grid-infographic-listing-poster-portable-juicer-cup-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-amazon-product-six-grid-infographic-listing-poster-portable-juicer-cup"
+      }
+    },
+    "template-micro-worker-big-smartphone-ecommerce-store-3d-art-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-micro-worker-big-smartphone-ecommerce-store-3d-art-poster-lv-luxury-store-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-micro-worker-big-smartphone-ecommerce-store-3d-art-poster-lv-luxury-store"
+      }
+    },
+    "template-einstein-character-russian-product-ad-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-einstein-character-russian-product-ad-poster-silver-punk-rings-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-einstein-character-russian-product-ad-poster-silver-punk-rings"
+      }
+    },
+    "template-bilingual-chinese-vocabulary-word-card-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-bilingual-chinese-vocabulary-word-card-poster-shijian-time-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-bilingual-chinese-vocabulary-word-card-poster-shijian-time"
+      }
+    },
+    "template-hsk-bilingual-reading-text-lesson-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-hsk-bilingual-reading-text-lesson-poster-hsk1-day-at-school-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-hsk-bilingual-reading-text-lesson-poster-hsk1-day-at-school"
+      }
+    },
+    "template-vintage-classic-novel-book-summary-infographic-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-classic-novel-book-summary-infographic-poster-anne-of-green-gables-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-classic-novel-book-summary-infographic-poster-anne-of-green-gables"
+      }
+    },
+    "template-3d-chibi-football-player-turnaround-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-3d-chibi-football-player-turnaround-sheet-neymar-brazil-10-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-3d-chibi-football-player-turnaround-sheet-neymar-brazil-10"
+      }
+    },
+    "template-chinese-compound-word-literacy-cartoon": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chinese-compound-word-literacy-cartoon-hai-tun-dolphin-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chinese-compound-word-literacy-cartoon-hai-tun-dolphin"
+      }
+    },
+    "template-ip-character-expression-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ip-character-expression-sheet-capybara-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ip-character-expression-sheet-capybara"
+      }
+    },
+    "template-vintage-watercolor-hobby-sticker-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-watercolor-hobby-sticker-sheet-baking-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-watercolor-hobby-sticker-sheet-baking"
+      }
+    },
+    "template-vintage-food-menu-scientific-sketch-illustration": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-vintage-food-menu-scientific-sketch-illustration-seafood-chowder-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-vintage-food-menu-scientific-sketch-illustration-seafood-chowder"
+      }
+    },
+    "template-clay-cute-3d-icon-grid-sheet": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-clay-cute-3d-icon-grid-sheet-office-stationery-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-clay-cute-3d-icon-grid-sheet-office-stationery"
+      }
+    },
+    "template-surreal-macro-product-commercial-ad-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-surreal-macro-product-commercial-ad-poster-vivo-smartwatch-pool-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-surreal-macro-product-commercial-ad-poster-vivo-smartwatch-pool"
+      }
+    },
+    "template-9-grid-ecommerce-product-lifestyle-moodboard": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-9-grid-ecommerce-product-lifestyle-moodboard-espresso-machine-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-9-grid-ecommerce-product-lifestyle-moodboard-espresso-machine"
+      }
+    },
+    "template-football-f4-garden-romantic-academy-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-football-f4-garden-romantic-academy-poster-f4-group-main-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-football-f4-garden-romantic-academy-poster-f4-group-main"
+      }
+    },
+    "template-kids-bilingual-cartoon-learning-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kids-bilingual-cartoon-learning-card-peppa-pig-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kids-bilingual-cartoon-learning-card-peppa-pig"
+      }
+    },
+    "template-cartoon-english-quiz-learning-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cartoon-english-quiz-learning-card-three-little-pigs-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cartoon-english-quiz-learning-card-three-little-pigs"
+      }
+    },
+    "template-cartoon-english-wordcard-learning-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cartoon-english-wordcard-learning-card-calabash-brothers-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cartoon-english-wordcard-learning-card-calabash-brothers"
+      }
+    },
+    "template-cartoon-mini-script-learning-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cartoon-mini-script-learning-card-black-cat-detective-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cartoon-mini-script-learning-card-black-cat-detective"
+      }
+    },
+    "template-kids-english-phonics-sentence-flashcard": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-kids-english-phonics-sentence-flashcard-phonics-letter-d-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-kids-english-phonics-sentence-flashcard-phonics-letter-d"
+      }
+    },
+    "template-cartoon-character-map-learning-card": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-cartoon-character-map-learning-card-havoc-in-heaven-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-cartoon-character-map-learning-card-havoc-in-heaven"
+      }
+    },
+    "template-minimalist-product-design-presentation-board": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-minimalist-product-design-presentation-board-wave-portable-speaker-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-minimalist-product-design-presentation-board-wave-portable-speaker"
+      }
+    },
+    "template-interior-design-moodboard": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-interior-design-moodboard-charcoal-luxury-residence-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-interior-design-moodboard-charcoal-luxury-residence"
+      }
+    },
+    "template-industrial-design-product-presentation-board": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-industrial-design-product-presentation-board-portable-blender-bottle-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-industrial-design-product-presentation-board-portable-blender-bottle"
+      }
+    },
+    "template-landmark-four-seasons-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-landmark-four-seasons-poster-statue-liberty-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-landmark-four-seasons-poster-statue-liberty"
+      }
+    },
+    "template-workbook-practice-book-cover": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-workbook-practice-book-cover-multiplication-division-practice-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-workbook-practice-book-cover-multiplication-division-practice"
+      }
+    },
+    "template-promotional-flyer": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-promotional-flyer-golden-wok-bistro-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-promotional-flyer-golden-wok-bistro"
+      }
+    },
+    "template-stem-classroom-teaching-aid": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-stem-classroom-teaching-aid-classroom-whiteboard-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-stem-classroom-teaching-aid-classroom-whiteboard"
+      }
+    },
+    "template-price-tag-product-label": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-price-tag-product-label-linen-wrap-dress-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-price-tag-product-label-linen-wrap-dress"
+      }
+    },
+    "template-achievement-certificate-award": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-achievement-certificate-award-certificate-of-academic-achievement-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-achievement-certificate-award-certificate-of-academic-achievement"
+      }
+    },
+    "template-perfume-cosmetic-bottle-mockup": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-perfume-cosmetic-bottle-mockup-velvet-amber-eau-de-parfum-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-perfume-cosmetic-bottle-mockup-velvet-amber-eau-de-parfum"
+      }
+    },
+    "template-chocolate-giftbox-packaging": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-chocolate-giftbox-packaging-winter-holiday-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-chocolate-giftbox-packaging-winter-holiday"
+      }
+    },
+    "template-jigsaw-puzzle-box": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-jigsaw-puzzle-box-mountain-lake-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-jigsaw-puzzle-box-mountain-lake"
+      }
+    },
+    "template-discount-coupon-voucher": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-discount-coupon-voucher-cedar-lane-home-goods-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-discount-coupon-voucher-cedar-lane-home-goods"
+      }
+    },
+    "template-fridge-magnet-merch": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fridge-magnet-merch-custom-photo-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fridge-magnet-merch-custom-photo"
+      }
+    },
+    "template-brand-logo-variant-set": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-brand-logo-variant-set-catte-coffee-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-brand-logo-variant-set-catte-coffee"
+      }
+    },
+    "template-brand-font-specimen-set": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-brand-font-specimen-set-catte-coffee-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-brand-font-specimen-set-catte-coffee"
+      }
+    },
+    "template-fruit-drink-scene-photography": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-fruit-drink-scene-photography-green-grape-jasmine-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-fruit-drink-scene-photography-green-grape-jasmine"
+      }
+    },
+    "template-home-textiles-ecommerce": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-home-textiles-ecommerce-waterproof-demo-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-home-textiles-ecommerce-waterproof-demo"
+      }
+    },
+    "template-ecommerce-product-photography": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-ecommerce-product-photography-jewelry-01-hero-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-ecommerce-product-photography-jewelry-01-hero"
+      }
+    },
+    "template-studio-digital-backdrop-scene": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-studio-digital-backdrop-scene-navy-korean-poppy-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-studio-digital-backdrop-scene-navy-korean-poppy"
+      }
+    },
+    "template-country-tourism-collage-poster": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-country-tourism-collage-poster-japan-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-country-tourism-collage-poster-japan"
+      }
+    },
+    "template-wedding-portrait-styles": {
+      "state": "ready",
+      "url": "/generation-examples/ai-wedding-photo-generator.jpg",
+      "source": {
+        "kind": "catalog_asset",
+        "path": "/generation-examples/ai-wedding-photo-generator.jpg"
+      }
+    },
+    "template-pet-portrait-styles": {
+      "state": "ready",
+      "url": "/generation-examples/ai-pet-portrait-generator.jpg",
+      "source": {
+        "kind": "catalog_asset",
+        "path": "/generation-examples/ai-pet-portrait-generator.jpg"
+      }
+    },
+    "template-asl-short-phrase-sequence": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-asl-short-phrase-sequence-i-love-you-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-asl-short-phrase-sequence-i-love-you"
+      }
+    },
+    "template-middle-eastern-lifestyle-gift-box": {
+      "state": "ready",
+      "url": "/content-drops/middle-east-gift-boxes-20261111/emerald-nights-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-middle-eastern-lifestyle-gift-box-emerald-nights"
+      }
+    },
+    "template-serpentine-timeline-infographic": {
+      "state": "ready",
+      "url": "/images/nano_insp_preview/template-serpentine-timeline-infographic-nvidia-november-2026-prev.jpg",
+      "source": {
+        "kind": "example",
+        "example_id": "template-serpentine-timeline-infographic-nvidia-november-2026"
+      }
+    }
+  }
+}

@@ -70,3 +70,13 @@ The Chinese dumbbell/kettlebell failure begins in retrieval, not just validation
 The intended original robot preview exists in GCS and CDN at `template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot-prev.jpg`. Its shorter catalog path is wrong; origin and CDN both return 404 for that path. Restored the intended robot reference, superseding the arbitrary drone replacement. Visually inspected the original image. An origin object created July 18 is evidence of its current existence, not proof it existed when the incorrect reference was introduced on April 9 (568830e1).
 
 Main-baseline audit: 347 generation-enabled previews, 321 HTTP 200 and 26 confirmed 404, using actual CDN/origin routing, encoded URLs and GET. Twenty-five broken-reference templates have other preview objects under the same origin prefix, which does not establish the correct replacement. Other references remain unresolved. Full general recall repair, asset-reference validation pipeline and production verification are outstanding; this PR must not be described as closing those systemic issues.
+
+## Systemic implementation — ready for deployment review
+
+The outstanding retrieval and preview-reference work above is now implemented. Structured entity grounding provides canonical identity, category and ordinary function; independent same-kind routes are preserved and subjectless routes are anchored. Confidence/ambiguity gates expansion; reranking and original-query validation remain mandatory. Fourteen bilingual and explicit-task cases passed twice in separate live evaluation processes without generic fallback.
+
+The canonical preview manifest covers 350 active templates: 342 verified remote previews and eight explicit unavailable states. It checks example ownership as well as URL availability. The original 26 broken references and three additional cross-template references are classified in the audit; missing subject-specific originals are not silently replaced. Example IDs, slugs and asset URLs, and nano_template_seo.json, are unchanged. Prebuild and CI now enforce the contract; runtime image failures use a neutral placeholder.
+
+Local browser checks confirmed 哑铃 offers fitness equipment and industrial design, 山地车 3D 绘图 offers industrial design with a loaded preview, and 木星结构图 offers the planet infographic. Selecting one card totals five credits. No paid generation was run. Production deployment and production verification remain pending.
+
+Implementation evidence: https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-12-02/root-cause-review/implementation.md
