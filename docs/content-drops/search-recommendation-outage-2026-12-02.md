@@ -50,3 +50,13 @@ Outstanding content findings:
 - Jupiter selects Space Planet Fact Infographic Generator; the Saturn preview is labeled as a generic template sample, not the generated result.
 
 Screenshots and measurements retained locally: `/private/tmp/search-selection-browser-evidence/`. They include development UI and are not production evidence.
+
+## Content QA remediation — December 2, 2026
+
+Fixed missing `requires_explicit_language_learning` metadata on 25 reviewed vocabulary/word/phonics/grammar templates. The pre-existing validator gate was not active for these records; even a false language-learning intent decision could therefore approve them. The reranker now explicitly respects this contract. This is template-capability metadata, not a query-specific dumbbell mapping. Explicit vocabulary requests remain eligible.
+
+Changed Industrial Design Concept Sketch's broken humanoid-robot preview to its existing VTOL-drone example preview; CDN GET verified HTTP 200. It remains labeled a template sample. Rebuilt all 327 precomputed template vectors and verified the catalog fingerprint; planner cache keys include the changed catalog.
+
+Real local API verification: 哑铃 → validated general subject infographic (fallback, not a dedicated fitness design); dumbbell → Fitness Equipment Muscle Guide; 哑铃 中英双语词汇卡 → the two intended vocabulary templates; 山地车 3D 绘图 → Industrial Design Concept Sketch with the corrected preview; 木星结构图 → Planet Fact Infographic with Jupiter bound into parameters. The Chinese bare-object recall is still weaker than English, but vocabulary-task leakage is blocked. No generated images were purchased.
+
+Added six persisted positive/negative eval cases and template-contract regression tests. 53 tests pass; vector fingerprint and diff checks pass. Local browser verified the dumbbell section no longer displays vocabulary cards. Production verification remains pending deployment.
