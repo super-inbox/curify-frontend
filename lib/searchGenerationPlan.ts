@@ -20,7 +20,7 @@ import { retrieveTemplateCandidatesForQuery } from "@/lib/searchTemplateRetrieva
  *  never quote different numbers. Do not redefine the literal here. */
 export const SEARCH_GENERATION_CREDITS_PER_IMAGE = IMAGE_GENERATION_CREDITS;
 const MIN_CONFIDENCE = 0.6;
-const MAX_DIRECTIONS = 3;
+const MAX_DIRECTIONS = 4;
 
 type TemplateShape = {
   id: string;
@@ -240,7 +240,7 @@ async function buildUncachedSearchGenerationPlan(
 const planVersion = createHash('sha256').update(JSON.stringify(nanoTemplates))
   .update(TEMPLATE_DOCUMENTS_HASH).update(GENERATION_VALIDATION_PROMPT)
   .update(TEMPLATE_RETRIEVAL_CACHE_CONTRACT).update(TEMPLATE_RERANK_CACHE_CONTRACT)
-  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update('planner-latency-v1').digest('hex');
+  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update('planner-selection-v2').digest('hex');
 class UnavailablePlan extends Error { constructor(public plan:SearchGenerationPlan) {super('plan_unavailable');} }
 const sharedPlan = unstable_cache(async (query:string, locale:string) => {
   const plan = await buildUncachedSearchGenerationPlan(query, locale);

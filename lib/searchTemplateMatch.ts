@@ -93,7 +93,7 @@ for (const t of nanoTemplates as TemplateShape[]) {
 const SYSTEM_PROMPT = `You rerank a bounded candidate set of Curify image-generation templates for a user query.
 
 For the query, decide:
-- the top 1-3 best-fit candidates, ordered by confidence descending
+- the top 1-4 best-fit candidates, ordered by confidence descending
 - concrete values for every required parameter
 - confidence in 0.0..1.0
 - short reason (<= 80 chars)
@@ -249,7 +249,7 @@ export async function rerankTemplateCandidatesForQuery(
             content:
               SYSTEM_PROMPT.replace("{catalog}", catalog) +
               "\n\nEvery required_params key must be present and non-empty. " +
-              "Return 1-3 candidates only when confidence is at least 0.60. " +
+              "Return 1-4 candidates only when confidence is at least 0.60. " +
               "Do not pad the list and do not select a template outside this catalog." +
               (attempt > 0
                 ? " This is a recovery pass: assess every candidate independently before returning an empty list. Generic any-topic templates remain valid when they can faithfully carry the query."
@@ -291,7 +291,7 @@ export async function rerankTemplateCandidatesForQuery(
           output_intent: intent,
           cta: INTENT_META[intent].cta,
         });
-        if (cleanedMatches.length >= 3) break;
+        if (cleanedMatches.length >= 4) break;
       }
       if (cleanedMatches.length > 0) {
         cacheSet(cacheKey, cleanedMatches);

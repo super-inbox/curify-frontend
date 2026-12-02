@@ -166,3 +166,21 @@ describe('provider failures are not content gaps', () => {
     expect((await buildSearchGenerationPlan('哑铃','en',dependencies)).status).toBe('ready');
   });
 });
+
+it('returns up to four validated candidates without padding or bypassing validation', async () => {
+  const {default: catalog} = await import('@/public/data/nano_templates.json');
+  const {structuralRejection} = await import('../searchGenerationValidation');
+  const matches = catalog.map(t => ({
+    template_id:t.id,
+    params:Object.fromEntries((t.locales.en?.parameters ?? []).map(p => [p.name,'dumbbell'])),
+    confidence:0.9, reason:'Test candidate',
+  })).filter(m => !structuralRejection(m,'en','dumbbell')).slice(0,5);
+  expect(matches.length).toBe(5);
+  const plan = await buildSearchGenerationPlan('dumbbell','en',{
+    candidateRetriever:async()=>matches,
+    targetedReranker:async()=>matches,
+    validator:approve,
+  });
+  expect(plan.directions).toHaveLength(4);
+  expect(plan.total_credits).toBe(4*IMAGE_GENERATION_CREDITS);
+});

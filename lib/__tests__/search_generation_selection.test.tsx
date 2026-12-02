@@ -1,0 +1,55 @@
+// @vitest-environment jsdom
+import React from 'react';
+import {afterEach, describe, expect, it, vi} from 'vitest';
+import {render, screen, fireEvent, waitFor, cleanup, act} from '@testing-library/react';
+const mock = vi.hoisted(()=>({plan:vi.fn(),batch:vi.fn(),profile:vi.fn(),set:vi.fn(),track:vi.fn(),user:{non_expiring_credits:100}}));
+vi.mock('@/lib/searchPlanClient',()=>({getSearchGenerationPlan:mock.plan}));
+vi.mock('jotai',()=>({useAtom:()=>[mock.user,mock.set],useSetAtom:()=>mock.set}));
+vi.mock('@/app/atoms/atoms',()=>({drawerAtom:0,userAtom:1,modalAtom:2,topUpContextAtom:3}));
+vi.mock('@/app/[locale]/_components/CdnImage',()=>({toCdnUrl:(x:string)=>x}));
+vi.mock('@/lib/nano_pure',()=>({toSlug:(x:string)=>x}));
+vi.mock('@/services/auth',()=>({authService:{getProfile:mock.profile}}));
+vi.mock('@/services/searchGenerationBatch',()=>({runSearchGenerationBatch:mock.batch}));
+vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:mock.track})}));
+vi.mock('next/link',()=>({default:({children,...props}:any)=><a {...props}>{children}</a>}));
+import Section from '@/app/[locale]/(public)/search/GenerableTemplatesSection';
+const directions=Array.from({length:5},(_,i)=>({template_id:`template-${i}`,title:`Option ${i}`,params:{topic:'dumbbell'},confidence:.9,reason:'A useful direction'}));
+const plan={status:'ready',directions,credits_per_image:5,total_credits:25};
+afterEach(()=>{cleanup();vi.clearAllMocks();});
+describe('selectable search generation cards',()=>{
+ it('appears only after at least one candidate loads and caps cards at four',async()=>{
+   let resolve!:(p:any)=>void;
+   mock.plan.mockReturnValue(new Promise(r=>{resolve=r;}));
+   const {container}=render(<Section query="dumbbell" locale="en"/>);
+   expect(container.innerHTML).toBe('');
+   await act(async()=>resolve(plan));
+   expect(screen.getAllByRole('checkbox')).toHaveLength(4);
+   expect(screen.queryByText('Option 4')).toBeNull();
+ });
+ it.each([{status:'no_match',directions:[]},{status:'unavailable',directions:[]}])('hides empty and failed plans',async p=>{
+   mock.plan.mockResolvedValue(p);
+   const {container}=render(<Section query="dumbbell" locale="en"/>);
+   await act(async()=>{});
+   expect(container.innerHTML).toBe('');
+ });
+ it('charges and generates only selected cards, updating nonadjacent cards by ID',async()=>{
+   mock.plan.mockResolvedValue(plan);mock.profile.mockResolvedValue(mock.user);
+   vi.spyOn(window,'confirm').mockReturnValue(true);
+   mock.batch.mockImplementation(async(selected:any[],options:any)=>{
+     const done=selected.map(d=>({...d,status:'completed',resultUrl:`https://example.com/${d.template_id}.png`}));
+     done.forEach((d,i)=>options.onUpdate(i,d));return done;
+   });
+   render(<Section query="dumbbell" locale="en"/>);
+   const boxes=await screen.findAllByRole('checkbox');
+   expect((screen.getByRole('button',{name:/Generate yourself/}) as HTMLButtonElement).disabled).toBe(true);
+   fireEvent.click(boxes[1]);fireEvent.click(boxes[3]);
+   expect(screen.getByText(/Total: 10/)).toBeTruthy();
+   fireEvent.click(boxes[1]);expect(screen.getByText(/Total: 5/)).toBeTruthy();fireEvent.click(boxes[1]);
+   fireEvent.click(screen.getByRole('button',{name:/Generate yourself/}));
+   await waitFor(()=>expect(mock.batch).toHaveBeenCalledTimes(1));
+   expect(mock.batch.mock.calls[0][0].map((d:any)=>d.template_id)).toEqual(['template-1','template-3']);
+   expect(window.confirm).toHaveBeenCalledWith('Generate 2 images for up to 10 credits?');
+   await waitFor(()=>expect(screen.getAllByRole('link',{name:'Download'})).toHaveLength(2));
+   expect(screen.getAllByRole('checkbox')).toHaveLength(4);
+ });
+});
