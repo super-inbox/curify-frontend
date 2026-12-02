@@ -134,6 +134,6 @@ describe('language-only template contracts', () => {
     const {default:catalog}=await import('@/public/data/nano_templates.json');
     const ids=['template-vocabulary','template-children-english-vocab-spelling','template-cuisine-food-vocab-poster','template-group-vocab-category','template-stick-figure-vocab','template-kids-vocabulary-poster','template-cartoon-english-vocabulary-flashcards','template-multilingual-vocabulary-poster-watercolor','template-room-vocabulary-infographic','template-ielts-3-to-9-vocabulary-poster','template-english-vocabulary-upgrade','template-exam-vocabulary-two-column-list-poster','template-kids-english-phonics-sentence-flashcard'];
     for(const id of ids) expect(generationContract({template_id:id,params:{}})?.requires_explicit_language_learning,id).toBe(true);
-    expect(catalog.find(t=>t.id==='template-industrial-design-concept-sketch')?.og_image).toBe('/images/nano_insp_preview/template-industrial-design-concept-sketch-vtol-uav-drone-prev.jpg');
+    expect(catalog.find(t=>t.id==='template-industrial-design-concept-sketch')?.og_image).toBe('/images/nano_insp_preview/template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot-prev.jpg');
   });
 });

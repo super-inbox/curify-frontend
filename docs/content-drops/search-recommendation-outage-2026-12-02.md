@@ -60,3 +60,13 @@ Changed Industrial Design Concept Sketch's broken humanoid-robot preview to its 
 Real local API verification: 哑铃 → validated general subject infographic (fallback, not a dedicated fitness design); dumbbell → Fitness Equipment Muscle Guide; 哑铃 中英双语词汇卡 → the two intended vocabulary templates; 山地车 3D 绘图 → Industrial Design Concept Sketch with the corrected preview; 木星结构图 → Planet Fact Infographic with Jupiter bound into parameters. The Chinese bare-object recall is still weaker than English, but vocabulary-task leakage is blocked. No generated images were purchased.
 
 Added six persisted positive/negative eval cases and template-contract regression tests. 53 tests pass; vector fingerprint and diff checks pass. Local browser verified the dumbbell section no longer displays vocabulary cards. Production verification remains pending deployment.
+
+## Root-cause correction (supersedes earlier closure wording)
+
+Full audit: https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-12-02/root-cause-review/review.md
+
+The Chinese dumbbell/kettlebell failure begins in retrieval, not just validation: appropriate fitness templates never reach the candidate pool. Intent routes lack entity/category grounding, duplicate kinds are overwritten, and some style routes lose the subject. A temporary semantic-grounding experiment helps equipment queries but still fails teapot/Peruvian Sun God controls; no experimental prompt was applied to production. Vocabulary gating is defense-in-depth, not the completed recall fix.
+
+The intended original robot preview exists in GCS and CDN at `template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot-prev.jpg`. Its shorter catalog path is wrong; origin and CDN both return 404 for that path. Restored the intended robot reference, superseding the arbitrary drone replacement. Visually inspected the original image. An origin object created July 18 is evidence of its current existence, not proof it existed when the incorrect reference was introduced on April 9 (568830e1).
+
+Main-baseline audit: 347 generation-enabled previews, 321 HTTP 200 and 26 confirmed 404, using actual CDN/origin routing, encoded URLs and GET. Twenty-five broken-reference templates have other preview objects under the same origin prefix, which does not establish the correct replacement. Other references remain unresolved. Full general recall repair, asset-reference validation pipeline and production verification are outstanding; this PR must not be described as closing those systemic issues.
