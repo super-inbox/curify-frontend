@@ -325,8 +325,6 @@ function SearchResultsView({
           : `No results for "${query}"`}
       </p>
 
-      <GenerableTemplatesSection key={query + locale} query={query} locale={locale} />
-
       {hasResults && (
         <>
           {/* Intent chip row — Pinterest-style "Explore further" derived
@@ -395,6 +393,13 @@ function SearchResultsView({
             </section>
           )}
 
+        </>
+      )}
+
+      <GenerableTemplatesSection key={query + locale} query={query} locale={locale} />
+
+      {hasResults && (
+        <>
           {/* Examples grid: same UI used on /topics, /nano-template
               detail, /inspiration-hub. Tracking, share, remix all carry over
               for free. */}

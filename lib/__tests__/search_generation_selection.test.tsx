@@ -32,6 +32,22 @@ describe('selectable search generation cards',()=>{
    await act(async()=>{});
    expect(container.innerHTML).toBe('');
  });
+ it('links the whole card to the template with query-derived parameters and keeps selection separate',async()=>{
+   mock.plan.mockResolvedValue({...plan,directions:[{...directions[0],params:{product:'坚果包装',style:'简约 & 自然'}}]});
+   render(<Section query="坚果包装" locale="zh"/>);
+   const link=await screen.findByRole('link',{name:/Option 0/});
+   const url=new URL(link.getAttribute('href')!, 'https://example.com');
+   expect(url.pathname).toBe('/zh/nano-template/template-0');
+   expect(url.searchParams.get('product')).toBe('坚果包装');
+   expect(url.searchParams.get('style')).toBe('简约 & 自然');
+   expect(url.hash).toBe('#reproduce');
+   expect(link.className).toContain('after:inset-0');
+   const box=screen.getByRole('checkbox');
+   expect(link.contains(box)).toBe(false);
+   fireEvent.click(box);
+   expect((box as HTMLInputElement).checked).toBe(true);
+   expect(link.getAttribute('href')).toContain('product=');
+ });
  it('charges and generates only selected cards, updating nonadjacent cards by ID',async()=>{
    mock.plan.mockResolvedValue(plan);mock.profile.mockResolvedValue(mock.user);
    vi.spyOn(window,'confirm').mockReturnValue(true);

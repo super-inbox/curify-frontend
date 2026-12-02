@@ -390,7 +390,7 @@ export default function GenerableTemplatesSection({
               return (
                 <article
                   key={item.template_id}
-                  className={`overflow-hidden rounded-3xl border bg-white shadow-sm ${selectedIds.includes(item.template_id) ? "border-purple-600 ring-2 ring-purple-400" : "border-neutral-200"}`}
+                  className={`relative overflow-hidden rounded-3xl border bg-white shadow-sm ${selectedIds.includes(item.template_id) ? "border-purple-600 ring-2 ring-purple-400" : "border-neutral-200"}`}
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -440,7 +440,7 @@ export default function GenerableTemplatesSection({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={copy.download}
-                        className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 text-white transition hover:bg-black/80"
+                        className="absolute right-2 top-2 z-20 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 text-white transition hover:bg-black/80"
                       >
                         <Download className="h-4 w-4" />
                       </a>
@@ -450,7 +450,7 @@ export default function GenerableTemplatesSection({
                     {item.title}
                   </h3>
                   <div className="flex items-center justify-between gap-1 px-3 py-2">
-                    <label className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
+                    <label className="relative z-20 flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
                       <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning}
                         aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${item.title}`}
                         onChange={event => setSelectedIds(current => event.target.checked
@@ -460,7 +460,8 @@ export default function GenerableTemplatesSection({
                     </label>
                     <Link
                       href={`/${locale}/nano-template/${toSlug(item.template_id)}?${new URLSearchParams(item.params).toString()}#reproduce`}
-                      className="inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white"
+                      aria-label={`${copy.customize} ${item.title}`}
+                      className="inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white after:absolute after:inset-0 after:z-10 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-purple-600"
                     >
                       {copy.customize}
                     </Link>
