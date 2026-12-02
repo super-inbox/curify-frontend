@@ -1108,6 +1108,42 @@
       "source": "visual-qa-content-drop-2026-12-01",
       "expected": "thin",
       "expected_templates": "thin"
+    },
+    {
+      "query": "warren buffett",
+      "source": "buffett-bilingual-content-drop-2026-12-02",
+      "expected": "moderate",
+      "notes": "Reviewed EN/ZH timeline pair(s); exact result IDs and relationship precision asserted in search_quality_page.test.ts. No unverified wealth, inheritance or diet claims."
+    },
+    {
+      "query": "巴菲特",
+      "source": "buffett-bilingual-content-drop-2026-12-02",
+      "expected": "moderate",
+      "notes": "Reviewed EN/ZH timeline pair(s); exact result IDs and relationship precision asserted in search_quality_page.test.ts. No unverified wealth, inheritance or diet claims."
+    },
+    {
+      "query": "buffett and munger",
+      "source": "buffett-bilingual-content-drop-2026-12-02",
+      "expected": "thin",
+      "notes": "Reviewed EN/ZH timeline pair(s); exact result IDs and relationship precision asserted in search_quality_page.test.ts. No unverified wealth, inheritance or diet claims."
+    },
+    {
+      "query": "巴菲特与芒格",
+      "source": "buffett-bilingual-content-drop-2026-12-02",
+      "expected": "thin",
+      "notes": "Reviewed EN/ZH timeline pair(s); exact result IDs and relationship precision asserted in search_quality_page.test.ts. No unverified wealth, inheritance or diet claims."
+    },
+    {
+      "query": "buffett and gates",
+      "source": "buffett-bilingual-content-drop-2026-12-02",
+      "expected": "thin",
+      "notes": "Reviewed EN/ZH timeline pair(s); exact result IDs and relationship precision asserted in search_quality_page.test.ts. No unverified wealth, inheritance or diet claims."
+    },
+    {
+      "query": "巴菲特与盖茨",
+      "source": "buffett-bilingual-content-drop-2026-12-02",
+      "expected": "thin",
+      "notes": "Reviewed EN/ZH timeline pair(s); exact result IDs and relationship precision asserted in search_quality_page.test.ts. No unverified wealth, inheritance or diet claims."
     }
   ]
 }
