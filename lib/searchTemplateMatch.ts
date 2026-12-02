@@ -1,3 +1,4 @@
+import { isPermanentSearchProviderFailure } from "./searchProviderFailure";
 // Search ⇄ generation bridge — candidate reranker.
 //
 // Multi-route vector retrieval happens in searchTemplateRetrieval.ts. This
@@ -168,7 +169,7 @@ function getClient(): OpenAI | null {
     return null;
   }
   try {
-    _client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS });
+    _client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS, maxRetries: 0 });
   } catch {
     _client = null;
   }
@@ -299,9 +300,10 @@ export async function rerankTemplateCandidatesForQuery(
       if (options.strict) return [];
     } catch (error) {
       lastError = error;
+      if (isPermanentSearchProviderFailure(error)) break;
     }
   }
-  if (lastError && options.strict) throw new Error("rerank_failed");
+  if (lastError && options.strict) throw lastError;
   if (lastError) {
     console.error("[search-template-rerank] failed after retry", lastError);
   }

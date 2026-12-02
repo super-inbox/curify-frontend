@@ -38,6 +38,8 @@ type Copy = {
   loading: string;
   noDirections: string;
   generate: string;
+  retry: string;
+  unavailable: string;
   signIn: string;
   generating: string;
   creditsEach: string;
@@ -65,6 +67,8 @@ const EN_COPY: Copy = {
   loading: "Planning visual directions…",
   noDirections: "No reliable generation direction was found for this search yet.",
   generate: "Generate yourself",
+  retry: "Retry recommendations",
+  unavailable: "Recommendations unavailable",
   signIn: "Sign in to generate",
   generating: "Generating",
   creditsEach: "credits each",
@@ -92,6 +96,8 @@ const ZH_COPY: Copy = {
   loading: "正在规划视觉方向…",
   noDirections: "暂时没有找到足够可靠、可直接生成的视觉方向。",
   generate: "自己生成",
+  retry: "重试模板推荐",
+  unavailable: "模板推荐暂不可用",
   signIn: "登录后生成",
   generating: "正在生成",
   creditsEach: "积分/张",
@@ -151,6 +157,7 @@ export default function GenerableTemplatesSection({
   locale: string;
 }) {
   const copy = useMemo(() => copyForLocale(locale), [locale]);
+  const [retryVersion, setRetryVersion] = useState(0);
   const [plan, setPlan] = useState<SearchGenerationPlan | null>(null);
   const [items, setItems] = useState<SearchGenerationBatchItem[]>([]);
   const [isPlanning, setIsPlanning] = useState(true);
@@ -177,6 +184,7 @@ export default function GenerableTemplatesSection({
         setItems(initialItems(nextPlan.directions));
       })
       .catch((fetchError) => {
+        if (controller.signal.aborted) return;
         if (fetchError instanceof DOMException && fetchError.name === "AbortError") {
           return;
         }
@@ -186,7 +194,7 @@ export default function GenerableTemplatesSection({
         if (!controller.signal.aborted) setIsPlanning(false);
       });
     return () => controller.abort();
-  }, [copy, locale, query]);
+  }, [copy, locale, query, retryVersion]);
 
   const refreshProfile = useCallback(async () => {
     const profile = await authService.getProfile();
@@ -324,7 +332,9 @@ export default function GenerableTemplatesSection({
                 ? copy.loading
                 : isRunning
                   ? `${copy.generating} ${Math.max(1, activeIndex + 1)}/${items.length}`
-                  : `${user ? copy.generate : copy.signIn}${plan ? ` · ${plan.total_credits}` : ""}`}
+                  : plan?.status === "unavailable" || error
+                    ? copy.unavailable
+                    : `${user ? copy.generate : copy.signIn}${plan ? ` · ${plan.total_credits}` : ""}`}
             </button>
           </div>
           <p className="mt-1 max-w-2xl text-sm text-neutral-600">
@@ -462,10 +472,16 @@ export default function GenerableTemplatesSection({
         </>
       ) : (
         <p className="mt-6 text-sm text-neutral-500">
-          {plan?.notice || copy.noDirections}
+          {plan?.notice || (error ? copy.planningFailed : copy.noDirections)}
         </p>
       )}
 
+      {!isPlanning && !isRunning && (plan?.status === "unavailable" || (!plan && error)) && (
+        <button type="button" onClick={() => setRetryVersion(value => value + 1)}
+          className="mt-3 rounded-lg border border-purple-300 px-3 py-2 text-sm text-purple-700">
+          {copy.retry}
+        </button>
+      )}
       {error && (
         <p
           className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"

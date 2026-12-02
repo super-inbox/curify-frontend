@@ -1,3 +1,4 @@
+import { isPermanentSearchProviderFailure } from "./searchProviderFailure";
 import { createHash } from "node:crypto";
 import precomputed from "@/lib/generated/search-template-embeddings.json";
 import OpenAI from "openai";
@@ -195,7 +196,7 @@ function getClient(): OpenAI | null {
     return null;
   }
   try {
-    client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS });
+    client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS, maxRetries: 0 });
   } catch {
     client = null;
   }
@@ -358,7 +359,8 @@ async function analyzeIntent(
       .replace(/```\s*$/i, "")
       .trim();
     return sanitizeIntent(JSON.parse(cleaned), query);
-  } catch {
+  } catch (error) {
+    if (isPermanentSearchProviderFailure(error)) throw error;
     return sanitizeIntent({}, query);
   }
 }
@@ -543,8 +545,8 @@ export async function retrieveTemplateCandidatesForQuery(
     );
     cacheSet(cacheKey, candidates);
     return candidates;
-  } catch {
-    if (options.strict) throw new Error("retrieval_failed");
+  } catch (error) {
+    if (options.strict) throw error;
     return [];
   }
 }
