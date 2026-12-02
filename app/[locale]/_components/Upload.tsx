@@ -6,62 +6,7 @@ import { videoService } from "@/services/video";
 import { imageService } from "@/services/image";
 import { extractAudioWav } from "@/lib/extract_audio";
 
-// Per-kind whitelists used by the file-picker accept= filter, drag/drop
-// MIME validation, the visible filetype hint, and the error message. The
-// kind comes from the parent (driven by lib/create-job-ui.ts:acceptedKinds),
-// defaults to "video" so existing call sites keep their current behavior.
-// "media" = video OR audio (audio-only tools that extract the audio track).
-type UploadKind = "video" | "audio" | "image" | "media";
-
-const VIDEO_MIME = [
-  "video/mp4",
-  "video/quicktime",
-  "video/webm",
-  "video/x-msvideo",
-  "video/x-ms-wmv",
-];
-const AUDIO_MIME = [
-  "audio/mpeg", // .mp3
-  "audio/wav",
-  "audio/x-wav",
-  "audio/mp4", // .m4a (sometimes reported as audio/mp4)
-  "audio/x-m4a",
-  "audio/m4a",
-  "audio/aac",
-  "audio/ogg",
-  "audio/flac",
-  "audio/webm",
-];
-
-const KIND_SPEC: Record<
-  UploadKind,
-  { mimeTypes: string[]; extList: string; extLabel: string }
-> = {
-  video: {
-    mimeTypes: VIDEO_MIME,
-    extList: ".mp4,.mov,.webm,.avi,.wmv",
-    extLabel: ".mp4/.mov/.webm/.avi/.wmv",
-  },
-  audio: {
-    mimeTypes: AUDIO_MIME,
-    extList: ".mp3,.wav,.m4a,.aac,.flac,.ogg,.webm",
-    extLabel: ".mp3/.wav/.m4a/.aac/.flac/.ogg",
-  },
-  media: {
-    mimeTypes: [...VIDEO_MIME, ...AUDIO_MIME],
-    extList: ".mp4,.mov,.webm,.avi,.wmv,.mp3,.wav,.m4a,.aac,.flac,.ogg",
-    extLabel: "video or audio (.mp4/.mov/.mp3/.wav/.m4a/…)",
-  },
-  image: {
-    mimeTypes: [
-      "image/jpeg",        // .jpg/.jpeg
-      "image/png",
-      "image/webp",
-    ],
-    extList: ".jpg,.jpeg,.png,.webp",
-    extLabel: ".jpg/.png/.webp",
-  },
-};
+import { acceptsUploadFile, UPLOAD_KIND_SPEC, type UploadKind } from "@/lib/upload-file-types";
 
 interface Props {
   onUploaded: (
@@ -95,8 +40,8 @@ export default function Upload({
   extractAudio = false,
   compact = false,
 }: Props) {
-  const { mimeTypes: ACCEPTED_TYPES, extList: ACCEPT_ATTR, extLabel: TYPE_LABEL } =
-    KIND_SPEC[acceptedKinds];
+  const { extList: ACCEPT_ATTR, extLabel: TYPE_LABEL } =
+    UPLOAD_KIND_SPEC[acceptedKinds];
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -104,7 +49,7 @@ export default function Upload({
     if (!fileList || fileList.length === 0) return;
 
     const file = fileList[0];
-    if (!ACCEPTED_TYPES.includes(file.type)) {
+    if (!acceptsUploadFile(file, acceptedKinds)) {
       const errorMsg = `Only ${TYPE_LABEL.split("/").join(", ")} files are supported`;
       alert(errorMsg);
       onUploadError?.(errorMsg);
