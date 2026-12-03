@@ -1,5 +1,24 @@
 # Search + Content — Umbrella Tracker
 
+## 2026-12-03 — 类别供给与精品 Query 增长路线图
+
+**决策：** 58 词评估用于定位系统性问题和需求类别，不转成逐词补图队列。优先建设持续有需求且供给弱的类别；将已有强结果包装成本地化、可推荐的精品 Query，从 topic / example / gallery prompt 页承接探索与创作。
+
+完整 [Search & Content growth roadmap](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/search-content-growth-roadmap.md) 与 [今日候选研究](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/README.md) 保存在审计 repo；当前为规划，未上线。
+
+| 顺序 | 交付 | 验收 |
+| --- | --- | --- |
+| R0 | Tier 1/2/3 映射、交互词/质量基线/页面反推候选 | 来源、语言、时间与推断明确；本轮文档已完成 |
+| R1 | 3–4 个类别、每类 2–3 条经验证 Query；EN/ZH 注册表；topic/example 推荐 | 首 5–10 卡质量、可用性、参数和逐语言跳转通过；无合格候选则隐藏 |
+| R2 | gallery prompt 与首页复用；相关性混排及曝光→使用归因 | 按来源页/位置/locale/query_id 观察成功创作，不只看卡片 CTR |
+| R3 | 跨模板/例子/prompt/工具/文章的资源发现 | 已有资源不可见的问题先修召回/路由，不重复补内容 |
+| R4 | 按需求簇补差异化内容 | 先证弱供给与需求，再小批 QA/上线/观察，不逐低频词生成 |
+
+源码核实（main a2df63f0）：首页已有固定节奏混排，尚非统一相关性排序；英文字符串池缺少 Query 本地化结构。部分 topic 复用混排但未传查询，example 目前为相关 topic 导航。旧滚动 API 和 GSC 缓存只能提供候选线索，不能冒充完整自然周或当前全渠道流量。
+
+有交互的词优先验证，但点击不等于满意；质量/供给强的类别优先分发，需求强且供给弱的类别优先补足。指标为每百次合格来源页访问带来的有效探索与成功生成/下载；十倍增长是方向，不是本轮效果承诺。
+
+
 > **Audit storage (2026-12-01):** All search audit reports, ledgers, screenshots and briefs now live in [visual-search-adhoc/search-audits](https://github.com/super-inbox/visual-search-adhoc/tree/main/search-audits). Write future reviews there; keep production code/content indexes/tests in this repository.
 
 _Last updated: 2026-11-07 (complete zero-click quality audit). Owner: jay._
