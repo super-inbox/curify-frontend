@@ -1,0 +1,88 @@
+// @vitest-environment jsdom
+import React from 'react';
+import {buildNanoH1} from '@/lib/templateDisplayName';
+import {afterEach, describe, expect, it, vi} from 'vitest';
+import {render, screen, fireEvent, waitFor, cleanup, act} from '@testing-library/react';
+const mock = vi.hoisted(()=>({plan:vi.fn(),batch:vi.fn(),profile:vi.fn(),set:vi.fn(),track:vi.fn(),user:{non_expiring_credits:100}}));
+vi.mock('@/lib/searchPlanClient',()=>({getSearchGenerationPlan:mock.plan}));
+vi.mock('next-intl',()=>({useTranslations:()=>Object.assign((key:string)=>key,{has:()=>false})}));
+vi.mock('jotai',()=>({useAtom:()=>[mock.user,mock.set],useSetAtom:()=>mock.set}));
+vi.mock('@/app/atoms/atoms',()=>({drawerAtom:0,userAtom:1,modalAtom:2,topUpContextAtom:3}));
+vi.mock('@/app/[locale]/_components/CdnImage',()=>({toCdnUrl:(x:string)=>x}));
+vi.mock('@/lib/nano_pure',()=>({toSlug:(x:string)=>x}));
+vi.mock('@/services/auth',()=>({authService:{getProfile:mock.profile}}));
+vi.mock('@/services/searchGenerationBatch',()=>({runSearchGenerationBatch:mock.batch}));
+vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:mock.track})}));
+vi.mock('next/link',()=>({default:({children,...props}:any)=><a {...props}>{children}</a>}));
+import Section from '@/app/[locale]/(public)/search/GenerableTemplatesSection';
+const directions=Array.from({length:5},(_,i)=>({template_id:`template-${i}`,title:`Option ${i}`,params:{topic:'dumbbell'},confidence:.9,reason:'A useful direction'}));
+const plan={status:'ready',directions,credits_per_image:5,total_credits:25};
+afterEach(()=>{cleanup();vi.clearAllMocks();});
+describe('selectable search generation cards',()=>{
+ it('shows a loading heading without generation controls, then caps cards at four',async()=>{
+   let resolve!:(p:any)=>void;
+   mock.plan.mockReturnValue(new Promise(r=>{resolve=r;}));
+   const {container}=render(<Section query="dumbbell" locale="en"/>);
+   expect(screen.getByRole('heading',{name:'Generate “dumbbell” yourself'})).toBeTruthy();
+   expect(screen.getByRole('status').textContent).toBe('Matching templates…');
+   expect(screen.queryByRole('button')).toBeNull();
+   expect(screen.queryByRole('checkbox')).toBeNull();
+   expect(screen.queryByText(/Total:/)).toBeNull();
+   await act(async()=>resolve(plan));
+   expect(screen.queryByRole('status')).toBeNull();
+   expect(screen.getAllByRole('checkbox')).toHaveLength(4);
+   expect(screen.queryByText('Option 4')).toBeNull();
+ });
+ it.each([{status:'no_match',directions:[]},{status:'unavailable',directions:[]}])('hides empty and failed plans',async p=>{
+   mock.plan.mockResolvedValue(p);
+   const {container}=render(<Section query="dumbbell" locale="en"/>);
+   await act(async()=>{});
+   expect(container.innerHTML).toBe('');
+ });
+ it('links the whole card to the template with query-derived parameters and keeps selection separate',async()=>{
+   mock.plan.mockResolvedValue({...plan,directions:[{...directions[0],params:{product:'坚果包装',style:'简约 & 自然'}}]});
+   render(<Section query="坚果包装" locale="zh"/>);
+   const link=await screen.findByRole('link',{name:/Option 0/});
+   const url=new URL(link.getAttribute('href')!, 'https://example.com');
+   expect(url.pathname).toBe('/zh/nano-template/template-0');
+   expect(url.searchParams.get('product')).toBe('坚果包装');
+   expect(url.searchParams.get('style')).toBe('简约 & 自然');
+   expect(url.hash).toBe('#reproduce');
+   expect(link.className).toContain('after:inset-0');
+   const box=screen.getByRole('checkbox');
+   expect(link.contains(box)).toBe(false);
+   fireEvent.click(box);
+   expect((box as HTMLInputElement).checked).toBe(true);
+   expect(link.getAttribute('href')).toContain('product=');
+ });
+ it('charges and generates only selected cards, updating nonadjacent cards by ID',async()=>{
+   mock.plan.mockResolvedValue(plan);mock.profile.mockResolvedValue(mock.user);
+   vi.spyOn(window,'confirm').mockReturnValue(true);
+   mock.batch.mockImplementation(async(selected:any[],options:any)=>{
+     const done=selected.map(d=>({...d,status:'completed',resultUrl:`https://example.com/${d.template_id}.png`}));
+     done.forEach((d,i)=>options.onUpdate(i,d));return done;
+   });
+   render(<Section query="dumbbell" locale="en"/>);
+   const boxes=await screen.findAllByRole('checkbox');
+   expect((screen.getByRole('button',{name:/Generate yourself/}) as HTMLButtonElement).disabled).toBe(true);
+   fireEvent.click(boxes[1]);fireEvent.click(boxes[3]);
+   expect(screen.getByText(/Total: 10/)).toBeTruthy();
+   fireEvent.click(boxes[1]);expect(screen.getByText(/Total: 5/)).toBeTruthy();fireEvent.click(boxes[1]);
+   fireEvent.click(screen.getByRole('button',{name:/Generate yourself/}));
+   await waitFor(()=>expect(mock.batch).toHaveBeenCalledTimes(1));
+   expect(mock.batch.mock.calls[0][0].map((d:any)=>d.template_id)).toEqual(['template-1','template-3']);
+   expect(window.confirm).toHaveBeenCalledWith('Generate 2 images for up to 10 credits?');
+   await waitFor(()=>expect(screen.getAllByRole('link',{name:'Download'})).toHaveLength(2));
+   expect(screen.getAllByRole('checkbox')).toHaveLength(4);
+ });
+});
+
+describe('template display names',()=>{
+ it.each([
+ ['Nano Banana Prompt: Food Packaging | Curify AI','Food Packaging'],
+ ['Nano Banana 提示词:食品包装设计生成器 | Curify AI','食品包装设计生成器'],
+ ['Nano Banana 提示詞：食品包裝 | Curify Studio','食品包裝'],
+ ['Character Expression Sheet | Curify AI | Curify Studio','Character Expression Sheet'],
+ ['Nano Banana Sculpture','Nano Banana Sculpture'],
+ ])('cleans presentation decorations: %s',(title,expected)=>expect(buildNanoH1(title,'Template')).toBe(expected));
+});

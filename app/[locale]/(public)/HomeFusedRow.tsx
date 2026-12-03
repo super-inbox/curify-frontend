@@ -1,5 +1,8 @@
 "use client";
 
+import CuratedQueryCard from '@/app/[locale]/_components/CuratedQueryCard';
+import type { CuratedQueryCardData } from '@/lib/curatedQueryLink';
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
@@ -49,6 +52,7 @@ type Props = {
   /** 6-8 random picks from POPULAR_PREFILL_QUERIES (server-side shuffled
    *  so each visit gets a fresh mix without hydration mismatch). */
   searchQueries?: string[];
+  curatedQueries?: CuratedQueryCardData[];
   locale: string;
   maxRows?: number;
   /** Pinned to row-1 rightmost cell (WC rotating slot on the home page). */
@@ -58,7 +62,8 @@ type Props = {
 type FusedItem =
   | { kind: "example"; tile: HomeExampleTile }
   | { kind: "gallery"; prompt: TopRemixPrompt }
-  | { kind: "search"; query: string };
+  | { kind: "search"; query: string }
+  | { kind: "curated"; card: CuratedQueryCardData; rank: number };
 
 function ExampleTile({
   tile,
@@ -203,6 +208,7 @@ export default function HomeFusedRow({
   examples,
   galleryPrompts,
   searchQueries = [],
+  curatedQueries = [],
   locale,
   maxRows = 8,
   topRightCell,
@@ -245,8 +251,11 @@ export default function HomeFusedRow({
       out.push({ kind: "search", query: searchQueries[s] });
       s += 1;
     }
+    for (let i = 0; i < Math.min(3, curatedQueries.length); i++) {
+      out.splice(Math.min((i + 1) * 6 + i, out.length), 0, {kind: "curated", card: curatedQueries[i], rank: i + 1});
+    }
     return out;
-  }, [examples, galleryPrompts, searchQueries]);
+  }, [examples, galleryPrompts, searchQueries, curatedQueries]);
 
   // Approximate visible window. Match NanoInspirationRow's heuristic:
   // 5 cols × 8 rows = 40. We don't have useGridCols here; pick 5 cols
@@ -264,6 +273,7 @@ export default function HomeFusedRow({
           </div>
         ) : null}
         {visible.map((item) => {
+          if (item.kind === "curated") return <CuratedQueryCard key={item.card.id} card={item.card} locale={locale} rank={item.rank} />;
           if (item.kind === "example") {
             return (
               <ExampleTile

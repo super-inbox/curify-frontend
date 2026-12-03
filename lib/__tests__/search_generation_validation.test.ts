@@ -118,3 +118,22 @@ it("carries explicit output modifiers into declared free-text subject slots", ()
   const closed = { template_id: "template-solar-term", params: { solar_term: "立春" } };
   expect(bindGenerationQuery(closed, "二十四节气")).toEqual(closed);
 });
+
+describe('language-only template contracts', () => {
+  const cases: Array<{template_id: string; params: Record<string, string>}> = [
+    {template_id:'template-detailed-vocab-flashcard',params:{chinese_word:'哑铃'}},
+    {template_id:'template-bilingual-chinese-vocabulary-word-card-poster',params:{chinese_vocab_word:'哑铃'}},
+  ];
+  it.each(cases)('rejects $template_id for a non-language task even if all model checks pass', proposal => {
+    expect(generationContract(proposal)?.requires_explicit_language_learning).toBe(true);
+    const raw={explicitly_requests_language_learning:false,verdicts:[{template_id:proposal.template_id,...Object.fromEntries(VALIDATION_CHECKS.map(c=>[c,true]))}]};
+    expect(parseGenerationVerdicts(raw,[proposal])).toEqual([{template_id:proposal.template_id,accepted:false,reasons:['task_mismatch']}]);
+    expect(parseGenerationVerdicts({...raw,explicitly_requests_language_learning:true},[proposal])[0].accepted).toBe(true);
+  });
+  it('requires explicit language intent for the reviewed vocabulary template family',async()=>{
+    const {default:catalog}=await import('@/public/data/nano_templates.json');
+    const ids=['template-vocabulary','template-children-english-vocab-spelling','template-cuisine-food-vocab-poster','template-group-vocab-category','template-stick-figure-vocab','template-kids-vocabulary-poster','template-cartoon-english-vocabulary-flashcards','template-multilingual-vocabulary-poster-watercolor','template-room-vocabulary-infographic','template-ielts-3-to-9-vocabulary-poster','template-english-vocabulary-upgrade','template-exam-vocabulary-two-column-list-poster','template-kids-english-phonics-sentence-flashcard'];
+    for(const id of ids) expect(generationContract({template_id:id,params:{}})?.requires_explicit_language_learning,id).toBe(true);
+    expect(catalog.find(t=>t.id==='template-industrial-design-concept-sketch')?.og_image).toBe('/images/nano_insp_preview/template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot-prev.jpg');
+  });
+});

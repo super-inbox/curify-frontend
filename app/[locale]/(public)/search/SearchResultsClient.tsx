@@ -393,7 +393,14 @@ function SearchResultsView({
             </section>
           )}
 
-          {/* Examples grid (top): same UI used on /topics, /nano-template
+        </>
+      )}
+
+      <GenerableTemplatesSection key={query + locale} query={query} locale={locale} />
+
+      {hasResults && (
+        <>
+          {/* Examples grid: same UI used on /topics, /nano-template
               detail, /inspiration-hub. Tracking, share, remix all carry over
               for free. */}
           {gridItems.length > 0 && (
@@ -411,8 +418,7 @@ function SearchResultsView({
             </section>
           )}
 
-          {/* Keep the creation action directly after the inspiration examples:
-              browse first, then generate the searched idea in place. */}
+
 
 
           {/* Templates rail (middle): renders the matched template cards
@@ -458,7 +464,7 @@ function SearchResultsView({
         </>
       )}
 
-      <GenerableTemplatesSection key="generation" query={query} locale={locale} />
+
 
       {/* Related-query strip — moved to the bottom so the page leads
           with actual results / the rewrite hint, and the "what else

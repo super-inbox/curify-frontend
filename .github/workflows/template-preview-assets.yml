@@ -1,0 +1,22 @@
+name: Template preview assets
+on:
+  pull_request:
+    paths:
+      - 'public/data/nano_templates.json'
+      - 'public/data/nano_inspiration.json'
+      - 'public/data/template_preview_assets.json'
+      - 'public/template-preview-unavailable.svg'
+      - 'scripts/validate_template_preview_assets.cjs'
+      - 'scripts/add-og-images.cjs'
+      - 'scripts/update-og-images.cjs'
+      - '.github/workflows/template-preview-assets.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/validate_template_preview_assets.cjs --remote

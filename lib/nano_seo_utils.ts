@@ -244,14 +244,7 @@ export function buildNanoTemplateMetadata(opts: {
  * trailing "| Curify AI" suffix. The <title> meta tag keeps the full string,
  * so the "nano banana" keyword is retained where it matters for SEO.
  */
-export function buildNanoH1(title: string | undefined, fallback: string): string {
-  const raw = normalizeText(title) || fallback;
-  const cleaned = raw
-    .replace(/^\s*(?:Nano Banana Prompt|नैनो बनाना प्रॉम्प्ट)\s*[:：]\s*/i, "")
-    .replace(/\s*[｜|]\s*(?:Curify AI|क्यूरिफाई एआई)\s*$/i, "");
-  // Never return an empty heading if a title was somehow only decorations.
-  return cleaned.trim() || normalizeText(title) || fallback;
-}
+export { buildNanoH1 } from "./templateDisplayName";
 
 /**
  * Resolve localized template display fields.

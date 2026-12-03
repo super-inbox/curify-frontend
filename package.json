@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/nextauth-secret.js",
     "sync:cdn": "if [ \"$NEXT_PUBLIC_ENV\" = \"local\" ]; then bash scripts/sync_large_assets.sh; else echo 'Skipping CDN sync (not local dev)'; fi",
-    "prebuild": "npm run sync:cdn",
+    "prebuild": "node scripts/build_search_template_embeddings.cjs --check && npm run preview:check && npm run sync:cdn",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -21,7 +21,11 @@
     "blog:content": "node scripts/generate-blog-content.js",
     "blog:new": "npm run blog:create && npm run blog:content",
     "blog:validate": "node scripts/validate-blog.js",
-    "eval:tools": "vitest run --config scripts/vitest.tools.config.mts"
+    "eval:tools": "vitest run --config scripts/vitest.tools.config.mts",
+    "preview:check": "node scripts/validate_template_preview_assets.cjs --remote",
+    "preview:sync": "node scripts/validate_template_preview_assets.cjs --write",
+    "eval:search-entities": "node scripts/eval_search_entity_retrieval.cjs",
+    "eval:curated": "vitest run --config scripts/vitest.curated.config.mts"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.31.0",

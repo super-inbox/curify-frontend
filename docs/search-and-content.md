@@ -1,8 +1,30 @@
 # Search + Content — Umbrella Tracker
 
+## 2026-12-03 — 类别供给与精品 Query 增长路线图
+
+**本轮12/03–12/27：先分发已有强供给、修通用搜索缺陷，再按证据补一个类别；外部在线复用现成组件做限时验证，自动永久入库延后。** 不把58词评估转成逐词补图，不重复建设已有采集/索引/展示。
+
+交互种子已改为10/04–12/02过去60个完整日：41个公开点击词、65次结果卡点击。语言/HSK、角色表情贴纸、艺术风格优先复核；地图先查实体错配。五分钟归因不等于满意或成功生成。数据库CA问题已解决；完整周视觉审计仍未完成。
+
+| 优先级 | 本轮范围 | 容量与停止条件 |
+| --- | --- | --- |
+| P0-A | 2–3类×每类2–3个精品Query，EN/ZH，先topic/example分发与使用归因 | 约4–5工程日；质量不过不推广，主要增长实验 |
+| P0-B | 地图等实体保真、已有资源发现和通用阻断 | 约2日；先确认根因，不能用逐词别名/补图遮盖 |
+| P1-A | 最多一个确证弱供给类别，4–6个差异化例子，最多1个必要模板 | 诊断1日+制作/QA2日；已有供给够用则不生成 |
+| P1-B | 一个外部provider，复用旧基线，6个意图的字段/新鲜度/失败验证 | 最多2日；不抢P0验收，未过门槛仅交go/no-go |
+| P2 | 12/18–27成熟部署窗口复盘 | 约1日；低样本延长，不按出站点击宣称增长 |
+
+约12–13人日上限；资源不足按顺序砍范围。**本轮不做**全平台58词重测、三平台每词并发、全网索引重构、常驻浏览器抓取、自动批量永久入库、全10语言精品Query和逐低频词补图。临时缓存与永久内容沉淀分别判断收益。
+
+[完整roadmap](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/search-content-growth-roadmap.md) · [今日60天候选报告](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/README.md) · [已有组件、排期与停止条件](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/roadmap-priorities-and-existing-components.md) · [API事实核查](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/online-external-search-options.md)。当前为规划，无本轮生产功能发布。
+
+**复用依据：**宝宝的[6月五平台58词评估](https://github.com/super-inbox/visual-search-adhoc/blob/main/docs/external-signal-pilot/external-signal-5x2-comparison-58.md)、[7月Hybrid工程审计](https://github.com/super-inbox/visual-search-adhoc/blob/main/docs/daily_report/7.17/hybrid-search-technical-audit/HYBRID_SEARCH_EXECUTIVE_SUMMARY_ZH.md)及三平台Playwright collectors。旧Google结果JSON缺图片/缩略图URL，Bing/Pinterest较完整；这是历史字段完整度，不是当前平台质量/SLA。
+
+源码核实（main a2df63f0）：外部来源gallery早已通过精选索引和Redis进入搜索，HomeFusedRow已有多类型混排；33条externalInspiration只是另一条无prompt的topic参考路径，不能代表所有外部供给。已有piece复用，增量是在线adapter、来源/能力标记、预算/失败控制与可归因使用；不是从零重建综合结果。统一相关性排序仍不同于分区或固定节奏混排。
+
 > **Audit storage (2026-12-01):** All search audit reports, ledgers, screenshots and briefs now live in [visual-search-adhoc/search-audits](https://github.com/super-inbox/visual-search-adhoc/tree/main/search-audits). Write future reviews there; keep production code/content indexes/tests in this repository.
 
-_Last updated: 2026-11-07 (complete zero-click quality audit). Owner: jay._
+_Last updated: 2026-12-03 (roadmap priorities and component inventory; not a new completed weekly audit). Owner: jay._
 
 ## 2026-11-07 — full zero-click result-quality audit
 

@@ -1,3 +1,4 @@
+import BatchQaImageExamples from '@/app/[locale]/_components/BatchQaImageExamples';
 import BatchProductCaseLink from "@/app/[locale]/_components/BatchProductCaseLink";
 import type { Metadata } from "next";
 import { getCanonicalUrl, getLanguagesMap } from "@/lib/canonical";
@@ -22,6 +23,7 @@ export default function RetouchingChecklist() {
       <p>No signup required. The editable text includes a batch plan, defect log and sign-off fields. The JSON version lets workflow builders reuse the same checks.</p>
       <div className="flex flex-wrap gap-5 font-semibold"><a href="/resources/photo-retouching-quality-checklist-v1.txt" download>Download editable checklist (.txt)</a><a href="/resources/photo-retouching-quality-checklist-v1.json" download>Download structured checks (.json)</a></div>
     </div>
+    <BatchQaImageExamples locale="en" compact />
     <h2>Agree the acceptance rules before editing</h2>
     <p>Record the source files, reference look, permitted changes, must-preserve details, formats, dimensions and reviewer. Mark each check <strong>Pass</strong>, <strong>Rework</strong>, <strong>Hold</strong>, or <strong>Not applicable</strong> with a reason. Hold means do not deliver the affected file until the issue is resolved. These are proposed operating rules, not a certification or a measured quality guarantee.</p>
     <p>Keep the original and output side by side at the same scale. Use 100% zoom for defects and the intended display size for overall appearance. An average quality score must not hide an identity change, altered product construction or an invented object.</p>

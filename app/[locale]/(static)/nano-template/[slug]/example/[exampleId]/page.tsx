@@ -1,3 +1,4 @@
+import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
 // app/[locale]/nano-template/[slug]/example/[exampleId]/page.tsx
 
 import type { Metadata } from "next";
@@ -125,6 +126,8 @@ async function getPageData(localeStr: string, slug: string, rawExampleId: string
   // built-in See More button has a richer pool to expand into (the
   // grid renders 2 rows × 5 cols = 10 visible above the fold; the
   // remaining 30 surface when the user clicks See more).
+  const curatedQueries = recommendCuratedQueries([example], localeStr);
+
   const similarItems = buildSimilarExampleGridItems(ctx.reg, imageId, {
     limit: 40,
     maxPerTemplate: 2,
@@ -170,6 +173,7 @@ async function getPageData(localeStr: string, slug: string, rawExampleId: string
     paramEntries,
     gridItems,
     similarItems,
+    curatedQueries,
     prevNext,
     otherNanoCards,
     templateTopics,
@@ -350,6 +354,7 @@ export default async function NanoExampleDetailPage({
     paramEntries,
     gridItems,
     similarItems,
+    curatedQueries,
     prevNext,
     otherNanoCards,
     templateTopics,
@@ -540,6 +545,7 @@ export default async function NanoExampleDetailPage({
                 the production workbench — so the grid renders the complete set
                 from the first item. */}
             <ExampleImagesGrid
+              curatedQueries={curatedQueries}
               items={similarItems}
               locale={pageLocale}
               maxRows={2}
@@ -553,7 +559,7 @@ export default async function NanoExampleDetailPage({
             <h2 className="mb-4 text-lg font-bold text-neutral-900">
               More from this template
             </h2>
-            <ExampleImagesGrid items={gridItems} locale={pageLocale} maxRows={2} desktopOpensExample showCaption />
+            <ExampleImagesGrid curatedQueries={curatedQueries} items={gridItems} locale={pageLocale} maxRows={2} desktopOpensExample showCaption />
           </>
         )}
 

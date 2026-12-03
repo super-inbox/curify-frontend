@@ -1,0 +1,129 @@
+{
+  "description": "Public entity/task controls. Eval only; never imported by routing. Inspect prompt fit and fallback separately.",
+  "cases": [
+    {
+      "id": "dumbbell-zh",
+      "query": "哑铃",
+      "expected_any": [
+        "template-equipment-muscle-guide",
+        "template-industrial-design-concept-sketch"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "dumbbell-en",
+      "query": "dumbbell",
+      "expected_any": [
+        "template-equipment-muscle-guide",
+        "template-industrial-design-concept-sketch"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "kettlebell-zh",
+      "query": "壶铃",
+      "expected_any": [
+        "template-equipment-muscle-guide",
+        "template-industrial-design-concept-sketch"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "kettlebell-en",
+      "query": "kettlebell",
+      "expected_any": [
+        "template-equipment-muscle-guide",
+        "template-industrial-design-concept-sketch"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "treadmill-zh",
+      "query": "跑步机",
+      "expected_any": [
+        "template-equipment-muscle-guide"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "treadmill-en",
+      "query": "treadmill",
+      "expected_any": [
+        "template-equipment-muscle-guide"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "teapot-zh",
+      "query": "茶壶",
+      "expected_any": [
+        "template-industrial-design-concept-sketch",
+        "template-education",
+        "template-bilingual-object-structure-labeling"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "teapot-en",
+      "query": "teapot",
+      "expected_any": [
+        "template-industrial-design-concept-sketch",
+        "template-education",
+        "template-bilingual-object-structure-labeling"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "violin-zh",
+      "query": "小提琴",
+      "expected_any": [
+        "template-vintage-musical-instrument-technical-illustration-poster",
+        "template-musical-instrument-technical-infographic-poster"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "violin-en",
+      "query": "violin",
+      "expected_any": [
+        "template-vintage-musical-instrument-technical-illustration-poster",
+        "template-musical-instrument-technical-infographic-poster"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "inti",
+      "query": "秘鲁 太阳神",
+      "expected_any": [
+        "template-character-analysis",
+        "template-education"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "bike-3d",
+      "query": "山地车 3D 绘图",
+      "expected_any": [
+        "template-industrial-design-concept-sketch"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "jupiter",
+      "query": "木星结构图",
+      "expected_any": [
+        "template-space-planet-fact-infographic"
+      ],
+      "forbid_language_learning": true
+    },
+    {
+      "id": "explicit-vocab",
+      "query": "哑铃 中英双语词汇卡",
+      "expected_any": [
+        "template-detailed-vocab-flashcard",
+        "template-bilingual-chinese-vocabulary-word-card-poster"
+      ],
+      "forbid_language_learning": false
+    }
+  ]
+}

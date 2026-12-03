@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useClientSearchParams } from "@/lib/useClientSearchParams";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,6 +15,9 @@ import { intentCtaLabel, intentCtaContentId } from "@/lib/output_intent";
 import { useClickTracking, useTracking, useVideoTracking } from "@/services/useTracking";
 import { templatePacksService } from "@/services/templatePacks";
 import { userAtom, drawerAtom } from "@/app/atoms/atoms";
+
+import CuratedQueryCard from '@/app/[locale]/_components/CuratedQueryCard';
+import type { CuratedQueryCardData } from '@/lib/curatedQueryLink';
 
 type Item = {
   id: string;
@@ -282,7 +285,9 @@ export default function ExampleImagesGrid({
   showCaption = false,
   fixedCols,
   imageContext,
+  curatedQueries = [],
 }: {
+  curatedQueries?: CuratedQueryCardData[];
   items: Item[];
   maxRows?: number;
   locale?: string;
@@ -359,19 +364,23 @@ export default function ExampleImagesGrid({
               </div>
             );
           }
+          const queryIndex = (i + 1) % 6 === 0 ? Math.floor(i / 6) : (i === visible.length - 1 && i < 5 ? 0 : -1);
+          const queryCard = queryIndex >= 0 && queryIndex < 3 ? curatedQueries[queryIndex] : undefined;
           return (
-            <ExampleImageCard
-              key={it.id}
-              // Per-item batch wins (topic-page mixed-template grids stamp
-              // each item with its parent template's flag); grid-level
-              // batch is the fallback for single-template surfaces.
-              item={{ ...it, batch: it.batch ?? batch }}
-              locale={locale}
-              carouselContext={carouselContext}
-              desktopOpensExample={desktopOpensExample}
-              showCaption={showCaption}
-              imageContext={imageContext}
-            />
+            <Fragment key={it.id}>
+              <ExampleImageCard
+                // Per-item batch wins (topic-page mixed-template grids stamp
+                // each item with its parent template's flag); grid-level
+                // batch is the fallback for single-template surfaces.
+                item={{ ...it, batch: it.batch ?? batch }}
+                locale={locale}
+                carouselContext={carouselContext}
+                desktopOpensExample={desktopOpensExample}
+                showCaption={showCaption}
+                imageContext={imageContext}
+              />
+              {queryCard && <CuratedQueryCard card={queryCard} locale={locale} rank={queryIndex + 1} />}
+            </Fragment>
           );
         })}
       </div>

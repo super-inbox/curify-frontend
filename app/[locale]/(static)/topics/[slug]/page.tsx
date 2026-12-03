@@ -1,3 +1,4 @@
+import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -273,6 +274,10 @@ export default async function Page({ params }: Props) {
   // fetch-more is a planned follow-up; 96 still gives a generous expand.)
   const GRID_INITIAL_CAP = 96;
   const gridItemsInitial = gridItems.slice(0, GRID_INITIAL_CAP);
+  const curatedQueries = recommendCuratedQueries(gridItemsInitial.flatMap(item => {
+    const image = reg.imageById.get(item.id);
+    return image ? [image] : [];
+  }), localeStr);
 
   const nanoCards = buildNanoFeedCards(reg, contentLocale, {
     perTemplateMaxImages: 2,
@@ -560,6 +565,7 @@ export default async function Page({ params }: Props) {
       {isNicheStyleTopic && hasFused && (
         <section className="mx-auto max-w-[1600px] px-4 pb-8 sm:px-6 lg:px-8">
           <HomeFusedRow
+            curatedQueries={curatedQueries}
             examples={fusedExamples}
             galleryPrompts={fusedGallery}
             locale={localeStr}
@@ -579,6 +585,7 @@ export default async function Page({ params }: Props) {
       {!isNicheStyleTopic && gridItems.length > 0 ? (
         <section className="mx-auto max-w-[1600px] px-4 pb-8 sm:px-6 lg:px-8">
           <ExampleImagesGrid
+            curatedQueries={curatedQueries}
             items={gridItemsInitial}
             locale={localeStr}
             maxRows={3}
