@@ -1,0 +1,28 @@
+import type { Metadata } from 'next';
+import { getCanonicalPath, getCanonicalUrl, getLanguagesMap } from '@/lib/canonical';
+import { RecentBlogHero, RecentBlogFooter } from '@/app/[locale]/_components/RecentBlogEngagement';
+import BlogInlineClickTracker from '../[slug]/components/BlogInlineClickTracker';
+import { copy } from './copy';
+
+const slug = 'comfyui-image-to-video-workflow';
+const official = 'https://comfy.org/hub/workflows/comfy-for-advertising-product-photography-f4a0425aa8e9/';
+const clip = 'https://cdn.curify-ai.com/case-studies/zeelum-20261107/zeelum-v10-silent.mp4';
+export async function generateMetadata({params}: {params: Promise<{locale:string}>}): Promise<Metadata> {
+  const {locale}=await params; const lang=locale==='zh'?'zh':'en';const c=copy[lang];
+  return {title:{absolute:`${c.title} | Curify`}, description:c.description,alternates:{canonical:getCanonicalUrl(lang,`/blog/${slug}`),languages:getLanguagesMap(`/blog/${slug}`,['en','zh'])},robots:{index:['en','zh'].includes(locale),follow:true},openGraph:{title:c.title,description:c.description,type:'article',url:getCanonicalUrl(lang,`/blog/${slug}`),images:[{url:'https://www.curify-ai.com/illustrations/comfyui-product-video-handoff.svg',width:1200,height:560}]}};
+}
+export default async function ComfyWorkflow({params}: {params:Promise<{locale:string}>}) {
+ const {locale}=await params;const lang=locale==='zh'?'zh':'en';const c=copy[lang];const local=(p:string)=>getCanonicalPath(lang,p);
+ return <><BlogInlineClickTracker blogSlug={slug}><article lang={lang} className="mx-auto max-w-5xl px-4 py-12 text-[18px] leading-8 text-slate-800 sm:px-6 md:py-16">
+   <header><p className="text-sm font-semibold text-purple-700">COMFYUI / PRODUCT VIDEO</p><h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">{c.title}</h1><p className="mt-6">{c.intro}</p><p className="mt-4"><a className="text-purple-700 underline" href={local('/blog/product-photos-to-feature-video')}>{c.sibling}</a></p><p className="mt-4 text-sm text-slate-500">Curify · <time dateTime="2026-12-03">2026-12-03</time></p></header>
+   <RecentBlogHero slug={slug} locale={lang}/>
+   <aside className="my-8 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7">{c.method}</aside>
+   <section className="my-10"><h2 className="text-2xl font-semibold">{c.answerTitle}</h2><p className="mt-4">{c.answer}</p></section>
+   {c.steps.map((step,i)=><section key={step.title} id={`step-${i+1}`} className="my-12 scroll-mt-24"><h2 className="text-2xl font-semibold">{step.title}</h2><p className="mt-4">{step.body}</p><div className="mt-5 rounded-xl border-l-4 border-purple-400 bg-purple-50 p-5 text-base leading-7">{step.example}</div><p className="mt-4 text-base leading-7 text-slate-600">{step.gotcha}</p>{i===1&&<a href={official} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-purple-700 underline">{c.sourceLabel} →</a>}{i===2&&<a href="https://docs.comfy.org/tutorials/video/wan/wan2_2" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-purple-700 underline">{c.wanLabel} →</a>}</section>)}
+   <section className="my-12"><h2 className="text-2xl font-semibold">{c.compareTitle}</h2><div className="mt-5 overflow-x-auto rounded-xl border border-slate-200"><table className="w-full min-w-[650px] text-left text-base leading-7"><thead className="bg-slate-100"><tr>{c.headers.map(h=><th scope="col" key={h} className="p-4">{h}</th>)}</tr></thead><tbody>{c.rows.map(row=><tr key={row[0]} className="border-t border-slate-200"><th scope="row" className="p-4 font-medium">{row[0]}</th><td className="p-4">{row[1]}</td><td className="p-4">{row[2]}</td></tr>)}</tbody></table></div></section>
+   <section className="my-12"><h2 className="text-2xl font-semibold">{c.videoTitle}</h2><p className="mt-4">{c.videoIntro}</p><figure className="mt-6"><video controls playsInline preload="none" poster="https://cdn.curify-ai.com/case-studies/zeelum-20261107/zeelum-poster.jpg" aria-label={c.videoTitle} className="mx-auto aspect-square w-full max-w-xl rounded-xl bg-black"><source src={clip} type="video/mp4"/><a href={clip}>{c.caseLink}</a></video><figcaption className="mt-3 text-sm leading-7 text-slate-600">{c.videoCaption}</figcaption></figure><a href={local('/blog/product-photos-to-feature-video')} className="mt-4 inline-block text-purple-700 underline">{c.caseLink} →</a></section>
+   <section className="my-12"><h2 className="text-2xl font-semibold">{c.pitfallsTitle}</h2>{c.pitfalls.map(([title,body])=><div key={title} className="mt-6"><h3 className="text-xl font-semibold">{title}</h3><p className="mt-2">{body}</p></div>)}</section>
+   <section className="my-12 rounded-xl bg-purple-50 p-6"><h2 className="text-2xl font-semibold">{c.calloutTitle}</h2><p className="mt-4">{c.callout}</p><ul className="mt-4 space-y-2 text-base"><li><a href={local('/use-cases/for-dtc-brands')} className="text-purple-700 underline">{c.persona}</a></li><li><a href={local('/blog/batch-product-image-quality-control')} className="text-purple-700 underline">{c.qa}</a></li><li><a href={local('/business')} className="text-purple-700 underline">{c.business}</a></li></ul></section>
+   <section className="my-12"><h2 className="text-2xl font-semibold">{c.faqTitle}</h2>{c.faq.map(([q,a])=><div key={q} className="mt-6"><h3 className="text-xl font-semibold">{q}</h3><p className="mt-2">{a}</p></div>)}</section><p className="my-8">{c.end}</p>
+ </article></BlogInlineClickTracker><div className="mx-auto max-w-5xl px-4 sm:px-6"><RecentBlogFooter slug={slug} locale={lang}/></div></>;
+}

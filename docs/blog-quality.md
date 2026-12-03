@@ -737,3 +737,7 @@ route ships without metadata or declares a mismatched slug.
 lifted on these pages this week (the canonical fold + now the title), so re-measure
 `programmatic seo tools` and `ai packaging design` on 08-17 before writing any new
 copy for them.
+
+## 2026-12-03 — ComfyUI product-video workflow draft
+
+New EN/ZH dedicated article `comfyui-image-to-video-workflow` follows the six-step tutorial structure and dedicated-route engagement parity: clickable original hero, top CTA, footer BlogCTACard, related articles, tracked editorial links and six FAQ answers. It compares a source-reviewed official graph with an existing custom ZEELUM production case; graph inspection is explicitly distinguished from runtime and output-quality tests. English metadata is 62/157 characters. Desktop/mobile checks and canonical checks passed; details and scope in `docs/content-drops/comfyui-image-to-video-2026-12-03.md`. Local draft only; no deployment or search outcome claimed.
