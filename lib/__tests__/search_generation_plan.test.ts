@@ -138,3 +138,49 @@ describe("search generation planner", () => {
     expect(plan.notice).toContain("上传本人照片");
   });
 });
+
+describe('provider failures are not content gaps', () => {
+  it.each(['retrieval', 'rerank', 'validation'] as const)('preserves quota failure at %s and recovers after replenishment', async stage => {
+    const quota = { status: 429, code: 'credit_balance_exhausted', type: 'insufficient_quota', message: 'private provider response' };
+    let failing = true;
+    const dependencies: PlannerDependencies = {
+      candidateRetriever: async () => {
+        if (failing && stage === 'retrieval') throw quota;
+        return [{template_id:'template-education'}];
+      },
+      targetedReranker: async () => {
+        if (failing && stage === 'rerank') throw quota;
+        return [{template_id:'template-education', params:{topic:'哑铃'},confidence:0.9,reason:'explain'}];
+      },
+      validator: async (...args) => {
+        if (failing && stage === 'validation') throw quota;
+        return approve(...args);
+      },
+    };
+    const failed = await buildSearchGenerationPlan('哑铃','en',dependencies);
+    expect(failed.status).toBe('unavailable');
+    expect(failed.diagnostics).toMatchObject({stage,reason:'provider_quota_exhausted'});
+    expect(failed.directions).toEqual([]);
+    expect(JSON.stringify(failed)).not.toContain('private provider response');
+    failing = false;
+    expect((await buildSearchGenerationPlan('哑铃','en',dependencies)).status).toBe('ready');
+  });
+});
+
+it('returns up to four validated candidates without padding or bypassing validation', async () => {
+  const {default: catalog} = await import('@/public/data/nano_templates.json');
+  const {structuralRejection} = await import('../searchGenerationValidation');
+  const matches = catalog.map(t => ({
+    template_id:t.id,
+    params:Object.fromEntries((t.locales.en?.parameters ?? []).map(p => [p.name,'dumbbell'])),
+    confidence:0.9, reason:'Test candidate',
+  })).filter(m => !structuralRejection(m,'en','dumbbell')).slice(0,5);
+  expect(matches.length).toBe(5);
+  const plan = await buildSearchGenerationPlan('dumbbell','en',{
+    candidateRetriever:async()=>matches,
+    targetedReranker:async()=>matches,
+    validator:approve,
+  });
+  expect(plan.directions).toHaveLength(4);
+  expect(plan.total_credits).toBe(4*IMAGE_GENERATION_CREDITS);
+});

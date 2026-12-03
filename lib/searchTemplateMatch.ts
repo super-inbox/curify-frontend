@@ -1,3 +1,4 @@
+import { isPermanentSearchProviderFailure } from "./searchProviderFailure";
 // Search ⇄ generation bridge — candidate reranker.
 //
 // Multi-route vector retrieval happens in searchTemplateRetrieval.ts. This
@@ -92,12 +93,13 @@ for (const t of nanoTemplates as TemplateShape[]) {
 const SYSTEM_PROMPT = `You rerank a bounded candidate set of Curify image-generation templates for a user query.
 
 For the query, decide:
-- the top 1-3 best-fit candidates, ordered by confidence descending
+- the top 1-4 best-fit candidates, ordered by confidence descending
 - concrete values for every required parameter
 - confidence in 0.0..1.0
 - short reason (<= 80 chars)
 
 Candidate parameter slots are deliberately UNFILLED; your job is to fill them. Their emptiness is not evidence of missing user input. Read every candidate's actual prompt, not just its title.
+If actual_contract.requires_explicit_language_learning is true, select it ONLY when the query explicitly requests vocabulary, spelling, pronunciation, characters or language learning. A bare object or subject in any language is not such a request. Prefer compatible object visualization or explanation templates instead.
 Never invent product specifications (measurements, material choices, component counts, model properties). A product-specification presentation board requiring those details is not eligible without a user-provided design brief. Do not turn an entity into a vocabulary/character-learning lesson just because the query uses that language.
 Bare entities are valid inspiration searches: offer a compatible illustration, concept sketch or visual explanation as an optional direction without inventing a user-specific situation. Preserve the entity AND explicit requested view/format in parameter values (not just in your reason); the image generator will not receive the original query. Explicit drawings/structure diagrams require matching visual capability.
 Do not narrow collections to one member, or replace personal advice with generic instructions. Do not invent personality attributes for a factual cultural profile. For such profiles, fill an unspecified style slot with neutral educational illustration, preserving the subject culture, not an arbitrary cultural art style. Parameter values must actually occur in the rendered prompt: unused slots cannot preserve identity.
@@ -168,7 +170,7 @@ function getClient(): OpenAI | null {
     return null;
   }
   try {
-    _client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS });
+    _client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS, maxRetries: 0 });
   } catch {
     _client = null;
   }
@@ -248,7 +250,7 @@ export async function rerankTemplateCandidatesForQuery(
             content:
               SYSTEM_PROMPT.replace("{catalog}", catalog) +
               "\n\nEvery required_params key must be present and non-empty. " +
-              "Return 1-3 candidates only when confidence is at least 0.60. " +
+              "Return 1-4 candidates only when confidence is at least 0.60. " +
               "Do not pad the list and do not select a template outside this catalog." +
               (attempt > 0
                 ? " This is a recovery pass: assess every candidate independently before returning an empty list. Generic any-topic templates remain valid when they can faithfully carry the query."
@@ -290,7 +292,7 @@ export async function rerankTemplateCandidatesForQuery(
           output_intent: intent,
           cta: INTENT_META[intent].cta,
         });
-        if (cleanedMatches.length >= 3) break;
+        if (cleanedMatches.length >= 4) break;
       }
       if (cleanedMatches.length > 0) {
         cacheSet(cacheKey, cleanedMatches);
@@ -299,9 +301,10 @@ export async function rerankTemplateCandidatesForQuery(
       if (options.strict) return [];
     } catch (error) {
       lastError = error;
+      if (isPermanentSearchProviderFailure(error)) break;
     }
   }
-  if (lastError && options.strict) throw new Error("rerank_failed");
+  if (lastError && options.strict) throw lastError;
   if (lastError) {
     console.error("[search-template-rerank] failed after retry", lastError);
   }

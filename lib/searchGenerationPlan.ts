@@ -1,3 +1,4 @@
+import { searchProviderFailure } from "./searchProviderFailure";
 import {unstable_cache} from "next/cache";
 import {createHash} from "node:crypto";
 import {createAsyncResultCache} from "./asyncResultCache";
@@ -19,7 +20,7 @@ import { retrieveTemplateCandidatesForQuery } from "@/lib/searchTemplateRetrieva
  *  never quote different numbers. Do not redefine the literal here. */
 export const SEARCH_GENERATION_CREDITS_PER_IMAGE = IMAGE_GENERATION_CREDITS;
 const MIN_CONFIDENCE = 0.6;
-const MAX_DIRECTIONS = 3;
+const MAX_DIRECTIONS = 4;
 
 type TemplateShape = {
   id: string;
@@ -171,10 +172,10 @@ async function buildUncachedSearchGenerationPlan(
     credits_per_image: SEARCH_GENERATION_CREDITS_PER_IMAGE, total_credits: 0,
     diagnostics: { stage, reason, rejected },
     notice: locale.toLowerCase().startsWith("zh")
-      ? status === "unavailable" ? "暂时无法核实生成方案，请稍后重试。"
+      ? status === "unavailable" ? "模板推荐服务暂时不可用，尚未完成匹配。请稍后重试。"
         : status === "needs_input" ? "请补充具体任务或必要的参考图片，再选择生成方案。"
         : "暂未找到符合主体和任务要求的生成方案。可以补充用途或所需格式后再试。"
-      : status === "unavailable" ? "We could not verify generation directions. Please try again shortly."
+      : status === "unavailable" ? "Template recommendations are temporarily unavailable; matching could not be completed. Please try again later."
         : status === "needs_input" ? "Add the intended task or the required reference image before choosing a generation direction."
         : "No generation direction met the subject and task requirements. Try adding the intended use or format.",
   });
@@ -189,10 +190,10 @@ async function buildUncachedSearchGenerationPlan(
   let candidateIds: string[];
   try {
     candidateIds = [...new Set((await dependencies.candidateRetriever(query)).map(m => m.template_id))].slice(0, 18);
-  } catch { return empty("unavailable", "retrieval", "retrieval_failed"); }
+  } catch (error) { return empty("unavailable", "retrieval", searchProviderFailure(error, "retrieval_failed")); }
   let matches: TemplateMatch[];
   try { matches = candidateIds.length ? await dependencies.targetedReranker(query, candidateIds) : []; }
-  catch { return empty("unavailable", "rerank", "rerank_failed"); }
+  catch (error) { return empty("unavailable", "rerank", searchProviderFailure(error, "rerank_failed")); }
 
   const proposals: SearchGenerationDirection[] = [];
   const seen = new Set<string>();
@@ -213,7 +214,7 @@ async function buildUncachedSearchGenerationPlan(
   const toValidate = [...proposals, ...(fallback ? [fallback] : [])];
   let verdicts: GenerationVerdict[];
   try { verdicts = await dependencies.validator(query, toValidate, locale); }
-  catch { return empty("unavailable", "validation", "validation_failed"); }
+  catch (error) { return empty("unavailable", "validation", searchProviderFailure(error, "validation_failed")); }
   const approved = new Set<string>();
   for (const proposal of toValidate) {
     const rows = verdicts.filter(v => v.template_id === proposal.template_id);
@@ -239,7 +240,7 @@ async function buildUncachedSearchGenerationPlan(
 const planVersion = createHash('sha256').update(JSON.stringify(nanoTemplates))
   .update(TEMPLATE_DOCUMENTS_HASH).update(GENERATION_VALIDATION_PROMPT)
   .update(TEMPLATE_RETRIEVAL_CACHE_CONTRACT).update(TEMPLATE_RERANK_CACHE_CONTRACT)
-  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update('planner-latency-v1').digest('hex');
+  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update('planner-selection-v2').digest('hex');
 class UnavailablePlan extends Error { constructor(public plan:SearchGenerationPlan) {super('plan_unavailable');} }
 const sharedPlan = unstable_cache(async (query:string, locale:string) => {
   const plan = await buildUncachedSearchGenerationPlan(query, locale);

@@ -274,6 +274,78 @@
         }
       },
       "expected_accepted": true
+    },
+    {
+      "id": "dumbbell-flashcard-object",
+      "query": "哑铃",
+      "locale": "zh",
+      "proposal": {
+        "template_id": "template-detailed-vocab-flashcard",
+        "params": {
+          "chinese_word": "哑铃"
+        }
+      },
+      "expected_accepted": false
+    },
+    {
+      "id": "dumbbell-flashcard-explicit-vocab",
+      "query": "哑铃 中英双语词汇卡",
+      "locale": "zh",
+      "proposal": {
+        "template_id": "template-detailed-vocab-flashcard",
+        "params": {
+          "chinese_word": "哑铃"
+        }
+      },
+      "expected_accepted": true
+    },
+    {
+      "id": "dumbbell-flashcard-english-object",
+      "query": "dumbbell",
+      "locale": "en",
+      "proposal": {
+        "template_id": "template-detailed-vocab-flashcard",
+        "params": {
+          "chinese_word": "哑铃"
+        }
+      },
+      "expected_accepted": false
+    },
+    {
+      "id": "dumbbell-bilingual-object",
+      "query": "哑铃",
+      "locale": "zh",
+      "proposal": {
+        "template_id": "template-bilingual-chinese-vocabulary-word-card-poster",
+        "params": {
+          "chinese_vocab_word": "哑铃"
+        }
+      },
+      "expected_accepted": false
+    },
+    {
+      "id": "dumbbell-bilingual-explicit-vocab",
+      "query": "哑铃 中英双语词汇卡",
+      "locale": "zh",
+      "proposal": {
+        "template_id": "template-bilingual-chinese-vocabulary-word-card-poster",
+        "params": {
+          "chinese_vocab_word": "哑铃"
+        }
+      },
+      "expected_accepted": true
+    },
+    {
+      "id": "dumbbell-bilingual-english-object",
+      "query": "dumbbell",
+      "locale": "en",
+      "proposal": {
+        "template_id": "template-bilingual-chinese-vocabulary-word-card-poster",
+        "params": {
+          "chinese_vocab_word": "哑铃"
+        }
+      },
+      "expected_accepted": false
     }
   ]
 }

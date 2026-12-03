@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { buildNanoH1 } from "@/lib/templateDisplayName";
 import { useAtom, useSetAtom } from "jotai";
 import {
   AlertCircle,
@@ -38,6 +40,8 @@ type Copy = {
   loading: string;
   noDirections: string;
   generate: string;
+  retry: string;
+  unavailable: string;
   signIn: string;
   generating: string;
   creditsEach: string;
@@ -61,10 +65,12 @@ type Copy = {
 const EN_COPY: Copy = {
   title: (query) => `Generate “${query}” yourself`,
   description:
-    "Curify checks your subject, task and required inputs before offering generation directions.",
-  loading: "Planning visual directions…",
+    "Choose templates to generate your idea. Credits update with your selection.",
+  loading: "Matching templates…",
   noDirections: "No reliable generation direction was found for this search yet.",
   generate: "Generate yourself",
+  retry: "Retry recommendations",
+  unavailable: "Recommendations unavailable",
   signIn: "Sign in to generate",
   generating: "Generating",
   creditsEach: "credits each",
@@ -88,10 +94,12 @@ const EN_COPY: Copy = {
 
 const ZH_COPY: Copy = {
   title: (query) => `生成“${query}”`,
-  description: "Curify 会先核对主体、任务和所需输入，再提供生成方向。",
-  loading: "正在规划视觉方向…",
+  description: "选择模板生成你的创意，所需积分随选择实时更新。",
+  loading: "正在匹配模板…",
   noDirections: "暂时没有找到足够可靠、可直接生成的视觉方向。",
   generate: "自己生成",
+  retry: "重试模板推荐",
+  unavailable: "模板推荐暂不可用",
   signIn: "登录后生成",
   generating: "正在生成",
   creditsEach: "积分/张",
@@ -150,7 +158,12 @@ export default function GenerableTemplatesSection({
   query: string;
   locale: string;
 }) {
-  const copy = useMemo(() => copyForLocale(locale), [locale]);
+  const templateNames = useTranslations("nano");
+  const generationText = useTranslations("searchGeneration");
+  const loadingText = generationText.has("matchingTemplates") ? generationText("matchingTemplates") : EN_COPY.loading;
+  const copy = useMemo(() => ({...copyForLocale(locale), loading: loadingText}), [locale, loadingText]);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [retryVersion, setRetryVersion] = useState(0);
   const [plan, setPlan] = useState<SearchGenerationPlan | null>(null);
   const [items, setItems] = useState<SearchGenerationBatchItem[]>([]);
   const [isPlanning, setIsPlanning] = useState(true);
@@ -169,14 +182,17 @@ export default function GenerableTemplatesSection({
     setIsPlanning(true);
     setPlan(null);
     setItems([]);
+    setSelectedIds([]);
     setError(null);
     getSearchGenerationPlan(query, locale)
       .then((nextPlan) => {
         if (controller.signal.aborted) return;
-        setPlan(nextPlan);
-        setItems(initialItems(nextPlan.directions));
+        const cappedPlan = { ...nextPlan, directions: nextPlan.directions.slice(0, 4) };
+        setPlan(cappedPlan);
+        setItems(initialItems(cappedPlan.directions));
       })
       .catch((fetchError) => {
+        if (controller.signal.aborted) return;
         if (fetchError instanceof DOMException && fetchError.name === "AbortError") {
           return;
         }
@@ -186,7 +202,7 @@ export default function GenerableTemplatesSection({
         if (!controller.signal.aborted) setIsPlanning(false);
       });
     return () => controller.abort();
-  }, [copy, locale, query]);
+  }, [copy, locale, query, retryVersion]);
 
   const refreshProfile = useCallback(async () => {
     const profile = await authService.getProfile();
@@ -194,8 +210,14 @@ export default function GenerableTemplatesSection({
     return profile;
   }, [setUser]);
 
+  const selectedDirections = useMemo(
+    () => (plan?.directions ?? []).filter(direction => selectedIds.includes(direction.template_id)),
+    [plan, selectedIds],
+  );
+  const selectedCredits = selectedDirections.length * (plan?.credits_per_image ?? 0);
+
   const startGeneration = useCallback(async () => {
-    if (isRunning || !plan || plan.directions.length === 0) return;
+    if (isRunning || !plan || selectedDirections.length === 0) return;
     if (!user) {
       pendingAfterAuth.current = true;
       track({
@@ -216,19 +238,19 @@ export default function GenerableTemplatesSection({
       return;
     }
     const available = totalCredits(profile);
-    if (available < plan.total_credits) {
+    if (available < selectedCredits) {
       // Keep the inline message — this surface has room for it and the batch size
       // is worth restating — but open the modal too. Until 2026-08-30 this was
       // the only paywall on the site that stated a shortfall and then offered
       // nothing to do about it.
-      setError(copy.insufficient(plan.total_credits, available));
+      setError(copy.insufficient(selectedCredits, available));
       track({
         contentId: `paywall:search-batch-generate`,
         contentType: "topic_capsule",
         actionType: "click",
       });
       setTopUpContext({
-        required: plan.total_credits,
+        required: selectedCredits,
         available,
         jobLabel: copy.batchJobLabel,
         surface: "search-batch-generate",
@@ -236,7 +258,7 @@ export default function GenerableTemplatesSection({
       setModal("topup");
       return;
     }
-    if (!window.confirm(copy.confirm(plan.directions.length, plan.total_credits))) {
+    if (!window.confirm(copy.confirm(selectedDirections.length, selectedCredits))) {
       return;
     }
 
@@ -245,15 +267,18 @@ export default function GenerableTemplatesSection({
       contentType: "topic_capsule",
       actionType: "click",
     });
-    setItems(initialItems(plan.directions));
+    setItems(current => current.map(item => {
+      const direction = selectedDirections.find(d => d.template_id === item.template_id);
+      return direction ? initialItems([direction])[0] : item;
+    }));
     setIsRunning(true);
     try {
-      const finished = await runSearchGenerationBatch(plan.directions, {
+      const finished = await runSearchGenerationBatch(selectedDirections, {
         locale,
-        onUpdate: (index, nextItem) => {
+        onUpdate: (_index, nextItem) => {
           setItems((current) =>
-            current.map((item, itemIndex) =>
-              itemIndex === index ? nextItem : item,
+            current.map((item) =>
+              item.template_id === nextItem.template_id ? nextItem : item,
             ),
           );
         },
@@ -276,6 +301,9 @@ export default function GenerableTemplatesSection({
     isRunning,
     locale,
     plan,
+    selectedDirections,
+    selectedIds,
+    selectedCredits,
     query,
     refreshProfile,
     setDrawer,
@@ -292,25 +320,27 @@ export default function GenerableTemplatesSection({
   const completedCount = items.filter(
     (item) => item.status === "completed",
   ).length;
-  const activeIndex = items.findIndex((item) => item.status === "generating");
+  const activeIndex = items.filter(item => selectedIds.includes(item.template_id)).findIndex((item) => item.status === "generating");
   const knownCredits = user ? totalCredits(user) : null;
   const hasCompleted = completedCount > 0;
 
+  if (!isPlanning && !plan?.directions.length) return null;
+
   return (
-    <section className="mb-10 rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-50 via-white to-blue-50 p-4 shadow-sm sm:p-6">
+    <section aria-label={copy.title(query)} aria-busy={isPlanning} className="mb-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold text-neutral-900">
               {copy.title(query)}
             </h2>
-            <button
+            {!isPlanning && <button
               type="button"
               disabled={
                 isPlanning ||
                 isRunning ||
                 !plan ||
-                plan.directions.length === 0
+                selectedDirections.length === 0
               }
               onClick={() => void startGeneration()}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
@@ -323,21 +353,23 @@ export default function GenerableTemplatesSection({
               {isPlanning
                 ? copy.loading
                 : isRunning
-                  ? `${copy.generating} ${Math.max(1, activeIndex + 1)}/${items.length}`
-                  : `${user ? copy.generate : copy.signIn}${plan ? ` · ${plan.total_credits}` : ""}`}
-            </button>
+                  ? `${copy.generating} ${Math.max(1, activeIndex + 1)}/${selectedDirections.length}`
+                  : plan?.status === "unavailable"
+                    ? copy.unavailable
+                    : `${user ? copy.generate : copy.signIn}${plan ? ` · ${selectedCredits}` : ""}`}
+            </button>}
           </div>
-          <p className="mt-1 max-w-2xl text-sm text-neutral-600">
+          {!isPlanning && <p className="mt-1 max-w-2xl text-sm text-neutral-600">
             {copy.description}
-          </p>
+          </p>}
         </div>
-        {plan && plan.directions.length > 0 && (
+        {!isPlanning && plan && plan.directions.length > 0 && (
           <div className="shrink-0 rounded-xl border border-purple-100 bg-white/90 px-3 py-2 text-xs text-neutral-600">
             <div>
               {plan.credits_per_image} {copy.creditsEach}
             </div>
-            <div className="font-bold text-neutral-900">
-              {copy.total}: {plan.total_credits}
+            <div aria-live="polite" className="font-bold text-neutral-900">
+              {copy.total}: {selectedCredits}
               {knownCredits !== null ? ` · ${copy.available}: ${knownCredits}` : ""}
             </div>
           </div>
@@ -345,14 +377,16 @@ export default function GenerableTemplatesSection({
       </div>
 
       {isPlanning ? (
-        <div className="mt-6 flex items-center gap-2 text-sm text-neutral-500">
-          <Loader2 className="h-4 w-4 animate-spin" />
+        <div role="status" aria-live="polite" className="mt-3 flex items-center gap-2 text-sm text-neutral-500">
+          <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" />
           {copy.loading}
         </div>
       ) : plan && plan.directions.length > 0 ? (
         <>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
             {items.map((item) => {
+              const titleKey = `${item.template_id}.title`;
+              const displayName = buildNanoH1(templateNames.has(titleKey) ? templateNames(titleKey) : item.title, item.title);
               const preview =
                 item.resultUrl ??
                 item.og_image ??
@@ -363,13 +397,17 @@ export default function GenerableTemplatesSection({
               return (
                 <article
                   key={item.template_id}
-                  className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+                  className={`relative overflow-hidden rounded-3xl border bg-white shadow-sm ${selectedIds.includes(item.template_id) ? "border-purple-600 ring-2 ring-purple-400" : "border-neutral-200"}`}
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={toCdnUrl(preview)}
-                      alt={item.title}
+                      alt={displayName}
+                      onError={event => {
+                        const fallback = new URL("/template-preview-unavailable.svg", window.location.origin).href;
+                        if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
+                      }}
                       className={`h-full w-full object-cover transition-opacity ${
                         isBusy ? "opacity-40" : "opacity-100"
                       }`}
@@ -398,7 +436,9 @@ export default function GenerableTemplatesSection({
                         <CheckCircle2 className="h-3 w-3" />
                       )}
                       {isFailed && <AlertCircle className="h-3 w-3" />}
-                      {statusLabel(item, copy)}
+                      {item.status === "pending" && !isRunning
+                        ? (locale.startsWith("zh") ? "模板" : "Template")
+                        : statusLabel(item, copy)}
                     </span>
                     {item.resultUrl && (
                       <a
@@ -407,36 +447,34 @@ export default function GenerableTemplatesSection({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={copy.download}
-                        className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 text-white transition hover:bg-black/80"
+                        className="absolute right-2 top-2 z-20 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 text-white transition hover:bg-black/80"
                       >
                         <Download className="h-4 w-4" />
                       </a>
                     )}
                   </div>
-                  <div className="p-3">
-                    <h3 className="font-bold text-neutral-900">{item.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-neutral-500">
-                      {item.reason}
-                    </p>
-                    <div className="mt-2 space-y-1 font-mono text-[10px] text-neutral-600">
-                      {Object.entries(item.params).map(([name, value]) => (
-                        <div key={name} className="truncate" title={`${name}: ${value}`}>
-                          <span className="text-neutral-400">{name}:</span> {value}
-                        </div>
-                      ))}
-                    </div>
-                    {item.error && (
-                      <p className="mt-2 text-xs text-red-600" role="status">
-                        {item.error}
-                      </p>
-                    )}
+                  <h3 className="px-3 pt-2 text-sm font-bold text-neutral-900 line-clamp-2" title={`${displayName} — ${item.reason}`}>
+                    {displayName}
+                  </h3>
+                  <div className="flex items-center justify-between gap-1 px-3 py-2">
+                    <label className="relative z-20 flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
+                      <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning}
+                        aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${displayName}`}
+                        onChange={event => setSelectedIds(current => event.target.checked
+                          ? [...current, item.template_id] : current.filter(id => id !== item.template_id))}
+                        className="h-4 w-4 accent-purple-600" />
+                      {plan.credits_per_image} {locale.startsWith("zh") ? "积分" : "credits"}
+                    </label>
                     <Link
                       href={`/${locale}/nano-template/${toSlug(item.template_id)}?${new URLSearchParams(item.params).toString()}#reproduce`}
-                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-purple-700 hover:text-purple-900"
+                      aria-label={`${copy.customize} ${displayName}`}
+                      className="inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white after:absolute after:inset-0 after:z-10 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-purple-600"
                     >
-                      {copy.customize} <ExternalLink className="h-3 w-3" />
+                      {copy.customize}
                     </Link>
                   </div>
+                  {item.error && <p className="px-3 pb-2 text-xs text-red-600" role="status">{item.error}</p>}
+
                 </article>
               );
             })}
@@ -462,10 +500,16 @@ export default function GenerableTemplatesSection({
         </>
       ) : (
         <p className="mt-6 text-sm text-neutral-500">
-          {plan?.notice || copy.noDirections}
+          {plan?.notice || (error ? copy.planningFailed : copy.noDirections)}
         </p>
       )}
 
+      {!isPlanning && !isRunning && (plan?.status === "unavailable" || (!plan && error)) && (
+        <button type="button" onClick={() => setRetryVersion(value => value + 1)}
+          className="mt-3 rounded-lg border border-purple-300 px-3 py-2 text-sm text-purple-700">
+          {copy.retry}
+        </button>
+      )}
       {error && (
         <p
           className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
