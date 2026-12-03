@@ -43,10 +43,10 @@ export const works: Work[] = [
     "zh": "96张商品图 → 有范围的批量返工"
   },
   "description": {
-    "en": "A real production process: retain 84 scene files while revising 12 dimension backgrounds. Process diagram; final customer acceptance unconfirmed.",
-    "zh": "真实制作过程：保留84张场景图，修改12张尺寸图背景。配图为流程示意，未确认客户最终验收。"
+    "en": "A real production process: retain 84 scene files while revising 12 dimension backgrounds. Authorized production-image examples; final customer acceptance unconfirmed.",
+    "zh": "真实制作过程：保留84张场景图，修改12张尺寸图背景。配图为已获授权的制作图片，未确认客户最终验收。"
   },
-  "image": "/case-studies/batch-product-qa.svg",
+  "image": "/case-studies/batch-product-qa/edging-revised.webp",
   "kind": "process",
   "href": "/blog/batch-product-image-quality-control",
   "steps": {
