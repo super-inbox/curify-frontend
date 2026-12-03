@@ -56,6 +56,7 @@ export const BLOG_SLUGS: ReadonlySet<string> = new Set([
   "chinese-costume-history-infographic",
   "chinese-herbal-medicine-visual-guide",
   "choose-photo-for-ai-wedding-portraits",
+  "comfyui-image-to-video-workflow",
   "competitor-comparison-infographics-ai",
   "content-multiplication-system",
   "content-tagging-system",

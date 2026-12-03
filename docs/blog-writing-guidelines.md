@@ -4,6 +4,8 @@ _Codified 2026-06-01 from ~13 significant rewrites + ~6 new posts shipped in May
 
 Owner: jay. Read this before authoring a new post or substantively rewriting an existing one.
 
+Current convention reviewed: **2026-12-03**, including the 2026-11-17 dedicated-route requirements and 2026-12-01 authored-locale/SSR acceptance. This file is the writing reference; `docs/blog-quality.md` contains dated observations and historical queues, not overriding rules.
+
 ---
 
 ## 0. The four jobs of a Curify blog post
@@ -162,13 +164,13 @@ Standard pass for any post that touches `messages/en/blog.json`:
 
 1. **Edit en first.** Write the full namespace; verify ICU parse clean.
 2. **For refresh of existing keys** (not new keys): delete the changed keys from the 9 non-en files. Autotranslate fills only *missing* keys.
-3. **Run autotranslate:** `node scripts/i18n_autotranslate.cjs --base en --files blog --write`
-4. **Verify all 10 locales populated** (often takes 2-3 passes — script bails intermittently mid-fan-out).
-5. **Catch the chronic gpt-4o-mini bug.** One locale per run (es, ko, ja most often) hits a JSON-parse failure after 3 retries — script gives up. Stopgap: copy en content into the missing locale so the page renders English on those sections rather than blank.
+3. **Translate only the changed namespace/keys.** Use the scoped translation workflow; do not rewrite unrelated posts. Review the generated strings before treating a locale as authored.
+4. **Declare actual authored locales.** For an existing ten-locale post, verify the changed content across its translations. A new post may launch in fewer languages: set its catalog `locales` to the reviewed versions and keep metadata, hreflang and sitemap consistent.
+5. **Handle incomplete translations honestly.** An English fallback can remain readable, but it must not masquerade as an authored translation: noindex the unsupported locale URL, canonicalize to the authored fallback, and exclude it from hreflang and sitemap. Do not mark copied English as a completed translation.
 6. **Bump `lastmod` in `public/data/blogs.json`** for the slug. Sitemap re-crawl signal.
 7. **Run ICU parse audit** post-translate (sometimes a translation introduces a new trap).
 
-Pattern in commit message: name which locales hit the stopgap so future audits can refresh them when the LLM API recovers.
+Record authored locales and any fallback in the delivery notes. For dedicated routes, explicitly implement the same locale policy as the generic blog renderer.
 
 Reference: `feedback_blog_quality_workflow.md` for the full per-post step list.
 
@@ -295,3 +297,9 @@ Stable patterns only. If you find yourself adding a pattern after one post, wait
 A dedicated `blog/<slug>/page.tsx` bypasses the generic renderer. It must explicitly include a clickable hero linking to its actual tool/template, a top CTA and bottom `BlogCTACard`, and `RelatedBlogs` with relevant registry `relatedLinks`. Wrap the editorial body in `BlogInlineClickTracker`; leave self-tracking footer cards outside that wrapper. Preserve source-image disclosures and full image content. Existing lead forms can remain alongside the bottom tool/service entry.
 
 `RecentBlogEngagement.tsx` demonstrates the shared hero/footer integration used by the six October–November dedicated articles. Verify the rendered page, not just registry keys: image destination, both CTA positions, related articles, canonical and authored-locale routing. A service-only destination must not imply self-service generation.
+
+### Evidence and rendering acceptance (reviewed 2026-12-03)
+
+Use authorized real inputs, outputs and revision details when available. Label diagrams, generated concepts, source-code inspections and actual execution results accurately. A custom production case must not promise one-click reproduction in a self-serve tool.
+
+Before review/push, verify desktop and mobile layout, media loading, hero destination, both CTA positions, relevant related articles, server-rendered body, canonical, robots and authored-locale sitemap entries. Record what was tested and what remains untested. A pushed branch is not a production deployment; production acceptance and indexing follow-up start after verified deployment.
