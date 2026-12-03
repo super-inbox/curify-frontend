@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createVideoRecorder, recordingExtension as extensionFor, stopMediaStream } from "@/lib/media/video-recording";
 import { useClientSearchParams } from "@/lib/useClientSearchParams";
 
 import { Link } from "@/i18n/navigation";
@@ -31,8 +32,8 @@ import {
 //
 // Handing the recording off to the subtitle/translate jobs is NOT wired here.
 // See docs/video-jobs-spec.md §3: there is no anonymous video upload path, and
-// /videos/upload hardcodes a .mp4 filename while MediaRecorder emits WebM. The
-// CTA links to those tools instead and the user picks the file they saved.
+// recordings stay local by design. ASL uses the shared recording primitives
+// with explicit upload confirmation; this tool keeps its local-only contract.
 
 const PREP_SECONDS = 30;
 const SPEAK_SECONDS = 90;
@@ -62,32 +63,6 @@ type Phase = "idle" | "prepping" | "recording" | "review";
 // permission prompt, getUserMedia stays pending indefinitely. So the request
 // is tracked as its own state and never gates the countdown.
 type CameraState = "idle" | "requesting" | "ready" | "unavailable";
-
-/** Pick a container the browser actually supports. Chrome/Firefox give WebM,
- *  Safari gives MP4 — never assume, or the download saves an unplayable file
- *  with the wrong extension. */
-function pickMimeType(): string | undefined {
-  if (typeof MediaRecorder === "undefined") return undefined;
-  const candidates = [
-    "video/webm;codecs=vp9,opus",
-    "video/webm;codecs=vp8,opus",
-    "video/webm",
-    "video/mp4",
-  ];
-  return candidates.find((t) => {
-    try {
-      return MediaRecorder.isTypeSupported(t);
-    } catch {
-      return false;
-    }
-  });
-}
-
-function extensionFor(mime: string | undefined): string {
-  if (!mime) return "webm";
-  if (mime.startsWith("video/mp4")) return "mp4";
-  return "webm";
-}
 
 function fmt(sec: number): string {
   const m = Math.floor(sec / 60);
@@ -278,7 +253,7 @@ export default function ImpromptuSpeechPractice() {
 
   const releaseStream = useCallback(() => {
     stopMeter();
-    streamRef.current?.getTracks().forEach((t) => t.stop());
+    stopMediaStream(streamRef.current);
     streamRef.current = null;
     if (previewRef.current) previewRef.current.srcObject = null;
   }, [stopMeter]);
@@ -370,13 +345,11 @@ export default function ImpromptuSpeechPractice() {
       return;
     }
     try {
-      const mimeType = pickMimeType();
-      mimeRef.current = mimeType;
-      const rec = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const rec = createVideoRecorder(stream);
       // The recorder is free to negotiate a different container than the one
       // requested, and rec.mimeType is what it actually produced. Take that,
       // or the saved file gets an extension its bytes do not match.
-      mimeRef.current = rec.mimeType || mimeType;
+      mimeRef.current = rec.mimeType || undefined;
       chunksRef.current = [];
       sawSoundRef.current = false; // judge the take, not the prep window
       rec.ondataavailable = (e) => {
@@ -480,7 +453,7 @@ export default function ImpromptuSpeechPractice() {
           audio: { deviceId: { exact: deviceId } },
         });
         if (runRef.current !== run) {
-          stream.getTracks().forEach((t) => t.stop());
+          stopMediaStream(stream);
           return;
         }
         attach(stream);
@@ -537,7 +510,7 @@ export default function ImpromptuSpeechPractice() {
         // at that point would tell the user their speech is being captured when
         // it is not.
         if (runRef.current !== run || phaseRef.current !== "prepping") {
-          stream.getTracks().forEach((t) => t.stop());
+          stopMediaStream(stream);
           if (runRef.current === run) {
             setCameraState("unavailable");
             setMediaError(

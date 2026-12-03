@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Portfolio from './Portfolio';
+import HomeCreationTasks from '../../(public)/HomeCreationTasks';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -57,6 +58,7 @@ export default async function BusinessPage({ params }: Props) {
         <p className="mt-5 max-w-2xl text-lg leading-8 text-neutral-600">{c.intro}</p>
         <div className="mt-6 flex flex-wrap gap-4"><a href="#partnership" data-business-event="brief-link" className="rounded-full bg-purple-700 px-6 py-3 font-semibold text-white">{c.cta} →</a><a data-business-event="examples" href="#examples" className="rounded-full border border-neutral-300 px-6 py-3 font-semibold">{c.examplesCta} ↓</a></div>
       </header>
+      <HomeCreationTasks surface="business" />
       <Portfolio lang={lang} />
 
       <section className="mt-20" aria-labelledby="sectors-title">

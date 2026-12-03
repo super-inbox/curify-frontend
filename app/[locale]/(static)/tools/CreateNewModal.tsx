@@ -12,6 +12,10 @@ import {
 } from "@/app/atoms/atoms";
 import Modal from "../../_components/Modal";
 import Upload from "../../_components/Upload";
+import CameraVideoInput from "../../_components/CameraVideoInput";
+import type { CameraTake } from "@/lib/media/use-camera-recording";
+import { useLocale } from "next-intl";
+import { useTracking } from "@/services/useTracking";
 import { useEffect, useRef, useState } from "react";
 import Options from "../../_components/Options";
 import BtnP from "../../_components/button/ButtonPrimary";
@@ -27,6 +31,10 @@ import toast from "react-hot-toast";
 
 export default function CreateNewModal() {
   const router = useRouter();
+  const zh = useLocale() === "zh";
+  const { trackAction } = useTracking();
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const cameraEpoch = useRef(0);
   const [modalState, setModalState] = useAtom(modalAtom);
   const [user] = useAtom(userAtom);
   const [, setDrawerState] = useAtom(drawerAtom);
@@ -64,6 +72,33 @@ export default function CreateNewModal() {
   // upfront cost-confirmation card before the full download runs.
   const [youtubeMeta, setYoutubeMeta] = useState<{ duration_seconds: number; title?: string; thumbnail?: string } | null>(null);
   const [probingYoutube, setProbingYoutube] = useState(false);
+
+  // Closing/changing the modal or account invalidates an in-flight camera upload.
+  useEffect(() => {
+    cameraEpoch.current++;
+    setCameraOpen(false);
+    return () => { cameraEpoch.current++; };
+  }, [modalState, job_type, user?.user_id]);
+
+  const cameraTrack = (stage: string) => trackAction({ contentId: `asl-video-translator::camera:${stage}`, contentType: 'menu_link' }, 'click');
+  const handleCameraTake = async (take: CameraTake) => {
+    const epoch = cameraEpoch.current;
+    const result = await videoService.uploadVideo(take.file);
+    if (epoch !== cameraEpoch.current) return;
+    if (!result?.video_id || !result.blob_url) throw new Error('Upload failed');
+    // This is only an upload. Existing settings, quote and Translate button
+    // still control paid task creation; preserve the actual browser MIME.
+    setVideoId(result.video_id);
+    setVideoBlobUrl(result.blob_url);
+    setUploadedFile(take.file);
+    setLocalPreviewUrl(URL.createObjectURL(take.file));
+    setIsYoutubeUpload(false);
+    setIsUploading(false);
+    applyDuration(take.durationSeconds);
+    trackTaskStage('upload');
+    cameraTrack('uploaded');
+    setModalState('setting');
+  };
 
   const remainingCredits =
     ((user as any)?.non_expiring_credits ?? 0) + ((user as any)?.expiring_credits ?? 0);
@@ -286,6 +321,9 @@ export default function CreateNewModal() {
       <Modal title={title} open={modalState === "add"}>
         {!localPreviewUrl ? (
           <div className="flex flex-col items-center w-full">
+            {job_type === 'asl_translation' && !cameraOpen && <button type="button" className="mb-4 w-full max-w-md rounded-lg border border-purple-300 px-4 py-3 font-semibold text-purple-700" disabled={isUploading || probingYoutube} onClick={() => { setCameraOpen(true); cameraTrack('open'); }}>{zh ? '录制手语视频 · 最长 2 分钟' : 'Record an ASL video · up to 2 minutes'}</button>}
+            {job_type === 'asl_translation' && cameraOpen && modalState === 'add' && <CameraVideoInput zh={zh} maxSeconds={120} audio={false} onConfirm={handleCameraTake} onCancel={() => setCameraOpen(false)} onEvent={cameraTrack} />}
+            {!cameraOpen && <>
             {ui.allowUpload ? (
               <Upload
                 acceptedKinds={ui.acceptedKinds}
@@ -391,6 +429,7 @@ export default function CreateNewModal() {
                 ) : null}
               </div>
             ) : null}
+            </>}
           </div>
         ) : isUploading ? (
           <div className="flex flex-col items-center">

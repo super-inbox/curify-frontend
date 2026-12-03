@@ -1,0 +1,30 @@
+{
+  "window": "2026-11-26 through 2026-12-02 Asia/Shanghai",
+  "filters": "known test accounts + linked sessions, known UA bots; no single-event drop",
+  "rows": [
+    {
+      "metric": "home",
+      "events": "288",
+      "sessions": "232",
+      "identities": "231",
+      "pageviews": "212",
+      "pageview_sessions": "212"
+    },
+    {
+      "metric": "home-task:asl:asl-captioned",
+      "events": "13",
+      "sessions": "11",
+      "identities": "11",
+      "pageviews": null,
+      "pageview_sessions": null
+    },
+    {
+      "metric": "home-task:retouch:portrait-input",
+      "events": "1",
+      "sessions": "1",
+      "identities": "1",
+      "pageviews": null,
+      "pageview_sessions": null
+    }
+  ]
+}
