@@ -2,6 +2,10 @@
 
 ## 2026-12-03 — 类别供给与精品 Query 增长路线图
 
+**后续修订（12/03）：** 交互候选改为 10/04–12/02 过去 60 个完整日的数据库聚合，得到 41 个公开点击词、65 次结果卡点击；已补齐 Supabase CA，数据库访问恢复。优先复核语言/HSK、角色表情贴纸、艺术风格；地图类先核实体错配。点击仅是候选信号，五分钟归因不代表满意或成功生成。
+
+R3 同时纳入 [在线外部灵感 API 可行性](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/online-external-search-options.md)：站内先返回、外部按需异步、离线留精选。区分 Google/Bing 的联网回答、Pinterest 受限官方搜索与第三方三平台图片结果；本轮只调研，不接入生产。
+
 **决策：** 58 词评估用于定位系统性问题和需求类别，不转成逐词补图队列。优先建设持续有需求且供给弱的类别；将已有强结果包装成本地化、可推荐的精品 Query，从 topic / example / gallery prompt 页承接探索与创作。
 
 完整 [Search & Content growth roadmap](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/search-content-growth-roadmap.md) 与 [今日候选研究](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/README.md) 保存在审计 repo；当前为规划，未上线。
