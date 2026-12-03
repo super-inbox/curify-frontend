@@ -1,11 +1,13 @@
 # Curify product workstreams — index
 
-_Last updated: 2026-11-16. SEO 与 Growth Monetization 分开；产品分析复用原文档，Growth Analytics 已迁移。_
+_Last updated: 2026-12-03. SEO 与 Growth Monetization 分开；产品分析复用原文档，Growth Analytics 已迁移。_
 
 ## 2026-12-03 — Search & Content 增长规划
 
 - [类别供给与精品 Query roadmap](search-and-content.md#2026-12-03--类别供给与精品-query-增长路线图)：从逐词补图转向类别投资、精品搜索入口、本地化与相关性分发。
 - [详细 roadmap 与验收](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/search-content-growth-roadmap.md)；[今日候选与证据](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/README.md)。规划尚未实现；分析留在 visual-search-adhoc，生产实现归 A，增长归因与承接归 E，SEO 页面策略协同 C。
+
+- [本轮优先级与已有组件盘点](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261203/search-audits/daily_reports/2026-12-03/roadmap-priorities-and-existing-components.md)：复用宝宝58词评估/三平台collector/Hybrid设计；先精品分发与通用修复，再一个类别top-up，外部限时验证，自动永久入库延后。
 
 ## 当前工作流入口
 
