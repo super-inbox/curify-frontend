@@ -39,3 +39,7 @@ Paid image generation is not part of this validation. The existing freeform pipe
 Next production acceptance: verify actual deployment config, source preview availability, an authenticated reference generation and resulting image quality, then observe query exposure/selection/success before expanding more families. Do not infer rollout or successful generation merely from merge status.
 
 The deferred third roadmap item is a concise, user-facing explanation of matching/execution progress (not thumbnail placeholders and not raw internal chain-of-thought). No progress-summary feature is implemented in this change.
+
+## Integration verification
+
+Merged `origin/codex/p0-input-recovery-20261204` (871cfedb) into the isolated implementation branch without conflicts. Re-ran 15 search/reference tests, 17 P0 recovery tests and 29 material/video/camera tests (61 total), plus TypeScript. Existing main checkout and the other worktree were not modified. Push targets the existing P0 remote branch; no automatic merge to main or production deployment.
