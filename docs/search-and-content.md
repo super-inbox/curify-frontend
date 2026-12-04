@@ -1,5 +1,9 @@
 # Search + Content — Umbrella Tracker
 
+## Mixed search P1 follow-up
+
+Fixed external project-image extraction and bounded fetch/review, Examples subject/artifact constraints, generic packaging contracts and late URL parameter hydration. [Full six-query browser audit and quality limitations](https://github.com/super-inbox/visual-search-adhoc/blob/4beab31/search-audits/daily_reports/2026-12-05/p1-mixed-search/README.md). 304 distinct focused tests and TypeScript passed; six actual Customize destinations preserve query parameters. Local verification only; not deployed or a new weekly analytics cycle. Reference subtype/composition precision and missing owned samples remain follow-up work.
+
 ## 2026-12-03 — 类别供给与精品 Query 增长路线图
 
 **本轮12/03–12/27：先分发已有强供给、修通用搜索缺陷，再按证据补一个类别；外部在线复用现成组件做限时验证，自动永久入库延后。** 不把58词评估转成逐词补图，不重复建设已有采集/索引/展示。

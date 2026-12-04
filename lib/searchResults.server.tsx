@@ -1,3 +1,4 @@
+import {makeExampleSubjectGate} from './exampleSubjectEvidence';
 import SearchTaskHelp from '@/app/[locale]/(public)/search/SearchTaskHelp';
 import { searchHelpIntent } from '@/lib/searchTaskHelp';
 import { productThreeViewGroups, retrievalQuery, needsConcreteSubject, concreteSubjectText, createSubjectMatcher, subjectGroups, sourceVideoUrl, matchesCuratedGallery } from "@/lib/searchQuality";
@@ -496,6 +497,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   }
 
   const tokens = buildSearchTokens(matchQuery);
+  const acceptsExampleSubject = makeExampleSubjectGate(query);
   // Stage 7/9 scorer: protected phrases / subject are evaluated against
   // the USER'S ORIGINAL QUERY, computed once here — not re-derived per
   // retrieval path. A narrow decomposition slot (e.g. output="banner")
@@ -799,6 +801,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     // able to satisfy "black friday"'s protected-phrase/subject check
     // just because it has no phrase concept of its own).
     for (const r of nanoInspiration as InspRecord[]) {
+      if (!hasSubjectConstraint && !acceptsExampleSubject(r, templateTitleCategoryBlob.get(r.template_id) ?? "")) continue;
       let subjects = recordSubjects.get(r);
       if (!subjects) {
         subjects = {concrete: concreteSubjectText(r), broad: JSON.stringify([r.locales, r.search_aliases, r.params, r.tags])};

@@ -14456,7 +14456,7 @@
     "id": "template-food-product-packaging-design",
     "locales": {
       "en": {
-        "base_prompt": "(Food Product Packaging Design Creator) Create a premium product packaging design for '{topic}'. Layout: A vertical package design with a large product name, brand logo, product photo (in a window or main section), key feature icons, and net weight text. Style: Minimalist modern aesthetic, theme-matching color palette, bold typography, clean layout, direct high-quality image generation. Subject: '{topic} premium food product packaging design'.",
+        "base_prompt": "(Food Product Packaging Design Creator) Create a premium product packaging design for '{topic}'. Layout: A vertical package concept with a large product/category name and a product illustration or image area. Preserve the requested food category and scope. For an unspecified product, create a generic food-package concept with neutral placeholder copy; do not choose a specific food or invent a real brand. Include brand, feature claims, ingredients, certifications and net weight only when supplied in the brief; otherwise omit them. This is visual inspiration, not a production-ready label. Style: Minimalist modern aesthetic, theme-matching color palette, bold typography, clean layout, direct high-quality image generation. Subject: '{topic} premium food product packaging design'.",
         "parameters": [
           {
             "name": "topic",

@@ -1,4 +1,5 @@
 "use client";
+import {useTemplateParameterForm} from "@/lib/useTemplateParameterForm";
 import { trackTaskStage } from "@/services/taskTracking";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -153,20 +154,16 @@ export default function ReproduceWorkbench({
 
   // Seed empty params from their placeholder/default so a required field is
   // never sent blank (some examples ship empty values + have no picker).
-  const [form, setForm] = useState<Record<string, string>>(() => {
-    const seeded: Record<string, string> = { ...initialParams };
+  const defaults = useMemo(() => {
+    const seeded: Record<string, string> = {};
     for (const p of parameters) {
-      if (!seeded[p.name] || !seeded[p.name].trim()) {
-        const { candidates } = normalizePrefills(p.placeholder);
-        const fallback = (p as { default?: string }).default || candidates[0];
-        if (fallback) seeded[p.name] = fallback;
-      }
+      const { candidates } = normalizePrefills(p.placeholder);
+      const fallback = (p as { default?: string }).default || candidates[0];
+      if (fallback) seeded[p.name] = fallback;
     }
     return seeded;
-  });
-  useEffect(() => {
-    if (parameterOverrides) setForm((current) => ({ ...current, ...parameterOverrides }));
-  }, [parameterOverrides]);
+  }, [parameters]);
+  const {form,changeField} = useTemplateParameterForm(templateId,defaults,initialParams,parameterOverrides);
   const [results, setResults] = useState<ResultItem[]>([]);
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -459,7 +456,7 @@ export default function ReproduceWorkbench({
       trackGenerationStage("params_edit", trackingContentId);
     }
     clearWarning();
-    setForm((prev) => ({ ...prev, [name]: value }));
+    changeField(name,value);
   };
 
   const handleCopyGenerate = async () => {

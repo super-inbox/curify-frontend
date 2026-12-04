@@ -258,3 +258,16 @@ it.each([
   expect(ids.some((id:string)=>id.includes(other))).toBe(false);
  }
 });
+
+
+it.each([
+ ['sneaker design', /nanjing|weather|solar-term/],
+ ['human anatomy infographic', /costume|robe|opera|sleep-disorder|human-torch|template-asl/],
+ ['food packaging design', /template-food-paella|photo-doodle|varieties-food/],
+ ['lifestyle guide infographic poster', /fruit-commercial|photo-grid|fashion-ecommerce/],
+])('keeps subject and requested artifact through every retrieval path: %s',async(q,off)=>{
+ const r=await page(q as string);const ids=r.props.inspirations.map((x:any)=>x.id);
+ expect(ids.length).toBeGreaterThan(0);expect(ids.some((id:string)=>(off as RegExp).test(id))).toBe(false);
+});
+
+it('keeps watercolor map results instead of travel merchandise',async()=>{const r=await page('watercolor travel map');expect(r.props.inspirations.length).toBeGreaterThan(0);expect(r.props.inspirations.some((x:any)=>/travel-journal|vocabulary|matching-chart|template-3d-region-landmark/.test(x.id))).toBe(false);});
