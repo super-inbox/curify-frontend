@@ -43,3 +43,13 @@ The deferred third roadmap item is a concise, user-facing explanation of matchin
 ## Integration verification
 
 Merged `origin/codex/p0-input-recovery-20261204` (871cfedb) into the isolated implementation branch without conflicts. Re-ran 15 search/reference tests, 17 P0 recovery tests and 29 material/video/camera tests (61 total), plus TypeScript. Existing main checkout and the other worktree were not modified. Push targets the existing P0 remote branch; no automatic merge to main or production deployment.
+
+## Follow-up: real-query mixed reference audit
+
+Six public queries were inspected using real provider responses in headless Chrome, plus two intent controls. [Full evidence and open issues](https://github.com/super-inbox/visual-search-adhoc/blob/173644f/search-audits/daily_reports/2026-12-04/mixed-reference-review/README.md) live outside this production repository. This is a targeted audit, not a weekly analytics review.
+
+Template cards now select a subject-matching example belonging to the same template where available, preserve full infographic composition, distinguish intentionally unavailable samples, show the requested subject separately, and remove model-brand suffixes from display names. Canonical example URLs/IDs are unchanged. Automatic education fallback is limited to explicit explanation intent and still requires independent readiness validation; production requests no longer receive an explainer merely because their appropriate candidate was rejected. Provider failures expose a bounded diagnostic reason.
+
+Validation: 65 focused tests passed (38 planner/validation/preview, 12 selection UI, 15 reference/batch/curated), TypeScript and diff checks passed. Real replay confirms mountain-bike/human-body previews and the explanation-versus-design control. Late references preserve user selection and remain opt-in. No paid image generation or production deployment was performed.
+
+Open issues: external images were usable for only 3/6 initial queries and vary across retries; page OG discovery is not full image search. Sneaker design still lacks an owned shoe sample for its generic industrial template. Packaging no longer incorrectly becomes education, but still lacks an approved direct generation candidate. Lifestyle's absent sample remains a content task. Examples ranking leaks unrelated subjects for anatomy and sneaker queries. Do not interpret this change as closing those quality gaps or guaranteeing five cards.

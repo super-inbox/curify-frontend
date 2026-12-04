@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
 import {buildNanoH1} from '@/lib/templateDisplayName';
-import {afterEach, describe, expect, it, vi} from 'vitest';
+import {beforeEach,afterEach, describe, expect, it, vi} from 'vitest';
 import {render, screen, fireEvent, waitFor, cleanup, act} from '@testing-library/react';
 const mock = vi.hoisted(()=>({plan:vi.fn(),batch:vi.fn(),profile:vi.fn(),set:vi.fn(),track:vi.fn(),user:{non_expiring_credits:100}}));
 vi.mock('@/lib/searchPlanClient',()=>({getSearchGenerationPlan:mock.plan}));
@@ -17,14 +17,15 @@ vi.mock('next/link',()=>({default:({children,...props}:any)=><a {...props}>{chil
 import Section from '@/app/[locale]/(public)/search/GenerableTemplatesSection';
 const directions=Array.from({length:5},(_,i)=>({template_id:`template-${i}`,title:`Option ${i}`,params:{topic:'dumbbell'},confidence:.9,reason:'A useful direction'}));
 const plan={status:'ready',directions,credits_per_image:5,total_credits:25};
-afterEach(()=>{cleanup();vi.clearAllMocks();});
+beforeEach(()=>{vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({directions:[]})})));});
+afterEach(()=>{cleanup();vi.clearAllMocks();vi.unstubAllGlobals();});
 describe('selectable search generation cards',()=>{
  it('shows a loading heading without generation controls, then caps cards at four',async()=>{
    let resolve!:(p:any)=>void;
    mock.plan.mockReturnValue(new Promise(r=>{resolve=r;}));
    const {container}=render(<Section query="dumbbell" locale="en"/>);
    expect(screen.getByRole('heading',{name:'Generate “dumbbell” yourself'})).toBeTruthy();
-   expect(screen.getByRole('status').textContent).toBe('Matching templates…');
+   expect(screen.getAllByRole('status').some(s=>s.textContent==='Matching templates…')).toBe(true);
    expect(screen.queryByRole('button')).toBeNull();
    expect(screen.queryByRole('checkbox')).toBeNull();
    expect(screen.queryByText(/Total:/)).toBeNull();
@@ -101,4 +102,18 @@ describe('template display names',()=>{
  ['Character Expression Sheet | Curify AI | Curify Studio','Character Expression Sheet'],
  ['Nano Banana Sculpture','Nano Banana Sculpture'],
  ])('cleans presentation decorations: %s',(title,expected)=>expect(buildNanoH1(title,'Template')).toBe(expected));
+});
+
+it('appends late web references without reselecting templates the user unchecked',async()=>{
+ let resolveWeb!:(value:unknown)=>void;
+ vi.stubGlobal('fetch',vi.fn(()=>new Promise(resolve=>{resolveWeb=resolve;})));
+ mock.plan.mockResolvedValue(plan);
+ render(<Section query="sneaker design" locale="en"/>);
+ const boxes=await screen.findAllByRole('checkbox');boxes.forEach(box=>fireEvent.click(box));
+ expect(screen.getByText(/Total: 0/)).toBeTruthy();
+ await act(async()=>resolveWeb({ok:true,json:async()=>({directions:[{template_id:'web-reference-1',kind:'web_reference',title:'Shoe reference',params:{},confidence:1,reason:'',source_url:'https://example.com/shoe',reference_image_url:'/api/search-reference-image?token=test'}]})}));
+ expect(screen.getAllByRole('checkbox')).toHaveLength(5);
+ expect(screen.getAllByRole('checkbox').every(box=>!(box as HTMLInputElement).checked)).toBe(true);
+ fireEvent.click(screen.getByRole('checkbox',{name:'Select Shoe reference'}));
+ expect(screen.getByText(/Total: 5/)).toBeTruthy();
 });

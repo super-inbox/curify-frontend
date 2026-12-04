@@ -74,7 +74,7 @@ describe("search generation planner", () => {
     ]);
   });
 
-  it("uses the generic fallback when the reranker omits required params", async () => {
+  it("does not replace malformed parameters with a different generic task", async () => {
     const plan = await buildSearchGenerationPlan("classroom chemistry", "en", {
       validator: approve,
         candidateRetriever: async () => [
@@ -91,17 +91,14 @@ describe("search generation planner", () => {
         },
       ],
     });
-    expect(plan.directions).toEqual([
-      expect.objectContaining({
-        template_id: "template-education",
-        params: { topic: "classroom chemistry" },
-      }),
-    ]);
+    expect(plan.directions).toEqual([]);
+    expect(plan.status).toBe('no_match');
+
   });
 
   it("uses a general visual explainer when no specialized template matches", async () => {
     const plan = await buildSearchGenerationPlan(
-      "unmatched niche concept",
+      "explain an unmatched niche concept",
       "en",
       {
         validator: approve,
@@ -117,7 +114,7 @@ describe("search generation planner", () => {
     expect(plan.directions).toEqual([
       expect.objectContaining({
         template_id: "template-education",
-        params: { topic: "unmatched niche concept" },
+        params: { topic: "explain an unmatched niche concept" },
       }),
     ]);
   });

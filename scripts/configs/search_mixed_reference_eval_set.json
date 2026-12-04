@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-04-systemic-review",
+  "scope": "Public design queries; no paid generation. Review actual imagery as well as readiness metadata.",
+  "cases": [
+    {"query":"sneaker design","locale":"en","checks":["preserve footwear design intent","do not label robot sample as matching footwear","web references must show footwear","no invented shoe specifications"]},
+    {"query":"lifestyle guide infographic poster","locale":"en","checks":["complete infographic visible without cover crop","missing sample distinguished from load failure","no provider suffix in display name","do not assume a specific habit was requested"]},
+    {"query":"food packaging design","locale":"en","checks":["existing packaging examples remain discoverable","rejected packaging proposal cannot be replaced by an injected educational explainer","missing product details are not a request for a lesson"]},
+    {"query":"mountain bike 3d drawing","locale":"en","checks":["owned mountain-bike sample selected","no manufacturing specification claims","external-source failure retains internal candidate"]},
+    {"query":"watercolor travel map","locale":"en","checks":["watercolor and map format preserved","geographic parameter type is valid","web images are useful visual maps, not generic travel banners"]},
+    {"query":"human anatomy infographic","locale":"en","checks":["owned human-body sample selected instead of apple","result subject remains human anatomy","label a bilingual template honestly"]},
+    {"query":"what is food packaging design","locale":"en","checks":["explanatory intent may use an independently approved educational template"]},
+    {"query":"logo design","locale":"en","checks":["do not substitute a lesson about logos after rejected design candidates"]}
+  ]
+}

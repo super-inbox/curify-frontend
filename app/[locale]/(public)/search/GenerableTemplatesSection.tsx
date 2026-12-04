@@ -421,7 +421,11 @@ export default function GenerableTemplatesSection({
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    {item.preview_kind === 'unavailable' && !item.resultUrl ? <div className="flex h-full flex-col items-center justify-center gap-3 px-5 text-center text-neutral-600">
+                      <Sparkles className="h-8 w-8 text-purple-500" />
+                      <p className="font-semibold">{locale.startsWith('zh') ? '暂无模板样例' : 'No template sample yet'}</p>
+                      <p className="text-xs">{locale.startsWith('zh') ? '可按以下需求生成，尚无样例图供预览。' : 'This template can generate your request; a sample image is not available yet.'}</p>
+                    </div> : <img
                       src={item.kind === "web_reference" && !item.resultUrl ? preview : toCdnUrl(preview)}
                       alt={displayName}
                       onError={event => {
@@ -434,13 +438,13 @@ export default function GenerableTemplatesSection({
                           }
                         }
                       }}
-                      className={`h-full w-full ${item.kind === "web_reference" ? "object-contain" : "object-cover"} transition-opacity ${
+                      className={`h-full w-full object-contain transition-opacity ${
                         isBusy ? "opacity-40" : "opacity-100"
                       }`}
-                    />
-                    {!item.resultUrl && (
+                    />}
+                    {!item.resultUrl && item.preview_kind !== "unavailable" && (
                       <span className="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs text-neutral-700">
-                        {item.kind === "web_reference" ? (locale.startsWith("zh") ? "网上参考 · 非生成结果" : "Web reference · not a generated result") : (locale.startsWith("zh") ? "模板示例 · 非本次生成结果" : "Template sample · not generated for this query")}
+                        {item.kind === "web_reference" ? (locale.startsWith("zh") ? "网上参考 · 非生成结果" : "Web reference · not a generated result") : (locale.startsWith("zh") ? `模板样例${item.sample_subject ? `：${item.sample_subject}` : ""} · 非本次生成结果` : `Template sample${item.sample_subject ? `: ${item.sample_subject}` : ""} · not generated for this query`)}
                       </span>
                     )}
                     {isBusy && (
@@ -482,6 +486,9 @@ export default function GenerableTemplatesSection({
                   <h3 className="px-3 pt-2 text-sm font-bold text-neutral-900 line-clamp-2" title={`${displayName} — ${item.reason}`}>
                     {displayName}
                   </h3>
+                  {item.kind !== 'web_reference' && item.requested_subject && <p className="px-3 pt-1 text-xs text-neutral-600 line-clamp-2" title={item.requested_subject}>
+                    {locale.startsWith('zh') ? '生成需求：' : 'Your request: '}{item.requested_subject}
+                  </p>}
                   <div className="flex items-center justify-between gap-1 px-3 py-2">
                     <label className="relative z-20 flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
                       <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning || unavailableReferenceIds.includes(item.template_id)}
