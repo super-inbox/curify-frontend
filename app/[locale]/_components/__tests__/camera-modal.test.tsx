@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Provider, createStore } from 'jotai';
 import { modalAtom, createJobContextAtom, userAtom } from '@/app/atoms/atoms';
+import {MATERIAL_KEY} from '@/lib/material-video';
 import CreateNewModal from '../../(static)/tools/CreateNewModal';
 const mocks = vi.hoisted(() => ({ upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn(), fileCallbacks: null as any, metadata: vi.fn(), youtube: vi.fn() }));
 vi.mock('next-intl', () => ({ useLocale: () => 'en' }));
@@ -15,7 +16,7 @@ vi.mock('../Upload', () => ({ default: (props: any) => { mocks.fileCallbacks = p
 vi.mock('../Modal', () => ({ default: ({ open, children }: any) => open ? <div>{children}</div> : null }));
 vi.mock('../Icon', () => ({ default: () => null }));
 vi.mock('../CameraVideoInput', () => ({ default: ({ onConfirm, onCancel, audio, maxSeconds }: any) => <div>Capture {String(audio)} {maxSeconds}<button onClick={() => void onConfirm({ file: new File(['webm'], 'camera-recording.webm', { type: 'video/webm' }), durationSeconds: 119.5 })}>Confirm take</button><button onClick={onCancel}>Cancel capture</button></div> }));
-beforeEach(() => { mocks.upload.mockReset(); mocks.create.mockReset(); URL.createObjectURL = vi.fn(() => 'blob:recorded'); URL.revokeObjectURL = vi.fn(); });
+beforeEach(() => { sessionStorage.clear(); window.history.replaceState({}, "", "/"); mocks.upload.mockReset(); mocks.create.mockReset(); URL.createObjectURL = vi.fn(() => 'blob:recorded'); URL.revokeObjectURL = vi.fn(); });
 afterEach(cleanup);
 function setup(job: 'asl_translation' | 'subtitle_only' = 'asl_translation') {
   const store = createStore(); store.set(modalAtom, 'add'); store.set(userAtom, { user_id: 999, non_expiring_credits: 100 } as any);
@@ -105,4 +106,25 @@ it('does not submit an uploaded video before its duration is available', () => {
   const button=screen.getByText('Translate Signing').closest('button');
   expect(button?.disabled).toBe(true);
   fireEvent.click(button!);expect(mocks.create).not.toHaveBeenCalled();
+});
+
+it('opens imported material in settings without a second upload or paid task, restores on refresh', async () => {
+  window.history.replaceState({}, '', '/tools/asl-video-translator?material=video');
+  const draft={owner:999,videoId:'imported',url:'https://test.invalid/v',seconds:9,task:'asl',createdAt:Date.now()};
+  sessionStorage.setItem(MATERIAL_KEY,JSON.stringify(draft));
+  const store=setup();await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
+  expect(screen.getByText('English')).toBeTruthy();expect(screen.getByText('8')).toBeTruthy();
+  expect(mocks.upload).not.toHaveBeenCalled();expect(mocks.create).not.toHaveBeenCalled();
+  expect(sessionStorage.getItem(MATERIAL_KEY)).toBeTruthy();
+  cleanup();const restored=setup();await waitFor(()=>expect(restored.get(modalAtom)).toBe('setting'));
+  act(()=>restored.set(modalAtom,null));expect(sessionStorage.getItem(MATERIAL_KEY)).toBeNull();
+});
+it('handles a new import on the same tool route, and ignores another owner',async()=>{
+  window.history.replaceState({}, '', '/tools/asl-video-translator');
+  const store=setup();act(()=>store.set(modalAtom,null));
+  const draft={owner:123,videoId:'same-route',url:'https://test.invalid/v',seconds:9,task:'asl',createdAt:Date.now()};
+  sessionStorage.setItem(MATERIAL_KEY,JSON.stringify(draft));act(()=>window.dispatchEvent(new Event('curify-material-ready')));
+  expect(store.get(modalAtom)).toBeNull();
+  sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({...draft,owner:999}));act(()=>window.dispatchEvent(new Event('curify-material-ready')));
+  await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));expect(mocks.upload).not.toHaveBeenCalled();
 });

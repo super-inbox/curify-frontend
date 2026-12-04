@@ -2,6 +2,7 @@
 "use client";
 import { trackTaskStage, rememberTaskProject } from "@/services/taskTracking";
 
+import { MATERIAL_KEY, readVideoMaterial, VIDEO_TASKS } from "@/lib/material-video";
 import { youtubeSource } from "@/lib/searchQuality";
 import { useAtom } from "jotai";
 import {
@@ -39,7 +40,20 @@ export default function CreateNewModal() {
   const [user] = useAtom(userAtom);
   const [, setDrawerState] = useAtom(drawerAtom);
 
-  const [jobCtx] = useAtom(createJobContextAtom);
+  const [jobCtx, setJobCtx] = useAtom(createJobContextAtom);
+  const importedMaterial = useRef<string | null>(null);
+  const [materialVersion, setMaterialVersion] = useState(0);
+  useEffect(() => { const refresh = () => setMaterialVersion(v => v + 1); window.addEventListener("curify-material-ready", refresh); return () => window.removeEventListener("curify-material-ready", refresh); }, []);
+  const [materialTask, setMaterialTask] = useState<string | null>(null);
+  const materialOwner = useRef(user?.user_id);
+  useEffect(() => {
+    if (materialOwner.current !== user?.user_id && materialTask) {
+      setModalState(null);
+      setMaterialTask(null);
+      try { sessionStorage.removeItem(MATERIAL_KEY); } catch {}
+    }
+    materialOwner.current = user?.user_id;
+  }, [user?.user_id, materialTask]);
   const job_type: BackendJobType = (jobCtx?.job_type as BackendJobType) ?? "subtitle_only";
   const ui = getJobUiConfig(job_type);
 
@@ -105,6 +119,8 @@ export default function CreateNewModal() {
 
   useEffect(() => {
     if (modalState === 'add' || modalState === 'setting') return;
+    if (materialTask) { try { sessionStorage.removeItem(MATERIAL_KEY); } catch {} }
+    setMaterialTask(null);
     setLocalPreviewUrl(null);
     setUploadedFile(null);
     setVideoId(null);
@@ -116,6 +132,23 @@ export default function CreateNewModal() {
     setYoutubeMeta(null);
     setProbingYoutube(false);
   }, [modalState]);
+
+  useEffect(() => {
+    if (!user?.user_id) return;
+    let draft;
+    try { draft = readVideoMaterial(sessionStorage.getItem(MATERIAL_KEY), user.user_id); } catch { return; }
+    if (!draft) return;
+    const token = `${draft.videoId}:${draft.createdAt}`;
+    if (importedMaterial.current === token) return;
+    const task = VIDEO_TASKS.find(t => t.id === draft.task)!;
+    if (!window.location.pathname.endsWith(`/tools/${task.slug}`)) return;
+    if (job_type !== task.job) { setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job}); return; }
+    importedMaterial.current = token;
+    setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(draft.url);
+    setUploadedFile(new File([], 'uploaded-video.mp4')); applyDuration(draft.seconds);
+    setMaterialTask(task.id); setIsUploading(false); setModalState('setting');
+    trackAction({contentId:`material-video:settings:${task.id}`,contentType:'menu_link'},'click');
+  }, [user?.user_id, job_type, jobCtx, materialVersion]);
 
   const remainingCredits =
     ((user as any)?.non_expiring_credits ?? 0) + ((user as any)?.expiring_credits ?? 0);
@@ -315,6 +348,12 @@ export default function CreateNewModal() {
       const newProject = await projectService.createProject(payload);
       trackTaskStage("accepted");
       rememberTaskProject(newProject.project_id);
+      if (materialTask && user?.user_id) {
+        trackAction({contentId:`material-video:accepted:${materialTask}`,contentType:'menu_link'},'click');
+        try { sessionStorage.setItem(`material-project:${user.user_id}:${newProject.project_id}`, JSON.stringify({task:materialTask,stages:[]})); } catch {}
+        try { sessionStorage.removeItem(MATERIAL_KEY); } catch {}
+        setMaterialTask(null);
+      }
 
       // Thin auth probe before navigating to /magic/<id>. The page is
       // server-gated by the middleware (middleware.ts:45-65) reading
