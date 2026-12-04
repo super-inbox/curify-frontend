@@ -1,3 +1,4 @@
+import { VIDEO_TASKS } from '@/lib/material-video';
 import { creationTask, taskForLocation } from '@/lib/creation-tasks';
 import { trackEvent } from './useTracking';
 /** Stable event IDs only. Never include input URLs, prompts, emails or file names. */
@@ -18,6 +19,14 @@ export function rememberTaskProject(projectId: string) {
 }
 export function trackTaskProject(projectId: string, stage: 'success' | 'error' | 'download') {
   const key=projectKey(projectId);if(!key)return;
+  try {
+    const materialKey = key.replace('task-project:', 'material-project:');
+    const saved = JSON.parse(sessionStorage.getItem(materialKey) || 'null');
+    if (saved && VIDEO_TASKS.some(t => t.id === saved.task) && Array.isArray(saved.stages) && !saved.stages.includes(stage)) {
+      trackEvent({contentId:`material-video:${stage}:${saved.task}`,contentType:'menu_link',actionType:stage==='download'?'download':'click'});
+      sessionStorage.setItem(materialKey, JSON.stringify({...saved,stages:[...saved.stages,stage]}));
+    }
+  } catch { /* Analytics cannot block results. */ }
   try { const saved=JSON.parse(sessionStorage.getItem(key)||'null');if(!saved)return;
     const preset=creationTask(saved.id);
     const slug=saved.id==='product' && saved.example==='product-video'?'product-video':preset?.slug;

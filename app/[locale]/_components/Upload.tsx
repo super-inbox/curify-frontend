@@ -9,6 +9,8 @@ import { extractAudioWav } from "@/lib/extract_audio";
 import { acceptsUploadFile, UPLOAD_KIND_SPEC, type UploadKind } from "@/lib/upload-file-types";
 
 interface Props {
+  /** Let a material-first flow preview/confirm before uploading. */
+  onFileSelected?: (file: File) => void;
   onUploaded: (
     videoId: string,
     blobUrl: string,
@@ -31,6 +33,7 @@ interface Props {
 }
 
 export default function Upload({
+  onFileSelected,
   onUploaded,
   onPreviewReady,
   onUploadStart,
@@ -55,6 +58,8 @@ export default function Upload({
       onUploadError?.(errorMsg);
       return;
     }
+
+    if (onFileSelected) { onFileSelected(file); return; }
 
     // Show local preview immediately
     const localUrl = URL.createObjectURL(file);

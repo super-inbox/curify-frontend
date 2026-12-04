@@ -5,6 +5,15 @@ import { modalAtom } from "@/app/atoms/atoms";
 import { useMemo } from "react";
 import Icon from "./Icon";
 
+// Shared shell for existing task settings and the material-first entry.
+export const MODAL_PANEL_CLASSES = "bg-white rounded-2xl flex flex-col max-h-[calc(100dvh-3rem)] px-6 sm:px-9 py-6";
+export function ModalHeader({title,onClose,closeLabel="Close"}:{title:string;onClose:()=>void;closeLabel?:string}) {
+  return <div className="flex items-start justify-between shrink-0">
+    <h3 className="text-base text-[var(--c2)] mb-4">{title}</h3>
+    <button type="button" aria-label={closeLabel} onClick={onClose} className="p-2.5 mt-[-0.25rem] mr-[-0.625rem] cursor-pointer"><Icon name="close" /></button>
+  </div>;
+}
+
 interface Props {
   title: string;
   open: boolean;
@@ -36,20 +45,10 @@ export default function Modal(Props: Props) {
     >
       <div
         className={`
-          bg-white transition-all duration-100 rounded-2xl flex flex-col
-          max-h-[calc(100vh-3rem*2)] px-9 py-6 ${opacity} ${shadow}
+          ${MODAL_PANEL_CLASSES} transition-all duration-100 ${opacity} ${shadow}
         `}
       >
-        {/* head */}
-        <div className="flex items-start justify-between">
-          <h3 className="text-base text-[var(--c2)] mb-4">{title}</h3>
-          <button
-            onClick={() => setState(null)}
-            className="p-2.5 mt-[-0.25rem] mr-[-0.625rem] cursor-pointer"
-          >
-            <Icon name="close" />
-          </button>
-        </div>
+        <ModalHeader title={title} onClose={() => setState(null)} />
         <div className="overflow-y-auto">{children}</div>
       </div>
       <div

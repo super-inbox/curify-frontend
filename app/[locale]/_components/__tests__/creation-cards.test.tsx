@@ -11,11 +11,12 @@ it('reuses six self-serve destinations and adds separate contextual lead links o
   render(<Cards surface="business" />); const links = screen.getAllByRole('link');
   expect(links).toHaveLength(12); expect(links.filter(a => a.getAttribute('href')?.startsWith('/tools/'))).toHaveLength(6);
   const inquiry = screen.getAllByText('Bulk production / discuss a project →')[0];
-  expect(inquiry.getAttribute('href')).toContain('task_id=retouch'); fireEvent.click(inquiry);
-  expect(track).toHaveBeenCalledWith({ contentId: 'business-task:retouch:inquiry', contentType: 'menu_link' }, 'click');
+  expect(inquiry.getAttribute('href')).toContain('task_id=asl'); fireEvent.click(inquiry);
+  expect(track).toHaveBeenCalledWith({ contentId: 'business-task:asl:inquiry', contentType: 'menu_link' }, 'click');
 });
 it('preserves home click IDs and does not add consultation links to home', () => {
   render(<Cards />); expect(screen.getAllByRole('link')).toHaveLength(6);
+  expect(screen.getAllByRole('link')[0].getAttribute('href')).toContain('/tools/asl-video-translator');
   fireEvent.click(screen.getByText('Translate an ASL video'));
   expect(track).toHaveBeenCalledWith({ contentId: 'home-task:asl:asl-captioned', contentType: 'tool_card' }, 'click');
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import VideoMaterialEntry from "./VideoMaterialEntry";
 import { prefetchSearchGenerationPlan } from "@/lib/searchPlanClient";
 import { sourceVideoUrl } from "@/lib/searchQuality";
 import { withSearchAttribution } from "@/lib/search-attribution";
@@ -288,6 +289,7 @@ export default function SearchBar({ locale }: Props) {
     <div ref={containerRef} className="relative w-full">
       <form onSubmit={handleSubmit}>
         <div className="relative flex items-center">
+          <VideoMaterialEntry locale={locale} />
           <Search className="absolute left-4 h-5 w-5 text-blue-500 pointer-events-none" />
           <input
             ref={inputRef}
@@ -296,7 +298,7 @@ export default function SearchBar({ locale }: Props) {
             onChange={(e) => setQuery(e.target.value)}
             onFocus={onInputFocus}
             placeholder={rotatingPlaceholder}
-            className="w-full rounded-2xl border-2 border-blue-200 bg-white py-3.5 pl-12 pr-10 text-base text-neutral-900 placeholder:text-neutral-500 shadow-sm hover:border-blue-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all"
+            className="w-full rounded-2xl border-2 border-blue-200 bg-white py-3.5 pl-12 pr-24 text-base text-neutral-900 placeholder:text-neutral-500 shadow-sm hover:border-blue-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all"
           />
           {query && (
             <button
