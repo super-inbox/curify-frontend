@@ -1,3 +1,5 @@
+import { freeformGenerateService } from "./freeformGenerate";
+import { imageService } from "./image";
 import { navigateToAwaitingCredits } from "@/lib/awaitingCredits";
 import { buildExampleId } from "@/lib/nano_pure";
 import type { SearchGenerationDirection } from "@/lib/searchGenerationPlan";
@@ -27,6 +29,7 @@ export type SearchGenerationBatchItem = SearchGenerationDirection & {
 };
 
 type BatchDependencies = {
+  startReference?: (direction: SearchGenerationDirection) => Promise<NanoGenerateResponse>;
   start: (
     request: NanoGenerateRequest,
     locale: string,
@@ -59,6 +62,17 @@ function uniqueExampleId(
   return `${base}-search-${batchId}-${index + 1}`;
 }
 
+export async function startReferenceGeneration(direction: SearchGenerationDirection): Promise<NanoGenerateResponse> {
+  if (!direction.prompt || !direction.reference_image_url?.startsWith('/api/search-reference-image?token=')) throw new Error('Reference is unavailable. Refresh search and try again.');
+  // Import verified bytes through the existing authenticated upload route. The
+  // generation backend receives our stored asset, never an arbitrary web URL.
+  const response = await fetch(direction.reference_image_url, {signal: AbortSignal.timeout(25_000)});
+  if (!response.ok) throw new Error('Reference expired or unavailable. Refresh search and try again.');
+  const blob = await response.blob();
+  const uploaded = await imageService.uploadImage(new File([blob], 'search-reference.jpg', {type:'image/jpeg'}));
+  return freeformGenerateService.generate({prompt:direction.prompt, reference_image_url:uploaded.blob_url, source_prompt_id:direction.template_id});
+}
+
 export async function runSearchGenerationBatch(
   directions: SearchGenerationDirection[],
   options: {
@@ -89,7 +103,9 @@ export async function runSearchGenerationBatch(
     const direction = items[index];
     update(index, { status: "generating", error: undefined });
     try {
-      const response = await dependencies.start(
+      const response = direction.kind === "web_reference"
+        ? await (dependencies.startReference ?? startReferenceGeneration)(direction)
+        : await dependencies.start(
         {
           template_id: direction.template_id,
           params: direction.params,

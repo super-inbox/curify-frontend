@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({headless:true,channel:'chrome'});
+ const page=await browser.newPage({viewport:{width:1440,height:1100}});
+ if(process.env.REFERENCE_SNAPSHOT) await page.route('**/api/search-web-references',r=>r.fulfill({json:JSON.parse(fs.readFileSync(process.env.REFERENCE_SNAPSHOT,'utf8'))}));
+ await page.goto('http://localhost:3114/en/search?q=sneaker%20design',{waitUntil:'domcontentloaded',timeout:120000});
+ const section=page.getByRole('region',{name:'Generate “sneaker design” yourself'});
+ await section.getByRole('link',{name:'View source'}).first().waitFor({timeout:90000});
+ await page.waitForFunction(()=>![...document.querySelectorAll('section')].some(e=>e.textContent.includes('Finding web references…')),{},{timeout:90000});
+ await section.getByRole('button').first().waitFor({timeout:60000});
+ await page.waitForFunction(()=>[...document.querySelectorAll('section[aria-label] img')].every(i=>i.complete && i.naturalWidth>0),{},{timeout:60000});
+ const images=await section.locator('img').evaluateAll(es=>es.map(i=>({alt:i.alt,loaded:i.complete && i.naturalWidth>0,src:i.getAttribute('src')?.startsWith('/api/search-reference-image'),fallback:i.src.includes('preview-unavailable')})));
+ await section.screenshot({path:'/private/tmp/search-reference-live.png'});
+ const sources=await section.getByRole('link',{name:'View source'}).evaluateAll(es=>es.map(e=>e.href));
+ await page.goto('http://localhost:3114/en/nano-template/industrial-design-concept-sketch/example/template-industrial-design-concept-sketch-vtol-uav-drone',{waitUntil:'domcontentloaded',timeout:120000});
+ const cards=page.locator('[data-curated-query]');await cards.first().waitFor({timeout:60000});
+ const exampleQueries=await cards.evaluateAll(es=>es.map(e=>({text:e.textContent,href:e.getAttribute('href')})));
+ await page.goto('http://localhost:3114/en/topics/food',{waitUntil:'domcontentloaded',timeout:120000});
+ await page.locator('[data-curated-query]').first().waitFor({timeout:60000});
+ const topicQueries=await page.locator('[data-curated-query]').evaluateAll(es=>es.map(e=>({text:e.textContent,href:e.getAttribute('href')})));
+ const report={referenceResponse:process.env.REFERENCE_SNAPSHOT?'recorded-real-provider-response':'live-provider',images,sources,exampleQueries,topicQueries};fs.writeFileSync('/private/tmp/search-growth-live.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

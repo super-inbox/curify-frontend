@@ -41,6 +41,10 @@ type CapabilityEntry = {
 };
 
 export type SearchGenerationDirection = {
+  kind?: "template" | "web_reference";
+  reference_image_url?: string;
+  source_url?: string;
+  prompt?: string;
   template_id: string;
   title: string;
   params: Record<string, string>;

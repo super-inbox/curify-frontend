@@ -25,7 +25,8 @@
     "preview:check": "node scripts/validate_template_preview_assets.cjs --remote",
     "preview:sync": "node scripts/validate_template_preview_assets.cjs --write",
     "eval:search-entities": "node scripts/eval_search_entity_retrieval.cjs",
-    "eval:curated": "vitest run --config scripts/vitest.curated.config.mts"
+    "eval:curated": "vitest run --config scripts/vitest.curated.config.mts",
+    "eval:search-references": "vitest run --config vitest.unit.config.ts lib/__tests__/searchWebReferences.test.ts lib/__tests__/search_generation_batch.test.ts lib/__tests__/curatedSearchQueries.test.ts"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.31.0",
