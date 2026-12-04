@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useSetAtom } from "jotai";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter as useReturnRouter } from "next/navigation";
 import { checkoutReturnContext } from "@/lib/topUpPolicy";
 import { useTracking } from "@/services/useTracking";
@@ -13,6 +13,8 @@ import { waitForCheckout, resumeFulfilledCheckout } from "@/services/checkoutRec
 
 export default function TopUpSuccessPage() {
   const router = useRouter();
+  const zh = useLocale() === "zh";
+  const [checkVersion, setCheckVersion] = useState(0);
   const returnRouter = useReturnRouter();
   const { track } = useTracking();
   const trackedCheckout = useRef<string | null>(null);
@@ -26,6 +28,7 @@ export default function TopUpSuccessPage() {
 
   useEffect(() => {
     let cancelled = false;
+    setPhase("confirming");
     const sessionId = new URLSearchParams(window.location.search).get("session_id") ?? "";
     let context: ReturnType<typeof checkoutReturnContext> = null;
     try { context = checkoutReturnContext(sessionStorage.getItem("topup_return"), sessionId); } catch { /* storage is optional */ }
@@ -58,14 +61,14 @@ export default function TopUpSuccessPage() {
     };
     void recover();
     return () => { cancelled = true; };
-  }, [router, setUser]);
+  }, [router, setUser, checkVersion]);
 
   return (
     <div className="min-h-screen flex items-center justify-center text-center px-4 py-20 bg-gray-50">
       <div className="max-w-xl">
         <h1 className="text-3xl font-bold mb-3">{phase === "confirming" ? t("confirming") : phase === "pending" ? t("slowTitle") : t("done")}</h1>
         {phase === "confirming" && <p>{t("confirmingHint")}</p>}
-        {phase === "pending" && <p>{t("slowBody")}</p>}
+        {phase === "pending" && <><p>{t("slowBody")}</p><button type="button" className="mt-4 rounded-full border border-blue-600 px-5 py-2 text-blue-700" onClick={() => setCheckVersion(v => v + 1)}>{zh ? "重新检查到账状态" : "Check payment status again"}</button></>}
         {phase === "done" && <>
           {credits !== null && <p>{t("balance", { credits: Math.floor(credits) })}</p>}
           <p>{t("cleanDownloads")}</p>

@@ -3,15 +3,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Provider, createStore } from 'jotai';
 import { modalAtom, createJobContextAtom, userAtom } from '@/app/atoms/atoms';
 import CreateNewModal from '../../(static)/tools/CreateNewModal';
-const mocks = vi.hoisted(() => ({ upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn() }));
+const mocks = vi.hoisted(() => ({ upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn(), fileCallbacks: null as any, metadata: vi.fn(), youtube: vi.fn() }));
 vi.mock('next-intl', () => ({ useLocale: () => 'en' }));
 vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock('@/services/video', () => ({ videoService: { uploadVideo: mocks.upload } }));
+vi.mock('@/services/video', () => ({ videoService: { uploadVideo: mocks.upload, getYoutubeMetadata: mocks.metadata, uploadYoutubeVideo: mocks.youtube } }));
 vi.mock('@/services/projects', () => ({ projectService: { createProject: mocks.create, estimateFee: mocks.estimate } }));
 vi.mock('@/services/auth', () => ({ authService: {} }));
 vi.mock('@/services/useTracking', () => ({ useTracking: () => ({ trackAction: mocks.track }) }));
 vi.mock('@/services/taskTracking', () => ({ trackTaskStage: vi.fn(), rememberTaskProject: vi.fn() }));
-vi.mock('../Upload', () => ({ default: () => <div>File upload</div> }));
+vi.mock('../Upload', () => ({ default: (props: any) => { mocks.fileCallbacks = props; return <div>File upload</div>; } }));
 vi.mock('../Modal', () => ({ default: ({ open, children }: any) => open ? <div>{children}</div> : null }));
 vi.mock('../Icon', () => ({ default: () => null }));
 vi.mock('../CameraVideoInput', () => ({ default: ({ onConfirm, onCancel, audio, maxSeconds }: any) => <div>Capture {String(audio)} {maxSeconds}<button onClick={() => void onConfirm({ file: new File(['webm'], 'camera-recording.webm', { type: 'video/webm' }), durationSeconds: 119.5 })}>Confirm take</button><button onClick={onCancel}>Cancel capture</button></div> }));
@@ -60,4 +60,49 @@ it('does not submit a voiced task if the backend quote differs', async () => {
   fireEvent.click(screen.getByText('Confirm take'));await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
   fireEvent.click(screen.getByText('Male'));fireEvent.click(screen.getByText('Translate Signing'));
   await waitFor(()=>expect(mocks.estimate).toHaveBeenCalled());expect(mocks.create).not.toHaveBeenCalled();
+});
+
+it('returns to the upload entry after a failed file upload and allows a new upload', async () => {
+  const store = setup();
+  const callbacks = mocks.fileCallbacks;
+  act(() => callbacks.onPreviewReady('blob:first', new File(['x'], 'first.mp4', {type:'video/mp4'})));
+  expect(screen.getByText('Uploading video...')).toBeTruthy();
+  act(() => callbacks.onUploadError('Upload failed'));
+  expect(screen.getByText('File upload')).toBeTruthy();
+  expect(screen.queryByText('Uploading video...')).toBeNull();
+  const next = mocks.fileCallbacks;
+  act(() => next.onPreviewReady('blob:second', new File(['x'], 'second.mp4', {type:'video/mp4'})));
+  act(() => next.onUploaded('second', 'https://test.invalid/second'));
+  expect(store.get(modalAtom)).toBe('setting');
+  expect(mocks.create).not.toHaveBeenCalled();
+});
+it('ignores a late file upload after the modal is closed', () => {
+  const store = setup(); const callbacks = mocks.fileCallbacks;
+  act(() => callbacks.onPreviewReady('blob:late', new File(['x'], 'late.mp4')));
+  act(() => store.set(modalAtom, null));
+  act(() => callbacks.onUploaded('late', 'https://test.invalid/late'));
+  expect(store.get(modalAtom)).toBeNull();
+  act(() => store.set(modalAtom, 'add'));
+  expect(screen.getByText('File upload')).toBeTruthy();
+});
+it('ignores a late YouTube metadata response after closing', async () => {
+  let resolve!: (value:any)=>void;
+  mocks.metadata.mockReturnValue(new Promise(r=>{resolve=r;}));
+  const store=setup();
+  fireEvent.change(screen.getByPlaceholderText('https://www.youtube.com/shorts/t84v79KXbFY'),{target:{value:'https://www.youtube.com/watch?v=example'}});
+  fireEvent.click(screen.getByText('Check'));
+  act(()=>store.set(modalAtom,null));
+  await act(async()=>resolve({duration_seconds:90,title:'Late video'}));
+  act(()=>store.set(modalAtom,'add'));
+  expect(screen.queryByText('Late video')).toBeNull();
+  expect(screen.getByText('Check')).toBeTruthy();
+});
+
+it('does not submit an uploaded video before its duration is available', () => {
+  setup();const callbacks=mocks.fileCallbacks;
+  act(()=>callbacks.onPreviewReady('blob:unknown',new File(['x'],'unknown.mp4')));
+  act(()=>callbacks.onUploaded('unknown','https://test.invalid/unknown'));
+  const button=screen.getByText('Translate Signing').closest('button');
+  expect(button?.disabled).toBe(true);
+  fireEvent.click(button!);expect(mocks.create).not.toHaveBeenCalled();
 });

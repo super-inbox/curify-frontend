@@ -103,6 +103,20 @@ export default function CreateNewModal() {
     setModalState('setting');
   };
 
+  useEffect(() => {
+    if (modalState === 'add' || modalState === 'setting') return;
+    setLocalPreviewUrl(null);
+    setUploadedFile(null);
+    setVideoId(null);
+    setVideoBlobUrl("");
+    setDurationSeconds(0);
+    setDuration("");
+    setIsUploading(false);
+    setIsYoutubeUpload(false);
+    setYoutubeMeta(null);
+    setProbingYoutube(false);
+  }, [modalState]);
+
   const remainingCredits =
     ((user as any)?.non_expiring_credits ?? 0) + ((user as any)?.expiring_credits ?? 0);
 
@@ -177,18 +191,21 @@ export default function CreateNewModal() {
   const handleYoutubeProbe = async () => {
     const url = youtubeUrl.trim();
     if (!url || probingYoutube || isUploading) return;
+    const epoch = cameraEpoch.current;
     setProbingYoutube(true);
     try {
       const meta = await videoService.getYoutubeMetadata(url);
-      if (!meta || !meta.duration_seconds) throw new Error("no duration");
+      if (epoch !== cameraEpoch.current) return;
+      if (!meta || !Number.isFinite(meta.duration_seconds) || meta.duration_seconds <= 0) throw new Error("no duration");
       setYoutubeMeta(meta);
       applyDuration(meta.duration_seconds);
     } catch (error) {
+      if (epoch !== cameraEpoch.current) return;
       console.error("YouTube metadata probe failed:", error);
       setYoutubeMeta(null);
       alert("Couldn't read this YouTube video. It may be private, age-restricted, live, or unavailable. Please check the URL.");
     } finally {
-      setProbingYoutube(false);
+      if (epoch === cameraEpoch.current) setProbingYoutube(false);
     }
   };
 
@@ -196,19 +213,23 @@ export default function CreateNewModal() {
   // video, then advance to the settings screen — same as before.
   const handleYoutubeDownload = async () => {
     const url = youtubeUrl.trim();
-    if (!url || isUploading) return;
+    if (!url || isUploading || !youtubeMeta) return;
+    const epoch = cameraEpoch.current;
     setIsUploading(true);
     setIsYoutubeUpload(true);
     try {
       const result = await videoService.uploadYoutubeVideo(url);
+      if (epoch !== cameraEpoch.current) return;
       if (!result || !result.video_id) throw new Error("Invalid response from server");
       setVideoId(result.video_id);
       setVideoBlobUrl(result.blob_url);
       setLocalPreviewUrl(result.blob_url);
       setUploadedFile(new File([], `youtube_${result.video_id}.mp4`));
       setIsUploading(false);
+      trackTaskStage("upload");
       setModalState("setting");
     } catch (error) {
+      if (epoch !== cameraEpoch.current) return;
       console.error("YouTube upload failed:", error);
       alert("Failed to download YouTube video. Please check the URL and try again.");
       setIsUploading(false);
@@ -217,7 +238,7 @@ export default function CreateNewModal() {
   };
 
   const handleStart = async () => {
-    if (isStartingRef.current) return;
+    if (isStartingRef.current || !Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
     isStartingRef.current = true;
 
     try {
@@ -329,6 +350,9 @@ export default function CreateNewModal() {
     }
   };
 
+  // These callbacks belong to one mounted Upload instance. Ignore a response
+  // after closing the modal or changing the account/tool.
+  let fileUploadEpoch: number | null = null;
   const title = ui.title;
 
   return (
@@ -344,12 +368,28 @@ export default function CreateNewModal() {
                 acceptedKinds={ui.acceptedKinds}
                 extractAudio={ui.audioOnly}
                 onPreviewReady={(localUrl, file) => {
+                  fileUploadEpoch = cameraEpoch.current;
+                  setVideoId(null);
+                  setVideoBlobUrl("");
+                  setDurationSeconds(0);
+                  setDuration("");
                   setLocalPreviewUrl(localUrl);
                   setUploadedFile(file);
                   setIsUploading(true);
                   setIsYoutubeUpload(false);
                 }}
+                onUploadError={() => {
+                  if (fileUploadEpoch !== null && fileUploadEpoch !== cameraEpoch.current) return;
+                  setIsUploading(false);
+                  setLocalPreviewUrl(null);
+                  setUploadedFile(null);
+                  setVideoId(null);
+                  setVideoBlobUrl("");
+                  setDurationSeconds(0);
+                  setDuration("");
+                }}
                 onUploaded={(id, blobUrl) => {
+                  if (fileUploadEpoch !== cameraEpoch.current) return;
                   trackTaskStage("upload");
                   setVideoId(id);
                   setVideoBlobUrl(blobUrl);
@@ -605,13 +645,14 @@ export default function CreateNewModal() {
             ) : null}
           </div>
 
+          {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
           <p className="flex items-center mt-6.5 mb-2">
             Credits Required:
             <span className="text-[var(--p-blue)] ml-1">{cost}</span>
             <span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span>
           </p>
 
-          <BtnP onClick={handleStart} disabled={isStarting} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
+          <BtnP onClick={handleStart} disabled={isStarting || durationSeconds <= 0} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
             {isStarting ? (
               <span className="flex items-center gap-2">
                 <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
