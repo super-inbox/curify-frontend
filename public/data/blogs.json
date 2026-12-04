@@ -159,8 +159,8 @@
     "slug": "building-asl-video-translator",
     "title": "Building an ASL Video Translator: Experiments, Failures and Evaluation",
     "date": "October 13, 2026",
-    "lastmod": "2026-11-17",
-    "readTime": "9 min read",
+    "lastmod": "2026-12-04",
+    "readTime": "16 min read",
     "tag": "ASL Engineering",
     "image": "/illustrations/asl-evaluation-workflow.svg",
     "category": "video-translation-dubbing",
@@ -169,6 +169,7 @@
     ],
     "relatedLinks": [
       "asl-video-translator",
+      "asl-resources",
       "asl-visual-study-guide"
     ],
     "metaDescription": "Curify engineering lessons from ASL-to-English experiments: caption leakage, frame inspection, controlled evaluation and research-to-production limits."

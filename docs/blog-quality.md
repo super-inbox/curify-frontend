@@ -741,3 +741,7 @@ copy for them.
 ## 2026-12-03 — ComfyUI product-video workflow draft
 
 New EN/ZH dedicated article `comfyui-image-to-video-workflow` follows the six-step tutorial structure and dedicated-route engagement parity: clickable original hero, top CTA, footer BlogCTACard, related articles, tracked editorial links and six FAQ answers. It compares a source-reviewed official graph with an existing custom ZEELUM production case; graph inspection is explicitly distinguished from runtime and output-quality tests. English metadata is 62/157 characters. Desktop/mobile checks and canonical checks passed; details and scope in `docs/content-drops/comfyui-image-to-video-2026-12-03.md`. Local draft only; no deployment or search outcome claimed.
+
+## 2026-12-04 — ASL engineering article: paired Neon update
+
+Existing `building-asl-video-translator` URL/title retained. Added a dated 271-clip FLEURS-ASL section, five matched-ID recipes, cluster-bootstrap scope, duration reversal, reference-assisted errors, cost/timing limits and six FAQ answers. Article and footer widened from max-w-3xl / max-w-5xl to max-w-6xl with responsive padding. Hero/tool CTAs, tracking and related articles retained; catalog lastmod updated and ASL resources linked. English remains the sole authored locale, with English canonical and noindex fallback URLs. DEV follow-up published separately; delivery/source checks in `content-drops/asl-neon-2026-12-04/README.md`. No production frontend deployment claimed.

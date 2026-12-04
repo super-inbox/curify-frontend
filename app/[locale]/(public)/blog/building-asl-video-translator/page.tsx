@@ -1,3 +1,4 @@
+import NeonEvaluation from "./NeonEvaluation";
 import { RecentBlogHero, RecentBlogFooter } from "@/app/[locale]/_components/RecentBlogEngagement";
 import BlogInlineClickTracker from "@/app/[locale]/(public)/blog/[slug]/components/BlogInlineClickTracker";
 import type { Metadata } from "next";
@@ -19,17 +20,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default function AslEngineeringArticle() {
   return (
-    <><BlogInlineClickTracker blogSlug="building-asl-video-translator"><article lang="en" className="mx-auto max-w-3xl py-10 text-neutral-800 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:my-4 [&_p]:leading-8 [&_a]:text-indigo-700 [&_a]:underline [&_li]:my-2">
-      <p className="text-sm font-medium uppercase tracking-wide">Curify engineering · October 13, 2026</p>
+    <><BlogInlineClickTracker blogSlug="building-asl-video-translator"><article lang="en" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-10 text-neutral-800 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:my-4 [&_p]:leading-8 [&_a]:text-indigo-700 [&_a]:underline [&_li]:my-2">
+      <p className="text-sm font-medium uppercase tracking-wide">Curify engineering · October 13, 2026 · Updated December 4, 2026</p>
       <h1 className="text-3xl font-bold leading-tight md:text-5xl">{title}</h1>
+      <p><a href="#neon-fleurs-271">Latest: Gemini 4 Neon on 271 FLEURS-ASL clips →</a></p>
       <RecentBlogHero slug="building-asl-video-translator" locale={"en"} />
-      <p>By the Curify engineering team. Based on our experiment records through October 12, 2026.</p>
+      <p>By the Curify engineering team. October lessons are retained below; the December 4 update adds a paired Neon evaluation on 271 FLEURS-ASL clips.</p>
       <p>Building an ASL video translator taught us how easily plausible English can look like a successful translation. A fluent sentence, a tidy subtitle file and a repeatable response are all useful engineering properties. None establishes that the system understood the signing.</p>
       <p>This is a record of what we tested and what changed our decisions. The experimental <a href="/tools/asl-video-translator">ASL video-to-English tool</a> and the research models discussed below are separate. Our October results do not establish a production accuracy improvement or a validated replacement model.</p>
       <aside className="my-6 rounded-xl border border-amber-300 bg-amber-50 p-5">
         <strong>Scope of the evidence</strong>
         <p>These are internally recorded experiments, not an independently replicated benchmark report. We publish aggregate findings and methods here, without private user videos, transcripts or inspection-sheet frames. Research metrics are not percentages of translation accuracy.</p>
       </aside>
+
+      <NeonEvaluation />
 
       <h2 id="caption-leakage">1. Check whether the model is reading the answer</h2>
       <p>One early demo appeared to translate a signed clip well. Inspection showed that the model was reading captions already burned into the frames. We retracted the result as evidence of sign-language understanding.</p>
@@ -86,18 +90,29 @@ export default function AslEngineeringArticle() {
       <p>Our historical 128-clip production-shaped evaluation also used a different model from the deployed recognizer because of evaluation-account access. It must not be presented as a measurement of the exact live configuration. Keeping that distinction visible is part of the evaluation, not a footnote to remove from a chart.</p>
 
       <h2 id="current-product">What this means for the current tool</h2>
-      <p>The October research work did not replace the production recognizer. A locally prepared alternative-backend switch is an integration option, not evidence that a better model has shipped. Repetition, long-input behavior and quality on customer footage remain deployment questions.</p>
+      <p>The October experiments did not establish a production replacement. The December reports now record limited-account Neon testing, while user-level semantic quality and actual subtitle alignment remain unaccepted. This is not a general rollout or evidence that a stronger benchmark score transfers to uploaded videos.</p>
       <p>If you need to <a href="/tools/asl-video-translator">translate an ASL video into an English draft</a>, check the current tool’s price and limitations before uploading. Review the result against the signing with a fluent ASL reviewer. Successful export of text or subtitles is not proof that the translation is correct.</p>
       <p>For the practical steps, read our <a href="/blog/asl-video-translator">ASL video translation guide</a>. For engineering work, the next useful experiment is one that can distinguish competing explanations—not another polished demo.</p>
 
       <p>For a visual companion to the input and review checks, see our <a href="/blog/asl-visual-study-guide">ASL visual study guide</a>.</p>
 
+      <h2 id="evaluation-faq">ASL model evaluation FAQ</h2>
+      <dl className="space-y-5">{[
+        ["Did Neon complete all 523 clips?", "No. It completed 271; the remaining 252 were not attempted. All five compared groups use the same completed 271 IDs."],
+        ["Does BLEURT 36.56 mean 36.56% accuracy?", "No. This is a scaled automatic text metric. It is not a percentage of videos correctly translated."],
+        ["Did Neon beat Uni-Sign on short videos?", "Not in the at-most-ten-second subgroup. Uni-Sign U0 and U2 scored higher there; duration is a descriptive split, not a validated routing rule."],
+        ["Does this isolate a pure model improvement?", "No. Native video, pose or sampled frames, output limits and preprocessing differ. We compared complete recipes."],
+        ["Are subtitle timestamps validated?", "The baseline outputs stayed within source windows. Alignment to actual signing and user-facing Neon quality still need review."],
+        ["Can a benchmark result replace fluent ASL review?", "No. Review the visible signing, relationships, negation, quantities, omissions and additions with appropriate ASL expertise."]
+      ].map(([q,a])=><div key={q}><dt className="font-semibold">{q}</dt><dd className="mt-2 leading-8">{a}</dd></div>)}</dl>
+
       <h2 id="sources">Sources and research context</h2>
-      <p>The internal source record is Curify’s ASL engineering index, including its caption-leakage correction, frame-inspector notes, temporal ablations and October 12 consolidation of controlled experiments completed through October 11. The underlying private corpus is not a public benchmark and is not redistributed here.</p>
+      <p>The internal source record is Curify’s ASL engineering index, including its caption-leakage correction, frame-inspector notes, temporal ablations, October 12 consolidation and December 4 paired FLEURS-ASL reports. The underlying private corpus is not a public benchmark and is not redistributed here.</p>
       <ul className="list-disc pl-6">
+        <li><a href="https://aclanthology.org/2025.naacl-long.314/">FLEURS-ASL: dataset research and evaluation context</a> — our 271-clip subset is not the whole benchmark.</li>
         <li><a href="https://how2sign.github.io/">How2Sign: dataset and documentation</a> — consult its terms before using or redistributing data.</li>
         <li><a href="https://arxiv.org/abs/2501.15187">Uni-Sign: Toward Unified Sign Language Understanding at Scale</a> — upstream research, separate from our integration results.</li>
       </ul>
-    </article></BlogInlineClickTracker><div className="mx-auto max-w-5xl px-4"><RecentBlogFooter slug="building-asl-video-translator" locale={"en"} /></div></>
+    </article></BlogInlineClickTracker><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10"><RecentBlogFooter slug="building-asl-video-translator" locale={"en"} /></div></>
   );
 }
