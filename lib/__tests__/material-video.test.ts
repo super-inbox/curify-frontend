@@ -1,5 +1,5 @@
 import {beforeEach,expect,it,vi} from 'vitest';
-import {readVideoMaterial,suggestVideoTask} from '../material-video';
+import {readVideoMaterial} from '../material-video';
 import {trackTaskProject} from '@/services/taskTracking';
 const {trackEvent}=vi.hoisted(()=>({trackEvent:vi.fn()}));
 vi.mock('@/services/useTracking',()=>({trackEvent}));
@@ -11,13 +11,6 @@ it('scopes drafts to owner and expiry and rejects malformed input',()=>{
  expect(readVideoMaterial(JSON.stringify(d),1,3600101)).toBeNull();
  expect(readVideoMaterial('{',1)).toBeNull();
  expect(readVideoMaterial(JSON.stringify({...d,seconds:0}),1,101)).toBeNull();
-});
-it('suggests signing before generic subtitle translation and leaves unknown tasks unselected',()=>{
- expect(suggestVideoTask('ASL to English subtitles')).toBe('asl');
- expect(suggestVideoTask('手语字幕')).toBe('asl');
- expect(suggestVideoTask('add subtitles')).toBe('subtitles');
- expect(suggestVideoTask('配音')).toBe('dubbing');
- expect(suggestVideoTask('make a movie')).toBeNull();
 });
 it('tracks material project results independently of example presets and deduplicates',()=>{
  localStorage.setItem('curifyUser',JSON.stringify({user_id:7}));

@@ -25,7 +25,7 @@ export default function CameraVideoInput({ onConfirm, onCancel, onEvent, zh = fa
   };
   const button = 'rounded-lg border px-4 py-2 text-sm disabled:opacity-50';
   return <section aria-label={t('Camera recording', '摄像头录制')} className="w-full max-w-md space-y-3">
-    <p className="text-sm">{t(`Record up to ${camera.maxSeconds} seconds. Keep both hands, your face and upper body in frame.`, `最长 ${camera.maxSeconds} 秒。请让双手、面部和上半身始终在画面内。`)}</p>
+    <p className="text-sm">{audio ? t(`Record up to ${camera.maxSeconds} seconds with microphone audio.`, `最长 ${camera.maxSeconds} 秒，同时录制麦克风声音。`) : t(`Record up to ${camera.maxSeconds} seconds. Keep both hands, your face and upper body in frame.`, `最长 ${camera.maxSeconds} 秒。请让双手、面部和上半身始终在画面内。`)}</p>
     <p className="text-xs text-gray-500">{t('Nothing is uploaded until you confirm. Translation is a separate paid step.', '确认后才上传。翻译需另行确认并按原价格收费。')}</p>
     {camera.stream && <video ref={preview} autoPlay playsInline muted aria-label={t('Live camera preview', '实时取景')} className="aspect-video w-full rounded-lg bg-black object-contain" />}
     {camera.take && <video controls playsInline src={camera.take.url} aria-label={t('Review recording', '预览录制')} className="aspect-video w-full rounded-lg bg-black" />}
