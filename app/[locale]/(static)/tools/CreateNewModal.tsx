@@ -26,7 +26,7 @@ import { authService } from "@/services/auth";
 import { getLangCode, languages } from "@/lib/language_utils";
 import type { SubtitleFormat, AudioOption } from "@/types/projects";
 import type { BackendJobType } from "@/types/projects";
-import { getJobUiConfig, estimateJobCost } from "@/lib/create-job-ui";
+import { getJobUiConfig, estimateJobCost, ASL_VOICEOVER_CREDITS_PER_MINUTE } from "@/lib/create-job-ui";
 import toast from "react-hot-toast";
 
 export default function CreateNewModal() {
@@ -47,7 +47,10 @@ export default function CreateNewModal() {
   const [videoBlobUrl, setVideoBlobUrl] = useState<string>("");
   const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
   const [duration, setDuration] = useState("");
-  const [cost, setCost] = useState(0);
+  const [durationSeconds, setDurationSeconds] = useState(0);
+  const [aslVoiceover, setAslVoiceover] = useState<"None" | "Female" | "Male">("None");
+  const aslSurcharge = job_type === "asl_translation" && aslVoiceover !== "None" ? ASL_VOICEOVER_CREDITS_PER_MINUTE : 0;
+  const cost = estimateJobCost(durationSeconds, { ...ui, ratePerMinute: ui.ratePerMinute + aslSurcharge });
   const [isUploading, setIsUploading] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
   const isStartingRef = useRef(false);
@@ -114,7 +117,7 @@ export default function CreateNewModal() {
   // showed 8 credits and billed 10).
   const applyDuration = (seconds: number) => {
     if (!Number.isFinite(seconds) || seconds <= 0) return;
-    setCost(estimateJobCost(seconds, ui));
+    setDurationSeconds(seconds);
 
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
@@ -142,7 +145,8 @@ export default function CreateNewModal() {
 
   useEffect(() => {
     setShowMissingTargetWarning(false);
-    setTransto("Select Language");
+    setTransto(job_type === "asl_translation" ? "English" : "Select Language");
+    setAslVoiceover("None");
     setSource("Auto Detect");
 
     setVoiceover(ui.allowVoiceover ? "Yes" : "No");
@@ -257,6 +261,7 @@ export default function CreateNewModal() {
               : getLangCode(source)
             : "auto",
           target_language,
+          ...(job_type === "asl_translation" ? { asl_voiceover: aslVoiceover.toLowerCase() as "none" | "female" | "male" } : {}),
           subtitles_enabled: subtitles_enabled as SubtitleFormat,
           audio_option: (ui.forceAudioOption ?? (ui.allowVoiceover
             ? voiceover === "Yes"
@@ -271,6 +276,16 @@ export default function CreateNewModal() {
           (job_type === "youtube_subtitles" ? `youtube_${videoId}.mp4` : "job"),
       };
       
+      if (job_type === "asl_translation") {
+        // Confirm against the authoritative billing formula before creating a job.
+        // Also prevents a newer voiceover UI submitting to an older backend.
+        const quoted = await projectService.estimateFee(durationSeconds, payload.job_settings);
+        if (quoted !== cost) {
+          toast.error(zh ? "积分报价已变更，请刷新页面后确认。" : "The credit quote has changed. Please refresh and review before submitting.");
+          return;
+        }
+      }
+
       // print payload
       console.log("createProject payload:", payload);
       console.log("createProject payload JSON:", JSON.stringify(payload, null, 2));
@@ -565,6 +580,17 @@ export default function CreateNewModal() {
               </>
             ) : null}
 
+            {job_type === "asl_translation" && (
+              <fieldset disabled={isStarting} className="w-full">
+                <Options label={zh ? "AI 配音" : "AI voiceover"} options={["None", "Female", "Male"]} value={aslVoiceover} onChange={value => {
+                  setAslVoiceover(value);
+                  trackAction({ contentId: `asl-video-translator::voiceover:${value.toLowerCase()}`, contentType: 'menu_link' }, 'click');
+                }} />
+                <p className="mt-2 text-sm text-gray-500">{zh
+                  ? `无配音 ${ui.ratePerMinute} 积分/分钟；女声或男声 ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} 积分/分钟。按视频时长向上取整。配音为 AI 合成。`
+                  : `None: ${ui.ratePerMinute} credits/min. Female or Male: ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} credits/min. Source video duration rounds up to whole minutes. Voice is AI-generated.`}</p>
+              </fieldset>
+            )}
             {ui.allowVoiceover ? (
               <Options label="Voiceover" options={["Yes", "No"]} value={voiceover} onChange={setVoiceover} />
             ) : null}

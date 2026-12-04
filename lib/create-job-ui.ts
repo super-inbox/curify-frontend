@@ -2,6 +2,8 @@
 import type { AudioOption, BackendJobType } from "@/types/projects";
 import { FREE_SUBTITLE_SECONDS } from "@/lib/pricing";
 
+export const ASL_VOICEOVER_CREDITS_PER_MINUTE = 2;
+
 export type UiConfig = {
   title: string;
 
@@ -72,8 +74,7 @@ export const JOB_UI_CONFIG: Record<BackendJobType, UiConfig> = {
     // nothing for the user to pick. Target is the language of the captions.
     showSourceLang: false,
     showTargetLang: true,
-    // No TTS voice-over: the pipeline produces captions and re-muxes whatever
-    // audio the source had (usually none). Revisit if voiceover is wired in.
+    // ASL uses its own None/Female/Male selector, not the legacy Yes/No toggle.
     allowVoiceover: false,
     allowSubtitles: true,
     subtitleOptions: ["Target", "Bilingual"],

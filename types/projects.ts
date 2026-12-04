@@ -38,6 +38,7 @@ export interface JobSettings {
   speaker_count?: number;
   source_language?: string;
   target_language?: string;
+  asl_voiceover?: "none" | "female" | "male";
 }
 
 export interface CreditRequirement {

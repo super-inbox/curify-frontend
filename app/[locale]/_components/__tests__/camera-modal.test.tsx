@@ -3,11 +3,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Provider, createStore } from 'jotai';
 import { modalAtom, createJobContextAtom, userAtom } from '@/app/atoms/atoms';
 import CreateNewModal from '../../(static)/tools/CreateNewModal';
-const mocks = vi.hoisted(() => ({ upload: vi.fn(), create: vi.fn(), track: vi.fn() }));
+const mocks = vi.hoisted(() => ({ upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn() }));
 vi.mock('next-intl', () => ({ useLocale: () => 'en' }));
 vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@/services/video', () => ({ videoService: { uploadVideo: mocks.upload } }));
-vi.mock('@/services/projects', () => ({ projectService: { createProject: mocks.create } }));
+vi.mock('@/services/projects', () => ({ projectService: { createProject: mocks.create, estimateFee: mocks.estimate } }));
 vi.mock('@/services/auth', () => ({ authService: {} }));
 vi.mock('@/services/useTracking', () => ({ useTracking: () => ({ trackAction: mocks.track }) }));
 vi.mock('@/services/taskTracking', () => ({ trackTaskStage: vi.fn(), rememberTaskProject: vi.fn() }));
@@ -38,4 +38,26 @@ it('does not reopen settings after a late upload finishes on a closed modal', as
 });
 it('does not introduce a camera button to other translation tools', () => {
   setup('subtitle_only'); expect(screen.queryByText('Record an ASL video · up to 2 minutes')).toBeNull(); expect(screen.getByText('File upload')).toBeTruthy();
+});
+
+it('defaults to English and None, updates the quote, and submits an explicit stock voice', async () => {
+  mocks.upload.mockResolvedValue({video_id:'v',blob_url:'https://test.invalid/v.mp4'});
+  mocks.estimate.mockResolvedValue(20);mocks.create.mockResolvedValue({project_id:'p'});
+  const store=setup();fireEvent.click(screen.getByText('Record an ASL video · up to 2 minutes'));
+  fireEvent.click(screen.getByText('Confirm take'));await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
+  expect(screen.getByText('English')).toBeTruthy();expect(screen.getByText('16')).toBeTruthy();
+  fireEvent.click(screen.getByText('Female'));expect(screen.getByText('20')).toBeTruthy();
+  fireEvent.click(screen.getByText('Male'));expect(screen.getByText('20')).toBeTruthy();
+  fireEvent.click(screen.getByText('None'));expect(screen.getByText('16')).toBeTruthy();
+  fireEvent.click(screen.getByText('Female'));fireEvent.click(screen.getByText('Translate Signing'));
+  await waitFor(()=>expect(mocks.create).toHaveBeenCalledTimes(1));
+  expect(mocks.create.mock.calls[0][0].job_settings).toMatchObject({target_language:'en',asl_voiceover:'female'});
+  expect(mocks.estimate).toHaveBeenCalledWith(119.5,expect.objectContaining({asl_voiceover:'female'}));
+});
+it('does not submit a voiced task if the backend quote differs', async () => {
+  mocks.upload.mockResolvedValue({video_id:'v',blob_url:'https://test.invalid/v.mp4'});mocks.estimate.mockResolvedValue(16);
+  const store=setup();fireEvent.click(screen.getByText('Record an ASL video · up to 2 minutes'));
+  fireEvent.click(screen.getByText('Confirm take'));await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
+  fireEvent.click(screen.getByText('Male'));fireEvent.click(screen.getByText('Translate Signing'));
+  await waitFor(()=>expect(mocks.estimate).toHaveBeenCalled());expect(mocks.create).not.toHaveBeenCalled();
 });

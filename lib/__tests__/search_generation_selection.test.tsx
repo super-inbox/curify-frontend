@@ -33,6 +33,20 @@ describe('selectable search generation cards',()=>{
    expect(screen.getAllByRole('checkbox')).toHaveLength(4);
    expect(screen.queryByText('Option 4')).toBeNull();
  });
+ it('disables an empty selection, preserves choices on rerender, and selects a new plan',async()=>{
+   mock.plan.mockResolvedValue(plan);
+   const view=render(<Section query="first" locale="en"/>);
+   const boxes=await screen.findAllByRole('checkbox');boxes.forEach(box=>fireEvent.click(box));
+   expect(screen.getByText(/Total: 0/)).toBeTruthy();
+   expect((screen.getByRole('button',{name:/Generate yourself/}) as HTMLButtonElement).disabled).toBe(true);
+   view.rerender(<Section query="first" locale="en"/>);
+   expect(screen.getAllByRole('checkbox').every(box=>!(box as HTMLInputElement).checked)).toBe(true);
+   mock.plan.mockResolvedValue({...plan,directions:directions.slice(0,2)});
+   view.rerender(<Section query="next" locale="en"/>);
+   await waitFor(()=>expect(screen.getAllByRole('checkbox')).toHaveLength(2));
+   expect(screen.getAllByRole('checkbox').every(box=>(box as HTMLInputElement).checked)).toBe(true);
+   expect(screen.getByText(/Total: 10/)).toBeTruthy();
+ });
  it.each([{status:'no_match',directions:[]},{status:'unavailable',directions:[]}])('hides empty and failed plans',async p=>{
    mock.plan.mockResolvedValue(p);
    const {container}=render(<Section query="dumbbell" locale="en"/>);
@@ -52,7 +66,7 @@ describe('selectable search generation cards',()=>{
    const box=screen.getByRole('checkbox');
    expect(link.contains(box)).toBe(false);
    fireEvent.click(box);
-   expect((box as HTMLInputElement).checked).toBe(true);
+   expect((box as HTMLInputElement).checked).toBe(false);
    expect(link.getAttribute('href')).toContain('product=');
  });
  it('charges and generates only selected cards, updating nonadjacent cards by ID',async()=>{
@@ -64,8 +78,10 @@ describe('selectable search generation cards',()=>{
    });
    render(<Section query="dumbbell" locale="en"/>);
    const boxes=await screen.findAllByRole('checkbox');
-   expect((screen.getByRole('button',{name:/Generate yourself/}) as HTMLButtonElement).disabled).toBe(true);
-   fireEvent.click(boxes[1]);fireEvent.click(boxes[3]);
+   expect(boxes.every(box => (box as HTMLInputElement).checked)).toBe(true);
+   expect(screen.getByText(/Total: 20/)).toBeTruthy();
+   expect((screen.getByRole('button',{name:/Generate yourself/}) as HTMLButtonElement).disabled).toBe(false);
+   fireEvent.click(boxes[0]);fireEvent.click(boxes[2]);
    expect(screen.getByText(/Total: 10/)).toBeTruthy();
    fireEvent.click(boxes[1]);expect(screen.getByText(/Total: 5/)).toBeTruthy();fireEvent.click(boxes[1]);
    fireEvent.click(screen.getByRole('button',{name:/Generate yourself/}));

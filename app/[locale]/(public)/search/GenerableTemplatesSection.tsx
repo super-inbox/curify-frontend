@@ -190,6 +190,7 @@ export default function GenerableTemplatesSection({
         const cappedPlan = { ...nextPlan, directions: nextPlan.directions.slice(0, 4) };
         setPlan(cappedPlan);
         setItems(initialItems(cappedPlan.directions));
+        setSelectedIds(cappedPlan.directions.map(direction => direction.template_id));
       })
       .catch((fetchError) => {
         if (controller.signal.aborted) return;

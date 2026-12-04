@@ -34,6 +34,14 @@ export interface RemoveWatermarkResult {
 }
 
 export const projectService = {
+  async estimateFee(seconds: number, jobSettings: JobSettings): Promise<number> {
+    const result = await apiClient.request<{ estimated_fee: number }>("/credits/estimate", {
+      method: "POST", body: JSON.stringify({ video_duration_sec: seconds, job_settings: jobSettings }),
+      headers: { "Content-Type": "application/json" },
+    });
+    if (!Number.isFinite(result.estimated_fee) || result.estimated_fee < 0) throw new Error("Invalid credit quote");
+    return result.estimated_fee;
+  },
   // ✅ Get all projects for current user
   async getUserProjects(): Promise<Project[]> {
     return apiClient.request<Project[]>('/user/projects');
