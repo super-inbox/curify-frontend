@@ -13,6 +13,16 @@ export default function middleware(req: NextRequest) {
   // Hoisted above the block gates below, which both branch on it.
   const host = req.headers.get("host");
 
+  // Redirect explicit English tools URLs before next-intl's internal /en rewrite.
+  // A next.config redirect on that rewrite can redirect /tools/mcp to itself.
+  const englishTools = url.pathname === "/en/tools" || url.pathname.startsWith("/en/tools/");
+  const internalEnglishTools = englishTools && req.headers.get("x-next-intl-locale") === "en";
+  if (englishTools && !internalEnglishTools) {
+    const canonical = new URL(req.url);
+    canonical.pathname = url.pathname.slice(3);
+    return NextResponse.redirect(canonical, { status: 308 });
+  }
+
   // 0) Refuse the corpus-harvesting networks before doing any other work.
   // Every page render here is dynamic (the (public) layout calls headers()),
   // so an un-blocked request costs a full origin render + transfer. See
@@ -145,7 +155,9 @@ export default function middleware(req: NextRequest) {
   if (pinterestDestination) return NextResponse.redirect(pinterestDestination, { status: 307 });
 
   // 2) Run i18n middleware
-  const res = intlMiddleware(req);
+  // next-intl's rewrite may re-enter middleware with its locale header.
+  // Continue to the route instead of canonicalizing that internal URL again.
+  const res = internalEnglishTools ? NextResponse.next() : intlMiddleware(req);
 
   // 3) Pass pathname to layout
   res.headers.set("x-pathname", url.pathname);

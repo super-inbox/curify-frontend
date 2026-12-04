@@ -188,6 +188,11 @@ export default function ToolGenericClient({
       <SearchRedirectTracker surface="tool" />
       <h1 className="text-4xl font-bold mb-4 text-[var(--c1)]">{t("title")}</h1>
       <p className="text-lg mb-6">{t("description", toolCredits)}</p>
+      {slug === "asl-video-translator" && (
+        <Link href="/tools/mcp?source=asl-tool" className="mb-6 inline-block underline">
+          {locale === "zh" ? "在 Claude 或 Codex 中使用 ASL MCP" : "Use ASL MCP in Claude or Codex"}
+        </Link>
+      )}
 
       {tool.action?.type === "sample_request" && (
         <a href="#request-samples" className="mb-8 inline-block rounded-xl bg-purple-700 px-5 py-3 font-semibold text-white">{t("sample.cta")}</a>

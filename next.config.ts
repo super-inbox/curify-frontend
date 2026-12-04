@@ -171,11 +171,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/en/tools/:path*",
-        destination: "/tools/:path*",
-        permanent: true,
-      },
-      {
         source: "/nano-template/world-travel-map-illustration-en",
         destination: "/nano-template/world-travel-map-illustration",
         permanent: true,
