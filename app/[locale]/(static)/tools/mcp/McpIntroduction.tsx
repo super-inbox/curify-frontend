@@ -59,7 +59,7 @@ export default function McpIntroduction({ zh }: { zh: boolean }) {
         <div className="mb-6 flex gap-2" role="group" aria-label={zh ? "选择客户端" : "Choose your client"}>
           {(["claude", "codex"] as const).map((name) => (
             <button key={name} aria-pressed={client === name} onClick={() => { setClient(name); trackAslMcp("guide_view", name); }}
-              className={`rounded-lg border px-4 py-2 ${client === name ? "border-current font-semibold" : "border-black/10"}`}>
+              className={`cursor-pointer rounded-lg border px-4 py-2 ${client === name ? "border-current font-semibold" : "border-black/10"}`}>
               {name === "claude" ? "Claude" : "Codex"}
             </button>
           ))}
