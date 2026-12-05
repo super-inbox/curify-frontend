@@ -3,14 +3,14 @@
 import { useAtom } from "jotai";
 import { modalAtom } from "@/app/atoms/atoms";
 import { useMemo } from "react";
-import Icon from "./Icon";
+import { X } from "lucide-react";
 
 // Shared shell for existing task settings and the material-first entry.
 export const MODAL_PANEL_CLASSES = "bg-white rounded-2xl flex flex-col max-h-[calc(100dvh-3rem)] px-6 sm:px-9 py-6";
 export function ModalHeader({title,onClose,closeLabel="Close"}:{title:string;onClose:()=>void;closeLabel?:string}) {
   return <div className="flex items-start justify-between shrink-0">
     <h3 className="text-base text-[var(--c2)] mb-4">{title}</h3>
-    <button type="button" aria-label={closeLabel} onClick={onClose} className="p-2.5 mt-[-0.25rem] mr-[-0.625rem] cursor-pointer"><Icon name="close" /></button>
+    <button type="button" aria-label={closeLabel} onClick={onClose} className="p-2.5 mt-[-0.25rem] mr-[-0.625rem] cursor-pointer rounded-full text-[var(--c2)] transition-colors hover:bg-[rgba(var(--c1-rgb),0.05)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p-blue)]"><X aria-hidden="true" size={18} /></button>
   </div>;
 }
 

@@ -381,6 +381,14 @@ export async function GET() {
     });
   });
 
+  // Only authored public MCP introductions; OAuth and per-user task pages stay noindex.
+  ["en", "zh"].forEach(locale => {
+    urls += generateUrlEntry(locale, "/tools/mcp", {
+      lastmod: "2026-12-05T00:00:00.000Z",
+      changefreq: "monthly", priority: "0.7", availableLocales: ["en", "zh"],
+    });
+  });
+
   // Static routes
   STATIC_ROUTES.forEach((route) => {
     LOCALES.forEach((locale) => {

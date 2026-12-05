@@ -8,7 +8,7 @@ export default function ToolsNavigation() {
   const zh = useLocale() === "zh";
   const activeMcp = pathname.startsWith("/tools/mcp");
   return (
-    <nav aria-label={zh ? "工具导航" : "Tools navigation"} className="mx-auto flex max-w-6xl gap-1 px-6 py-6">
+    <nav aria-label={zh ? "工具导航" : "Tools navigation"} className="relative mx-auto flex max-w-[1400px] justify-start gap-1 px-6 py-6 sm:px-10">
       {[{ href: "/tools", label: "Tools", active: !activeMcp },
         { href: "/tools/mcp", label: "MCP", active: activeMcp }].map((tab) => (
         <Link key={tab.href} href={tab.href} aria-current={tab.active ? "page" : undefined}

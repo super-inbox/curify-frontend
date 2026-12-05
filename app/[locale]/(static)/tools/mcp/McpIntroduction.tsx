@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSetAtom } from "jotai";
 import { drawerAtom } from "@/app/atoms/atoms";
+import { Link } from "@/i18n/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { aslMcpRequest, AslMcpCapabilities, trackAslMcp } from "@/services/aslMcp";
 
@@ -44,7 +45,7 @@ export default function McpIntroduction({ zh }: { zh: boolean }) {
 
   const url = capabilities?.connection_url || "";
   return (
-    <div className="mx-auto max-w-4xl px-6 pb-24 text-[var(--c1)]">
+    <div className="mx-auto max-w-[1400px] px-6 pb-24 text-[var(--c1)] sm:px-10">
       <header className="mb-12 max-w-2xl">
         <h1 className="mb-5 text-4xl font-semibold leading-tight sm:text-5xl">
           {zh ? "在 Claude 和 Codex 中翻译 ASL 视频" : "Translate ASL videos in Claude and Codex"}
@@ -106,6 +107,7 @@ export default function McpIntroduction({ zh }: { zh: boolean }) {
             : "This is an AI-generated sign-language translation draft. Check meaning and timing against the signing before sharing or using it. Video is processed by Google's model service."}</p>
         </div>
       </section>
+      <p className="mt-8 text-sm text-[var(--c2)]"><Link href="/tools/asl-video-translator" className="font-medium text-[var(--p-blue)] underline underline-offset-4">{zh ? "了解 ASL 视频翻译工具" : "Explore the ASL video translator"}</Link></p>
       <p role="status" className="mt-6 text-sm">{message}</p>
     </div>
   );
