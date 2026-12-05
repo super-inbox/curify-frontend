@@ -4,7 +4,8 @@ const out=process.env.AUDIT_DIR||'/private/tmp/mixed-search-audit';fs.mkdirSync(
 (async()=>{const browser=await chromium.launch({headless:true,channel:'chrome'});const results=[];
  for(let n=0;n<queries.length;n++){
   const query=queries[n];const page=await browser.newPage({viewport:{width:1500,height:1100}});const t=Date.now();const row={query,locale:'en',baseline:process.env.AUDIT_BASELINE||'10ec02ea local with real providers',responses:[],failures:[]};
-  page.on('response',async response=>{if(/\/api\/search-(generation-plan|web-references)(?:\?|$)/.test(response.url())){try{row.responses.push({endpoint:new URL(response.url()).pathname,status:response.status(),elapsedMs:Date.now()-t,body:await response.json()})}catch{}}});
+  const requestStarts=new Map();page.on('request',r=>{if(/\/api\/search-(generation-plan|web-references)(?:\?|$)/.test(r.url()))requestStarts.set(r,Date.now());});
+  page.on('response',async response=>{if(/\/api\/search-(generation-plan|web-references)(?:\?|$)/.test(response.url())){try{row.responses.push({endpoint:new URL(response.url()).pathname,status:response.status(),elapsedMs:Date.now()-t,requestDurationMs:requestStarts.has(response.request())?Date.now()-requestStarts.get(response.request()):null,body:await response.json()})}catch{}}});
   page.on('requestfailed',r=>{if(r.url().includes('/api/search-'))row.failures.push({endpoint:new URL(r.url()).pathname,error:r.failure()?.errorText,elapsedMs:Date.now()-t})});
   try{
    await page.addInitScript(()=>{window.__mixedTimes={};new MutationObserver(()=>{const cards=[...document.querySelectorAll('section[aria-label^="Generate"] article')];for(const kind of ['Template','Web reference'])if(!window.__mixedTimes[kind]&&cards.some(c=>c.textContent.includes(kind)))window.__mixedTimes[kind]=performance.now();}).observe(document,{childList:true,subtree:true});});

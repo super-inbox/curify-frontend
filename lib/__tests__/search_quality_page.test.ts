@@ -271,3 +271,9 @@ it.each([
 });
 
 it('keeps watercolor map results instead of travel merchandise',async()=>{const r=await page('watercolor travel map');expect(r.props.inspirations.length).toBeGreaterThan(0);expect(r.props.inspirations.some((x:any)=>/travel-journal|vocabulary|matching-chart|template-3d-region-landmark/.test(x.id))).toBe(false);});
+
+it('ranks the anatomy structure example ahead of adjacent human science',async()=>{
+ const r=await page('human anatomy infographic');
+ expect(r.props.inspirations[0].id).toBe('template-bilingual-object-structure-labeling-human-body');
+ expect(r.props.inspirations.some((x:any)=>x.id.includes('human-brain-usage'))).toBe(true);
+});

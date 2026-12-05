@@ -1,5 +1,9 @@
 # Search + Content — Umbrella Tracker
 
+## Reference quality and artifact-ranking follow-up
+
+[Six-query real-browser evidence and fixed-image controls](https://github.com/super-inbox/visual-search-adhoc/blob/5379f5d/search-audits/daily_reports/2026-12-05/p1-quality-followup/README.md): query-blind visual observation now has a composition veto over task matching; exact artifact examples rank before same-subject adjacent knowledge. Human anatomy structure labeling moves from fifth to first. 266 focused tests, TypeScript, four live image controls and all six browser/prefill flows passed. Two model stages add bounded cost/latency; subtype recognition remains fallible. P0 branch only, not deployed.
+
 ## Mixed search P1 follow-up
 
 Fixed external project-image extraction and bounded fetch/review, Examples subject/artifact constraints, generic packaging contracts and late URL parameter hydration. [Full six-query browser audit and quality limitations](https://github.com/super-inbox/visual-search-adhoc/blob/4beab31/search-audits/daily_reports/2026-12-05/p1-mixed-search/README.md). 304 distinct focused tests and TypeScript passed; six actual Customize destinations preserve query parameters. Local verification only; not deployed or a new weekly analytics cycle. Reference subtype/composition precision and missing owned samples remain follow-up work.

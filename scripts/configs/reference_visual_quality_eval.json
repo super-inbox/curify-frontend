@@ -1,0 +1,26 @@
+[
+  {
+    "query": "sneaker design",
+    "url": "https://images.squarespace-cdn.com/content/v1/650af7621c56ee6ba49a15d4/6ef8bbc6-fd0a-45d4-9883-e82090f0f184/HIKER.JPG?format=2500w",
+    "expectedAccepted": false,
+    "reason": "Hiking boot is a neighboring footwear subtype"
+  },
+  {
+    "query": "watercolor travel map",
+    "url": "https://countrylivingshop.co.uk/cdn/shop/products/PVgkcWEMF7_1400x.jpg?v=1710778669",
+    "expectedAccepted": false,
+    "reason": "Map is small inside a room mockup"
+  },
+  {
+    "query": "human anatomy infographic",
+    "url": "https://shotframes.com/public/assets/prompt-library/thumbs/1ad3563a2d7785cdbe72effb0e4370be5be90e1743326a34a26b3657f050bbe9-760.webp",
+    "expectedAccepted": true,
+    "reason": "Standalone labeled body anatomy"
+  },
+  {
+    "query": "food packaging design",
+    "url": "https://storage.googleapis.com/gpt-engineer-file-uploads/81pD70qe5DhVeX8TZ3JT42CCH4w1/social-images/social-1779191434451-COP_Linkedin_Website.webp",
+    "expectedAccepted": false,
+    "reason": "Designer marketing banner with small portfolio thumbnails"
+  }
+]

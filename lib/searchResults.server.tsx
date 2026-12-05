@@ -1,4 +1,4 @@
-import {makeExampleSubjectGate} from './exampleSubjectEvidence';
+import {makeExampleSubjectGate,makeExampleArtifactFit} from './exampleSubjectEvidence';
 import SearchTaskHelp from '@/app/[locale]/(public)/search/SearchTaskHelp';
 import { searchHelpIntent } from '@/lib/searchTaskHelp';
 import { productThreeViewGroups, retrievalQuery, needsConcreteSubject, concreteSubjectText, createSubjectMatcher, subjectGroups, sourceVideoUrl, matchesCuratedGallery } from "@/lib/searchQuality";
@@ -1244,6 +1244,10 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   const familyAdjusted = applyFamilySaturation(scoredCandidates);
   const finalSelected = selectFinalCandidates(familyAdjusted, originalIds);
   const recById = new Map(Array.from(inspirationById.values()).map((x) => [x.rec.id, x.rec]));
+  const artifactFit = makeExampleArtifactFit(query);
+  // Strong own artifact evidence precedes tag-only neighboring tasks, while
+  // retaining prior relevance ordering within each tier and all selected IDs.
+  finalSelected.sort((a,b)=>artifactFit(recById.get(b.id)!,templateTitleCategoryBlob.get(b.templateId)??"")-artifactFit(recById.get(a.id)!,templateTitleCategoryBlob.get(a.templateId)??""));
   let inspirations = finalSelected
     .slice(0, TOTAL_CANDIDATE_POOL_CAP)
     .map((c) => recById.get(c.id))

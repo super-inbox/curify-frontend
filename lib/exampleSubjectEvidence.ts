@@ -36,3 +36,22 @@ export function makeExampleSubjectGate(query:string) {
   memo.set(record,accepted);return accepted;
  };
 }
+
+/** Prefer the requested explanatory task over neighboring content on the same
+ * entity. Broad tags and aliases cannot prove what an example actually depicts.
+ * Stable tiering keeps adjacent results and the original-result floor intact. */
+const artifactFacets = [
+ {query:/\banatom(?:y|ical)\b|\bstructure\b|\bcutaway\b|\bexploded\b|结构图|解剖|剖面|爆炸图/i, evidence:/\banatom(?:y|ical)\b|\bstructure\b|\bcutaway\b|\bexploded\b|结构|解剖|剖面|爆炸/i},
+ {query:/\btimeline\b|时间线|时间轴/i,evidence:/\btimeline\b|时间线|时间轴/i},
+ {query:/\bcomparison\b|\bversus\b|\bvs\b|对比/i,evidence:/\bcomparison\b|\bversus\b|\bvs\b|对比/i},
+ {query:/\bmap\b|地图/i,evidence:/\bmaps?\b|地图/i},
+ {query:/\btutorial\b|\bstep.by.step\b|教程|步骤/i,evidence:/\btutorial\b|\bstep.by.step\b|教程|步骤/i},
+];
+export function makeExampleArtifactFit(query:string) {
+ const facets=artifactFacets.filter(f=>f.query.test(query));
+ return (record:SubjectRecord,templateTitle:string):number=>{
+  if(!facets.length)return 0;
+  const own=[templateTitle,...Object.values(record.locales??{}).map(l=>l.title??''),...Object.values(record.params??{}).filter(v=>String(v).length<=200)].join(' ');
+  return facets.filter(f=>f.evidence.test(own)).length/facets.length;
+ };
+}
