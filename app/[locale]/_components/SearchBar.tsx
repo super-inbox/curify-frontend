@@ -290,7 +290,7 @@ export default function SearchBar({ locale }: Props) {
       <form onSubmit={handleSubmit}>
         <div className="relative flex items-center">
           <VideoMaterialEntry locale={locale} />
-          <Search className="absolute left-4 h-5 w-5 text-blue-500 pointer-events-none" />
+          <button type="submit" aria-label="Search" className="absolute left-4 text-blue-500"><Search className="h-5 w-5" /></button>
           <input
             ref={inputRef}
             type="text"

@@ -18,10 +18,12 @@ interface Props {
   title: string;
   open: boolean;
   children: React.ReactNode;
+  onClose?: () => void;
 }
 
 export default function Modal(Props: Props) {
-  const { title, open, children } = Props;
+  const { title, open, children, onClose } = Props;
+  const close = () => onClose ? onClose() : setState(null);
 
   const [state, setState] = useAtom(modalAtom);
 
@@ -48,7 +50,7 @@ export default function Modal(Props: Props) {
           ${MODAL_PANEL_CLASSES} transition-all duration-100 ${opacity} ${shadow}
         `}
       >
-        <ModalHeader title={title} onClose={() => setState(null)} />
+        <ModalHeader title={title} onClose={close} />
         <div className="overflow-y-auto">{children}</div>
       </div>
       <div
@@ -59,7 +61,7 @@ export default function Modal(Props: Props) {
             open ? "bg-[rgba(var(--c1-rgb),0.2)]" : "bg-[rgba(var(--c1-rgb),0)]"
           }
         `}
-        onClick={() => setState(null)}
+        onClick={close}
       />
     </div>
   );

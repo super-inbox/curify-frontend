@@ -4,12 +4,12 @@ import { Provider, createStore } from 'jotai';
 import { modalAtom, createJobContextAtom, userAtom } from '@/app/atoms/atoms';
 import {MATERIAL_KEY} from '@/lib/material-video';
 import CreateNewModal from '../../(static)/tools/CreateNewModal';
-const mocks = vi.hoisted(() => ({ upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn(), fileCallbacks: null as any, metadata: vi.fn(), youtube: vi.fn() }));
+const mocks = vi.hoisted(() => ({ replace: vi.fn(), upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn(), fileCallbacks: null as any, metadata: vi.fn(), youtube: vi.fn() }));
 vi.mock('next-intl', () => ({ useLocale: () => 'en' }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: mocks.replace }) }));
 vi.mock('@/services/video', () => ({ videoService: { uploadVideo: mocks.upload, getYoutubeMetadata: mocks.metadata, uploadYoutubeVideo: mocks.youtube } }));
 vi.mock('@/services/projects', () => ({ projectService: { createProject: mocks.create, estimateFee: mocks.estimate } }));
-vi.mock('@/services/auth', () => ({ authService: {} }));
+vi.mock('@/services/auth', () => ({ authService: {getProfile:vi.fn().mockResolvedValue({})} }));
 vi.mock('@/services/useTracking', () => ({ useTracking: () => ({ trackAction: mocks.track }) }));
 vi.mock('@/services/taskTracking', () => ({ trackTaskStage: vi.fn(), rememberTaskProject: vi.fn() }));
 vi.mock('../Upload', () => ({ default: (props: any) => { mocks.fileCallbacks = props; return <div>File upload</div>; } }));
@@ -127,4 +127,17 @@ it('handles a new import on the same tool route, and ignores another owner',asyn
   expect(store.get(modalAtom)).toBeNull();
   sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({...draft,owner:999}));act(()=>window.dispatchEvent(new Event('curify-material-ready')));
   await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));expect(mocks.upload).not.toHaveBeenCalled();
+});
+
+it('creates a material-origin task from home settings and navigates directly to Magic',async()=>{
+  const store=setup();act(()=>store.set(modalAtom,null));
+  mocks.estimate.mockResolvedValue(8);mocks.create.mockResolvedValue({project_id:'material-home'});mocks.replace.mockClear();
+  sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:999,videoId:'home-video',url:'https://test.invalid/home',seconds:9,task:'asl',createdAt:Date.now()}));
+  act(()=>window.dispatchEvent(new Event('curify-material-ready')));
+  await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
+  expect(mocks.create).not.toHaveBeenCalled();expect(screen.getByText('8')).toBeTruthy();
+  fireEvent.click(screen.getByText('Translate Signing'));
+  await waitFor(()=>expect(mocks.replace).toHaveBeenCalledWith('/magic/material-home'));
+  expect(mocks.create.mock.calls[0][0]).toMatchObject({video_id:'home-video'});
+  expect(mocks.upload).not.toHaveBeenCalled();
 });
