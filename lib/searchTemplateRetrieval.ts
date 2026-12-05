@@ -116,8 +116,6 @@ const CAPABILITY_BY_ID = new Map(
 function isDirectlyGeneratable(template: TemplateShape): boolean {
   return Boolean(
     template.allow_generation === true &&
-      !template.requires_image_upload &&
-      template.image_input !== "required" &&
       template.archetype !== "consumption",
   );
 }
@@ -156,6 +154,7 @@ function buildTemplateDocuments(): TemplateDocument[] {
           : "",
         `Output goal: ${INTENT_META[intent].jtbd}`,
         `Required parameters: ${requiredParams(template).join(", ") || "none"}`,
+        `Subject image: ${template.requires_image_upload || template.image_input === "required" ? "user upload required before generation" : "optional"}`,
       ];
       return {
         template_id: template.id,

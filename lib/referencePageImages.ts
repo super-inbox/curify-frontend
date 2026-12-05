@@ -36,3 +36,12 @@ export function referenceQuality(v:any):number {
  if(v?.complete_for_task!==true||v?.artifact_dominates!==true||v?.subject_match!==true||v?.output_match!==true||v?.inspectable!==true)return 0;
  return Number.isFinite(v.quality)&&v.quality>=3&&v.quality<=5?v.quality:0;
 }
+
+/** Give distinct source sites a chance before retrying siblings from one host. */
+export function diversifyReferenceSources<T extends {url:string}>(sources:T[],limit=8):T[] {
+ const seen=new Set<string>();const first:T[]=[];const rest:T[]=[];
+ for(const source of sources){let host:string;try{host=publicHttpsUrl(source.url).hostname.replace(/^www\./,'');}catch{continue;}
+  if(seen.has(host))rest.push(source);else{seen.add(host);first.push(source);}
+ }
+ return [...first,...rest].slice(0,limit);
+}

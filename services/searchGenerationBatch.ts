@@ -62,15 +62,21 @@ function uniqueExampleId(
   return `${base}-search-${batchId}-${index + 1}`;
 }
 
-export async function startReferenceGeneration(direction: SearchGenerationDirection): Promise<NanoGenerateResponse> {
-  if (!direction.prompt || !direction.reference_image_url?.startsWith('/api/search-reference-image?token=')) throw new Error('Reference is unavailable. Refresh search and try again.');
+export async function importSearchReference(direction: SearchGenerationDirection): Promise<string> {
+  if (!direction.reference_image_url?.startsWith('/api/search-reference-image?token=')) throw new Error('Reference is unavailable. Refresh search and try again.');
   // Import verified bytes through the existing authenticated upload route. The
   // generation backend receives our stored asset, never an arbitrary web URL.
   const response = await fetch(direction.reference_image_url, {signal: AbortSignal.timeout(25_000)});
   if (!response.ok) throw new Error('Reference expired or unavailable. Refresh search and try again.');
   const blob = await response.blob();
   const uploaded = await imageService.uploadImage(new File([blob], 'search-reference.jpg', {type:'image/jpeg'}));
-  return freeformGenerateService.generate({prompt:direction.prompt, reference_image_url:uploaded.blob_url, source_prompt_id:direction.template_id});
+  return uploaded.blob_url;
+}
+
+export async function startReferenceGeneration(direction: SearchGenerationDirection): Promise<NanoGenerateResponse> {
+  if (!direction.prompt) throw new Error('Reference prompt unavailable.');
+  const reference = await importSearchReference(direction);
+  return freeformGenerateService.generate({prompt:direction.prompt, reference_image_url:reference, source_prompt_id:direction.template_id});
 }
 
 export async function runSearchGenerationBatch(
@@ -103,6 +109,7 @@ export async function runSearchGenerationBatch(
     const direction = items[index];
     update(index, { status: "generating", error: undefined });
     try {
+      if (direction.input_pending) throw new Error("Upload a subject image before generating this template.");
       const response = direction.kind === "web_reference"
         ? await (dependencies.startReference ?? startReferenceGeneration)(direction)
         : await dependencies.start(

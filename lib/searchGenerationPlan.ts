@@ -1,3 +1,5 @@
+import {missingGenerationInput, GENERATION_REQUIREMENTS_VERSION} from './searchGenerationRequirements';
+import {generationContract} from './searchGenerationValidation';
 import {selectTemplatePreview, SEARCH_PREVIEW_VERSION} from "./searchTemplatePreview";
 import { searchProviderFailure } from "./searchProviderFailure";
 import {unstable_cache} from "next/cache";
@@ -43,6 +45,7 @@ type CapabilityEntry = {
 
 export type SearchGenerationDirection = {
   kind?: "template" | "web_reference";
+  input_pending?: boolean;
   preview_kind?: "matched_example" | "template_sample" | "unavailable";
   preview_example_id?: string;
   sample_subject?: string;
@@ -97,14 +100,6 @@ function normalizeQuery(value: string): string {
   return tsToSc(value.trim().toLowerCase().replace(/×/g, "x"));
 }
 
-function requiresReferenceImage(value: string): boolean {
-  const normalized = normalizeQuery(value);
-  return (
-    normalized === "证件照" ||
-    /\b(?:id|passport) photos?\b/.test(normalized)
-  );
-}
-
 function requiredParams(templateId: string, locale = "en"): string[] {
   const template = TEMPLATE_BY_ID.get(templateId);
   const localized =
@@ -123,8 +118,6 @@ function isDirectlyGeneratable(templateId: string): boolean {
   const template = TEMPLATE_BY_ID.get(templateId);
   return Boolean(
     template?.allow_generation === true &&
-      !template.requires_image_upload &&
-      template.image_input !== "required" &&
       template.archetype !== "consumption",
   );
 }
@@ -144,6 +137,7 @@ function decorateDirection(
   const capability = CAPABILITY_BY_ID.get(match.template_id);
   return {
     template_id: match.template_id,
+    input_pending: !!(TEMPLATE_BY_ID.get(match.template_id)?.requires_image_upload || TEMPLATE_BY_ID.get(match.template_id)?.image_input === "required"),
     title:
       capability?.title ||
       match.template_id.replace(/^template-/, "").replace(/-/g, " "),
@@ -182,24 +176,23 @@ async function buildUncachedSearchGenerationPlan(
     diagnostics: { stage, reason, rejected },
     notice: locale.toLowerCase().startsWith("zh")
       ? status === "unavailable" ? "模板推荐服务暂时不可用，尚未完成匹配。请稍后重试。"
-        : status === "needs_input" ? "请补充具体任务或必要的参考图片，再选择生成方案。"
+        : status === "needs_input" ? "请补充具体任务、设计简报、回顾事件或必要的参考图片，再选择生成方案。"
         : "暂未找到符合主体和任务要求的生成方案。可以补充用途或所需格式后再试。"
       : status === "unavailable" ? "Template recommendations are temporarily unavailable; matching could not be completed. Please try again later."
-        : status === "needs_input" ? "Add the intended task or the required reference image before choosing a generation direction."
+        : status === "needs_input" ? "Add the intended task, design brief, review events, or required reference image before choosing a generation direction."
         : "No generation direction met the subject and task requirements. Try adding the intended use or format.",
   });
   if (query.trim().length < 2) return empty("needs_input", "input", "insufficient_query");
-  if (requiresReferenceImage(query)) {
-    const plan = empty("needs_input", "input", "reference_required");
-    plan.notice = locale.toLowerCase().startsWith("zh")
-      ? "证件照需要上传本人照片，当前搜索页仅支持无需参考图的直接生成。"
-      : "ID photos require a portrait upload; this search flow currently supports text-only generation.";
-    return plan;
-  }
   let candidateIds: string[];
   try {
     candidateIds = [...new Set((await dependencies.candidateRetriever(query)).map(m => m.template_id))].slice(0, 18);
   } catch (error) { return empty("unavailable", "retrieval", searchProviderFailure(error, "retrieval_failed")); }
+  const inputReasons = candidateIds.map(id => {
+    const contract = generationContract({template_id:id,params:{}}, locale);
+    return contract ? missingGenerationInput(query, contract.base_prompt) : null;
+  }).filter(reason => reason === 'design_brief'
+    ? /(?:presentation|design) board|设计展板|展示板/i.test(query)
+    : reason === 'timeline_events' && /review|recap|retrospective|timeline|回顾|复盘|时间线|时间轴/i.test(query));
   let matches: TemplateMatch[];
   try { matches = candidateIds.length ? await dependencies.targetedReranker(query, candidateIds) : []; }
   catch (error) { return empty("unavailable", "rerank", searchProviderFailure(error, "rerank_failed")); }
@@ -207,7 +200,7 @@ async function buildUncachedSearchGenerationPlan(
   const proposals: SearchGenerationDirection[] = [];
   const seen = new Set<string>();
   for (const rawMatch of matches) {
-    const match = bindGenerationQuery(rawMatch, query);
+    const match = {...bindGenerationQuery(rawMatch, query), input_pending: !!(TEMPLATE_BY_ID.get(rawMatch.template_id)?.requires_image_upload || TEMPLATE_BY_ID.get(rawMatch.template_id)?.image_input === "required")};
     if (seen.has(match.template_id)) continue;
     seen.add(match.template_id);
     const reason: RejectionCode | null = !candidateIds.includes(match.template_id) ? "outside_candidates"
@@ -232,17 +225,17 @@ async function buildUncachedSearchGenerationPlan(
     const rows = verdicts.filter(v => v.template_id === proposal.template_id);
     const verdict = rows.length === 1 ? rows[0] : undefined;
     if (!verdict || verdict.reasons.includes("invalid_verdict")) return empty("unavailable", "validation", "validation_invalid_response");
-    if (verdict.accepted && verdict.reasons.length === 0) approved.add(proposal.template_id);
+    if ((verdict.accepted && verdict.reasons.length === 0) || (proposal.input_pending && verdict.reasons.length === 1 && verdict.reasons[0] === "reference_required")) approved.add(proposal.template_id);
     else rejected.push({ template_id: proposal.template_id, reasons: verdict.reasons.length ? verdict.reasons : ["invalid_verdict"] });
   }
   let directions = proposals.filter(p => approved.has(p.template_id));
   let source: SearchGenerationPlan["source"] = "similarity";
   if (!directions.length && fallback && approved.has(fallback.template_id)) { directions = [fallback]; source = "fallback"; }
-  if (!directions.length) return empty(rejected.some(r => r.reasons.length === 1 && r.reasons[0] === "reference_required") ? "needs_input" : "no_match", "validation", "no_compatible_direction");
+  if (!directions.length) return empty(inputReasons.length > 0 || rejected.some(r => r.reasons.length === 1 && r.reasons[0] === "reference_required") ? "needs_input" : "no_match", "validation", "no_compatible_direction");
   return {
     source, status: "ready", directions,
     credits_per_image: SEARCH_GENERATION_CREDITS_PER_IMAGE,
-    total_credits: directions.length * SEARCH_GENERATION_CREDITS_PER_IMAGE,
+    total_credits: directions.filter(d=>!d.input_pending).length * SEARCH_GENERATION_CREDITS_PER_IMAGE,
     diagnostics: { stage: "validation", reason: "validated", rejected },
   };
 }
@@ -252,7 +245,7 @@ async function buildUncachedSearchGenerationPlan(
 const planVersion = createHash('sha256').update(JSON.stringify(nanoTemplates))
   .update(TEMPLATE_DOCUMENTS_HASH).update(GENERATION_VALIDATION_PROMPT)
   .update(TEMPLATE_RETRIEVAL_CACHE_CONTRACT).update(TEMPLATE_RERANK_CACHE_CONTRACT)
-  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update(SEARCH_PREVIEW_VERSION).update('planner-selection-v5').digest('hex');
+  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update(SEARCH_PREVIEW_VERSION).update(GENERATION_REQUIREMENTS_VERSION).update('planner-material-v7').digest('hex');
 class UnavailablePlan extends Error { constructor(public plan:SearchGenerationPlan) {super('plan_unavailable');} }
 const sharedPlan = unstable_cache(async (query:string, locale:string) => {
   const plan = await buildUncachedSearchGenerationPlan(query, locale);

@@ -14,6 +14,7 @@ vi.mock('@/services/auth',()=>({authService:{getProfile:mock.profile}}));
 vi.mock('@/services/searchGenerationBatch',()=>({runSearchGenerationBatch:mock.batch}));
 vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:mock.track})}));
 vi.mock('next/link',()=>({default:({children,...props}:any)=><a {...props}>{children}</a>}));
+vi.mock('@/app/[locale]/(public)/search/SearchMaterialBatch',()=>({default:({directions,onClose}:any)=><div role="dialog"><p>Batch settings: {directions.map((d:any)=>d.template_id).join(',')}</p><button onClick={onClose}>Close batch</button></div>}));
 import Section from '@/app/[locale]/(public)/search/GenerableTemplatesSection';
 const directions=Array.from({length:5},(_,i)=>({template_id:`template-${i}`,title:`Option ${i}`,params:{topic:'dumbbell'},confidence:.9,reason:'A useful direction'}));
 const plan={status:'ready',directions,credits_per_image:5,total_credits:25};
@@ -54,7 +55,7 @@ describe('selectable search generation cards',()=>{
    await act(async()=>{});
    expect(container.innerHTML).toBe('');
  });
- it('links the whole card to the template with query-derived parameters and keeps selection separate',async()=>{
+ it('keeps customization and material actions separate with query-derived parameters',async()=>{
    mock.plan.mockResolvedValue({...plan,directions:[{...directions[0],params:{product:'坚果包装',style:'简约 & 自然'}}]});
    render(<Section query="坚果包装" locale="zh"/>);
    const link=await screen.findByRole('link',{name:/Option 0/});
@@ -64,48 +65,24 @@ describe('selectable search generation cards',()=>{
    expect(url.searchParams.get('style')).toBe('简约 & 自然');
    expect(url.hash).toBe('#reproduce');
    expect(link.className).toContain('after:inset-0');
+   expect(screen.queryByRole('button',{name:/用我的素材制作/})).toBeNull();
    const box=screen.getByRole('checkbox');
    expect(link.contains(box)).toBe(false);
    fireEvent.click(box);
    expect((box as HTMLInputElement).checked).toBe(false);
    expect(link.getAttribute('href')).toContain('product=');
  });
- it('allows only one quote confirmation while the profile check is pending',async()=>{
-   mock.plan.mockResolvedValue(plan);
-   let resolve!:(value:any)=>void;
-   mock.profile.mockReturnValueOnce(new Promise(r=>{resolve=r;})).mockResolvedValue(mock.user);
-   vi.spyOn(window,'confirm').mockReturnValue(true);
-   mock.batch.mockResolvedValue([]);
-   render(<Section query="sneaker design" locale="en"/>);
-   await screen.findAllByRole('checkbox');
-   const button=screen.getByRole('button',{name:/Generate yourself/});
-   fireEvent.click(button);fireEvent.click(button);
-   await act(async()=>resolve(mock.user));
-   await waitFor(()=>expect(mock.batch).toHaveBeenCalledTimes(1));
-   expect(window.confirm).toHaveBeenCalledTimes(1);
- });
- it('charges and generates only selected cards, updating nonadjacent cards by ID',async()=>{
-   mock.plan.mockResolvedValue(plan);mock.profile.mockResolvedValue(mock.user);
-   vi.spyOn(window,'confirm').mockReturnValue(true);
-   mock.batch.mockImplementation(async(selected:any[],options:any)=>{
-     const done=selected.map(d=>({...d,status:'completed',resultUrl:`https://example.com/${d.template_id}.png`}));
-     done.forEach((d,i)=>options.onUpdate(i,d));return done;
-   });
+ it('opens selected batch settings without charging or a browser confirmation',async()=>{
+   mock.plan.mockResolvedValue(plan);vi.spyOn(window,'confirm').mockReturnValue(true);
    render(<Section query="dumbbell" locale="en"/>);
    const boxes=await screen.findAllByRole('checkbox');
-   expect(boxes.every(box => (box as HTMLInputElement).checked)).toBe(true);
-   expect(screen.getByText(/Total: 20/)).toBeTruthy();
-   expect((screen.getByRole('button',{name:/Generate yourself/}) as HTMLButtonElement).disabled).toBe(false);
    fireEvent.click(boxes[0]);fireEvent.click(boxes[2]);
    expect(screen.getByText(/Total: 10/)).toBeTruthy();
-   fireEvent.click(boxes[1]);expect(screen.getByText(/Total: 5/)).toBeTruthy();fireEvent.click(boxes[1]);
    fireEvent.click(screen.getByRole('button',{name:/Generate yourself/}));
-   await waitFor(()=>expect(mock.batch).toHaveBeenCalledTimes(1));
-   expect(mock.batch.mock.calls[0][0].map((d:any)=>d.template_id)).toEqual(['template-1','template-3']);
-   expect(window.confirm).toHaveBeenCalledWith('Generate 2 images for up to 10 credits?');
-   await waitFor(()=>expect(screen.getAllByRole('link',{name:'Download'})).toHaveLength(2));
-   expect(screen.getAllByRole('checkbox')).toHaveLength(4);
+   expect(screen.getByRole('dialog').textContent).toContain('template-1,template-3');
+   expect(mock.batch).not.toHaveBeenCalled();expect(window.confirm).not.toHaveBeenCalled();
  });
+
 });
 
 describe('template display names',()=>{
@@ -178,4 +155,14 @@ it('shows incoming progress while template matching remains independently pendin
  expect(screen.getByText('referenceProgress')).toBeTruthy();
  await act(async()=>{controller.enqueue(new TextEncoder().encode('{"type":"done"}\n'));controller.close()});
  expect(screen.queryByText('reviewingReferences')).toBeNull();expect(screen.getByText('Matching templates…')).toBeTruthy();
+});
+
+it('does not preselect or charge pending-upload directions',async()=>{
+ mock.plan.mockResolvedValue({...plan,directions:[{...directions[0],input_pending:true}]});
+ render(<Section query="my product" locale="en"/>);
+ const box=await screen.findByRole('checkbox');
+ expect((box as HTMLInputElement).disabled).toBe(false);
+ expect((box as HTMLInputElement).checked).toBe(false);
+ expect(screen.getByText(/Total: 0/)).toBeTruthy();
+ fireEvent.click(box);expect(screen.getByText(/Total: 5/)).toBeTruthy();
 });
