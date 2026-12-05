@@ -17,7 +17,7 @@ import ToolsGrid from "@/app/[locale]/_components/ToolsGrid";
 import UseCaseChipsRow from "@/app/[locale]/_components/UseCaseChipsRow";
 import RelatedBlogsByCategory from "@/app/[locale]/_components/RelatedBlogsByCategory";
 import type { ToolDef } from "@/lib/tools-registry";
-import { USE_CASES, PERSONA_BLOG_CATEGORIES, getUseCaseBySlug } from "@/lib/use-cases";
+import { USE_CASES, PERSONA_BLOG_CATEGORIES, PERSONA_PINNED_BLOGS, getUseCaseBySlug } from "@/lib/use-cases";
 import useCaseTranscripts from "@/lib/use_case_transcripts.json";
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 
@@ -674,6 +674,7 @@ export default function UseCaseClient({
           categories={relatedBlogCategories}
           locale={locale}
           max={8}
+          pinnedSlugs={PERSONA_PINNED_BLOGS[slug]}
           heading={tGlobal("interconnection.relatedReading", {
             defaultValue: "Related reading",
           })}

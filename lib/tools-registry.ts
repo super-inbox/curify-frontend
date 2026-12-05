@@ -1055,6 +1055,7 @@ export const TOOL_PINNED_BLOGS: Record<string, string[]> = {
   // and `asl-video-translator` carries lastmod 2026-06-05, so the freshness sort
   // would never surface it in the 3 slots the component renders.
   "asl-video-translator": ["asl-video-translator", "asl-visual-study-guide"],
+  "video-dubbing": ["social-media-publishing-workflow"],
   "product-video":              ["product-photos-to-feature-video", "batch-product-image-quality-control", "ghost-mannequin-ai-guide"],
   "ecommerce-photo":            ["product-photos-to-feature-video", "batch-product-image-quality-control", "ghost-mannequin-ai-guide"],
   "ai-product-photo-generator": ["product-photos-to-feature-video", "batch-product-image-quality-control", "ghost-mannequin-ai-guide"],

@@ -224,3 +224,9 @@ export const PERSONA_BLOG_CATEGORIES: Record<string, string[]> = {
   "for-merch-operators":   ["merch-pod"],
   "for-photographers":     ["creator-tools", "design-branding"],
 };
+
+export const PERSONA_PINNED_BLOGS: Record<string, string[]> = {
+  "for-creators": ["social-media-publishing-workflow"],
+  "for-marketers": ["social-media-publishing-workflow"],
+  "for-dtc-brands": ["social-media-publishing-workflow"],
+};

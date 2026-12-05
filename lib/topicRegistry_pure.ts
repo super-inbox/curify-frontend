@@ -184,6 +184,7 @@ const TOPIC_BLOG_TAG: Record<string, string> = {
 // posts; only this one is the canonical world-cup explainer).
 // Resolved against public/data/blogs.json by slug.
 const TOPIC_BLOG_SLUGS: Record<string, string[]> = {
+  "social-media-posts": ["social-media-publishing-workflow"],
   // Main WC topic page — links to the hub blog + the 3 new 2026-06-05
   // longform posts + the 4 existing prompt-recipe posts.
   "world-cup": [
