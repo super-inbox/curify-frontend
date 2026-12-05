@@ -17,14 +17,16 @@ import { useEffect, useState, useRef } from "react";
 import {
   ChevronDown,
   Home,
-  Bell,
+  Wrench,
+  Images,
   PlusSquare,
   Menu,
-  Video,
+  Compass,
   BookOpen,
   Search,
   X,
 } from "lucide-react";
+import VideoMaterialEntry from "@/app/[locale]/_components/VideoMaterialEntry";
 import SearchBar from "@/app/[locale]/_components/SearchBar";
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 import {
@@ -250,25 +252,26 @@ export default function Header() {
               icon={<Home className="h-7 w-7 stroke-[2]" />}
               active={pathname === "/"}
             />
+            <VideoMaterialEntry locale={locale} variant="sidebar" />
             <HeaderTrackedLink
               href="/inspiration-hub"
               label={t("trending")}
               contentId="header_discover"
-              icon={<Video className="h-7 w-7 stroke-[2]" />}
+              icon={<Compass className="h-7 w-7 stroke-[2]" />}
               active={pathname === "/inspiration-hub"}
             />
             <HeaderTrackedLink
               href="/nano-banana-pro-prompts"
               label={t("gallery")}
               contentId="header_gallery"
-              icon={<PlusSquare className="h-7 w-7 stroke-[2]" />}
+              icon={<Images className="h-7 w-7 stroke-[2]" />}
               active={pathname === "/nano-banana-pro-prompts"}
             />
             <HeaderTrackedLink
               href="/tools"
               label={t("tools")}
               contentId="header_tools"
-              icon={<Bell className="h-7 w-7 stroke-[2]" />}
+              icon={<Wrench className="h-7 w-7 stroke-[2]" />}
               active={pathname === "/tools"}
             />
             <HeaderTrackedLink

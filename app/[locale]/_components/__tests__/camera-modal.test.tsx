@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Provider, createStore } from 'jotai';
 import { modalAtom, createJobContextAtom, userAtom } from '@/app/atoms/atoms';
 import {MATERIAL_KEY} from '@/lib/material-video';
+import VideoMaterialEntry from '../VideoMaterialEntry';
 import CreateNewModal from '../../(static)/tools/CreateNewModal';
 const mocks = vi.hoisted(() => ({ replace: vi.fn(), upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn(), fileCallbacks: null as any, metadata: vi.fn(), youtube: vi.fn() }));
 vi.mock('next-intl', () => ({ useLocale: () => 'en' }));
@@ -10,7 +11,7 @@ vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace
 vi.mock('@/services/video', () => ({ videoService: { uploadVideo: mocks.upload, getYoutubeMetadata: mocks.metadata, uploadYoutubeVideo: mocks.youtube } }));
 vi.mock('@/services/projects', () => ({ projectService: { createProject: mocks.create, estimateFee: mocks.estimate } }));
 vi.mock('@/services/auth', () => ({ authService: {getProfile:vi.fn().mockResolvedValue({})} }));
-vi.mock('@/services/useTracking', () => ({ useTracking: () => ({ trackAction: mocks.track }) }));
+vi.mock('@/services/useTracking', () => ({ useTracking: () => ({ trackAction: mocks.track, track: mocks.track }) }));
 vi.mock('@/services/taskTracking', () => ({ trackTaskStage: vi.fn(), rememberTaskProject: vi.fn() }));
 vi.mock('../Upload', () => ({ default: (props: any) => { mocks.fileCallbacks = props; return <div>File upload</div>; } }));
 vi.mock('../Modal', () => ({ default: ({ open, children }: any) => open ? <div>{children}</div> : null }));
@@ -140,4 +141,20 @@ it('creates a material-origin task from home settings and navigates directly to 
   await waitFor(()=>expect(mocks.replace).toHaveBeenCalledWith('/magic/material-home'));
   expect(mocks.create.mock.calls[0][0]).toMatchObject({video_id:'home-video'});
   expect(mocks.upload).not.toHaveBeenCalled();
+});
+
+it('hands a recorded sidebar video to ASL settings from the default context',async()=>{
+ const store=createStore();store.set(userAtom,{user_id:999,non_expiring_credits:100} as any);
+ mocks.upload.mockResolvedValue({video_id:'sidebar-video',blob_url:'videos/999/sidebar-video/source.mp4'});
+ render(<Provider store={store}><VideoMaterialEntry locale="en" variant="sidebar"/><CreateNewModal/></Provider>);
+ fireEvent.click(screen.getByRole('button',{name:'Start video project'}));
+ fireEvent.click(screen.getByText('Record video'));
+ fireEvent.click(screen.getByText('Confirm take'));
+ await screen.findByText('Translate ASL signing');
+ fireEvent.click(screen.getByText('Translate ASL signing'));
+ fireEvent.click(screen.getByText('Continue to settings and quote'));
+ await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
+ expect(screen.getByText('Translate Signing')).toBeTruthy();
+ expect(screen.getByText('English')).toBeTruthy();
+ expect(mocks.create).not.toHaveBeenCalled();
 });

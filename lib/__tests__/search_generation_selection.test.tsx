@@ -70,6 +70,20 @@ describe('selectable search generation cards',()=>{
    expect((box as HTMLInputElement).checked).toBe(false);
    expect(link.getAttribute('href')).toContain('product=');
  });
+ it('allows only one quote confirmation while the profile check is pending',async()=>{
+   mock.plan.mockResolvedValue(plan);
+   let resolve!:(value:any)=>void;
+   mock.profile.mockReturnValueOnce(new Promise(r=>{resolve=r;})).mockResolvedValue(mock.user);
+   vi.spyOn(window,'confirm').mockReturnValue(true);
+   mock.batch.mockResolvedValue([]);
+   render(<Section query="sneaker design" locale="en"/>);
+   await screen.findAllByRole('checkbox');
+   const button=screen.getByRole('button',{name:/Generate yourself/});
+   fireEvent.click(button);fireEvent.click(button);
+   await act(async()=>resolve(mock.user));
+   await waitFor(()=>expect(mock.batch).toHaveBeenCalledTimes(1));
+   expect(window.confirm).toHaveBeenCalledTimes(1);
+ });
  it('charges and generates only selected cards, updating nonadjacent cards by ID',async()=>{
    mock.plan.mockResolvedValue(plan);mock.profile.mockResolvedValue(mock.user);
    vi.spyOn(window,'confirm').mockReturnValue(true);
