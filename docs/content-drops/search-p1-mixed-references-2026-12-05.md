@@ -1,0 +1,26 @@
+# Search P1 follow-up — 2026-12-05
+
+The six-query mixed search audit found three systemic failures: inherited metadata could establish an example's identity, packaging prompts demanded facts that users had not supplied, and external discovery only inspected page covers with a weak relevance verdict.
+
+- Examples now require identity evidence from their own title/short parameters or explicitly named template family. Tags only support modifiers. Original-query conditions, requested artifact forms and taxonomy aesthetic styles must be supported; long rendering briefs cannot establish an incidental subject. Existing compound/multilingual constraints retain precedence. This is a bounded lexical safeguard, not a new multilingual semantic search engine.
+- Food packaging's canonical prompt now supports category-level concepts and omits unspecified brands, claims, ingredients, certifications and weight. Reranking/readiness share that contract; unsupported factual details remain disallowed. IDs, example URLs and parameter schema are unchanged.
+- External references extract declared project images from metadata, JSON-LD and responsive/lazy image markup, rank page candidates before bounded fetching, and check actual images for subject, artifact, inspectability, completeness and quality. A visible-text guard rejects common placeholder copy even if the model approves the layout. Quality ordering, source-domain diversity and byte deduplication precede the existing five-card mixed cap.
+- DNS, redirects, fetch and review now share bounded cancellation; source processing has a 22-second budget after discovery (20-second provider timeout). Image processing concurrency is capped at four per request. Partial verified references survive slow-source failures. Stage counts distinguish fetching, decoding and quality rejection.
+
+Validation uses the same six public queries, four intent controls, real browser/provider responses, Examples and reference screenshots, actual first-card timing, selection and credit totals. No paid generation or deployment is included. Audit evidence remains in visual-search-adhoc; see the workstream index for the immutable report link.
+
+New server image-review requests use gpt-4.1; this is more expensive than the prior gpt-4o-mini single-image check. Work is bounded to eight source pages / four candidate images per page and cached when accepted. Reference supply is not deterministic, and a successful generation is not implied by a valid candidate. Search previews remain samples; absent owned samples are not repaired by borrowing another template's output.
+
+The actual Customize destination exposed a second parameter bug: optional-image workbenches initialized from placeholders before URL hydration and never consumed the later query seeds. The shared parameter hook now applies late seeds only to untouched fields, preserves uploads/results, resets for template changes, and respects explicit recovery overrides without replaying them over later user edits. The browser collector now navigates Customize and asserts actual form values. Four dedicated UI regressions cover these transitions.
+
+## Verification and remaining quality limits
+
+304 distinct focused tests passed, along with TypeScript and diff checks. Six real browser search flows and six Customize destinations passed selection, credit totals and actual parameter assertions. [Screenshots, sanitized responses, intermediate failures and manual ratings](https://github.com/super-inbox/visual-search-adhoc/blob/4beab31/search-audits/daily_reports/2026-12-05/p1-mixed-search/README.md). Final observed external availability was 6/6 queries (11 images), versus the prior 3/6 (4 images); caching and variable provider results mean this is not a controlled reliability estimate.
+
+34 Example positions were reviewed: 24 exact and 10 useful adjacent. Human anatomy still ranks adjacent science content above its strongest anatomy example. External footwear subtype precision and a small map inside a room mockup remain quality false positives. This change does not claim perfect relevance, production deployment or verified paid generation.
+
+## Follow-up: external precision and Examples order
+
+Added query-blind visual observation followed by text-only task adjudication. The independent composition verdict cannot be overruled: marketing banners, environment mockups and artifact area below 60% are rejected; sibling/broader/unknown visual subject matches fail closed. Explicit artifact-fit tiers promote structure, timeline, comparison, map and tutorial examples using own title/parameters and template title, not broad tags.
+
+[Final evidence and caveats](https://github.com/super-inbox/visual-search-adhoc/blob/5379f5d/search-audits/daily_reports/2026-12-05/p1-quality-followup/README.md): 266 focused tests and TypeScript passed, all six real browser flows passed, and four fixed-image model decisions matched expectations. Anatomy structure labeling is first rather than fifth. Two bounded model calls replace one, within the existing source deadline. The HIKER image is rejected for insufficient area; the model still ambiguously labels its subtype, so semantic perfection is not claimed. No deployment or paid image generation.

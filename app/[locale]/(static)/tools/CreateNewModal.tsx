@@ -2,6 +2,7 @@
 "use client";
 import { trackTaskStage, rememberTaskProject } from "@/services/taskTracking";
 
+import { MATERIAL_KEY, readVideoMaterial, VIDEO_TASKS } from "@/lib/material-video";
 import { youtubeSource } from "@/lib/searchQuality";
 import { useAtom } from "jotai";
 import {
@@ -39,7 +40,20 @@ export default function CreateNewModal() {
   const [user] = useAtom(userAtom);
   const [, setDrawerState] = useAtom(drawerAtom);
 
-  const [jobCtx] = useAtom(createJobContextAtom);
+  const [jobCtx, setJobCtx] = useAtom(createJobContextAtom);
+  const importedMaterial = useRef<string | null>(null);
+  const [materialVersion, setMaterialVersion] = useState(0);
+  useEffect(() => { const refresh = () => setMaterialVersion(v => v + 1); window.addEventListener("curify-material-ready", refresh); return () => window.removeEventListener("curify-material-ready", refresh); }, []);
+  const [materialTask, setMaterialTask] = useState<string | null>(null);
+  const materialOwner = useRef(user?.user_id);
+  useEffect(() => {
+    if (materialOwner.current !== user?.user_id && materialTask) {
+      setModalState(null);
+      setMaterialTask(null);
+      try { sessionStorage.removeItem(MATERIAL_KEY); } catch {}
+    }
+    materialOwner.current = user?.user_id;
+  }, [user?.user_id, materialTask]);
   const job_type: BackendJobType = (jobCtx?.job_type as BackendJobType) ?? "subtitle_only";
   const ui = getJobUiConfig(job_type);
 
@@ -102,6 +116,39 @@ export default function CreateNewModal() {
     cameraTrack('uploaded');
     setModalState('setting');
   };
+
+  useEffect(() => {
+    if (modalState === 'add' || modalState === 'setting') return;
+    if (materialTask) { try { sessionStorage.removeItem(MATERIAL_KEY); } catch {} }
+    setMaterialTask(null);
+    setLocalPreviewUrl(null);
+    setUploadedFile(null);
+    setVideoId(null);
+    setVideoBlobUrl("");
+    setDurationSeconds(0);
+    setDuration("");
+    setIsUploading(false);
+    setIsYoutubeUpload(false);
+    setYoutubeMeta(null);
+    setProbingYoutube(false);
+  }, [modalState]);
+
+  useEffect(() => {
+    if (!user?.user_id) return;
+    let draft;
+    try { draft = readVideoMaterial(sessionStorage.getItem(MATERIAL_KEY), user.user_id); } catch { return; }
+    if (!draft) return;
+    const token = `${draft.videoId}:${draft.createdAt}`;
+    if (importedMaterial.current === token) return;
+    const task = VIDEO_TASKS.find(t => t.id === draft.task)!;
+    if (!window.location.pathname.endsWith(`/tools/${task.slug}`)) return;
+    if (job_type !== task.job) { setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job}); return; }
+    importedMaterial.current = token;
+    setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(draft.url);
+    setUploadedFile(new File([], 'uploaded-video.mp4')); applyDuration(draft.seconds);
+    setMaterialTask(task.id); setIsUploading(false); setModalState('setting');
+    trackAction({contentId:`material-video:settings:${task.id}`,contentType:'menu_link'},'click');
+  }, [user?.user_id, job_type, jobCtx, materialVersion]);
 
   const remainingCredits =
     ((user as any)?.non_expiring_credits ?? 0) + ((user as any)?.expiring_credits ?? 0);
@@ -177,18 +224,21 @@ export default function CreateNewModal() {
   const handleYoutubeProbe = async () => {
     const url = youtubeUrl.trim();
     if (!url || probingYoutube || isUploading) return;
+    const epoch = cameraEpoch.current;
     setProbingYoutube(true);
     try {
       const meta = await videoService.getYoutubeMetadata(url);
-      if (!meta || !meta.duration_seconds) throw new Error("no duration");
+      if (epoch !== cameraEpoch.current) return;
+      if (!meta || !Number.isFinite(meta.duration_seconds) || meta.duration_seconds <= 0) throw new Error("no duration");
       setYoutubeMeta(meta);
       applyDuration(meta.duration_seconds);
     } catch (error) {
+      if (epoch !== cameraEpoch.current) return;
       console.error("YouTube metadata probe failed:", error);
       setYoutubeMeta(null);
       alert("Couldn't read this YouTube video. It may be private, age-restricted, live, or unavailable. Please check the URL.");
     } finally {
-      setProbingYoutube(false);
+      if (epoch === cameraEpoch.current) setProbingYoutube(false);
     }
   };
 
@@ -196,19 +246,23 @@ export default function CreateNewModal() {
   // video, then advance to the settings screen — same as before.
   const handleYoutubeDownload = async () => {
     const url = youtubeUrl.trim();
-    if (!url || isUploading) return;
+    if (!url || isUploading || !youtubeMeta) return;
+    const epoch = cameraEpoch.current;
     setIsUploading(true);
     setIsYoutubeUpload(true);
     try {
       const result = await videoService.uploadYoutubeVideo(url);
+      if (epoch !== cameraEpoch.current) return;
       if (!result || !result.video_id) throw new Error("Invalid response from server");
       setVideoId(result.video_id);
       setVideoBlobUrl(result.blob_url);
       setLocalPreviewUrl(result.blob_url);
       setUploadedFile(new File([], `youtube_${result.video_id}.mp4`));
       setIsUploading(false);
+      trackTaskStage("upload");
       setModalState("setting");
     } catch (error) {
+      if (epoch !== cameraEpoch.current) return;
       console.error("YouTube upload failed:", error);
       alert("Failed to download YouTube video. Please check the URL and try again.");
       setIsUploading(false);
@@ -217,7 +271,7 @@ export default function CreateNewModal() {
   };
 
   const handleStart = async () => {
-    if (isStartingRef.current) return;
+    if (isStartingRef.current || !Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
     isStartingRef.current = true;
 
     try {
@@ -294,6 +348,12 @@ export default function CreateNewModal() {
       const newProject = await projectService.createProject(payload);
       trackTaskStage("accepted");
       rememberTaskProject(newProject.project_id);
+      if (materialTask && user?.user_id) {
+        trackAction({contentId:`material-video:accepted:${materialTask}`,contentType:'menu_link'},'click');
+        try { sessionStorage.setItem(`material-project:${user.user_id}:${newProject.project_id}`, JSON.stringify({task:materialTask,stages:[]})); } catch {}
+        try { sessionStorage.removeItem(MATERIAL_KEY); } catch {}
+        setMaterialTask(null);
+      }
 
       // Thin auth probe before navigating to /magic/<id>. The page is
       // server-gated by the middleware (middleware.ts:45-65) reading
@@ -329,6 +389,9 @@ export default function CreateNewModal() {
     }
   };
 
+  // These callbacks belong to one mounted Upload instance. Ignore a response
+  // after closing the modal or changing the account/tool.
+  let fileUploadEpoch: number | null = null;
   const title = ui.title;
 
   return (
@@ -344,12 +407,28 @@ export default function CreateNewModal() {
                 acceptedKinds={ui.acceptedKinds}
                 extractAudio={ui.audioOnly}
                 onPreviewReady={(localUrl, file) => {
+                  fileUploadEpoch = cameraEpoch.current;
+                  setVideoId(null);
+                  setVideoBlobUrl("");
+                  setDurationSeconds(0);
+                  setDuration("");
                   setLocalPreviewUrl(localUrl);
                   setUploadedFile(file);
                   setIsUploading(true);
                   setIsYoutubeUpload(false);
                 }}
+                onUploadError={() => {
+                  if (fileUploadEpoch !== null && fileUploadEpoch !== cameraEpoch.current) return;
+                  setIsUploading(false);
+                  setLocalPreviewUrl(null);
+                  setUploadedFile(null);
+                  setVideoId(null);
+                  setVideoBlobUrl("");
+                  setDurationSeconds(0);
+                  setDuration("");
+                }}
                 onUploaded={(id, blobUrl) => {
+                  if (fileUploadEpoch !== cameraEpoch.current) return;
                   trackTaskStage("upload");
                   setVideoId(id);
                   setVideoBlobUrl(blobUrl);
@@ -605,13 +684,14 @@ export default function CreateNewModal() {
             ) : null}
           </div>
 
+          {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
           <p className="flex items-center mt-6.5 mb-2">
             Credits Required:
             <span className="text-[var(--p-blue)] ml-1">{cost}</span>
             <span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span>
           </p>
 
-          <BtnP onClick={handleStart} disabled={isStarting} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
+          <BtnP onClick={handleStart} disabled={isStarting || durationSeconds <= 0} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
             {isStarting ? (
               <span className="flex items-center gap-2">
                 <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">

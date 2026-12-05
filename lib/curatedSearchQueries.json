@@ -1577,23 +1577,21 @@
   },
   {
     "id": "cq-1d7599dcf7",
-    "family": "lifestyle guide infographic poster",
+    "family": "growth-lifestyle-guide",
     "status": "candidate",
-    "topics": [
-      "guides",
-      "lifestyle",
-      "posters"
-    ],
+    "topics": [],
     "tags": [
-      "guides",
-      "infographic",
-      "posters"
+      "task:lifestyle-guide"
     ],
-    "requiredTags": [],
+    "requiredTags": [
+      "task:lifestyle-guide"
+    ],
     "locales": {
-      "en": "lifestyle guide infographic poster"
+      "en": "lifestyle guide infographic poster",
+      "zh": "生活方式指南信息图海报"
     },
-    "source": "search-audit-20261203"
+    "source": "2026-12-04-held-preview-badcase",
+    "variant": "long"
   },
   {
     "id": "cq-eaf2d78484",
@@ -2981,5 +2979,527 @@
       "en": "Chinese character learning poster",
       "zh": "汉字学习海报"
     }
+  },
+  {
+    "id": "cq-24243248c9",
+    "family": "growth-industrial-concept",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:industrial-concept"
+    ],
+    "requiredTags": [
+      "task:industrial-concept"
+    ],
+    "locales": {
+      "en": "industrial design",
+      "zh": "工业设计"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-d90ae9fce0",
+    "family": "growth-industrial-concept",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:industrial-concept"
+    ],
+    "requiredTags": [
+      "task:industrial-concept"
+    ],
+    "locales": {
+      "en": "industrial product concept sketch with annotated details",
+      "zh": "带细节标注的工业产品概念草图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-3397d60b77",
+    "family": "growth-food-packaging",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:food-packaging"
+    ],
+    "requiredTags": [
+      "task:food-packaging"
+    ],
+    "locales": {
+      "en": "food packaging",
+      "zh": "食品包装"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-a839b8e443",
+    "family": "growth-food-packaging",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:food-packaging"
+    ],
+    "requiredTags": [
+      "task:food-packaging"
+    ],
+    "locales": {
+      "en": "food product packaging design and label mockup",
+      "zh": "食品包装设计与标签效果图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-fa431fba69",
+    "family": "growth-interior-moodboard",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:interior-moodboard"
+    ],
+    "requiredTags": [
+      "task:interior-moodboard"
+    ],
+    "locales": {
+      "en": "interior moodboard",
+      "zh": "室内设计情绪板"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-8ecfadbb9a",
+    "family": "growth-interior-moodboard",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:interior-moodboard"
+    ],
+    "requiredTags": [
+      "task:interior-moodboard"
+    ],
+    "locales": {
+      "en": "interior design moodboard with color and material palette",
+      "zh": "含配色与材质搭配的室内设计情绪板"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-d2179062e9",
+    "family": "growth-travel-map",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:travel-map"
+    ],
+    "requiredTags": [
+      "task:travel-map"
+    ],
+    "locales": {
+      "en": "travel map",
+      "zh": "旅行地图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-81829b26fc",
+    "family": "growth-travel-map",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:travel-map"
+    ],
+    "requiredTags": [
+      "task:travel-map"
+    ],
+    "locales": {
+      "en": "illustrated travel map with destination landmarks",
+      "zh": "带目的地地标的插画旅行地图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-b6180b4686",
+    "family": "growth-cuisine-poster",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:cuisine-poster"
+    ],
+    "requiredTags": [
+      "task:cuisine-poster"
+    ],
+    "locales": {
+      "en": "world cuisine",
+      "zh": "世界美食"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-e1e823fef9",
+    "family": "growth-cuisine-poster",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:cuisine-poster"
+    ],
+    "requiredTags": [
+      "task:cuisine-poster"
+    ],
+    "locales": {
+      "en": "world cuisine food poster with illustrated dish names",
+      "zh": "世界美食插画海报与菜名标注"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-01a421dfb6",
+    "family": "growth-recipe-guide",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:recipe-guide"
+    ],
+    "requiredTags": [
+      "task:recipe-guide"
+    ],
+    "locales": {
+      "en": "recipe infographic",
+      "zh": "食谱信息图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-1391060c96",
+    "family": "growth-recipe-guide",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:recipe-guide"
+    ],
+    "requiredTags": [
+      "task:recipe-guide"
+    ],
+    "locales": {
+      "en": "illustrated recipe card with ingredients and cooking steps",
+      "zh": "含食材与烹饪步骤的插画食谱卡"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-e6e1630474",
+    "family": "growth-plant-care",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:plant-care"
+    ],
+    "requiredTags": [
+      "task:plant-care"
+    ],
+    "locales": {
+      "en": "plant care",
+      "zh": "植物养护"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-19cd83ae22",
+    "family": "growth-plant-care",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:plant-care"
+    ],
+    "requiredTags": [
+      "task:plant-care"
+    ],
+    "locales": {
+      "en": "houseplant care infographic with watering and light guide",
+      "zh": "含浇水与光照指南的室内植物养护信息图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-3334cf2a57",
+    "family": "growth-pet-care",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:pet-care"
+    ],
+    "requiredTags": [
+      "task:pet-care"
+    ],
+    "locales": {
+      "en": "pet care",
+      "zh": "宠物护理"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-765f7069c9",
+    "family": "growth-pet-care",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:pet-care"
+    ],
+    "requiredTags": [
+      "task:pet-care"
+    ],
+    "locales": {
+      "en": "pet care guide infographic for daily routines",
+      "zh": "宠物日常护理指南信息图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-484975b067",
+    "family": "growth-lifestyle-guide",
+    "status": "candidate",
+    "topics": [],
+    "tags": [
+      "task:lifestyle-guide"
+    ],
+    "requiredTags": [
+      "task:lifestyle-guide"
+    ],
+    "locales": {
+      "en": "lifestyle guide",
+      "zh": "生活指南"
+    },
+    "source": "2026-12-04-held-preview-badcase",
+    "variant": "short"
+  },
+  {
+    "id": "cq-889dc3013a",
+    "family": "growth-history-timeline",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:history-timeline"
+    ],
+    "requiredTags": [
+      "task:history-timeline"
+    ],
+    "locales": {
+      "en": "history timeline",
+      "zh": "历史时间线"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-9c781e2be2",
+    "family": "growth-history-timeline",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:history-timeline"
+    ],
+    "requiredTags": [
+      "task:history-timeline"
+    ],
+    "locales": {
+      "en": "historical events timeline infographic with key milestones",
+      "zh": "历史事件与关键节点时间线信息图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-38f4dd0422",
+    "family": "growth-travel-journal",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:travel-journal"
+    ],
+    "requiredTags": [
+      "task:travel-journal"
+    ],
+    "locales": {
+      "en": "travel journal",
+      "zh": "旅行手账"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-58382d3890",
+    "family": "growth-travel-journal",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:travel-journal"
+    ],
+    "requiredTags": [
+      "task:travel-journal"
+    ],
+    "locales": {
+      "en": "watercolor travel journal collage with destination highlights",
+      "zh": "水彩旅行手账拼贴与目的地亮点"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-b7a65fe123",
+    "family": "growth-nutrition-guide",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:nutrition-guide"
+    ],
+    "requiredTags": [
+      "task:nutrition-guide"
+    ],
+    "locales": {
+      "en": "nutrition guide",
+      "zh": "营养指南"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-a779d66278",
+    "family": "growth-nutrition-guide",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:nutrition-guide"
+    ],
+    "requiredTags": [
+      "task:nutrition-guide"
+    ],
+    "locales": {
+      "en": "food nutrition guide infographic poster",
+      "zh": "食物营养指南信息图海报"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-7f2cf3921f",
+    "family": "growth-travel-packing",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:travel-packing"
+    ],
+    "requiredTags": [
+      "task:travel-packing"
+    ],
+    "locales": {
+      "en": "travel packing",
+      "zh": "旅行行李"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-11ac13523d",
+    "family": "growth-travel-packing",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:travel-packing"
+    ],
+    "requiredTags": [
+      "task:travel-packing"
+    ],
+    "locales": {
+      "en": "travel packing checklist infographic",
+      "zh": "旅行行李清单信息图"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-1c0ccd822a",
+    "family": "growth-character-expression",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:character-expression"
+    ],
+    "requiredTags": [
+      "task:character-expression"
+    ],
+    "locales": {
+      "en": "character expressions",
+      "zh": "角色表情"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-da19465aac",
+    "family": "growth-character-expression",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:character-expression"
+    ],
+    "requiredTags": [
+      "task:character-expression"
+    ],
+    "locales": {
+      "en": "character expression sheet with multiple emotions",
+      "zh": "多种情绪角色表情设定表"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
+  },
+  {
+    "id": "cq-2ef498af99",
+    "family": "growth-product-moodboard",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:product-moodboard"
+    ],
+    "requiredTags": [
+      "task:product-moodboard"
+    ],
+    "locales": {
+      "en": "product moodboard",
+      "zh": "产品情绪板"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "short"
+  },
+  {
+    "id": "cq-320a1f6469",
+    "family": "growth-product-moodboard",
+    "status": "active",
+    "topics": [],
+    "tags": [
+      "task:product-moodboard"
+    ],
+    "requiredTags": [
+      "task:product-moodboard"
+    ],
+    "locales": {
+      "en": "ecommerce product lifestyle moodboard in a nine-panel grid",
+      "zh": "九宫格电商产品生活场景情绪板"
+    },
+    "source": "2026-12-04-capability-grounded-expansion",
+    "variant": "long"
   }
 ]

@@ -80,7 +80,7 @@ describe("generation readiness boundary", () => {
   });
   it("requires five explicit true booleans, never truthy strings or incomplete model JSON", () => {
     const good = { template_id: education.template_id, ...Object.fromEntries(VALIDATION_CHECKS.map(k => [k, true])) };
-    expect(parseGenerationVerdicts({ verdicts: [good] }, [education])[0].accepted).toBe(true);
+    expect(parseGenerationVerdicts({ allows_general_explainer:true, verdicts: [good] }, [education])[0].accepted).toBe(true);
     for (const verdicts of [[], [good, good], [{ ...good, task_preserved: "true" }], [{ template_id: education.template_id }]]) {
       expect(parseGenerationVerdicts({ verdicts }, [education])[0]).toMatchObject({ accepted: false, reasons: ["invalid_verdict"] });
     }

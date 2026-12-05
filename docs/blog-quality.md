@@ -745,3 +745,7 @@ New EN/ZH dedicated article `comfyui-image-to-video-workflow` follows the six-st
 ## 2026-12-04 — ASL engineering article: paired Neon update
 
 Existing `building-asl-video-translator` URL/title retained. Added a dated 271-clip FLEURS-ASL section, five matched-ID recipes, cluster-bootstrap scope, duration reversal, reference-assisted errors, cost/timing limits and six FAQ answers. Article and footer widened from max-w-3xl / max-w-5xl to max-w-6xl with responsive padding. Hero/tool CTAs, tracking and related articles retained; catalog lastmod updated and ASL resources linked. English remains the sole authored locale, with English canonical and noindex fallback URLs. DEV follow-up published separately; delivery/source checks in `content-drops/asl-neon-2026-12-04/README.md`. No production frontend deployment claimed.
+
+## 2026-12-04 — Skills review: correct the testing claim
+
+`best-claude-code-design-skills` keeps its URL and source-review body. All ten titles/meta descriptions now state document/source review rather than “Actually Tested”; catalog title/meta/lastmod synchronized. No third-party skill was installed or executed. Ten-language ICU and rendered H1/description/canonical/mobile checks passed. See `content-drops/skills-source-review-2026-12-04/README.md`; this is a branch correction awaiting merge/deployment, not a new test result or observed SEO gain.

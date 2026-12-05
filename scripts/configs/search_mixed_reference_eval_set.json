@@ -1,0 +1,107 @@
+{
+  "version": "2026-12-05-p1-systemic",
+  "scope": "Public design queries; no paid generation. Review actual imagery as well as readiness metadata.",
+  "cases": [
+    {
+      "query": "sneaker design",
+      "locale": "en",
+      "checks": [
+        "preserve footwear design intent",
+        "do not label robot sample as matching footwear",
+        "web references must show footwear",
+        "no invented shoe specifications",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails"
+      ]
+    },
+    {
+      "query": "lifestyle guide infographic poster",
+      "locale": "en",
+      "checks": [
+        "complete infographic visible without cover crop",
+        "missing sample distinguished from load failure",
+        "no provider suffix in display name",
+        "do not assume a specific habit was requested",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails"
+      ]
+    },
+    {
+      "query": "food packaging design",
+      "locale": "en",
+      "checks": [
+        "existing packaging examples remain discoverable",
+        "rejected packaging proposal cannot be replaced by an injected educational explainer",
+        "missing product details are not a request for a lesson",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails",
+        "food packaging template ready with category-level topic; omit unspecified brand, weight and claims"
+      ]
+    },
+    {
+      "query": "mountain bike 3d drawing",
+      "locale": "en",
+      "checks": [
+        "owned mountain-bike sample selected",
+        "no manufacturing specification claims",
+        "external-source failure retains internal candidate",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails"
+      ]
+    },
+    {
+      "query": "watercolor travel map",
+      "locale": "en",
+      "checks": [
+        "watercolor and map format preserved",
+        "geographic parameter type is valid",
+        "web images are useful visual maps, not generic travel banners",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails"
+      ]
+    },
+    {
+      "query": "human anatomy infographic",
+      "locale": "en",
+      "checks": [
+        "owned human-body sample selected instead of apple",
+        "result subject remains human anatomy",
+        "label a bilingual template honestly",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails"
+      ]
+    },
+    {
+      "query": "what is food packaging design",
+      "locale": "en",
+      "checks": [
+        "explanatory intent may use an independently approved educational template",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails"
+      ]
+    },
+    {
+      "query": "logo design",
+      "locale": "en",
+      "checks": [
+        "do not substitute a lesson about logos after rejected design candidates",
+        "Examples preserve subject and requested artifact; inherited tags alone are insufficient",
+        "References are inspectable finished artifacts, not creator/interview thumbnails"
+      ]
+    },
+    {
+      "query": "organic oat food packaging design",
+      "locale": "en",
+      "checks": [
+        "preserve oat category; do not invent brand or net weight"
+      ]
+    },
+    {
+      "query": "坚果包装",
+      "locale": "zh",
+      "checks": [
+        "packaging candidate preserves nuts; no language-learning or education substitution"
+      ]
+    }
+  ]
+}

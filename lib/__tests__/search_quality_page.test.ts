@@ -258,3 +258,29 @@ it.each([
   expect(ids.some((id:string)=>id.includes(other))).toBe(false);
  }
 });
+
+
+it.each([
+ ['sneaker design', /nanjing|weather|solar-term/],
+ ['human anatomy infographic', /costume|robe|opera|sleep-disorder|human-torch|template-asl/],
+ ['food packaging design', /template-food-paella|photo-doodle|varieties-food/],
+ ['lifestyle guide infographic poster', /fruit-commercial|photo-grid|fashion-ecommerce/],
+])('keeps subject and requested artifact through every retrieval path: %s',async(q,off)=>{
+ const r=await page(q as string);const ids=r.props.inspirations.map((x:any)=>x.id);
+ expect(ids.length).toBeGreaterThan(0);expect(ids.some((id:string)=>(off as RegExp).test(id))).toBe(false);
+});
+
+it('keeps watercolor map results instead of travel merchandise',async()=>{const r=await page('watercolor travel map');expect(r.props.inspirations.length).toBeGreaterThan(0);expect(r.props.inspirations.some((x:any)=>/travel-journal|vocabulary|matching-chart|template-3d-region-landmark/.test(x.id))).toBe(false);});
+
+it('ranks the anatomy structure example ahead of adjacent human science',async()=>{
+ const r=await page('human anatomy infographic');
+ expect(r.props.inspirations[0].id).toBe('template-bilingual-object-structure-labeling-human-body');
+ expect(r.props.inspirations.some((x:any)=>x.id.includes('human-brain-usage'))).toBe(true);
+});
+
+it('returns the shell before example retrieval while preserving tool routing',async()=>{
+ const shell:any=await Page({params:Promise.resolve({locale:'en'}),searchParams:Promise.resolve({q:'sneaker design'})},{phase:'shell'});
+ expect(shell.props.initialPending).toBe(true);
+ expect(shell.props.inspirations).toEqual([]);
+ await expect(Page({params:Promise.resolve({locale:'en'}),searchParams:Promise.resolve({q:'dieline to 3d box'})},{phase:'shell'})).rejects.toThrow('REDIRECT /en/tools/packaging-mockup');
+});

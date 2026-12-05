@@ -1,4 +1,6 @@
 "use client";
+import {consumeReferenceResponse} from '@/lib/searchReferenceStream';
+import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -163,9 +165,14 @@ export default function GenerableTemplatesSection({
   const loadingText = generationText.has("matchingTemplates") ? generationText("matchingTemplates") : EN_COPY.loading;
   const copy = useMemo(() => ({...copyForLocale(locale), loading: loadingText}), [locale, loadingText]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const selectedIdsRef=useRef(selectedIds);selectedIdsRef.current=selectedIds;
   const [retryVersion, setRetryVersion] = useState(0);
   const [plan, setPlan] = useState<SearchGenerationPlan | null>(null);
   const [items, setItems] = useState<SearchGenerationBatchItem[]>([]);
+  const [referenceProgress,setReferenceProgress]=useState<{stage:string;pages:number;images:number;reviewed:number;approved:number}|null>(null);
+  const [isSearchingWeb, setIsSearchingWeb] = useState(false);
+  const [unavailableReferenceIds, setUnavailableReferenceIds] = useState<string[]>([]);
+  const [webError, setWebError] = useState(false);
   const [isPlanning, setIsPlanning] = useState(true);
   const [isRunning, setIsRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -182,26 +189,47 @@ export default function GenerableTemplatesSection({
     setIsPlanning(true);
     setPlan(null);
     setItems([]);
-    setSelectedIds([]);
+    setSelectedIds([]);selectedIdsRef.current=[];
     setError(null);
+    setUnavailableReferenceIds([]);
+    setIsSearchingWeb(true);setReferenceProgress(null);
+    setWebError(false);
+    // Independent requests: external search must never delay internal templates.
+    let templates: SearchGenerationDirection[] = [];
+    let references: SearchGenerationDirection[] = [];
+    let templatePlan: SearchGenerationPlan | null = null;
+    const publish = () => {
+      if (controller.signal.aborted) return;
+      const candidates=[...templates,...references];
+      // A late template/result must not evict a reference the user selected.
+      const pinned=candidates.filter(d=>selectedIdsRef.current.includes(d.template_id));
+      const ids=new Set([...pinned,...candidates.filter(d=>!pinned.some(p=>p.template_id===d.template_id))].slice(0,5).map(d=>d.template_id));
+      const directions=candidates.filter(d=>ids.has(d.template_id));
+      setPlan({...templatePlan, source: templatePlan?.source ?? "none", status: directions.length ? "ready" : templatePlan?.status,
+        directions, credits_per_image: IMAGE_GENERATION_CREDITS, total_credits: directions.length * IMAGE_GENERATION_CREDITS});
+      setItems(current => directions.map(d => current.find(i => i.template_id === d.template_id) ?? initialItems([d])[0]));
+      // New external references are opt-in, never added to an existing selection.
+      setSelectedIds(current => current.filter(id => directions.some(d => d.template_id === id)));
+      return directions;
+    };
     getSearchGenerationPlan(query, locale)
-      .then((nextPlan) => {
+      .then(nextPlan => {
         if (controller.signal.aborted) return;
-        const cappedPlan = { ...nextPlan, directions: nextPlan.directions.slice(0, 4) };
-        setPlan(cappedPlan);
-        setItems(initialItems(cappedPlan.directions));
-        setSelectedIds(cappedPlan.directions.map(direction => direction.template_id));
+        templatePlan = nextPlan;
+        templates = nextPlan.directions.slice(0, 4);
+        const visible=publish()??[];
+        setSelectedIds(current => [...new Set([...current, ...templates.filter(t=>visible.some(d=>d.template_id===t.template_id)).map(d => d.template_id)])]);
       })
-      .catch((fetchError) => {
-        if (controller.signal.aborted) return;
-        if (fetchError instanceof DOMException && fetchError.name === "AbortError") {
-          return;
-        }
-        setError(copy.planningFailed);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setIsPlanning(false);
-      });
+      .catch(() => {if (!controller.signal.aborted) setError(copy.planningFailed);})
+      .finally(() => {if (!controller.signal.aborted) setIsPlanning(false);});
+    fetch('/api/search-web-references', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},
+      body:JSON.stringify({query,locale}),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(55_000)])})
+      .then(response=>consumeReferenceResponse(response,direction=>{
+        if(controller.signal.aborted||references.some(d=>d.template_id===direction.template_id))return;
+        references=[...references,direction];publish();
+      },controller.signal,progress=>{if(!controller.signal.aborted)setReferenceProgress(progress);} ))
+      .catch(() => {if (!controller.signal.aborted) setWebError(true);})
+      .finally(() => {if (!controller.signal.aborted) setIsSearchingWeb(false);});
     return () => controller.abort();
   }, [copy, locale, query, retryVersion]);
 
@@ -218,7 +246,7 @@ export default function GenerableTemplatesSection({
   const selectedCredits = selectedDirections.length * (plan?.credits_per_image ?? 0);
 
   const startGeneration = useCallback(async () => {
-    if (isRunning || !plan || selectedDirections.length === 0) return;
+    if (isRunning || isPlanning || !plan || selectedDirections.length === 0) return;
     if (!user) {
       pendingAfterAuth.current = true;
       track({
@@ -300,6 +328,7 @@ export default function GenerableTemplatesSection({
   }, [
     copy,
     isRunning,
+    isPlanning,
     locale,
     plan,
     selectedDirections,
@@ -325,10 +354,10 @@ export default function GenerableTemplatesSection({
   const knownCredits = user ? totalCredits(user) : null;
   const hasCompleted = completedCount > 0;
 
-  if (!isPlanning && !plan?.directions.length) return null;
+  if (!isPlanning && !isSearchingWeb && !plan?.directions.length) return null;
 
   return (
-    <section aria-label={copy.title(query)} aria-busy={isPlanning} className="mb-10">
+    <section aria-label={copy.title(query)} aria-busy={isPlanning} data-reference-state={isSearchingWeb?"loading":"settled"} className="mb-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -361,7 +390,7 @@ export default function GenerableTemplatesSection({
             </button>}
           </div>
           {!isPlanning && <p className="mt-1 max-w-2xl text-sm text-neutral-600">
-            {copy.description}
+            {items.some(item => item.kind === "web_reference") ? (locale.startsWith("zh") ? "选择模板或网上参考来创作。积分随选择更新。" : "Choose templates or web references for your design. Credits update with your selection.") : copy.description}
           </p>}
         </div>
         {!isPlanning && plan && plan.directions.length > 0 && (
@@ -377,17 +406,20 @@ export default function GenerableTemplatesSection({
         )}
       </div>
 
-      {isPlanning ? (
+      {isSearchingWeb && <p role="status" className="mt-3 text-sm text-neutral-500">{referenceProgress ? generationText(referenceProgress.stage==='searching'?'searchingReferences':referenceProgress.stage==='fetching'?'readingReferences':'reviewingReferences') : (locale.startsWith('zh') ? '正在查找网上参考…' : 'Finding web references…')}{referenceProgress&&referenceProgress.stage!=='searching'&&<span className="ml-2">{generationText('referenceProgress',{pages:referenceProgress.pages,images:referenceProgress.images,approved:referenceProgress.approved})}</span>}</p>}
+
+      {isPlanning && items.length > 0 && <p role="status" className="mt-3 text-sm text-neutral-500">{copy.loading}</p>}
+      {isPlanning && !items.length ? (
         <div role="status" aria-live="polite" className="mt-3 flex items-center gap-2 text-sm text-neutral-500">
           <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" />
           {copy.loading}
         </div>
       ) : plan && plan.directions.length > 0 ? (
         <>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {items.map((item) => {
               const titleKey = `${item.template_id}.title`;
-              const displayName = buildNanoH1(templateNames.has(titleKey) ? templateNames(titleKey) : item.title, item.title);
+              const displayName = item.kind === "web_reference" ? item.title : buildNanoH1(templateNames.has(titleKey) ? templateNames(titleKey) : item.title, item.title);
               const preview =
                 item.resultUrl ??
                 item.og_image ??
@@ -402,20 +434,30 @@ export default function GenerableTemplatesSection({
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={toCdnUrl(preview)}
+                    {item.preview_kind === 'unavailable' && !item.resultUrl ? <div className="flex h-full flex-col items-center justify-center gap-3 px-5 text-center text-neutral-600">
+                      <Sparkles className="h-8 w-8 text-purple-500" />
+                      <p className="font-semibold">{locale.startsWith('zh') ? '暂无模板样例' : 'No template sample yet'}</p>
+                      <p className="text-xs">{locale.startsWith('zh') ? '可按以下需求生成，尚无样例图供预览。' : 'This template can generate your request; a sample image is not available yet.'}</p>
+                    </div> : <img
+                      src={item.kind === "web_reference" && !item.resultUrl ? preview : toCdnUrl(preview)}
                       alt={displayName}
                       onError={event => {
                         const fallback = new URL("/template-preview-unavailable.svg", window.location.origin).href;
-                        if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
+                        if (event.currentTarget.src !== fallback) {
+                          event.currentTarget.src = fallback;
+                          if (item.kind === 'web_reference') {
+                            setUnavailableReferenceIds(current => [...new Set([...current,item.template_id])]);
+                            setSelectedIds(current => current.filter(id => id !== item.template_id));
+                          }
+                        }
                       }}
-                      className={`h-full w-full object-cover transition-opacity ${
+                      className={`h-full w-full object-contain transition-opacity ${
                         isBusy ? "opacity-40" : "opacity-100"
                       }`}
-                    />
-                    {!item.resultUrl && (
+                    />}
+                    {!item.resultUrl && item.preview_kind !== "unavailable" && (
                       <span className="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs text-neutral-700">
-                        {locale.startsWith("zh") ? "模板示例 · 非本次生成结果" : "Template sample · not generated for this query"}
+                        {item.kind === "web_reference" ? (locale.startsWith("zh") ? "网上参考 · 非生成结果" : "Web reference · not a generated result") : (locale.startsWith("zh") ? `模板样例${item.sample_subject ? `：${item.sample_subject}` : ""} · 非本次生成结果` : `Template sample${item.sample_subject ? `: ${item.sample_subject}` : ""} · not generated for this query`)}
                       </span>
                     )}
                     {isBusy && (
@@ -438,7 +480,7 @@ export default function GenerableTemplatesSection({
                       )}
                       {isFailed && <AlertCircle className="h-3 w-3" />}
                       {item.status === "pending" && !isRunning
-                        ? (locale.startsWith("zh") ? "模板" : "Template")
+                        ? (item.kind === "web_reference" ? (locale.startsWith("zh") ? "网上参考" : "Web reference") : (locale.startsWith("zh") ? "模板" : "Template"))
                         : statusLabel(item, copy)}
                     </span>
                     {item.resultUrl && (
@@ -457,23 +499,28 @@ export default function GenerableTemplatesSection({
                   <h3 className="px-3 pt-2 text-sm font-bold text-neutral-900 line-clamp-2" title={`${displayName} — ${item.reason}`}>
                     {displayName}
                   </h3>
+                  {item.kind !== 'web_reference' && item.requested_subject && <p className="px-3 pt-1 text-xs text-neutral-600 line-clamp-2" title={item.requested_subject}>
+                    {locale.startsWith('zh') ? '生成需求：' : 'Your request: '}{item.requested_subject}
+                  </p>}
                   <div className="flex items-center justify-between gap-1 px-3 py-2">
                     <label className="relative z-20 flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
-                      <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning}
+                      <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning || unavailableReferenceIds.includes(item.template_id)}
                         aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${displayName}`}
                         onChange={event => setSelectedIds(current => event.target.checked
                           ? [...current, item.template_id] : current.filter(id => id !== item.template_id))}
                         className="h-4 w-4 accent-purple-600" />
                       {plan.credits_per_image} {locale.startsWith("zh") ? "积分" : "credits"}
                     </label>
-                    <Link
+                    {item.kind === "web_reference" ? <a href={item.source_url} target="_blank" rel="noopener noreferrer"
+                      className="relative z-20 text-xs font-semibold text-purple-700 underline">{locale.startsWith('zh') ? '查看来源' : 'View source'} ↗</a> : <Link
                       href={`/${locale}/nano-template/${toSlug(item.template_id)}?${new URLSearchParams(item.params).toString()}#reproduce`}
                       aria-label={`${copy.customize} ${displayName}`}
                       className="inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white after:absolute after:inset-0 after:z-10 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-purple-600"
                     >
                       {copy.customize}
-                    </Link>
+                    </Link>}
                   </div>
+                  {unavailableReferenceIds.includes(item.template_id) && <p className="px-3 pb-2 text-xs text-neutral-500">{locale.startsWith('zh') ? '参考图暂不可用，请刷新搜索后重试。' : 'Reference unavailable. Refresh search to retry.'}</p>}
                   {item.error && <p className="px-3 pb-2 text-xs text-red-600" role="status">{item.error}</p>}
 
                 </article>
@@ -511,6 +558,7 @@ export default function GenerableTemplatesSection({
           {copy.retry}
         </button>
       )}
+      {webError && <p role="status" className="mt-3 text-sm text-neutral-500">{locale.startsWith('zh') ? '网上参考暂不可用，仍可使用已有模板。' : 'Web references are unavailable. You can still use the templates.'}</p>}
       {error && (
         <p
           className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"

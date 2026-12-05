@@ -1,5 +1,21 @@
 # Search + Content — Umbrella Tracker
 
+## Progressive reviewed reference delivery
+
+[Six-query streaming regression](https://github.com/super-inbox/visual-search-adhoc/blob/509b88a/search-audits/daily_reports/2026-12-05/reference-streaming/README.md): external references now appear after individual approval and preview preparation, without waiting for the full search. Append-only reference order, selected-card pinning, five-card cap, partial-error preservation and shared in-flight/cache replay are tested. Local food packaging first card appeared 3.42 s before completion; lifestyle gained 1.66 s; four single-reference queries showed no material gain. 294 focused tests and TypeScript passed. Not deployed; confirm production proxy flushing after deployment.
+
+## External reference stage profiling and optimization
+
+[Baseline, same-source replay, fresh-source comparison and quality review](https://github.com/super-inbox/visual-search-adhoc/blob/f281305/search-audits/daily_reports/2026-12-05/reference-latency/README.md). Six-query mean completion time fell 20.53→15.31 s in local uncached real-provider samples; fixed-source processing excluding discovery fell 13.49→7.28 s. Means include empty/error results; both fresh runs returned references for 4/6 queries. Request-local fetch/DNS coalescing, appropriately sized declared images and concise two-stage review preserve hard quality vetoes. 269 tests, TypeScript and four fixed-image controls passed. Not deployed; source access and recall variability remain.
+
+## Reference quality and artifact-ranking follow-up
+
+[Six-query real-browser evidence and fixed-image controls](https://github.com/super-inbox/visual-search-adhoc/blob/5379f5d/search-audits/daily_reports/2026-12-05/p1-quality-followup/README.md): query-blind visual observation now has a composition veto over task matching; exact artifact examples rank before same-subject adjacent knowledge. Human anatomy structure labeling moves from fifth to first. 266 focused tests, TypeScript, four live image controls and all six browser/prefill flows passed. Two model stages add bounded cost/latency; subtype recognition remains fallible. P0 branch only, not deployed.
+
+## Mixed search P1 follow-up
+
+Fixed external project-image extraction and bounded fetch/review, Examples subject/artifact constraints, generic packaging contracts and late URL parameter hydration. [Full six-query browser audit and quality limitations](https://github.com/super-inbox/visual-search-adhoc/blob/4beab31/search-audits/daily_reports/2026-12-05/p1-mixed-search/README.md). 304 distinct focused tests and TypeScript passed; six actual Customize destinations preserve query parameters. Local verification only; not deployed or a new weekly analytics cycle. Reference subtype/composition precision and missing owned samples remain follow-up work.
+
 ## 2026-12-03 — 类别供给与精品 Query 增长路线图
 
 **本轮12/03–12/27：先分发已有强供给、修通用搜索缺陷，再按证据补一个类别；外部在线复用现成组件做限时验证，自动永久入库延后。** 不把58词评估转成逐词补图，不重复建设已有采集/索引/展示。
@@ -922,3 +938,7 @@ completed core analysis remains November 7; this is not a completed weekly analy
 ### November 26 follow-up: public sample audit + serpentine content drop
 
 [Updated report](content-drops/search-gap-2026-11-26.md) now separates morning deployment, recovered rolling public sample, content drop and remaining analytics blockers. All 33 safe queries / 211 cards in the available sample were reviewed, including 23 legacy-zero-card-click queries; 170 destinations returned 200. [Intent and per-card evidence](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-26/public-query-ledger.json) and [competitor/brief ledger](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/2026-11-26/content-opportunities.md) persist the decisions. P1 entity+format/typo fixes and one serpentine template with three differentiated examples are prepared for review on `codex/search-gap-20261126`, together with Jensen expression metadata. Six timeline assets are on CDN; website deployment and downstream outcomes pending merge. Full Nov 19–25 vs Nov 12–18 analytics remains blocked by verified TLS timeout; legacy rolling API is incomplete. Last full review date is not advanced. Next run must finish the missing evidence and verify this deployment before another batch.
+
+- 2026-12-04: [Mixed-reference audit and systemic preview/task findings](https://github.com/super-inbox/visual-search-adhoc/blob/173644f/search-audits/daily_reports/2026-12-04/mixed-reference-review/README.md), six live queries and two intent controls; external reliability and Examples ranking remain open.
+
+- 2026-12-05: [Search shell and actual progress verification](https://github.com/super-inbox/visual-search-adhoc/blob/e5b8ae8/search-audits/daily_reports/2026-12-05/search-shell-progress/README.md) — independent Examples/template/reference loading, streamed stages/counts, 298 automated tests; local cold-start and external-recall limits recorded. Deployment pending.

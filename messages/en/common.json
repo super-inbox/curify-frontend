@@ -482,5 +482,14 @@
     "jobLabel": "this project",
     "resumeFailed": "The project could not resume. Please check its status and try continuing again."
   },
-  "searchGeneration": {"matchingTemplates": "Matching templates…"}
+  "searchGeneration": {
+    "matchingTemplates": "Matching templates…",
+    "loadingExamples": "Loading examples…",
+    "examplesUnavailable": "Examples are temporarily unavailable. Templates and references can still load.",
+    "expandingExamples": "Finding additional examples…",
+    "searchingReferences": "Searching the web for references…",
+    "readingReferences": "Reading reference pages and images…",
+    "reviewingReferences": "Reviewing references…",
+    "referenceProgress": "Read {pages} sources · {images} images · {approved} approved"
+  }
 }

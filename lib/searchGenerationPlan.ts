@@ -1,10 +1,11 @@
+import {selectTemplatePreview, SEARCH_PREVIEW_VERSION} from "./searchTemplatePreview";
 import { searchProviderFailure } from "./searchProviderFailure";
 import {unstable_cache} from "next/cache";
 import {createHash} from "node:crypto";
 import {createAsyncResultCache} from "./asyncResultCache";
 import {GENERATION_VALIDATION_PROMPT} from "./searchGenerationValidation";
 import {TEMPLATE_DOCUMENTS_HASH, TEMPLATE_RETRIEVAL_CACHE_CONTRACT} from "./searchTemplateRetrieval";
-import { bindGenerationQuery, structuralRejection, validateGenerationProposals, type GenerationVerdict, type RejectionCode } from "@/lib/searchGenerationValidation";
+import { hasExplicitExplanationIntent, bindGenerationQuery, structuralRejection, validateGenerationProposals, type GenerationVerdict, type RejectionCode } from "@/lib/searchGenerationValidation";
 import nanoTemplates from "@/public/data/nano_templates.json";
 import capabilityKb from "@/scripts/configs/template_capability_kb.json";
 import { tsToSc } from "@/lib/zh_normalize";
@@ -41,6 +42,14 @@ type CapabilityEntry = {
 };
 
 export type SearchGenerationDirection = {
+  kind?: "template" | "web_reference";
+  preview_kind?: "matched_example" | "template_sample" | "unavailable";
+  preview_example_id?: string;
+  sample_subject?: string;
+  requested_subject?: string;
+  reference_image_url?: string;
+  source_url?: string;
+  prompt?: string;
   template_id: string;
   title: string;
   params: Record<string, string>;
@@ -141,7 +150,7 @@ function decorateDirection(
     params,
     confidence: Math.max(0, Math.min(1, match.confidence)),
     reason: match.reason,
-    og_image: match.og_image ?? TEMPLATE_BY_ID.get(match.template_id)?.og_image,
+    ...selectTemplatePreview(match.template_id, params, match.og_image ?? TEMPLATE_BY_ID.get(match.template_id)?.og_image),
   };
 }
 
@@ -209,8 +218,11 @@ async function buildUncachedSearchGenerationPlan(
     if (direction) proposals.push(direction);
     if (proposals.length === MAX_DIRECTIONS) break;
   }
-  // The fallback is only a proposal. It goes through the same gate, in the same call.
-  const fallback = proposals.some(p => p.template_id === "template-education") ? null : genericFallbackDirection(query);
+  // Explanation fallback requires an explicitly explanatory query. A failed
+  // design candidate is not evidence that the user wanted a lesson instead.
+  // Educational directions can still be normally retrieved for bare subjects.
+  const fallback = !proposals.some(p=>p.template_id==='template-education') && hasExplicitExplanationIntent(query)
+    ? genericFallbackDirection(query) : null;
   const toValidate = [...proposals, ...(fallback ? [fallback] : [])];
   let verdicts: GenerationVerdict[];
   try { verdicts = await dependencies.validator(query, toValidate, locale); }
@@ -240,7 +252,7 @@ async function buildUncachedSearchGenerationPlan(
 const planVersion = createHash('sha256').update(JSON.stringify(nanoTemplates))
   .update(TEMPLATE_DOCUMENTS_HASH).update(GENERATION_VALIDATION_PROMPT)
   .update(TEMPLATE_RETRIEVAL_CACHE_CONTRACT).update(TEMPLATE_RERANK_CACHE_CONTRACT)
-  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update('planner-selection-v2').digest('hex');
+  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update(SEARCH_PREVIEW_VERSION).update('planner-selection-v5').digest('hex');
 class UnavailablePlan extends Error { constructor(public plan:SearchGenerationPlan) {super('plan_unavailable');} }
 const sharedPlan = unstable_cache(async (query:string, locale:string) => {
   const plan = await buildUncachedSearchGenerationPlan(query, locale);

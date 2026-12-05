@@ -442,5 +442,14 @@
     "jobLabel": "этот проект",
     "resumeFailed": "Не удалось возобновить проект. Проверьте его статус и попробуйте продолжить снова."
   },
-  "searchGeneration": {"matchingTemplates": "Подбираем шаблоны…"}
+  "searchGeneration": {
+    "matchingTemplates": "Подбираем шаблоны…",
+    "loadingExamples": "Загрузка примеров…",
+    "examplesUnavailable": "Примеры временно недоступны. Шаблоны и референсы могут продолжать загружаться.",
+    "expandingExamples": "Поиск дополнительных примеров…",
+    "searchingReferences": "Поиск референсов в интернете…",
+    "readingReferences": "Загрузка страниц и изображений…",
+    "reviewingReferences": "Проверка референсов…",
+    "referenceProgress": "Источников: {pages} · Изображений: {images} · Одобрено: {approved}"
+  }
 }
