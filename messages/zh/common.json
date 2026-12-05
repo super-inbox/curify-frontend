@@ -482,5 +482,14 @@
     "jobLabel": "此项目",
     "resumeFailed": "项目未能恢复。请查看状态后再次继续。"
   },
-  "searchGeneration": {"matchingTemplates": "正在匹配模板…"}
+  "searchGeneration": {
+    "matchingTemplates": "正在匹配模板…",
+    "loadingExamples": "正在加载示例…",
+    "examplesUnavailable": "示例暂时加载失败，模板和外部参考仍可继续加载。",
+    "expandingExamples": "正在补充相关示例…",
+    "searchingReferences": "正在搜索网上参考…",
+    "readingReferences": "正在读取参考来源和图片…",
+    "reviewingReferences": "正在审核参考图片…",
+    "referenceProgress": "已读取 {pages} 个来源 · {images} 张图 · 已通过 {approved} 张"
+  }
 }

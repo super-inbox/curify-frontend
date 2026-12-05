@@ -435,7 +435,7 @@ const recordFields = new WeakMap<object, {blob:string; titleBlob:string; topical
 const recordSubjects = new WeakMap<object, {concrete:string; broad:string}>();
 const tokenPatterns = new Map<string, RegExp>();
 
-export async function buildSearchResults({ params, searchParams }: Props, options: { phase?: "initial" | "expanded" } = {}) {
+export async function buildSearchResults({ params, searchParams }: Props, options: { phase?: "initial" | "expanded" | "shell" } = {}) {
   // Intent narrowing: chip aggregator (commit 17b56686) sends users to
   // /search?q=<query>&within=<output-type-slug>. Reuses the full /search
   // pipeline (matcher, gallery rail, attribution, low-result tracking) and
@@ -548,7 +548,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // that don't appear in inspiration data. Always include the user's locale plus
   // en + zh: most templates are zh-authored so zh has the source-of-truth strings,
   // and en is the universal fallback.
-  const {templateSearchBlob, templateTitleCategoryBlob} = await getLocalizedIndex(locale);
+
   // Two-pass match (strict-AND on primary tokens, then relaxed-OR with a
   // ⌈N/2⌉ threshold, with CJK bigram fallback for unsegmented queries) +
   // strict/relaxed inspiration bucketing are all folded into the
@@ -623,6 +623,15 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   if (target && !target.searchFallback && !shouldSkipTopicRedirect(q)) {
     redirect(withSearchAttribution(target.href ? `/${locale}${target.href}` : `/${locale}/topics/${target.slug}`, query));
   }
+
+  // Resolve navigation first, then let the browser start all three workloads.
+  // Bots retain server-rendered results; people get a visible loading shell.
+  if(options.phase==='shell'&&!BOT_UA_REGEX.test((await headers()).get('user-agent')??'')){
+    return <SearchResultsClient query={query} locale={locale} initialPending
+      requestedWithin={within} requestedIntent={intent} withinSlug={effectiveWithin||undefined}
+      inspirations={[]} relatedTopics={[]} matchedTemplates={[]} galleryPrompts={[]} />;
+  }
+  const {templateSearchBlob, templateTitleCategoryBlob} = await getLocalizedIndex(locale);
 
   type InspRecord = {
     id: string;

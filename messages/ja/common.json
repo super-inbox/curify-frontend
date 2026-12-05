@@ -442,5 +442,14 @@
     "jobLabel": "このプロジェクト",
     "resumeFailed": "プロジェクトを再開できませんでした。状態を確認して、もう一度続行してください。"
   },
-  "searchGeneration": {"matchingTemplates": "テンプレートを検索中…"}
+  "searchGeneration": {
+    "matchingTemplates": "テンプレートを検索中…",
+    "loadingExamples": "例を読み込み中…",
+    "examplesUnavailable": "例を一時的に読み込めません。テンプレートと参考画像の読み込みは続行できます。",
+    "expandingExamples": "追加の例を検索中…",
+    "searchingReferences": "Web上の参考資料を検索中…",
+    "readingReferences": "参考ページと画像を読み込み中…",
+    "reviewingReferences": "参考画像を確認中…",
+    "referenceProgress": "読込済み：{pages} 件の情報源 · {images} 枚の画像 · 確認済み {approved} 枚"
+  }
 }

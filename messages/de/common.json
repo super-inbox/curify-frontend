@@ -442,5 +442,14 @@
     "jobLabel": "dieses Projekt",
     "resumeFailed": "Das Projekt konnte nicht fortgesetzt werden. Prüfe seinen Status und versuche es erneut."
   },
-  "searchGeneration": {"matchingTemplates": "Passende Vorlagen werden gesucht…"}
+  "searchGeneration": {
+    "matchingTemplates": "Passende Vorlagen werden gesucht…",
+    "loadingExamples": "Beispiele werden geladen…",
+    "examplesUnavailable": "Beispiele sind vorübergehend nicht verfügbar. Vorlagen und Referenzen können weiter laden.",
+    "expandingExamples": "Weitere Beispiele werden gesucht…",
+    "searchingReferences": "Webreferenzen werden gesucht…",
+    "readingReferences": "Referenzseiten und Bilder werden gelesen…",
+    "reviewingReferences": "Referenzen werden geprüft…",
+    "referenceProgress": "{pages} Quellen · {images} Bilder · {approved} bestätigt"
+  }
 }

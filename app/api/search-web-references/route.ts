@@ -24,7 +24,7 @@ export async function POST(request: Request) {
         // Start the HTTP stream before discovery; only reviewed candidates are
         // ever emitted. Errors after headers are explicit stream events.
         send({type:'start'});
-        void getSearchWebReferences(query,typeof body.locale==='string'?body.locale.slice(0,10):'en',{signal,onReference:direction=>send({type:'reference',direction})})
+        void getSearchWebReferences(query,typeof body.locale==='string'?body.locale.slice(0,10):'en',{signal,onReference:direction=>send({type:'reference',direction}),onProgress:progress=>send({type:'progress',progress})})
           .then(()=>send({type:'done'}))
           .catch(error=>send({type:'error',reason:searchProviderFailure(error,'reference_fetch_failed')}))
           .finally(()=>{try{controller.close();}catch{/* client left */}});

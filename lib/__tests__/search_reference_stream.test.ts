@@ -36,3 +36,18 @@ it('cancels a pending reader when the query is abandoned',async()=>{
  const result=consumeReferenceResponse(response,()=>{throw Error('stale result');},controller.signal);controller.abort();
  await expect(result).rejects.toThrow('aborted');expect(cancelled).toBe(true);
 });
+
+it('replays actual progress to late subscribers and detaches aborted subscribers',async()=>{
+ const cache=createProgressiveResultCache<number,{stage:string}>(1000,2);
+ let progress!:(p:{stage:string})=>void;let finish!:(v:number[])=>void;
+ const load=(_emit:any,p:typeof progress)=>{progress=p;return new Promise<number[]>(r=>finish=r)};
+ const a:any[]=[];const b:any[]=[];const abort=new AbortController();
+ const first=cache('p',load,undefined,abort.signal,p=>a.push(p));await Promise.resolve();progress({stage:'searching'});
+ const second=cache('p',load,undefined,undefined,p=>b.push(p));abort.abort();progress({stage:'reviewing'});finish([1]);await Promise.all([first,second]);
+ expect(a).toEqual([{stage:'searching'}]);expect(b).toEqual([{stage:'searching'},{stage:'reviewing'}]);
+});
+it('streams real stage counts without waiting for completion',async()=>{
+ const progress={stage:'reviewing',pages:3,images:2,reviewed:1,approved:1};const seen:any[]=[];
+ const response=new Response(JSON.stringify({type:'progress',progress})+'\n'+JSON.stringify({type:'done'})+'\n',{headers:{'content-type':'application/x-ndjson'}});
+ await consumeReferenceResponse(response,()=>{},undefined,p=>seen.push(p));expect(seen).toEqual([progress]);
+});

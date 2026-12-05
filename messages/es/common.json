@@ -442,5 +442,14 @@
     "jobLabel": "este proyecto",
     "resumeFailed": "No se pudo reanudar el proyecto. Consulta su estado e intenta continuar de nuevo."
   },
-  "searchGeneration": {"matchingTemplates": "Buscando plantillas…"}
+  "searchGeneration": {
+    "matchingTemplates": "Buscando plantillas…",
+    "loadingExamples": "Cargando ejemplos…",
+    "examplesUnavailable": "Los ejemplos no están disponibles temporalmente. Las plantillas y referencias pueden seguir cargándose.",
+    "expandingExamples": "Buscando más ejemplos…",
+    "searchingReferences": "Buscando referencias en la web…",
+    "readingReferences": "Leyendo páginas e imágenes de referencia…",
+    "reviewingReferences": "Revisando referencias…",
+    "referenceProgress": "{pages} fuentes · {images} imágenes · {approved} aprobadas"
+  }
 }

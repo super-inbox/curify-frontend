@@ -1,7 +1,7 @@
 import type {SearchGenerationDirection} from './searchGenerationPlan';
 /** Decode split UTF-8 / NDJSON chunks. Keep legacy JSON compatibility for
  * cached/older servers. A truncated stream is an error, not a successful empty. */
-export async function consumeReferenceResponse(response:Response,onReference:(d:SearchGenerationDirection)=>void,signal?:AbortSignal){
+export async function consumeReferenceResponse(response:Response,onReference:(d:SearchGenerationDirection)=>void,signal?:AbortSignal,onProgress?:(p:{stage:'searching'|'fetching'|'reviewing';pages:number;images:number;reviewed:number;approved:number})=>void){
  if(!response.ok)throw Error('references_unavailable');
  if(!response.headers?.get('content-type')?.includes('application/x-ndjson')){const data=await response.json();if(!signal?.aborted)for(const d of data.directions??[])onReference(d);return;}
  if(!response.body)throw Error('reference_stream_missing');
@@ -10,6 +10,7 @@ export async function consumeReferenceResponse(response:Response,onReference:(d:
  const line=(text:string)=>{
   if(!text.trim())return;const event=JSON.parse(text);
   if(event.type==='error')throw Error('references_unavailable');
+  if(event.type==='progress'&&['searching','fetching','reviewing'].includes(event.progress?.stage)){if(!signal?.aborted)onProgress?.(event.progress);return;}
   if(event.type==='done'){completed=true;return;}
   if(event.type==='reference'){
    const d=event.direction;

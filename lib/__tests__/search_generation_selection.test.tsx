@@ -152,3 +152,16 @@ it('keeps an early selected reference when templates arrive and retains it after
  await act(async()=>send({type:'error',reason:'late_failure'}));
  expect(screen.getByRole('checkbox',{name:'Select Early 5'})).toBeTruthy();expect(screen.queryByText('Finding web references…')).toBeNull();
 });
+it('shows incoming progress while template matching remains independently pending',async()=>{
+ const {TextEncoder,TextDecoder}=await import('node:util');vi.stubGlobal('TextEncoder',TextEncoder);vi.stubGlobal('TextDecoder',TextDecoder);
+ let controller!:ReadableStreamDefaultController<Uint8Array>;
+ mock.plan.mockReturnValue(new Promise(()=>{}));
+ vi.stubGlobal('fetch',vi.fn(async()=>new Response(new ReadableStream({start(c){controller=c}}),{headers:{'content-type':'application/x-ndjson'}})));
+ render(<Section query="progress" locale="en"/>);await act(async()=>{});
+ await act(async()=>controller.enqueue(new TextEncoder().encode(JSON.stringify({type:'progress',progress:{stage:'reviewing',pages:3,images:2,reviewed:1,approved:1}})+'\n')));
+ expect(screen.getByText('reviewingReferences')).toBeTruthy();
+ expect(screen.getByText('Matching templates…')).toBeTruthy();
+ expect(screen.getByText('referenceProgress')).toBeTruthy();
+ await act(async()=>{controller.enqueue(new TextEncoder().encode('{"type":"done"}\n'));controller.close()});
+ expect(screen.queryByText('reviewingReferences')).toBeNull();expect(screen.getByText('Matching templates…')).toBeTruthy();
+});
