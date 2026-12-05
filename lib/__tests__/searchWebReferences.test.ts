@@ -50,3 +50,10 @@ describe('external reference safety and routing',()=>{
     expect(results.map(x=>x.status)).toEqual(['completed','completed']);
   });
 });
+
+it('tries diverse source sites before multiple pages from one blocked host',async()=>{
+ const {diversifyReferenceSources}=await import('../referencePageImages');
+ const sources=[{url:'https://portfolio.example/a'},{url:'https://portfolio.example/b'},{url:'https://portfolio.example/c'},{url:'https://studio.example/project'},{url:'https://editorial.example/design'}];
+ expect(diversifyReferenceSources(sources,3).map(s=>s.url)).toEqual([sources[0].url,sources[3].url,sources[4].url]);
+ expect(diversifyReferenceSources([{url:'http://127.0.0.1/private'},...sources],3)).toHaveLength(3);
+});

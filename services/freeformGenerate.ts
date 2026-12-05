@@ -9,6 +9,7 @@ export interface FreeformGenerateRequest {
   // GCS object path (or http URL) returned by POST /images/upload. Optional —
   // when omitted, runs as text-to-image; when present, image-to-image.
   reference_image_url?: string;
+  style_reference_image_url?: string;
   // Source gallery prompt id the user remixed from. Stored on the project so
   // admin can compute remix → conversion funnels by source. Optional.
   source_prompt_id?: string;
@@ -22,6 +23,7 @@ export interface FreeformGenerateResponse {
 }
 
 export const freeformGenerateService = {
+  capabilities: () => apiClient.request<{subject_and_style:boolean;credits_per_image:number}>("/nano-freeform/capabilities", {method:"GET"}),
   async generate(data: FreeformGenerateRequest): Promise<FreeformGenerateResponse> {
     return apiClient.request<FreeformGenerateResponse>("/nano-freeform/generate", {
       method: "POST",

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildSearchGenerationPlan } from "../searchGenerationPlan";
 import type { PlannerDependencies } from "../searchGenerationPlan";
 const approve: PlannerDependencies["validator"] = async (_q, ps) => ps.map(p => ({ template_id: p.template_id, accepted: true, reasons: [] }));
@@ -119,20 +119,11 @@ describe("search generation planner", () => {
     ]);
   });
 
-  it("explains when a query requires a reference portrait", async () => {
-    const plan = await buildSearchGenerationPlan("证件照", "zh", {
-      validator: approve,
-        candidateRetriever: async () => {
-        throw new Error("matcher should not run");
-      },
-      targetedReranker: async () => {
-        throw new Error("reranker should not run");
-      },
-    });
-
-    expect(plan.directions).toEqual([]);
+  it("routes portrait queries through retrieval now that uploads are supported", async () => {
+    const candidateRetriever = vi.fn(async () => []);
+    const plan = await buildSearchGenerationPlan("证件照", "zh", {validator:approve,candidateRetriever,targetedReranker:async()=>[]});
+    expect(candidateRetriever).toHaveBeenCalledWith("证件照");
     expect(plan.total_credits).toBe(0);
-    expect(plan.notice).toContain("上传本人照片");
   });
 });
 

@@ -17,7 +17,7 @@ const CHECK_REASON: Record<Check, RejectionCode> = {
   constraints_preserved: "constraint_mismatch", parameters_valid: "invalid_parameters",
   inputs_satisfied: "reference_required",
 };
-export type GenerationProposal = { template_id: string; params: Record<string, string> };
+export type GenerationProposal = { template_id: string; params: Record<string, string>; input_pending?: boolean };
 export type GenerationVerdict = { template_id: string; accepted: boolean; reasons: RejectionCode[] };
 type Template = {
   id: string; allow_generation?: boolean; requires_image_upload?: boolean;
@@ -56,7 +56,7 @@ export function bindGenerationQuery<T extends GenerationProposal>(proposal: T, q
 export function structuralRejection(proposal: GenerationProposal, locale = "en", query?: string): RejectionCode | null {
   const contract = generationContract(proposal, locale);
   if (!contract?.eligible || !contract.base_prompt) return "ineligible_template";
-  if (contract.reference_required) return "reference_required";
+  if (contract.reference_required && !proposal.input_pending) return "reference_required";
   for (const [name, allowed] of Object.entries(contract.parameter_values)) {
     // A closed single-item slot requires an explicitly named member, not an
     // arbitrary member chosen to stand in for a whole collection.
@@ -91,6 +91,8 @@ Preserve SCOPE: a collection, series or comparison cannot become one arbitrarily
 Preserve PERSONALIZATION: advice for "my" face/body/home needs the relevant personal facts or reference; a generic guide does not supply missing facts. Mark inputs_satisfied=false when the original requested task needs such context, even if the proposed generic template can run without it.
 Bare entity searches permit useful visual exploration (object illustration, concept sketch or educational reference) without requiring the user to name a format. Template style defaults are allowed for such optional directions; do not confuse these with inventing facts or personal attributes. Explicit requested formats must still be preserved.
 
+A proposal with input_pending=true is only a conditional recommendation with an upload step, NEVER an executable generation. Still judge subject, task, constraints and parameters independently. Missing subject image alone must set inputs_satisfied=false without failing the other four checks. Do not infer missing product facts from a future upload.
+
 For every proposal return five boolean checks:
 subject_preserved: the requested entity, object role and cultural/geographic identity survive in the output.
 task_preserved: the requested action and relationship survive. Distinguish learning what an animal eats from depicting that animal as food; a related activity is not the requested object. Tool/navigation/help requests are not requests for an explanatory image.
@@ -116,7 +118,7 @@ export function parseGenerationVerdicts(raw: unknown, proposals: GenerationPropo
     if (raw && typeof raw === "object" && "is_tool_action" in raw && raw.is_tool_action === true) {
       return { template_id: p.template_id, accepted: false, reasons: ["task_mismatch"] };
     }
-    if (raw && typeof raw === "object" && "requires_personal_context" in raw && raw.requires_personal_context === true) {
+    if (!p.input_pending && raw && typeof raw === "object" && "requires_personal_context" in raw && raw.requires_personal_context === true) {
       return { template_id: p.template_id, accepted: false, reasons: ["reference_required"] };
     }
     if (p.template_id === 'template-education' && (!raw || typeof raw !== 'object' || !('allows_general_explainer' in raw) || raw.allows_general_explainer !== true)) {

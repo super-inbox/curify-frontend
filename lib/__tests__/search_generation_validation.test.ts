@@ -55,13 +55,14 @@ describe("generation readiness boundary", () => {
     expect(plan.diagnostics?.rejected).toContainEqual({ template_id: "template-solar-term", reasons: ["outside_candidates"] });
     expect(plan.directions.map(d => d.template_id)).not.toContain("template-solar-term");
   });
-  it("blocks a reference-dependent template even with an empty parameter schema", async () => {
+  it("offers a reference-dependent template only as a pending-upload direction", async () => {
     const hair = { ...education, template_id: "template-hairstyle-color-recommendation", params: {} };
     expect(structuralRejection(hair)).toBe("reference_required");
     const validator = vi.fn(approve);
     const plan = await buildSearchGenerationPlan("hairstyle balding", "en", deps({ candidateRetriever: async () => [hair], targetedReranker: async () => [hair], validator }));
-    expect(plan.diagnostics?.rejected[0].reasons).toEqual(["reference_required"]);
-    expect(validator.mock.calls[0][1].some(p => p.template_id === hair.template_id)).toBe(false);
+    expect(plan.directions[0]).toMatchObject({template_id:hair.template_id,input_pending:true});
+    expect(plan.total_credits).toBe(0);
+    expect(validator.mock.calls[0][1].some(p => p.template_id === hair.template_id)).toBe(true);
   });
   it("enforces catalog slot domains without query-specific routing", () => {
     for (const value of ["sun", "二十四节气", "Spring Festival", "unknown"]) {
@@ -136,4 +137,13 @@ describe('language-only template contracts', () => {
     for(const id of ids) expect(generationContract({template_id:id,params:{}})?.requires_explicit_language_learning,id).toBe(true);
     expect(catalog.find(t=>t.id==='template-industrial-design-concept-sketch')?.og_image).toBe('/images/nano_insp_preview/template-industrial-design-concept-sketch-futuristic-combat-humanoid-robot-prev.jpg');
   });
+});
+
+it('allows an upload step only when missing reference is the sole audit failure',async()=>{
+ const hair={...education,template_id:'template-hairstyle-color-recommendation',params:{}};
+ for (const reasons of [['reference_required'],['reference_required','task_mismatch']] as any[]) {
+   const plan=await buildSearchGenerationPlan('my hairstyle','en',deps({candidateRetriever:async()=>[hair],targetedReranker:async()=>[hair],validator:async()=>[{template_id:hair.template_id,accepted:false,reasons}]}));
+   expect(plan.directions.length).toBe(reasons.length===1?1:0);
+   expect(plan.total_credits).toBe(0);
+ }
 });

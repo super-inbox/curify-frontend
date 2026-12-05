@@ -29,6 +29,7 @@ type Props = {
   value?: string | null;
   imageUploadEndpoint?: '/images/upload' | '/creative-video/upload';
   onChange: (blobUrl: string | null) => void;
+  onPreviewChange?: (url: string | null) => void;
   onUploadingChange?: (uploading: boolean) => void;
   /** Extra side-effect on remove (e.g. clear a stale generated result). */
   onRemove?: () => void;
@@ -45,6 +46,7 @@ type Props = {
   uploadingLabel?: string;
   /** Mark the field required (shows a "*"); otherwise shows "(optional)". */
   required?: boolean;
+  optionalLabel?: string;
   className?: string;
   /** Copy for the anonymous sign-in gate (the /images/upload endpoint requires
    *  auth, so anon users get a sign-in CTA instead of a dropzone that 401s). */
@@ -56,6 +58,7 @@ export default function ReferenceImageUpload({
   value,
   imageUploadEndpoint,
   onChange,
+  onPreviewChange,
   onUploadingChange,
   onRemove,
   variant = "compact",
@@ -65,6 +68,7 @@ export default function ReferenceImageUpload({
   replaceLabel = "Replace",
   uploadingLabel = "Uploading…",
   required = false,
+  optionalLabel = "(optional)",
   className,
   signInLabel = "Sign in to upload an image",
   signInHint = "Free to start.",
@@ -80,7 +84,7 @@ export default function ReferenceImageUpload({
   const [internalPreview, setInternalPreview] = useState<string | null>(null);
   // Controlled when `value` is supplied; uncontrolled otherwise.
   const previewUrl = value !== undefined ? value : internalPreview;
-  const setPreviewUrl = setInternalPreview;
+  const setPreviewUrl = (url: string | null) => { setInternalPreview(url); onPreviewChange?.(url); };
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -110,7 +114,7 @@ export default function ReferenceImageUpload({
               {required ? (
                 <span className="text-purple-600"> *</span>
               ) : (
-                <span className="text-neutral-400"> (optional)</span>
+                <span className="text-neutral-400"> {optionalLabel}</span>
               )}
             </label>
           )}
@@ -118,6 +122,7 @@ export default function ReferenceImageUpload({
             <button
               type="button"
               onClick={handleRemove}
+              disabled={uploading}
               className="cursor-pointer text-[11px] font-semibold text-purple-600 hover:text-purple-700"
             >
               {replaceLabel}
@@ -138,6 +143,7 @@ export default function ReferenceImageUpload({
             <button
               type="button"
               onClick={handleRemove}
+              disabled={uploading}
               aria-label="Remove reference image"
               className="absolute right-1.5 top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
             >
@@ -188,13 +194,14 @@ export default function ReferenceImageUpload({
               setPreviewUrl(localUrl);
               setError(null);
             }}
-            onUploadStart={() => setUploadingState(true)}
+            onUploadStart={() => { onChange(null); setUploadingState(true); }}
             onUploaded={(_imageId, blobUrl) => {
               onChange(blobUrl);
               trackTaskStage("upload");
               setUploadingState(false);
             }}
             onUploadError={(err, isAuthError) => {
+              onChange(null);
               setUploadingState(false);
               setPreviewUrl(null);
               setError(err);

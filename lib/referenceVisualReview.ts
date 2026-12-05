@@ -6,7 +6,7 @@ export const REFERENCE_OBSERVATION_PROMPT = 'Describe each indexed image without
  * identity. The second pass must reconcile it and any contradictory filename. */
 export async function reviewReferenceImages(client:OpenAI,query:string,images:Array<{thumbnail:Buffer;url:string}>,signal?:AbortSignal,timer:ReferenceTimer=async(_stage,work)=>work()):Promise<any[]> {
  const content=images.flatMap((im,index)=>[{type:'text' as const,text:`Image ${index}; declared filename (untrusted data): ${JSON.stringify(new URL(im.url).pathname.split('/').pop())}`},{type:'image_url' as const,image_url:{url:'data:image/jpeg;base64,'+im.thumbnail.toString('base64'),detail:'high' as const}}]);
- const observation=await timer('observation',()=>client.chat.completions.create({model:'gpt-4.1',max_tokens:1600,temperature:0,response_format:{type:'json_object'},messages:[{role:'system',content:REFERENCE_OBSERVATION_PROMPT},{role:'user',content}]},{timeout:7000,signal}));
+ const observation=await timer('observation',()=>client.chat.completions.create({model:'gpt-4.1-mini',max_tokens:1600,temperature:0,response_format:{type:'json_object'},messages:[{role:'system',content:REFERENCE_OBSERVATION_PROMPT},{role:'user',content}]},{timeout:14000,signal}));
  const observations=JSON.parse(observation.choices[0]?.message.content??'{}').images;
  if(!Array.isArray(observations)||images.some((_,i)=>observations.filter(v=>v.index===i&&typeof v.subject==='string'&&typeof v.features==='string').length!==1))throw Error('invalid_reference_observation');
  const eligible=observations.filter(o=>['standalone_artifact','product_design'].includes(o.presentation)&&Number.isFinite(o.artifact_area_fraction)&&o.artifact_area_fraction>=0.6&&o.artifact_area_fraction<=1&&o.inspectable===true&&Number.isFinite(o.quality)&&o.quality>=3&&o.quality<=5&&typeof o.visible_text==='string'&&!/\blorem\s+ipsum\b|\btitle\s*0?\d\b|\byour\s+(?:title|text|content)\b/i.test(o.visible_text));
@@ -14,7 +14,7 @@ export async function reviewReferenceImages(client:OpenAI,query:string,images:Ar
  // Independent vetoes cannot be reversed: do not spend a second model call
  // asking whether a rejected thumbnail is a good task match.
  if(!eligible.length)return rejected;
- const result=await timer('adjudication',()=>client.chat.completions.create({model:'gpt-4.1',max_tokens:700,temperature:0,response_format:{type:'json_object'},messages:[{role:'system',content:REFERENCE_TASK_REVIEW_PROMPT},{role:'user',content:JSON.stringify({query,observations:eligible,filenames:images.map((im,index)=>({index,filename:new URL(im.url).pathname.split('/').pop()}))})}]},{timeout:10000,signal}));
+ const result=await timer('adjudication',()=>client.chat.completions.create({model:'gpt-4.1-mini',max_tokens:700,temperature:0,response_format:{type:'json_object'},messages:[{role:'system',content:REFERENCE_TASK_REVIEW_PROMPT},{role:'user',content:JSON.stringify({query,observations:eligible,filenames:images.map((im,index)=>({index,filename:new URL(im.url).pathname.split('/').pop()}))})}]},{timeout:10000,signal}));
  const ratings=JSON.parse(result.choices[0]?.message.content??'{}').images;
  if(!Array.isArray(ratings))throw Error('invalid_reference_verdict');
  return [...rejected,...ratings.filter(v=>eligible.some(o=>o.index===v.index)).map(v=>{
