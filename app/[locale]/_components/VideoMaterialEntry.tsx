@@ -82,7 +82,7 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
   };
   return <>
     <button type="button" aria-label={variant==='sidebar'?(zh?'开始视频项目':'Start video project'):(zh?'添加视频素材':'Add video material')} title={zh?'开始视频项目':'Start video project'} onClick={()=>{setOpen(true);event(variant==='sidebar'?'open:sidebar':'open');}} className={variant==='sidebar'?"group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-blue-600 transition-colors hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500":"absolute right-11 cursor-pointer rounded-full p-2 text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500"}>
-      {variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={3} className="absolute -right-1 -bottom-1 rounded-full bg-[#f7f7f7]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
+      {variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={2} className="absolute left-[4px] top-[8px]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
       {variant==='sidebar'&&<span className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{zh?'开始视频项目':'Start video project'}</span>}
     </button>
     {open&&createPortal(<Modal title={zh?'创建视频任务':'Create video task'} open={open} onClose={close}>
