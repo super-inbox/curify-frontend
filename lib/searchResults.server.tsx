@@ -810,7 +810,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     // able to satisfy "black friday"'s protected-phrase/subject check
     // just because it has no phrase concept of its own).
     for (const r of nanoInspiration as InspRecord[]) {
-      if (!hasSubjectConstraint && !acceptsExampleSubject(r, templateTitleCategoryBlob.get(r.template_id) ?? "")) continue;
+      if (!acceptsExampleSubject(r, templateTitleCategoryBlob.get(r.template_id) ?? "", hasSubjectConstraint)) continue;
       let subjects = recordSubjects.get(r);
       if (!subjects) {
         subjects = {concrete: concreteSubjectText(r), broad: JSON.stringify([r.locales, r.search_aliases, r.params, r.tags])};

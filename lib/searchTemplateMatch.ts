@@ -1,3 +1,4 @@
+import {unsupportedGenerationConstraint, missingGenerationInput, GENERATION_REQUIREMENTS_VERSION} from './searchGenerationRequirements';
 import { isPermanentSearchProviderFailure } from "./searchProviderFailure";
 // Search ⇄ generation bridge — candidate reranker.
 //
@@ -97,6 +98,8 @@ For the query, decide:
 - concrete values for every required parameter
 - confidence in 0.0..1.0
 - short reason (<= 80 chars)
+
+Explicit output format and style are mandatory: an infographic is not flashcards or a slide deck, a tutorial is not a finished illustration, and a watercolor map is not a vintage map. Prefer a candidate whose actual prompt natively supports every requested constraint. Do not stuff style into an entity slot to contradict a fixed template style.
 
 Candidate parameter slots are deliberately UNFILLED; your job is to fill them. Their emptiness is not evidence of missing user input. Read every candidate's actual prompt, not just its title.
 If actual_contract.requires_explicit_language_learning is true, select it ONLY when the query explicitly requests vocabulary, spelling, pronunciation, characters or language learning. A bare object or subject in any language is not such a request. Prefer compatible object visualization or explanation templates instead.
@@ -222,7 +225,13 @@ export async function rerankTemplateCandidatesForQuery(
 ): Promise<TemplateMatch[]> {
   const trimmed = query.trim();
   const allowedIds = [...new Set(candidateIds)]
-    .filter((id) => TEMPLATE_IDS.has(id))
+    .filter((id) => {
+      if (!TEMPLATE_IDS.has(id)) return false;
+      const contract = generationContract({template_id:id,params:{}});
+      // A declared style slot is assessed after binding; fixed styles cannot be overridden.
+      const supportsStyleInput = contract?.parameter_schema.some(p => /style|aesthetic|art_direction/i.test(p.name ?? ''));
+      return !!contract && (supportsStyleInput || !unsupportedGenerationConstraint(query, contract.base_prompt)) && !missingGenerationInput(query, contract.base_prompt);
+    })
     .slice(0, 18);
   if (trimmed.length < 2 || allowedIds.length === 0) return [];
 
@@ -231,7 +240,7 @@ export async function rerankTemplateCandidatesForQuery(
 
   const catalog = buildTargetedCatalogBlob(allowedIds);
   if (!catalog) return [];
-  const cacheKey = `targeted:${trimmed.toLowerCase()}:${allowedIds.join(",")}`;
+  const cacheKey = `${GENERATION_REQUIREMENTS_VERSION}:targeted:${trimmed.toLowerCase()}:${allowedIds.join(",")}`;
   const cached = cacheGet(cacheKey);
   if (cached) return cached;
 

@@ -1,9 +1,12 @@
 import taxonomy from './taxonomy.json';
 import templates from '@/public/data/nano_templates.json';
 import {FORMAT_TOKENS} from './searchSubject';
+import {explicitGenerationStyles} from './searchGenerationRequirements';
 const aestheticStyles=new Set(taxonomy.content_styles.aesthetic.entries.map(e=>e.value));
 const prompts=new Map(templates.map(t=>[t.id,Object.values(t.locales).map(l=>l.base_prompt).join(' ')]));
 const outputWords=new Set([...FORMAT_TOKENS,'design','drawing','sketch','3d','guide','illustration','render','concept']);
+// Purpose modifiers are checked against actual prompt capability, never used as identity.
+const purposeWords=new Set(['educational','informational','instructional']);
 const stopWords=new Set(['a','an','the','and','or','for','with','of','in','to']);
 const words=(s:string):string[]=>s.toLowerCase().normalize('NFKC').match(/[a-z]+/g)??[];
 const stem=(s:string)=>s.length>4&&s.endsWith('s')?s.slice(0,-1):s;
@@ -13,11 +16,13 @@ type SubjectRecord={template_id?:string;params?:Record<string,unknown>;locales?:
  * Tags can support modifiers, never establish the depicted identity alone. */
 export function makeExampleSubjectGate(query:string) {
  const tokens=words(query).filter(t=>!stopWords.has(t));
- const subjects=tokens.filter(t=>!outputWords.has(t));
- if(!/^[\x20-\x7e]+$/.test(query)||tokens.length<2||!subjects.length)return ()=>true;
- const memo=new WeakMap<object,boolean>();
+ const styles=new Set(explicitGenerationStyles(query));
+ const subjects=tokens.filter(t=>!outputWords.has(t)&&!purposeWords.has(t)&&!styles.has(t));
+ if(!/^[\x20-\x7e]+$/.test(query)||tokens.length<2||!subjects.length)return (_record:SubjectRecord,_title:string,_identityChecked=false)=>true;
+ const memos=[new WeakMap<object,boolean>(),new WeakMap<object,boolean>()];
  const has=(text:string,token:string)=>words(text).some(w=>stem(w)===stem(token));
- return (record:SubjectRecord,templateTitle:string)=>{
+ return (record:SubjectRecord,templateTitle:string,identityChecked=false)=>{
+  const memo=memos[Number(identityChecked)];
   const cached=memo.get(record);if(cached!==undefined)return cached;
   // Long rendering briefs mention incidental entities (e.g. human hands in
   // ASL prompts); they are not a compact subject label.
@@ -29,10 +34,15 @@ export function makeExampleSubjectGate(query:string) {
     && (!tokens.includes('map') || /\bmaps?\b|地图/.test(form))
     && (!tokens.includes('infographic') || /infographic|diagram|structure|visual.guide|illustrated.guide/.test(form));
   const identity=subjects.some(t=>has(own,t)||has(templateTitle,t));
-  const explicitStyles=tokens.filter(t=>aestheticStyles.has(t));
+  const explicitStyles=tokens.filter(t=>styles.has(t)||aestheticStyles.has(t));
   const styleEvidence=[templateTitle,own,prompts.get(record.template_id??'')??''].join(' ');
   const styleFits=explicitStyles.every(t=>has(styleEvidence,t));
-  const accepted=formatFits && styleFits && identity && subjects.every(t=>has(modifiers,t));
+  const purposeEvidence=styleEvidence+' '+form;
+  const purposeFits=tokens.filter(t=>purposeWords.has(t)).every(t=>t==='educational'
+    ? /educat|learn|teach|fact|科普|知识/i.test(purposeEvidence)
+    : t==='instructional' ? /instruct|tutorial|step.by.step|教程/i.test(purposeEvidence)
+    : /inform|fact|explain|介绍|知识/i.test(purposeEvidence));
+  const accepted=formatFits && styleFits && purposeFits && (identityChecked || (identity && subjects.every(t=>has(modifiers,t))));
   memo.set(record,accepted);return accepted;
  };
 }

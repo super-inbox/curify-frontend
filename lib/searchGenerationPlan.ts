@@ -1,3 +1,5 @@
+import {missingGenerationInput, GENERATION_REQUIREMENTS_VERSION} from './searchGenerationRequirements';
+import {generationContract} from './searchGenerationValidation';
 import {selectTemplatePreview, SEARCH_PREVIEW_VERSION} from "./searchTemplatePreview";
 import { searchProviderFailure } from "./searchProviderFailure";
 import {unstable_cache} from "next/cache";
@@ -174,10 +176,10 @@ async function buildUncachedSearchGenerationPlan(
     diagnostics: { stage, reason, rejected },
     notice: locale.toLowerCase().startsWith("zh")
       ? status === "unavailable" ? "模板推荐服务暂时不可用，尚未完成匹配。请稍后重试。"
-        : status === "needs_input" ? "请补充具体任务或必要的参考图片，再选择生成方案。"
+        : status === "needs_input" ? "请补充具体任务、设计简报、回顾事件或必要的参考图片，再选择生成方案。"
         : "暂未找到符合主体和任务要求的生成方案。可以补充用途或所需格式后再试。"
       : status === "unavailable" ? "Template recommendations are temporarily unavailable; matching could not be completed. Please try again later."
-        : status === "needs_input" ? "Add the intended task or the required reference image before choosing a generation direction."
+        : status === "needs_input" ? "Add the intended task, design brief, review events, or required reference image before choosing a generation direction."
         : "No generation direction met the subject and task requirements. Try adding the intended use or format.",
   });
   if (query.trim().length < 2) return empty("needs_input", "input", "insufficient_query");
@@ -185,6 +187,12 @@ async function buildUncachedSearchGenerationPlan(
   try {
     candidateIds = [...new Set((await dependencies.candidateRetriever(query)).map(m => m.template_id))].slice(0, 18);
   } catch (error) { return empty("unavailable", "retrieval", searchProviderFailure(error, "retrieval_failed")); }
+  const inputReasons = candidateIds.map(id => {
+    const contract = generationContract({template_id:id,params:{}}, locale);
+    return contract ? missingGenerationInput(query, contract.base_prompt) : null;
+  }).filter(reason => reason === 'design_brief'
+    ? /(?:presentation|design) board|设计展板|展示板/i.test(query)
+    : reason === 'timeline_events' && /review|recap|retrospective|timeline|回顾|复盘|时间线|时间轴/i.test(query));
   let matches: TemplateMatch[];
   try { matches = candidateIds.length ? await dependencies.targetedReranker(query, candidateIds) : []; }
   catch (error) { return empty("unavailable", "rerank", searchProviderFailure(error, "rerank_failed")); }
@@ -223,7 +231,7 @@ async function buildUncachedSearchGenerationPlan(
   let directions = proposals.filter(p => approved.has(p.template_id));
   let source: SearchGenerationPlan["source"] = "similarity";
   if (!directions.length && fallback && approved.has(fallback.template_id)) { directions = [fallback]; source = "fallback"; }
-  if (!directions.length) return empty(rejected.some(r => r.reasons.length === 1 && r.reasons[0] === "reference_required") ? "needs_input" : "no_match", "validation", "no_compatible_direction");
+  if (!directions.length) return empty(inputReasons.length > 0 || rejected.some(r => r.reasons.length === 1 && r.reasons[0] === "reference_required") ? "needs_input" : "no_match", "validation", "no_compatible_direction");
   return {
     source, status: "ready", directions,
     credits_per_image: SEARCH_GENERATION_CREDITS_PER_IMAGE,
@@ -237,7 +245,7 @@ async function buildUncachedSearchGenerationPlan(
 const planVersion = createHash('sha256').update(JSON.stringify(nanoTemplates))
   .update(TEMPLATE_DOCUMENTS_HASH).update(GENERATION_VALIDATION_PROMPT)
   .update(TEMPLATE_RETRIEVAL_CACHE_CONTRACT).update(TEMPLATE_RERANK_CACHE_CONTRACT)
-  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update(SEARCH_PREVIEW_VERSION).update('planner-material-v6').digest('hex');
+  .update(JSON.stringify(capabilityKb)).update(String(SEARCH_GENERATION_CREDITS_PER_IMAGE)).update(SEARCH_PREVIEW_VERSION).update(GENERATION_REQUIREMENTS_VERSION).update('planner-material-v7').digest('hex');
 class UnavailablePlan extends Error { constructor(public plan:SearchGenerationPlan) {super('plan_unavailable');} }
 const sharedPlan = unstable_cache(async (query:string, locale:string) => {
   const plan = await buildUncachedSearchGenerationPlan(query, locale);
