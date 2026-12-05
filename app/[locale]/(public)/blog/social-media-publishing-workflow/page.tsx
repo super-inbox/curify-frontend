@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import BlogCategoryLabel from "@/app/[locale]/_components/BlogCategoryLabel";
 import BlogCTACard from "@/app/[locale]/_components/BlogCTACard";
 import { RecentBlogHero } from "@/app/[locale]/_components/RecentBlogEngagement";
 import RelatedBlogs from "@/app/[locale]/_components/RelatedBlogs";
@@ -52,7 +51,6 @@ export default function SocialMediaPublishingWorkflow() {
             [&_pre]:p-4 [&_pre]:text-sm"
         >
           <header>
-            <BlogCategoryLabel slug={slug} />
             <h1 className="my-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
               {article.title}
             </h1>
