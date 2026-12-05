@@ -1,5 +1,16 @@
-type Entry = { image: string; target: string; category: string; en: [string,string,string]; zh?: [string,string,string] };
+type Entry = { image: string; imageSize?: { width: number; height: number }; target: string; category: string; en: [string,string,string]; zh?: [string,string,string] };
 export const recentBlogEntries: Record<string,Entry> = {
+  "social-media-publishing-workflow": {
+    image: "/illustrations/social-media-publishing-workbench.webp",
+    imageSize: { width: 1600, height: 1000 },
+    target: "/use-cases/for-creators",
+    category: "content-automation",
+    en: [
+      "Illustrative publishing workbench with an account-level queue, API and manual routes, and a 24-hour episode report",
+      "See creator tools",
+      "Illustrative workbench with sample data. The queue shows who needs to act, and the episode panel links the published work to its assets and review.",
+    ],
+  },
   "comfyui-image-to-video-workflow": {"image": "/illustrations/comfyui-product-video-handoff.svg", "target": "/tools/product-video", "category": "merch-pod", "en": ["Diagram showing Comfy still generation, manual approval and loading, video request and sequence review", "Explore the product video tool", "Our diagram of the reviewed graph's production handoff, not generated output. The selected still must be loaded into the video stage; the article separates source inspection from the existing Curify demo."], "zh": ["Comfy 静帧生成、人工审核载入、视频请求及序列质检的流程示意", "查看商品视频工具", "我们绘制的工作流交接示意，不是生成结果。选中的静帧需要重新载入视频阶段；正文区分源码核查与已有 Curify 试片。"]},
   "asl-resources": {image:"/illustrations/asl-evaluation-workflow.svg",target:"/tools/asl-video-translator",category:"video-translation-dubbing",en:["A diagram of the ASL video review workflow, not an illustration teaching a sign","Explore the ASL video translator","Curify workflow illustration. Learning resources below are independently maintained; our experimental translator produces a draft that needs fluent ASL review."]},
   'batch-product-image-quality-control': {image:'/case-studies/batch-product-qa/edging-revised.webp',target:'/tools/product-photo-retouching-service',category:'creator-tools',en:['Revised generated garden-edging scene from the authorized product-production batch','Explore product photo retouching','Authorized production image. The comparisons below show the rejected draft and its repair, plus a dimension-background revision. Discuss samples and batch scope with our team.'],zh:['已获展示授权的商品批次制作图：修订后的花园围边场景','查看商品照片修图服务','已获授权展示的制作图。下方展示问题稿与返修稿，以及尺寸图背景修订；可咨询试片、质检要求与整批范围。']},

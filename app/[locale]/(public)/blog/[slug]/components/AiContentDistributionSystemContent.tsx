@@ -24,8 +24,8 @@ export default function AiContentDistributionSystemContent({ slug, t, locale }: 
   };
 
   const renderRichContent = (key: string) => {
-    // Get the translation - now that we use HTML tags, this should work without errors
-    const content = t(key);
+    // These article messages contain trusted HTML from the locale files.
+    const content = t.raw ? t.raw(key) : t(key);
     
     return (
       <div 

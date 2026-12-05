@@ -1,5 +1,25 @@
 [
   {
+    "slug": "social-media-publishing-workflow",
+    "title": "Social Media Content Workflow for Publishing and Review",
+    "date": "December 5, 2026",
+    "lastmod": "2026-12-05",
+    "readTime": "10 min read",
+    "tag": "Social Media Operations",
+    "image": "/illustrations/social-media-publishing-workbench.webp",
+    "heroLink": "/use-cases/for-creators",
+    "category": "content-automation",
+    "locales": [
+      "en"
+    ],
+    "relatedLinks": [
+      "ai-content-distribution-system",
+      "ai-faceless-channel-pipeline",
+      "agents-vs-workflows"
+    ],
+    "metaDescription": "Build a social media content workflow for finished videos. Schedule posts, use APIs or manual approvals, archive assets, and review results by account."
+  },
+  {
     "slug": "comfyui-image-to-video-workflow",
     "title": "ComfyUI Image-to-Video Workflow: Product Shots and QA",
     "date": "December 3, 2026",
@@ -2013,6 +2033,7 @@
     "category": "creator-tools",
     "relatedLinks": [
       "storyboard-to-pipeline",
+      "social-media-publishing-workflow",
       "ae-vs-comfyui"
     ],
     "lastmod": "2026-05-27"
@@ -2583,8 +2604,8 @@
     "image": "/images/mermaigrapj.webp",
     "category": "content-automation",
     "relatedLinks": [
+      "social-media-publishing-workflow",
       "curify-ai-growth-engine",
-      "aiPlatform",
       "agents-vs-workflows"
     ],
     "lastmod": "2026-05-28"
@@ -2701,9 +2722,9 @@
     "image": "/images/facelesyoutube.webp",
     "category": "creator-tools",
     "relatedLinks": [
-      "curify-ai-growth-engine",
-      "nano-banana-prompt-ecosystem",
-      "ai-content-production-system"
+      "social-media-publishing-workflow",
+      "ai-content-production-system",
+      "curify-ai-growth-engine"
     ],
     "lastmod": "2026-05-23"
   },

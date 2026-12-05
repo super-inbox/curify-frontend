@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import blogsData from '@/public/data/blogs.json';
 import { blogPosts as blogPostsConfig } from '@/app/[locale]/(public)/blog/[slug]/utils/blog-config';
 import { useClickTracking } from '@/services/useTracking';
+import { getCanonicalPath } from '@/lib/canonical';
 
 interface BlogPost {
   slug: string;
@@ -36,7 +37,11 @@ export default function RelatedBlogCard({ blog, locale, category }: RelatedBlogC
     namespace && t.has(`${namespace}.title`) ? t(`${namespace}.title`) : blog.title;
 
   // Find the full blog data to check for useMermaidThumbnail
-  const blogData = blogsData.find((b: any) => b.slug === blog.slug) as any;
+  const blogData = blogsData.find((b) => b.slug === blog.slug);
+  const authoredLocales = blogData?.locales;
+  const href = authoredLocales?.length
+    ? getCanonicalPath(authoredLocales.includes(locale) ? locale : authoredLocales[0], `/blog/${blog.slug}`)
+    : `/${locale}/blog/${blog.slug}`;
   const useMermaidThumbnail = blogData?.useMermaidThumbnail || false;
   const thumbnailType = blogData?.thumbnailType || '';
 
@@ -51,7 +56,7 @@ export default function RelatedBlogCard({ blog, locale, category }: RelatedBlogC
 
   return (
     <Link
-      href={`/${locale}/blog/${blog.slug}`}
+      href={href}
       onClick={trackClick}
       className="group block border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 hover:border-blue-300"
     >

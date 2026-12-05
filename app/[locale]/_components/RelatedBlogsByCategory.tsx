@@ -26,7 +26,7 @@ type Props = {
   locale: string;
   max?: number;
   heading?: string;
-  /** Slugs to hoist above the date sort, if they are in `categories`.
+  /** Editorial choices to include ahead of the category and date matches.
    *  Freshness alone cannot give a specific post an inbound link: `merch-pod`
    *  holds 12 posts and `max` is 3, so `url-to-product-video` (lastmod
    *  2026-07-16) sits at rank 7 and never renders. The KD-campaign spokes are
@@ -50,7 +50,7 @@ export default function RelatedBlogsByCategory({
   // posts surface first — matches the blog sitemap's lastmod signal. Pinned
   // slugs sort ahead of that, keeping their own relative freshness order.
   const filtered = (blogsData as BlogPost[])
-    .filter((b) => b.category && set.has(b.category))
+    .filter((b) => pinned.has(b.slug) || (b.category && set.has(b.category)))
     .sort((a, b) => {
       const aPin = pinned.has(a.slug) ? 1 : 0;
       const bPin = pinned.has(b.slug) ? 1 : 0;
