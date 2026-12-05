@@ -46,11 +46,11 @@ export default function McpIntroduction({ zh }: { zh: boolean }) {
   const url = capabilities?.connection_url || "";
   return (
     <div className="mx-auto max-w-[1400px] px-6 pb-24 text-[var(--c1)] sm:px-10">
-      <header className="mb-12 max-w-2xl">
-        <h1 className="mb-5 text-4xl font-semibold leading-tight sm:text-5xl">
+      <header className="mb-12">
+        <h1 className="mb-5 text-3xl font-semibold leading-tight sm:text-4xl xl:text-5xl">
           {zh ? "在 Claude 和 Codex 中翻译 ASL 视频" : "Translate ASL videos in Claude and Codex"}
         </h1>
-        <p className="text-lg leading-relaxed text-[var(--c2)]">
+        <p className="max-w-2xl text-lg leading-relaxed text-[var(--c2)]">
           {zh ? "用 Curify 生成英文草稿、SRT 字幕和带字幕的视频。账户和积分与网站共用。"
             : "Use Curify to create English drafts, SRT subtitles and captioned videos. Use the same account and credits as the website."}
         </p>

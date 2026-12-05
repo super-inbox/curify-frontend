@@ -4,7 +4,7 @@ export const VIDEO_TASKS = [
   {id:'dubbing',slug:'video-dubbing',job:'full_translation',en:'Translate / dub speech',zh:'翻译／配音'},
 ] as const;
 export type VideoTask = typeof VIDEO_TASKS[number];
-export type VideoMaterial = {owner:string | number;videoId:string;url:string;seconds:number;task:VideoTask['id'];createdAt:number};
+export type VideoMaterial = {entry?:'material';owner:string | number;videoId:string;url:string;seconds:number;task:VideoTask['id'];createdAt:number};
 export const MATERIAL_KEY='curify-video-material-v1';
 export function readVideoMaterial(raw:string|null,owner:string | number,now=Date.now()):VideoMaterial|null {
   try {const d=JSON.parse(raw||'null');

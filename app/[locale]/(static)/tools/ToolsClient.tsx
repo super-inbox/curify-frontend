@@ -11,7 +11,6 @@ import RelatedBlogsByCategory from "@/app/[locale]/_components/RelatedBlogsByCat
 import ToolsGrid from "@/app/[locale]/_components/ToolsGrid";
 import UseCaseChipsRow from "@/app/[locale]/_components/UseCaseChipsRow";
 import BulkDesignCallout from "@/app/[locale]/_components/BulkDesignCallout";
-import CreateNewModal from "./CreateNewModal";
 
 // Group order on the hub. "design" sits after "image" because it consumes what
 // the image tools produce.
@@ -153,7 +152,6 @@ export default function ToolsClient() {
       </div>
 
       {/* ✅ Modal must be rendered in the same component tree where modalAtom is set */}
-      <CreateNewModal />
     </>
   );
 }

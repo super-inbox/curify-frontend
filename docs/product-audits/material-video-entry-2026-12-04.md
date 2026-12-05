@@ -30,3 +30,11 @@ Client completion events require users to observe a result in the same tab/sessi
 29 focused tests pass, including camera confirmation with optional audio, YouTube import and stale probe cancellation. Tests cover upload-once handoff, explicit task selection, cancellation, retry, account/expiry validation, same-route delivery, refresh restoration, settings quote/no premature generation, and terminal tracking deduplication. Existing camera/input and card tests run alongside these. TypeScript checked with `tsc --noEmit`.
 
 Production media generation and billing have not been rerun for this frontend entry change. Deployment remains pending; perform a signed-in browser smoke test on the deployed frontend before reading experimental outcomes.
+
+
+## December 5 user acceptance fixes
+
+- Signed-in local file selection starts upload automatically. Hide source tabs/dropzone once selected; manual action is only needed to retry a failure. Anonymous selections resume upload on reopening after sign-in.
+- Reuse the actual task Modal, portaled outside the search form. Hidden URL fields and default submit buttons can no longer interfere with search Enter submission. Add an explicit search submit button.
+- Mount CreateNewModal once per public/static site shell and application layout, removing tool/workspace duplicates. Material handoff opens existing settings in place; confirmation creates the project and navigates directly to Magic, without tool-page navigation.
+- 32 focused tests pass: automatic upload, cancellation/retry, YouTube/camera reuse, home-origin settings-to-Magic, typed Enter and visible-placeholder Enter after opening/closing the upload entry. TypeScript passes. Project, upload and auth calls in these tests are mocked; production generation/payment has not been rerun.

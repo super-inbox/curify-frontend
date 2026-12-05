@@ -1,3 +1,4 @@
+import CreateNewModal from "@/app/[locale]/(static)/tools/CreateNewModal";
 import "../../globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { Suspense } from "react";
@@ -63,6 +64,7 @@ export default function SiteShell({
               <main className="min-h-screen lg:ml-[70px]">
                 <TopUpModal />
                 <SignDrawer />
+                <CreateNewModal />
 
                 <SiteTopBar locale={locale} />
 

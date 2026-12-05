@@ -141,7 +141,7 @@ export default function CreateNewModal() {
     const token = `${draft.videoId}:${draft.createdAt}`;
     if (importedMaterial.current === token) return;
     const task = VIDEO_TASKS.find(t => t.id === draft.task)!;
-    if (!window.location.pathname.endsWith(`/tools/${task.slug}`)) return;
+    if (draft.entry !== 'material' && !window.location.pathname.endsWith(`/tools/${task.slug}`)) return;
     if (job_type !== task.job) { setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job}); return; }
     importedMaterial.current = token;
     setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(draft.url);

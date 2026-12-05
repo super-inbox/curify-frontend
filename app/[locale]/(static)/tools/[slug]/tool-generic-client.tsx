@@ -91,7 +91,6 @@ import CostumeTryonGenerate from "@/app/[locale]/_components/CostumeTryonGenerat
 import PhotoRetouchGenerate from "@/app/[locale]/_components/PhotoRetouchGenerate";
 import ImpromptuSpeechPractice from "@/app/[locale]/_components/ImpromptuSpeechPractice";
 import BrandDirectionExplorerClient from "@/app/[locale]/(public)/brand-direction-explorer/BrandDirectionExplorerClient";
-import CreateNewModal from "../CreateNewModal";
 
 // Map the existing "deep.usecases.X" subsection keys to the persona slugs
 // they describe, so each subsection's h3 becomes a link to the matching
@@ -619,7 +618,6 @@ export default function ToolGenericClient({
         />
       )}
 
-      <CreateNewModal />
     </main>
   );
 }

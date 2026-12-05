@@ -1,3 +1,4 @@
+import CreateNewModal from "@/app/[locale]/(static)/tools/CreateNewModal";
 import "../../globals.css";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -59,7 +60,8 @@ export default async function AppLocaleLayout({
 
             <main className="min-h-screen lg:ml-[70px]">
               <TopUpModal />
-              <SignDrawer />          
+              <SignDrawer />
+                <CreateNewModal />
 
               {children}
 
