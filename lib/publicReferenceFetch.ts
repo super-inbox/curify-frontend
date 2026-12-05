@@ -25,8 +25,10 @@ export function withReferenceAbort<T>(promise:Promise<T>,signal:AbortSignal):Pro
     signal.addEventListener('abort',abort,{once:true});
   });
 }
-export async function fetchPublicReference(value: string, maxBytes: number, redirects = 2, signal:AbortSignal = AbortSignal.timeout(8000)): Promise<{bytes: Buffer; type: string; url: string}> {
+export type ReferenceDnsCache=Map<string,Promise<Array<{address:string;family:number}>>>;
+export async function fetchPublicReference(value: string, maxBytes: number, redirects = 2, signal:AbortSignal = AbortSignal.timeout(8000), dnsCache?:ReferenceDnsCache): Promise<{bytes: Buffer; type: string; url: string}> {
   const url = publicHttpsUrl(value);
+  const resolve=async()=>{
   let addresses = await withReferenceAbort(lookup(url.hostname, {family: 4, all: true}),signal);
   // Optional workstation-only resolver for VPN fake-IP DNS. Still pin and
   // validate the public answer; never permit private destinations.
@@ -37,6 +39,12 @@ export async function fetchPublicReference(value: string, maxBytes: number, redi
     addresses = (dns.Answer??[]).filter(a=>a.type===1).map(a=>({address:a.data,family:4}));
   }
   if (!addresses.length || addresses.some(a => !isPublicIPv4(a.address))) throw Error('private_reference_host');
+  return addresses;
+  };
+  let resolving=dnsCache?.get(url.hostname);
+  if(!resolving){resolving=resolve();dnsCache?.set(url.hostname,resolving);resolving.catch(()=>dnsCache?.delete(url.hostname));}
+  const addresses=await withReferenceAbort(resolving,signal);
+  if(!addresses.length||addresses.some(a=>!isPublicIPv4(a.address)))throw Error('private_reference_host');
   // Pin the validated address for the actual connection, including every redirect.
   const result = await new Promise<{bytes: Buffer; type: string; location?: string}>((resolve,reject) => {
     const req = https.get(url, {signal,family: 4, lookup: (_host, _options, callback) => callback(null, addresses[0].address, 4),
@@ -50,6 +58,6 @@ export async function fetchPublicReference(value: string, maxBytes: number, redi
     const timer=setTimeout(()=>req.destroy(Error('reference_timeout')),6000);
     req.on('close',()=>clearTimeout(timer)); req.on('error',reject);
   });
-  if(result.location) {if(redirects<=0) throw Error('reference_redirect_limit'); return fetchPublicReference(new URL(result.location,url).href,maxBytes,redirects-1,signal);}
+  if(result.location) {if(redirects<=0) throw Error('reference_redirect_limit'); return fetchPublicReference(new URL(result.location,url).href,maxBytes,redirects-1,signal,dnsCache);}
   return {...result,url:url.href};
 }

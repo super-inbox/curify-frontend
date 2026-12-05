@@ -60,7 +60,7 @@ it('ranks own requested artifact above tag-only adjacent knowledge across subjec
 it('observes images without the requested label before reconciling subtype evidence',async()=>{
  const {reviewReferenceImages}=await import('../referenceVisualReview');
  const calls:any[]=[];
- const client={chat:{completions:{create:async(args:any)=>{calls.push(args);return {choices:[{message:{content:JSON.stringify({images:calls.length===1?[{index:0,subject:'hiking boot',features:'rugged ankle support'}]:[{index:0,subject_relation:'sibling'}]})}}]};}}}};
+ const client={chat:{completions:{create:async(args:any)=>{calls.push(args);return {choices:[{message:{content:JSON.stringify({images:calls.length===1?[{index:0,subject:'hiking boot',features:'rugged ankle support',presentation:'product_design',artifact_area_fraction:0.8,visible_text:'',inspectable:true,quality:4}]:[{index:0,subject_relation:'sibling'}]})}}]};}}}};
  const result=await reviewReferenceImages(client as any,'sneaker design',[{thumbnail:Buffer.from('test'),url:'https://example.com/HIKER.jpg'}]);
  expect(JSON.stringify(calls[0])).not.toContain('sneaker');
  expect(JSON.stringify(calls[1])).toContain('hiking boot');
@@ -71,5 +71,21 @@ it('does not let task-aware approval override query-blind composition evidence',
  const {reviewReferenceImages}=await import('../referenceVisualReview');let call=0;
  const client={chat:{completions:{create:async()=>({choices:[{message:{content:JSON.stringify({images:++call===1?[{index:0,subject:'portfolio banner',features:'small thumbnails under sales heading',presentation:'marketing_banner',artifact_area_fraction:0.2,visible_text:'Design services'}]:[{index:0,visible_text:'Package design',presentation:'standalone_artifact',artifact_area_fraction:0.9,subject_relation:'exact',source_subject_relation:'unknown',observed_subject:'food packaging',subject_evidence:'box',complete_for_task:true,artifact_dominates:true,subject_match:true,output_match:true,inspectable:true,quality:5}]})}}]})}}};
  const [rating]=await reviewReferenceImages(client as any,'food packaging design',[{thumbnail:Buffer.from('test'),url:'https://example.com/portfolio.jpg'}]);
- expect(rating.presentation).toBe('marketing_banner');expect(rating.artifact_area_fraction).toBe(0.2);expect(referenceQuality(rating)).toBe(0);
+ expect(call).toBe(1);expect(referenceQuality(rating)).toBe(0);
+});
+
+it('chooses a declared adequate responsive image without downloading both original and fallback',()=>{
+ const urls=extractPageImages('<img src="/original.jpg" srcset="/small.jpg 320w, /medium.jpg 800w, /huge.jpg 3000w" alt="design">','https://example.com');
+ expect(urls).toEqual(['https://example.com/medium.jpg']);
+});
+it('records failed as well as successful stage durations',async()=>{
+ const {createReferenceTimer}=await import('../referenceTiming');const events:any[]=[];const timer=createReferenceTimer(Date.now(),events);
+ await expect(timer('fetch',async()=>{throw Error('failed')},{source:2})).rejects.toThrow('failed');
+ expect(events[0]).toMatchObject({stage:'fetch',source:2,ok:false});expect(events[0].durationMs).toBeGreaterThanOrEqual(0);
+});
+
+it('still rejects a private address supplied through the request DNS cache',async()=>{
+ const {fetchPublicReference}=await import('../publicReferenceFetch');
+ const cache=new Map([['example.com',Promise.resolve([{address:'127.0.0.1',family:4}])]]);
+ await expect(fetchPublicReference('https://example.com/image.jpg',100,2,AbortSignal.timeout(100),cache)).rejects.toThrow('private_reference_host');
 });
