@@ -5,10 +5,15 @@ const out=process.env.AUDIT_DIR||'/private/tmp/mixed-search-audit';fs.mkdirSync(
  for(let n=0;n<queries.length;n++){
   const query=queries[n];const page=await browser.newPage({viewport:{width:1500,height:1100}});const t=Date.now();const row={query,locale:'en',baseline:process.env.AUDIT_BASELINE||'10ec02ea local with real providers',responses:[],failures:[]};
   const requestStarts=new Map();page.on('request',r=>{if(/\/api\/search-(generation-plan|web-references)(?:\?|$)/.test(r.url()))requestStarts.set(r,Date.now());});
-  page.on('response',async response=>{if(/\/api\/search-(generation-plan|web-references)(?:\?|$)/.test(response.url())){try{row.responses.push({endpoint:new URL(response.url()).pathname,status:response.status(),elapsedMs:Date.now()-t,requestDurationMs:requestStarts.has(response.request())?Date.now()-requestStarts.get(response.request()):null,body:await response.json()})}catch{}}});
+  page.on('response',async response=>{if(/\/api\/search-(generation-plan|web-references)(?:\?|$)/.test(response.url())){try{
+   const headersMs=Date.now()-t;let body;
+   if((response.headers()['content-type']??'').includes('application/x-ndjson')){const events=(await response.text()).trim().split('\n').filter(Boolean).map(JSON.parse);body={directions:events.filter(e=>e.type==='reference').map(e=>e.direction),streamEvents:events.map(e=>({type:e.type,reason:e.reason}))};}
+   else body=await response.json();
+   row.responses.push({endpoint:new URL(response.url()).pathname,status:response.status(),headersMs,elapsedMs:Date.now()-t,requestDurationMs:requestStarts.has(response.request())?Date.now()-requestStarts.get(response.request()):null,body});
+  }catch{}}});
   page.on('requestfailed',r=>{if(r.url().includes('/api/search-'))row.failures.push({endpoint:new URL(r.url()).pathname,error:r.failure()?.errorText,elapsedMs:Date.now()-t})});
   try{
-   await page.addInitScript(()=>{window.__mixedTimes={};new MutationObserver(()=>{const cards=[...document.querySelectorAll('section[aria-label^="Generate"] article')];for(const kind of ['Template','Web reference'])if(!window.__mixedTimes[kind]&&cards.some(c=>c.textContent.includes(kind)))window.__mixedTimes[kind]=performance.now();}).observe(document,{childList:true,subtree:true});});
+   await page.addInitScript(()=>{window.__referenceStreamEvents=[];const original=window.fetch.bind(window);window.fetch=async(...args)=>{const response=await original(...args);if(String(args[0]).includes('/api/search-web-references')&&response.headers.get('content-type')?.includes('application/x-ndjson')){void(async()=>{const reader=response.clone().body.getReader();const decoder=new TextDecoder();let buffer='';try{while(true){const {value,done}=await reader.read();buffer+=decoder.decode(value,{stream:!done});let end;while((end=buffer.indexOf('\n'))>=0){const line=buffer.slice(0,end);buffer=buffer.slice(end+1);if(line.trim()){const event=JSON.parse(line);window.__referenceStreamEvents.push({type:event.type,atMs:performance.now(),id:event.direction?.template_id});}}if(done)break;}}catch{}})();}return response;};window.__mixedTimes={};new MutationObserver(()=>{const cards=[...document.querySelectorAll('section[aria-label^="Generate"] article')];for(const kind of ['Template','Web reference'])if(!window.__mixedTimes[kind]&&cards.some(c=>c.textContent.includes(kind)))window.__mixedTimes[kind]=performance.now();}).observe(document,{childList:true,subtree:true});});
    const pendingResponses=['search-generation-plan','search-web-references'].map(endpoint=>page.waitForResponse(r=>new URL(r.url()).pathname==='/api/'+endpoint,{timeout:65000}).then(()=>endpoint).catch(()=>endpoint+':not_received'));
    await page.goto('http://localhost:3114/en/search?q='+encodeURIComponent(query),{waitUntil:'domcontentloaded',timeout:120000});
    row.domReadyMs=Date.now()-t;
@@ -32,6 +37,7 @@ const out=process.env.AUDIT_DIR||'/private/tmp/mixed-search-audit';fs.mkdirSync(
     for(let i=Math.min(2,await boxes.count())-1;i>=0;i--)await boxes.nth(i).click();
     await section.screenshot({path:out+'/'+n+'-directions.png'});
    }
+   row.streamEvents=await page.evaluate(()=>window.__referenceStreamEvents??[]);
    row.exampleLinks=await page.locator('a[href*="/example/"]').evaluateAll(es=>es.slice(0,10).map(a=>({title:a.closest('.group')?.querySelector('p[title]')?.textContent,href:a.href,image:a.querySelector('img')?.src})));
    const examples=page.locator('section').filter({has:page.getByRole('heading',{name:'Examples',exact:true})});
    if(await examples.count())await examples.first().screenshot({path:out+'/'+n+'-examples.png'});

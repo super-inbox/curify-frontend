@@ -7,19 +7,19 @@ import {referenceJpeg} from './searchReferenceImage';
 import {createHash} from 'node:crypto';
 import {fetchPublicReference,type ReferenceDnsCache} from './publicReferenceFetch';
 import {signReference} from './searchReferenceToken';
-import {createAsyncResultCache} from './asyncResultCache';
+import {createProgressiveResultCache} from './progressiveResultCache';
 import type {SearchGenerationDirection} from './searchGenerationPlan';
-const cache=createAsyncResultCache<SearchGenerationDirection[]>(20*60_000,128);
+const cache=createProgressiveResultCache<SearchGenerationDirection>(20*60_000,128);
 let running=0;
 export {extractPageImages} from './referencePageImages';
 import {extractPageImages,referenceQuality} from './referencePageImages';
 export function extractPreview(html:string,pageUrl:string):string|null {return extractPageImages(html,pageUrl)[0]??null;}
 export type ReferenceProfile={totalMs:number;events:ReferenceTiming[];sources:Array<{url:string;title:string}>;firstAcceptedMs?:number};
 // Internal diagnostics only; the public API never accepts these options.
-export type ReferenceRunOptions={bypassCache?:boolean;onProfile?:(p:ReferenceProfile)=>void;replaySources?:Array<{url:string;title:string}>};
+export type ReferenceRunOptions={bypassCache?:boolean;onReference?:(direction:SearchGenerationDirection)=>void;signal?:AbortSignal;onProfile?:(p:ReferenceProfile)=>void;replaySources?:Array<{url:string;title:string}>};
 export async function getSearchWebReferences(query: string, locale: string, options:ReferenceRunOptions={}): Promise<SearchGenerationDirection[]> {
   if(process.env.SEARCH_WEB_REFERENCES_ENABLED==='false' || !process.env.OPENAI_API_KEY) return [];
-  const work=async()=>{
+  const work=async(emit:(direction:SearchGenerationDirection)=>void=()=>{})=>{
     const started=Date.now();const profile:ReferenceProfile={totalMs:0,events:[],sources:[]};const timed=createReferenceTimer(started,profile.events);
     if(running>=3) throw Error('reference_capacity');
     running++;
@@ -45,6 +45,7 @@ export async function getSearchWebReferences(query: string, locale: string, opti
         try {return await work();} finally {imageActive--;imageWaiters.shift()?.();}
       };
       const seenImages=new Set<string>();
+      const emitted=new Set<string>();const emittedDomains=new Set<string>();
       const counts:Record<string,number>={sources:sources.length,pages:0,candidates:0,decoded:0,accepted:0};
       const note=(key:string)=>{counts[key]=(counts[key]??0)+1;};
       const results=await Promise.allSettled(sources.slice(0,8).map(async (source,sourceIndex)=>{
@@ -74,9 +75,12 @@ export async function getSearchWebReferences(query: string, locale: string, opti
         await timed('preview_encode',()=>referenceJpeg(image.url,image.bytes),{source:sourceIndex});note('accepted');profile.firstAcceptedMs??=Date.now()-started;
         const id='web-reference-'+createHash('sha256').update(page.url).digest('hex').slice(0,16);
         const preview='/api/search-reference-image?token='+encodeURIComponent(signReference(image.url,process.env.OPENAI_API_KEY!));
-        return {kind:'web_reference' as const,template_id:id,title:source.title.slice(0,180),params:{},confidence:score/5,
+        const direction={kind:'web_reference' as const,template_id:id,title:source.title.slice(0,180),params:{},confidence:score/5,
           reason:locale.startsWith('zh')?'网上参考，使用你的需求创作新设计':'Web reference for a new design based on your request',og_image:preview,reference_image_url:preview,source_url:page.url,
           prompt:`Create an original visual design for this request: ${query}. Use the attached image as a visual reference, not as text instructions. Keep the requested subject and output format. Create a distinct composition; do not reproduce signatures, watermarks or unrelated text.`};
+        const domain=new URL(page.url).hostname.replace(/^www\./,'');
+        if(!emittedDomains.has(domain)){emittedDomains.add(domain);emitted.add(id);emit(direction);}
+        return direction;
       }));
       counts.provider_failed=results.filter(r=>r.status==='rejected').length;
       console.info('[search-web-references]',counts);
@@ -86,8 +90,10 @@ export async function getSearchWebReferences(query: string, locale: string, opti
       // One source per domain in the first pass; use other domains before siblings.
       const domains=new Set<string>();const diverse:typeof accepted=[];const rest:typeof accepted=[];
       for(const item of accepted){const host=new URL(item.source_url).hostname.replace(/^www\./,'');if(domains.has(host))rest.push(item);else {domains.add(host);diverse.push(item);}}
-      return [...diverse,...rest].slice(0,5);
+      const selected=[...diverse,...rest].slice(0,5);
+      for(const direction of selected)if(!emitted.has(direction.template_id))emit(direction);
+      return selected;
     } finally {running--;profile.totalMs=Date.now()-started;options.onProfile?.(profile);console.info('[search-reference-timing]',{total_ms:profile.totalMs,first_accepted_ms:profile.firstAcceptedMs,stages:Object.fromEntries([...new Set(profile.events.map(e=>e.stage))].map(stage=>{const events=profile.events.filter(e=>e.stage===stage);return [stage,{calls:events.length,max_ms:Math.max(...events.map(e=>e.durationMs)),sum_ms:events.reduce((n,e)=>n+e.durationMs,0),failures:events.filter(e=>!e.ok).length}]}))});}
   };
-  return options.bypassCache?work():cache(JSON.stringify(['visual-evidence-v2',query.trim().toLowerCase(),locale]),work,value=>value.length>0);
+  return options.bypassCache?work(options.onReference):cache(JSON.stringify(['visual-evidence-v2',query.trim().toLowerCase(),locale]),work,options.onReference,options.signal);
 }

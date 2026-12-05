@@ -1,4 +1,5 @@
 "use client";
+import {consumeReferenceResponse} from '@/lib/searchReferenceStream';
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -164,6 +165,7 @@ export default function GenerableTemplatesSection({
   const loadingText = generationText.has("matchingTemplates") ? generationText("matchingTemplates") : EN_COPY.loading;
   const copy = useMemo(() => ({...copyForLocale(locale), loading: loadingText}), [locale, loadingText]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const selectedIdsRef=useRef(selectedIds);selectedIdsRef.current=selectedIds;
   const [retryVersion, setRetryVersion] = useState(0);
   const [plan, setPlan] = useState<SearchGenerationPlan | null>(null);
   const [items, setItems] = useState<SearchGenerationBatchItem[]>([]);
@@ -186,7 +188,7 @@ export default function GenerableTemplatesSection({
     setIsPlanning(true);
     setPlan(null);
     setItems([]);
-    setSelectedIds([]);
+    setSelectedIds([]);selectedIdsRef.current=[];
     setError(null);
     setUnavailableReferenceIds([]);
     setIsSearchingWeb(true);
@@ -197,27 +199,34 @@ export default function GenerableTemplatesSection({
     let templatePlan: SearchGenerationPlan | null = null;
     const publish = () => {
       if (controller.signal.aborted) return;
-      const directions = [...templates, ...references].slice(0, 5);
+      const candidates=[...templates,...references];
+      // A late template/result must not evict a reference the user selected.
+      const pinned=candidates.filter(d=>selectedIdsRef.current.includes(d.template_id));
+      const ids=new Set([...pinned,...candidates.filter(d=>!pinned.some(p=>p.template_id===d.template_id))].slice(0,5).map(d=>d.template_id));
+      const directions=candidates.filter(d=>ids.has(d.template_id));
       setPlan({...templatePlan, source: templatePlan?.source ?? "none", status: directions.length ? "ready" : templatePlan?.status,
         directions, credits_per_image: IMAGE_GENERATION_CREDITS, total_credits: directions.length * IMAGE_GENERATION_CREDITS});
       setItems(current => directions.map(d => current.find(i => i.template_id === d.template_id) ?? initialItems([d])[0]));
       // New external references are opt-in, never added to an existing selection.
       setSelectedIds(current => current.filter(id => directions.some(d => d.template_id === id)));
+      return directions;
     };
     getSearchGenerationPlan(query, locale)
       .then(nextPlan => {
         if (controller.signal.aborted) return;
         templatePlan = nextPlan;
         templates = nextPlan.directions.slice(0, 4);
-        publish();
-        setSelectedIds(current => [...new Set([...current, ...templates.map(d => d.template_id)])]);
+        const visible=publish()??[];
+        setSelectedIds(current => [...new Set([...current, ...templates.filter(t=>visible.some(d=>d.template_id===t.template_id)).map(d => d.template_id)])]);
       })
       .catch(() => {if (!controller.signal.aborted) setError(copy.planningFailed);})
       .finally(() => {if (!controller.signal.aborted) setIsPlanning(false);});
-    fetch('/api/search-web-references', {method:'POST', headers:{'Content-Type':'application/json'},
+    fetch('/api/search-web-references', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},
       body:JSON.stringify({query,locale}),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(55_000)])})
-      .then(async response => {if(!response.ok) throw Error('references_unavailable'); return response.json();})
-      .then(data => {if (!controller.signal.aborted) {references=data.directions ?? []; publish();}})
+      .then(response=>consumeReferenceResponse(response,direction=>{
+        if(controller.signal.aborted||references.some(d=>d.template_id===direction.template_id))return;
+        references=[...references,direction];publish();
+      },controller.signal))
       .catch(() => {if (!controller.signal.aborted) setWebError(true);})
       .finally(() => {if (!controller.signal.aborted) setIsSearchingWeb(false);});
     return () => controller.abort();

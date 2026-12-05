@@ -1,5 +1,9 @@
 # Search + Content — Umbrella Tracker
 
+## Progressive reviewed reference delivery
+
+[Six-query streaming regression](https://github.com/super-inbox/visual-search-adhoc/blob/509b88a/search-audits/daily_reports/2026-12-05/reference-streaming/README.md): external references now appear after individual approval and preview preparation, without waiting for the full search. Append-only reference order, selected-card pinning, five-card cap, partial-error preservation and shared in-flight/cache replay are tested. Local food packaging first card appeared 3.42 s before completion; lifestyle gained 1.66 s; four single-reference queries showed no material gain. 294 focused tests and TypeScript passed. Not deployed; confirm production proxy flushing after deployment.
+
 ## External reference stage profiling and optimization
 
 [Baseline, same-source replay, fresh-source comparison and quality review](https://github.com/super-inbox/visual-search-adhoc/blob/f281305/search-audits/daily_reports/2026-12-05/reference-latency/README.md). Six-query mean completion time fell 20.53→15.31 s in local uncached real-provider samples; fixed-source processing excluding discovery fell 13.49→7.28 s. Means include empty/error results; both fresh runs returned references for 4/6 queries. Request-local fetch/DNS coalescing, appropriately sized declared images and concise two-stage review preserve hard quality vetoes. 269 tests, TypeScript and four fixed-image controls passed. Not deployed; source access and recall variability remain.

@@ -117,3 +117,38 @@ it('appends late web references without reselecting templates the user unchecked
  fireEvent.click(screen.getByRole('checkbox',{name:'Select Shoe reference'}));
  expect(screen.getByText(/Total: 5/)).toBeTruthy();
 });
+
+it('shows verified stream cards before done and preserves choices while later candidates arrive',async()=>{
+ const {TextEncoder,TextDecoder}=await import('node:util');vi.stubGlobal('TextEncoder',TextEncoder);vi.stubGlobal('TextDecoder',TextDecoder);
+ let controller!:ReadableStreamDefaultController<Uint8Array>;
+ const response=new Response(new ReadableStream({start(c){controller=c;}}),{headers:{'content-type':'application/x-ndjson'}});
+ vi.stubGlobal('fetch',vi.fn(async()=>response));mock.plan.mockResolvedValue({...plan,directions:directions.slice(0,1)});
+ render(<Section query="streaming" locale="en"/>);await screen.findByRole('checkbox',{name:'Select Option 0'});
+ const send=(event:any)=>controller.enqueue(new TextEncoder().encode(JSON.stringify(event)+'\n'));
+ const web=(i:number)=>({kind:'web_reference',template_id:'web-'+i,title:'Reference '+i,params:{},confidence:1,reason:'',source_url:'https://example.com/'+i,reference_image_url:'/api/search-reference-image?token=test'});
+ await act(async()=>send({type:'reference',direction:web(1)}));
+ expect(screen.getByText('Finding web references…')).toBeTruthy();
+ fireEvent.click(screen.getByRole('checkbox',{name:'Select Reference 1'}));fireEvent.click(screen.getByRole('checkbox',{name:'Select Option 0'}));
+ expect(screen.getByText(/Total: 5/)).toBeTruthy();
+ await act(async()=>{for(let i=2;i<=7;i++)send({type:'reference',direction:web(i)});send({type:'reference',direction:web(1)});});
+ expect(screen.getAllByRole('checkbox')).toHaveLength(5);
+ expect((screen.getByRole('checkbox',{name:'Select Reference 1'}) as HTMLInputElement).checked).toBe(true);
+ expect((screen.getByRole('checkbox',{name:'Select Option 0'}) as HTMLInputElement).checked).toBe(false);
+ expect(screen.getByText(/Total: 5/)).toBeTruthy();
+ await act(async()=>{send({type:'done'});controller.close();});expect(screen.queryByText('Finding web references…')).toBeNull();
+});
+it('keeps an early selected reference when templates arrive and retains it after a late stream error',async()=>{
+ const {TextEncoder,TextDecoder}=await import('node:util');vi.stubGlobal('TextEncoder',TextEncoder);vi.stubGlobal('TextDecoder',TextDecoder);
+ let controller!:ReadableStreamDefaultController<Uint8Array>;let resolvePlan!:(p:any)=>void;
+ mock.plan.mockReturnValue(new Promise(r=>resolvePlan=r));
+ vi.stubGlobal('fetch',vi.fn(async()=>new Response(new ReadableStream({start(c){controller=c;}}),{headers:{'content-type':'application/x-ndjson'}})));
+ render(<Section query="early references" locale="en"/>);await act(async()=>{});
+ const send=(e:any)=>controller.enqueue(new TextEncoder().encode(JSON.stringify(e)+'\n'));
+ await act(async()=>{for(let i=1;i<=5;i++)send({type:'reference',direction:{kind:'web_reference',template_id:'early-'+i,title:'Early '+i,params:{},confidence:1,reason:'',source_url:'https://example.com/'+i,reference_image_url:'/api/search-reference-image?token=test'}});});
+ fireEvent.click(screen.getByRole('checkbox',{name:'Select Early 5'}));
+ await act(async()=>resolvePlan(plan));expect(screen.getAllByRole('checkbox')).toHaveLength(5);
+ expect((screen.getByRole('checkbox',{name:'Select Early 5'})as HTMLInputElement).checked).toBe(true);
+ expect(screen.getByText(/Total: 25/)).toBeTruthy();
+ await act(async()=>send({type:'error',reason:'late_failure'}));
+ expect(screen.getByRole('checkbox',{name:'Select Early 5'})).toBeTruthy();expect(screen.queryByText('Finding web references…')).toBeNull();
+});
