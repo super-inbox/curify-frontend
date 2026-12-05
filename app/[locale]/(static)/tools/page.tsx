@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ToolsClient from "./ToolsClient";
+import ToolsNavigation from "./ToolsNavigation";
 import { SITE_URL } from "@/lib/constants";
 import { routing } from "@/i18n/routing";
 
@@ -68,6 +69,7 @@ export default async function Page(_props: Props) {
   // now stacks tools grid → latest blogs → use-case persona chips.
   return (
     <main className="min-h-screen">
+      <ToolsNavigation />
       <ToolsClient />
     </main>
   );
