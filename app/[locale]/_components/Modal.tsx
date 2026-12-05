@@ -2,11 +2,12 @@
 
 import { useAtom } from "jotai";
 import { modalAtom } from "@/app/atoms/atoms";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 // Shared shell for existing task settings and the material-first entry.
-export const MODAL_PANEL_CLASSES = "bg-white rounded-2xl flex flex-col max-h-[calc(100dvh-3rem)] px-6 sm:px-9 py-6";
+export const MODAL_PANEL_CLASSES = "bg-white rounded-2xl flex flex-col w-[30rem] max-w-[calc(100vw-2rem)] min-w-0 max-h-[calc(100dvh-2rem)] px-6 sm:px-9 py-6";
 export function ModalHeader({title,onClose,closeLabel="Close"}:{title:string;onClose:()=>void;closeLabel?:string}) {
   return <div className="flex items-start justify-between shrink-0">
     <h3 className="text-base text-[var(--c2)] mb-4">{title}</h3>
@@ -25,7 +26,9 @@ export default function Modal(Props: Props) {
   const { title, open, children, onClose } = Props;
   const close = () => onClose ? onClose() : setState(null);
 
-  const [state, setState] = useAtom(modalAtom);
+  const [, setState] = useAtom(modalAtom);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
 
   const shadow = useMemo(() => {
     if (open) return "shadow-[0_0_1.25rem_rgba(var(--p-purple-rgb),0.3)]";
@@ -37,11 +40,13 @@ export default function Modal(Props: Props) {
     return "opacity-0";
   }, [open]);
 
-  return (
-    <div
+  if (!mounted || !open) return null;
+
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label={title}
       className={`
         flex items-center justify-center
-        fixed z-30 top-0 left-0 w-full h-full
+        fixed z-[100] inset-0 w-full h-dvh isolate
         ${open ? "pointer-events-auto" : "pointer-events-none"}
       `}
     >
@@ -51,7 +56,7 @@ export default function Modal(Props: Props) {
         `}
       >
         <ModalHeader title={title} onClose={close} />
-        <div className="overflow-y-auto">{children}</div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain">{children}</div>
       </div>
       <div
         className={`
@@ -63,6 +68,6 @@ export default function Modal(Props: Props) {
         `}
         onClick={close}
       />
-    </div>
+    </div>, document.body
   );
 }

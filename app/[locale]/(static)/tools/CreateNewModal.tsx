@@ -529,7 +529,7 @@ export default function CreateNewModal() {
           </div>
         ) : isUploading ? (
           <div className="flex flex-col items-center">
-            <div className="w-80 h-48 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
+            <div className="w-full max-w-80 h-48 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
               <video
                 src={localPreviewUrl}
                 className="w-full h-full object-contain opacity-50"
@@ -552,7 +552,7 @@ export default function CreateNewModal() {
 
       <Modal title={title} open={modalState === "setting"}>
         <div className="flex flex-col items-center">
-          <div className="w-80 h-48 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
+          <div className="w-full max-w-80 h-48 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
             {localPreviewUrl ? (
               <video
                 src={localPreviewUrl}

@@ -46,6 +46,11 @@ it('records with optional audio, a two-minute cap, and uploads only on confirmat
 it('opens the same video source flow from the sidebar without navigating',()=>{
  render(<Provider><VideoMaterialEntry locale="en" variant="sidebar"/></Provider>);
  fireEvent.click(screen.getByRole('button',{name:'Start video project'}));
+ const dialog=screen.getByRole('dialog',{name:'Create video task'});
+ expect(dialog.parentElement).toBe(document.body);
+ expect(dialog.className).toContain('z-[100]');
+ expect(dialog.firstElementChild?.className).toContain('w-[30rem]');
+ expect(dialog.firstElementChild?.className).toContain('max-w-[calc(100vw-2rem)]');
  expect(screen.getByText('Upload file')).toBeTruthy();
  expect(screen.getByText('Record video')).toBeTruthy();
  expect(screen.getByText('YouTube')).toBeTruthy();

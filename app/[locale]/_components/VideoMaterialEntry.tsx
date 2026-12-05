@@ -2,7 +2,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {useAtomValue,useSetAtom} from 'jotai';
 import {userAtom,drawerAtom} from '@/app/atoms/atoms';
-import {createPortal} from 'react-dom';
 import {videoService} from '@/services/video';
 import Upload from './Upload';
 import CameraVideoInput from './CameraVideoInput';
@@ -85,8 +84,8 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
       {variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={3} className="absolute left-[4px] top-[8px]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
       {variant==='sidebar'&&<span className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{zh?'开始视频项目':'Start video project'}</span>}
     </button>
-    {open&&createPortal(<Modal title={zh?'创建视频任务':'Create video task'} open={open} onClose={close}>
-      <div className="w-80 max-w-[calc(100vw-5rem)] sm:w-[26rem]">
+    {open&&<Modal title={zh?'创建视频任务':'Create video task'} open={open} onClose={close}>
+      <div className="w-full min-w-0">
       <p className="mb-5 text-sm leading-relaxed text-[var(--c2)]">{zh?'上传一次，再选择任务。确认设置和积分后才开始生成。':'Upload once, then choose a task. Generation starts only after you review settings and credits.'}</p>
       {!uploaded&&!file&&<>
         <div className="mb-5 grid grid-cols-3 gap-1 rounded-xl bg-[rgba(var(--c1-rgb),0.04)] p-1" role="group" aria-label={zh?'视频来源':'Video source'}>
@@ -122,6 +121,6 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
       </>}
       {error&&<p role="alert" className="mt-3 text-red-600">{error}</p>}
       </div>
-    </Modal>,document.body)}
+    </Modal>}
   </>;
 }
