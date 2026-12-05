@@ -8,13 +8,13 @@ import Upload from './Upload';
 import CameraVideoInput from './CameraVideoInput';
 import type {CameraTake} from '@/lib/media/use-camera-recording';
 import {youtubeSource} from '@/lib/searchQuality';
-import {VIDEO_TASKS,MATERIAL_KEY,type VideoTask} from '@/lib/material-video';
+import {VIDEO_TASKS,MATERIAL_KEY,videoPlaybackUrl,type VideoTask} from '@/lib/material-video';
 import Modal from './Modal';
 import ButtonNormal from './button/ButtonNormal';
-import { Upload as UploadIcon, Video, Youtube, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Upload as UploadIcon, Video, Plus, Youtube, ArrowRight, CheckCircle2 } from 'lucide-react';
 import {useTracking} from '@/services/useTracking';
 
-export default function VideoMaterialEntry({locale}:{locale:string}) {
+export default function VideoMaterialEntry({locale,variant='search'}:{locale:string;variant?:'search'|'sidebar'}) {
   const zh=locale==='zh'; const user=useAtomValue(userAtom);const drawer=useSetAtom(drawerAtom);
   const {track}=useTracking();const epoch=useRef(0);
   const [open,setOpen]=useState(false),[file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[seconds,setSeconds]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState(''),[selected,setSelected]=useState<VideoTask['id']|null>(null);
@@ -50,7 +50,7 @@ export default function VideoMaterialEntry({locale}:{locale:string}) {
       const result=await videoService.uploadVideo(take.file);
       if(version!==epoch.current)return;
       if(!result?.video_id||!result.blob_url)throw Error('upload');
-      setUploaded(result);setSeconds(take.durationSeconds);setPreview(URL.createObjectURL(take.file));event('upload-success');
+      setUploaded(result);setFile(take.file);setSeconds(take.durationSeconds);setPreview(URL.createObjectURL(take.file));event('upload-success');
     } catch(error) {if(version===epoch.current){event('upload-error');throw error;}}
     finally {if(version===epoch.current)setBusy(false);}
   };
@@ -69,7 +69,7 @@ export default function VideoMaterialEntry({locale}:{locale:string}) {
     const version=++epoch.current;setBusy(true);setError('');event('upload-start');
     try {const result=await videoService.uploadYoutubeVideo(url);if(version!==epoch.current)return;
       if(!result?.video_id||!result.blob_url)throw Error('upload');
-      setUploaded(result);setPreview(result.blob_url);setSeconds(youtubeMeta.duration_seconds);event('upload-success');
+      setUploaded(result);setPreview(videoPlaybackUrl(result.blob_url)||'');setSeconds(youtubeMeta.duration_seconds);event('upload-success');
     }catch{if(version===epoch.current){setError(zh?'导入失败，请重试或上传本地文件。':'Import failed. Retry or upload a file.');event('upload-error');}}
     finally{if(version===epoch.current)setBusy(false);}
   };
@@ -78,10 +78,13 @@ export default function VideoMaterialEntry({locale}:{locale:string}) {
     const task=VIDEO_TASKS.find(t=>t.id===selected);if(!task||!uploaded||!user?.user_id)return;
     try{sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:user.user_id,videoId:uploaded.video_id,url:uploaded.blob_url,seconds,task:task.id,createdAt:Date.now()}));}
     catch{setError(zh?'浏览器无法保留素材，请允许站点存储后重试。':'Browser storage is unavailable. Enable site storage and retry.');return;}
-    event(`handoff:${task.id}`);window.dispatchEvent(new Event("curify-material-ready"));close();
+    event(`handoff:${task.id}`);window.dispatchEvent(new CustomEvent("curify-material-ready",{detail:{file}}));close();
   };
   return <>
-    <button type="button" aria-label={zh?'添加视频素材':'Add video material'} title={zh?'用你的视频开始制作':'Start with your video'} onClick={()=>{setOpen(true);event('open');}} className="absolute right-11 cursor-pointer rounded-full p-2 text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500"><span aria-hidden className="text-xl leading-none">＋</span></button>
+    <button type="button" aria-label={variant==='sidebar'?(zh?'开始视频项目':'Start video project'):(zh?'添加视频素材':'Add video material')} title={zh?'开始视频项目':'Start video project'} onClick={()=>{setOpen(true);event(variant==='sidebar'?'open:sidebar':'open');}} className={variant==='sidebar'?"group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-blue-600 transition-colors hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500":"absolute right-11 cursor-pointer rounded-full p-2 text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500"}>
+      {variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={3} className="absolute left-[4px] top-[8px]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
+      {variant==='sidebar'&&<span className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{zh?'开始视频项目':'Start video project'}</span>}
+    </button>
     {open&&createPortal(<Modal title={zh?'创建视频任务':'Create video task'} open={open} onClose={close}>
       <div className="w-80 max-w-[calc(100vw-5rem)] sm:w-[26rem]">
       <p className="mb-5 text-sm leading-relaxed text-[var(--c2)]">{zh?'上传一次，再选择任务。确认设置和积分后才开始生成。':'Upload once, then choose a task. Generation starts only after you review settings and credits.'}</p>

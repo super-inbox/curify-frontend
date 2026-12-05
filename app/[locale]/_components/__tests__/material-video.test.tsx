@@ -42,3 +42,13 @@ it('records with optional audio, a two-minute cap, and uploads only on confirmat
  fireEvent.click(screen.getByLabelText('Record microphone audio (for speech subtitles / dubbing)'));fireEvent.click(screen.getByText('Confirm camera false 120'));await screen.findByText('Translate ASL signing');
  expect(m.upload.mock.calls[0][0].type).toBe('video/webm');fireEvent.click(screen.getByText('Translate ASL signing'));fireEvent.click(screen.getByText('Continue to settings and quote'));expect(JSON.parse(sessionStorage.getItem(MATERIAL_KEY)!)).toMatchObject({videoId:'camera',seconds:119});
 });
+
+it('opens the same video source flow from the sidebar without navigating',()=>{
+ render(<Provider><VideoMaterialEntry locale="en" variant="sidebar"/></Provider>);
+ fireEvent.click(screen.getByRole('button',{name:'Start video project'}));
+ expect(screen.getByText('Upload file')).toBeTruthy();
+ expect(screen.getByText('Record video')).toBeTruthy();
+ expect(screen.getByText('YouTube')).toBeTruthy();
+ expect(m.track).toHaveBeenCalledWith(expect.objectContaining({contentId:'material-video:open:sidebar'}));
+ expect(m.push).not.toHaveBeenCalled();
+});

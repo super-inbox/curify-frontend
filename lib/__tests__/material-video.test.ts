@@ -19,3 +19,9 @@ it('tracks material project results independently of example presets and dedupli
  expect(trackEvent.mock.calls.map(c=>c[0].contentId)).toEqual(['material-video:success:asl','material-video:download:asl']);
  localStorage.setItem('curifyUser',JSON.stringify({user_id:8}));trackTaskProject('p','success');expect(trackEvent).toHaveBeenCalledTimes(2);
 });
+
+it('accepts backend private storage keys without treating them as playable URLs',()=>{
+ const d={owner:1,videoId:'v',url:'videos/1/v/source.mp4',seconds:9,task:'asl',createdAt:100};
+ expect(readVideoMaterial(JSON.stringify(d),1,101)).toEqual(d);
+ for(const url of ['javascript:alert(1)','//evil.test/video','videos/../private']) expect(readVideoMaterial(JSON.stringify({...d,url}),1,101)).toBeNull();
+});

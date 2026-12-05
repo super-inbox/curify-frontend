@@ -2,7 +2,7 @@
 "use client";
 import { trackTaskStage, rememberTaskProject } from "@/services/taskTracking";
 
-import { MATERIAL_KEY, readVideoMaterial, VIDEO_TASKS } from "@/lib/material-video";
+import { MATERIAL_KEY, readVideoMaterial, videoPlaybackUrl, VIDEO_TASKS } from "@/lib/material-video";
 import { youtubeSource } from "@/lib/searchQuality";
 import { useAtom } from "jotai";
 import {
@@ -42,8 +42,9 @@ export default function CreateNewModal() {
 
   const [jobCtx, setJobCtx] = useAtom(createJobContextAtom);
   const importedMaterial = useRef<string | null>(null);
+  const materialFile = useRef<File | null>(null);
   const [materialVersion, setMaterialVersion] = useState(0);
-  useEffect(() => { const refresh = () => setMaterialVersion(v => v + 1); window.addEventListener("curify-material-ready", refresh); return () => window.removeEventListener("curify-material-ready", refresh); }, []);
+  useEffect(() => { const refresh = (event: Event) => { materialFile.current = (event as CustomEvent).detail?.file ?? null; setMaterialVersion(v => v + 1); }; window.addEventListener("curify-material-ready", refresh); return () => window.removeEventListener("curify-material-ready", refresh); }, []);
   const [materialTask, setMaterialTask] = useState<string | null>(null);
   const materialOwner = useRef(user?.user_id);
   useEffect(() => {
@@ -144,7 +145,8 @@ export default function CreateNewModal() {
     if (draft.entry !== 'material' && !window.location.pathname.endsWith(`/tools/${task.slug}`)) return;
     if (job_type !== task.job) { setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job}); return; }
     importedMaterial.current = token;
-    setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(draft.url);
+    setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(materialFile.current ? URL.createObjectURL(materialFile.current) : videoPlaybackUrl(draft.url));
+    materialFile.current = null;
     setUploadedFile(new File([], 'uploaded-video.mp4')); applyDuration(draft.seconds);
     setMaterialTask(task.id); setIsUploading(false); setModalState('setting');
     trackAction({contentId:`material-video:settings:${task.id}`,contentType:'menu_link'},'click');
@@ -560,7 +562,7 @@ export default function CreateNewModal() {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-sm text-gray-400">
-                Loading...
+                {materialTask ? (zh ? "视频已上传，预览暂不可用" : "Video uploaded. Preview unavailable.") : "Loading..."}
               </div>
             )}
             <div className="absolute w-full h-9 bottom-0 z-1 flex items-center justify-end pr-3 bg-[linear-gradient(0deg,rgba(var(--c1-rgb),0.3),rgba(var(--c1-rgb),0))] text-white">
