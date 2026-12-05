@@ -442,5 +442,14 @@
     "jobLabel": "यह प्रोजेक्ट",
     "resumeFailed": "प्रोजेक्ट फिर से शुरू नहीं हो सका। स्थिति देखें और फिर से जारी रखने का प्रयास करें।"
   },
-  "searchGeneration": {"matchingTemplates": "टेम्पलेट खोजे जा रहे हैं…"}
+  "searchGeneration": {
+    "matchingTemplates": "टेम्पलेट खोजे जा रहे हैं…",
+    "loadingExamples": "उदाहरण लोड हो रहे हैं…",
+    "examplesUnavailable": "उदाहरण अभी उपलब्ध नहीं हैं। टेम्पलेट और संदर्भ लोड हो सकते हैं।",
+    "expandingExamples": "अतिरिक्त उदाहरण खोज रहे हैं…",
+    "searchingReferences": "वेब पर संदर्भ खोज रहे हैं…",
+    "readingReferences": "संदर्भ पेज और चित्र पढ़ रहे हैं…",
+    "reviewingReferences": "संदर्भों की समीक्षा हो रही है…",
+    "referenceProgress": "{pages} स्रोत · {images} चित्र · {approved} स्वीकृत"
+  }
 }

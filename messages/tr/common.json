@@ -442,5 +442,14 @@
     "jobLabel": "bu proje",
     "resumeFailed": "Proje devam ettirilemedi. Durumunu kontrol edip tekrar devam etmeyi deneyin."
   },
-  "searchGeneration": {"matchingTemplates": "Şablonlar eşleştiriliyor…"}
+  "searchGeneration": {
+    "matchingTemplates": "Şablonlar eşleştiriliyor…",
+    "loadingExamples": "Örnekler yükleniyor…",
+    "examplesUnavailable": "Örnekler geçici olarak kullanılamıyor. Şablonlar ve referanslar yüklenmeye devam edebilir.",
+    "expandingExamples": "Ek örnekler aranıyor…",
+    "searchingReferences": "Web üzerinde referanslar aranıyor…",
+    "readingReferences": "Referans sayfaları ve görseller okunuyor…",
+    "reviewingReferences": "Referanslar inceleniyor…",
+    "referenceProgress": "{pages} kaynak · {images} görsel · {approved} onaylandı"
+  }
 }

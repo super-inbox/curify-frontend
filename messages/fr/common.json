@@ -442,5 +442,14 @@
     "jobLabel": "ce projet",
     "resumeFailed": "Le projet n’a pas pu reprendre. Vérifiez son état et réessayez de continuer."
   },
-  "searchGeneration": {"matchingTemplates": "Recherche de modèles…"}
+  "searchGeneration": {
+    "matchingTemplates": "Recherche de modèles…",
+    "loadingExamples": "Chargement des exemples…",
+    "examplesUnavailable": "Les exemples sont momentanément indisponibles. Les modèles et références peuvent continuer à se charger.",
+    "expandingExamples": "Recherche d’exemples supplémentaires…",
+    "searchingReferences": "Recherche de références sur le Web…",
+    "readingReferences": "Lecture des pages et images de référence…",
+    "reviewingReferences": "Vérification des références…",
+    "referenceProgress": "{pages} sources · {images} images · {approved} approuvées"
+  }
 }

@@ -169,6 +169,7 @@ export default function GenerableTemplatesSection({
   const [retryVersion, setRetryVersion] = useState(0);
   const [plan, setPlan] = useState<SearchGenerationPlan | null>(null);
   const [items, setItems] = useState<SearchGenerationBatchItem[]>([]);
+  const [referenceProgress,setReferenceProgress]=useState<{stage:string;pages:number;images:number;reviewed:number;approved:number}|null>(null);
   const [isSearchingWeb, setIsSearchingWeb] = useState(false);
   const [unavailableReferenceIds, setUnavailableReferenceIds] = useState<string[]>([]);
   const [webError, setWebError] = useState(false);
@@ -191,7 +192,7 @@ export default function GenerableTemplatesSection({
     setSelectedIds([]);selectedIdsRef.current=[];
     setError(null);
     setUnavailableReferenceIds([]);
-    setIsSearchingWeb(true);
+    setIsSearchingWeb(true);setReferenceProgress(null);
     setWebError(false);
     // Independent requests: external search must never delay internal templates.
     let templates: SearchGenerationDirection[] = [];
@@ -226,7 +227,7 @@ export default function GenerableTemplatesSection({
       .then(response=>consumeReferenceResponse(response,direction=>{
         if(controller.signal.aborted||references.some(d=>d.template_id===direction.template_id))return;
         references=[...references,direction];publish();
-      },controller.signal))
+      },controller.signal,progress=>{if(!controller.signal.aborted)setReferenceProgress(progress);} ))
       .catch(() => {if (!controller.signal.aborted) setWebError(true);})
       .finally(() => {if (!controller.signal.aborted) setIsSearchingWeb(false);});
     return () => controller.abort();
@@ -356,7 +357,7 @@ export default function GenerableTemplatesSection({
   if (!isPlanning && !isSearchingWeb && !plan?.directions.length) return null;
 
   return (
-    <section aria-label={copy.title(query)} aria-busy={isPlanning} className="mb-10">
+    <section aria-label={copy.title(query)} aria-busy={isPlanning} data-reference-state={isSearchingWeb?"loading":"settled"} className="mb-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -405,6 +406,9 @@ export default function GenerableTemplatesSection({
         )}
       </div>
 
+      {isSearchingWeb && <p role="status" className="mt-3 text-sm text-neutral-500">{referenceProgress ? generationText(referenceProgress.stage==='searching'?'searchingReferences':referenceProgress.stage==='fetching'?'readingReferences':'reviewingReferences') : (locale.startsWith('zh') ? '正在查找网上参考…' : 'Finding web references…')}{referenceProgress&&referenceProgress.stage!=='searching'&&<span className="ml-2">{generationText('referenceProgress',{pages:referenceProgress.pages,images:referenceProgress.images,approved:referenceProgress.approved})}</span>}</p>}
+
+      {isPlanning && items.length > 0 && <p role="status" className="mt-3 text-sm text-neutral-500">{copy.loading}</p>}
       {isPlanning && !items.length ? (
         <div role="status" aria-live="polite" className="mt-3 flex items-center gap-2 text-sm text-neutral-500">
           <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" />
@@ -554,7 +558,6 @@ export default function GenerableTemplatesSection({
           {copy.retry}
         </button>
       )}
-      {isSearchingWeb && <p role="status" className="mt-3 text-sm text-neutral-500">{locale.startsWith('zh') ? '正在查找网上参考…' : 'Finding web references…'}</p>}
       {webError && <p role="status" className="mt-3 text-sm text-neutral-500">{locale.startsWith('zh') ? '网上参考暂不可用，仍可使用已有模板。' : 'Web references are unavailable. You can still use the templates.'}</p>}
       {error && (
         <p

@@ -9,18 +9,28 @@ import {fetchPublicReference,type ReferenceDnsCache} from './publicReferenceFetc
 import {signReference} from './searchReferenceToken';
 import {createProgressiveResultCache} from './progressiveResultCache';
 import type {SearchGenerationDirection} from './searchGenerationPlan';
-const cache=createProgressiveResultCache<SearchGenerationDirection>(20*60_000,128);
+const cache=createProgressiveResultCache<SearchGenerationDirection,ReferenceProgress>(20*60_000,128);
 let running=0;
 export {extractPageImages} from './referencePageImages';
 import {extractPageImages,referenceQuality} from './referencePageImages';
 export function extractPreview(html:string,pageUrl:string):string|null {return extractPageImages(html,pageUrl)[0]??null;}
+export type ReferenceProgress={stage:'searching'|'fetching'|'reviewing';pages:number;images:number;reviewed:number;approved:number};
 export type ReferenceProfile={totalMs:number;events:ReferenceTiming[];sources:Array<{url:string;title:string}>;firstAcceptedMs?:number};
 // Internal diagnostics only; the public API never accepts these options.
-export type ReferenceRunOptions={bypassCache?:boolean;onReference?:(direction:SearchGenerationDirection)=>void;signal?:AbortSignal;onProfile?:(p:ReferenceProfile)=>void;replaySources?:Array<{url:string;title:string}>};
+export type ReferenceRunOptions={bypassCache?:boolean;onProgress?:(p:ReferenceProgress)=>void;onReference?:(direction:SearchGenerationDirection)=>void;signal?:AbortSignal;onProfile?:(p:ReferenceProfile)=>void;replaySources?:Array<{url:string;title:string}>};
 export async function getSearchWebReferences(query: string, locale: string, options:ReferenceRunOptions={}): Promise<SearchGenerationDirection[]> {
   if(process.env.SEARCH_WEB_REFERENCES_ENABLED==='false' || !process.env.OPENAI_API_KEY) return [];
-  const work=async(emit:(direction:SearchGenerationDirection)=>void=()=>{})=>{
-    const started=Date.now();const profile:ReferenceProfile={totalMs:0,events:[],sources:[]};const timed=createReferenceTimer(started,profile.events);
+  const work=async(emit:(direction:SearchGenerationDirection)=>void=()=>{},progress:(p:ReferenceProgress)=>void=()=>{})=>{
+    const started=Date.now();const profile:ReferenceProfile={totalMs:0,events:[],sources:[]};const timer=createReferenceTimer(started,profile.events);
+    const status:ReferenceProgress={stage:'searching',pages:0,images:0,reviewed:0,approved:0};
+    const update=()=>progress({...status});update();
+    const timed:typeof timer=async(stage,task,meta)=>{
+      if(stage==='observation'||stage==='adjudication'){status.stage='reviewing';update();}
+      const result=await timer(stage,task,meta);
+      if(stage==='discovery')status.stage='fetching';
+      if(stage==='page_fetch')status.pages++;if(stage==='image_decode')status.images++;if(stage==='adjudication')status.reviewed++;
+      update();return result;
+    };
     if(running>=3) throw Error('reference_capacity');
     running++;
     try {
@@ -72,7 +82,7 @@ export async function getSearchWebReferences(query: string, locale: string, opti
         const {im:{image},score}=approved[0];
         const fingerprint=createHash('sha256').update(image.bytes).digest('hex');
         if(seenImages.has(fingerprint)){note('duplicate_image');return null;}seenImages.add(fingerprint);
-        await timed('preview_encode',()=>referenceJpeg(image.url,image.bytes),{source:sourceIndex});note('accepted');profile.firstAcceptedMs??=Date.now()-started;
+        await timed('preview_encode',()=>referenceJpeg(image.url,image.bytes),{source:sourceIndex});note('accepted');status.approved++;update();profile.firstAcceptedMs??=Date.now()-started;
         const id='web-reference-'+createHash('sha256').update(page.url).digest('hex').slice(0,16);
         const preview='/api/search-reference-image?token='+encodeURIComponent(signReference(image.url,process.env.OPENAI_API_KEY!));
         const direction={kind:'web_reference' as const,template_id:id,title:source.title.slice(0,180),params:{},confidence:score/5,
@@ -95,5 +105,5 @@ export async function getSearchWebReferences(query: string, locale: string, opti
       return selected;
     } finally {running--;profile.totalMs=Date.now()-started;options.onProfile?.(profile);console.info('[search-reference-timing]',{total_ms:profile.totalMs,first_accepted_ms:profile.firstAcceptedMs,stages:Object.fromEntries([...new Set(profile.events.map(e=>e.stage))].map(stage=>{const events=profile.events.filter(e=>e.stage===stage);return [stage,{calls:events.length,max_ms:Math.max(...events.map(e=>e.durationMs)),sum_ms:events.reduce((n,e)=>n+e.durationMs,0),failures:events.filter(e=>!e.ok).length}]}))});}
   };
-  return options.bypassCache?work(options.onReference):cache(JSON.stringify(['visual-evidence-v2',query.trim().toLowerCase(),locale]),work,options.onReference,options.signal);
+  return options.bypassCache?work(options.onReference,options.onProgress):cache(JSON.stringify(['visual-evidence-v2',query.trim().toLowerCase(),locale]),work,options.onReference,options.signal,options.onProgress);
 }

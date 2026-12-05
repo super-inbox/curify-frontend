@@ -12,7 +12,7 @@ export async function POST(request:Request) {
   const intent=typeof body.intent==='string' ? body.intent.slice(0,100) : '';
   const started=performance.now();
   try {
-    const element=await buildSearchResults({params:Promise.resolve({locale:body.locale}),searchParams:Promise.resolve({q:body.query,within,intent})},{phase:'expanded'});
+    const element=await buildSearchResults({params:Promise.resolve({locale:body.locale}),searchParams:Promise.resolve({q:body.query,within,intent})},{phase:body.phase==='initial'?'initial':'expanded'});
     const props=element.props as SearchResultsProps;
     if (typeof props.query !== 'string') return NextResponse.json({error:'not a search result'},{status:400});
     return NextResponse.json(props,{headers:{'Cache-Control':'no-store','Server-Timing':`search;dur=${(performance.now()-started).toFixed(1)}`}});

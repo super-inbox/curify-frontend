@@ -11,7 +11,6 @@ import { useTranslations } from "next-intl";
 import ExampleImagesGrid from "@/app/[locale]/(static)/nano-template/[slug]/ExampleImagesGrid";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
 import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
-import { prefetchSearchGenerationPlan } from "@/lib/searchPlanClient";
 import GenerableTemplatesSection from "./GenerableTemplatesSection";
 import TopicStrip, { type TopicStripItem } from "@/app/[locale]/_components/TopicStrip";
 import { resolveTopicPath } from "@/lib/topic_path_overrides";
@@ -38,6 +37,7 @@ type InspRecord = {
 export type SearchResultsProps = {
   query: string;
   locale: string;
+  initialPending?: boolean;
   enrichmentPending?: boolean;
   expansionFailed?: boolean;
   requestedWithin?: string;
@@ -114,12 +114,14 @@ function SearchResultsView({
   pathsUsed = 1,
   intentChips = [],
   withinSlug,
+  initialPending = false,
   enrichmentPending = false,
   expansionFailed = false,
 }: SearchResultsProps) {
   const [input, setInput] = useState(query);
   const router = useRouter();
   const t = useTranslations("topics");
+  const progressText=useTranslations("searchGeneration");
   const localize = useCallback(
     (slug: string) => (t.has(`${slug}.displayName`) ? t(`${slug}.displayName`) : undefined),
     [t]
@@ -215,7 +217,7 @@ function SearchResultsView({
   const { track } = useTracking();
   useEffect(() => {
     const q = query.trim();
-    if (!q || enrichmentPending || expansionFailed) return;
+    if (!q || initialPending || enrichmentPending || expansionFailed) return;
     // Crawler-pollution guard (2026-07-09): chip-narrow (?within=) result
     // pages are crawlable — bots follow the "Explore further" chip <Link>s
     // and this effect would otherwise fire a phantom SEARCH/noresult on
@@ -282,7 +284,7 @@ function SearchResultsView({
         actionType: "search",
       });
     }
-  }, [query, totalResults, usedRewrites.length, withinSlug, pathsUsed, track, enrichmentPending, expansionFailed]);
+  }, [query, totalResults, usedRewrites.length, withinSlug, pathsUsed, track, initialPending, enrichmentPending, expansionFailed]);
 
   return (
     <div className="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-8">
@@ -320,7 +322,9 @@ function SearchResultsView({
       )}
 
       <p className="mb-5 text-sm text-neutral-500">
-        {hasResults
+        {initialPending
+          ? progressText("loadingExamples")
+          : expansionFailed && !hasResults ? progressText("examplesUnavailable") : hasResults
           ? `Results for "${query}"`
           : `No results for "${query}"`}
       </p>
@@ -398,6 +402,7 @@ function SearchResultsView({
 
       <GenerableTemplatesSection key={query + locale} query={query} locale={locale} />
 
+      {initialPending && <section aria-busy="true" aria-label="Examples" className="mb-10"><p role="status" className="text-sm text-neutral-500">{progressText("loadingExamples")}</p><div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5" aria-hidden="true">{[0,1,2,3,4].map(i=><div key={i} className="h-64 animate-pulse motion-reduce:animate-none rounded-2xl bg-neutral-100"/>)}</div></section>}
       {hasResults && (
         <>
           {/* Examples grid: same UI used on /topics, /nano-template
@@ -484,32 +489,36 @@ function SearchResultsView({
   );
 }
 
-/** Background enrichment updates the existing view, preserving generation state. */
+/** Initial retrieval and enrichment update one mounted view; Agentic Search
+ * starts with the shell and never remounts when Examples arrive. */
 export default function SearchResultsClient(initial: SearchResultsProps) {
-  const key = JSON.stringify([initial.query, initial.locale, initial.requestedWithin, initial.requestedIntent]);
-  const [settled, setSettled] = useState<{key:string; props?:SearchResultsProps; failed?:boolean} | null>(null);
-  const pending = Boolean(initial.enrichmentPending && settled?.key !== key);
-  useEffect(() => {
-    if (!initial.enrichmentPending) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20_000);
-    let active = true;
-    prefetchSearchGenerationPlan(initial.query, initial.locale);
-    fetch('/api/search-results', {
-      method:'POST', headers:{'Content-Type':'application/json'}, signal:controller.signal,
-      body:JSON.stringify({query:initial.query,locale:initial.locale,within:initial.requestedWithin,intent:initial.requestedIntent}),
-    }).then(async response => {
-      if (!response.ok) throw new Error('search_enrichment_unavailable');
-      const props = await response.json() as SearchResultsProps;
-      if (props.query !== initial.query || props.locale !== initial.locale) throw new Error('stale_search_response');
-      if (active) setSettled({key,props});
-    }).catch(() => {if (active) setSettled({key,failed:true});}).finally(()=>clearTimeout(timer));
-    return () => {active=false;clearTimeout(timer);controller.abort();};
-  }, [key, initial.enrichmentPending, initial.query, initial.locale, initial.requestedWithin, initial.requestedIntent]);
-  const state = settled?.key === key ? settled : null;
-  return <>
-    {pending && <p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{initial.locale.startsWith('zh') ? '正在补充相关结果，已有结果可立即使用。' : 'Finding additional results. You can use the results below now.'}</p>}
-    {state?.failed && <p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{initial.locale.startsWith('zh') ? '补充结果暂不可用，已保留原始搜索结果。' : 'Additional results are unavailable. Your original results are still available.'}</p>}
-    <SearchResultsView key={key} {...(state?.props ?? initial)} enrichmentPending={pending} expansionFailed={state?.failed} />
-  </>;
+  const key=JSON.stringify([initial.query,initial.locale,initial.requestedWithin,initial.requestedIntent]);
+  const [settled,setSettled]=useState<{key:string;props?:SearchResultsProps;initialPending:boolean;expanding:boolean;failed?:boolean}|null>(null);
+  const progressText=useTranslations("searchGeneration");
+  useEffect(()=>{
+    if(!initial.initialPending&&!initial.enrichmentPending)return;
+    const controller=new AbortController();let active=true;
+    const fetchPhase=async(phase:'initial'|'expanded')=>{
+      const response=await fetch('/api/search-results',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.any([controller.signal,AbortSignal.timeout(20_000)]),body:JSON.stringify({query:initial.query,locale:initial.locale,within:initial.requestedWithin,intent:initial.requestedIntent,phase})});
+      if(!response.ok)throw Error('search_results_unavailable');const props=await response.json() as SearchResultsProps;
+      if(props.query!==initial.query||props.locale!==initial.locale)throw Error('stale_search_response');return props;
+    };
+    void(async()=>{
+      let props=initial;
+      try{
+        if(initial.initialPending){props=await fetchPhase('initial');if(!active)return;setSettled({key,props,initialPending:false,expanding:!!props.enrichmentPending});}
+        if(props.enrichmentPending){props=await fetchPhase('expanded');if(!active)return;}
+        setSettled({key,props,initialPending:false,expanding:false});
+      }catch{if(active)setSettled({key,props:props===initial&&initial.initialPending?undefined:props,initialPending:false,expanding:false,failed:true});}
+    })();
+    return()=>{active=false;controller.abort();};
+  },[key,initial.initialPending,initial.enrichmentPending,initial.query,initial.locale,initial.requestedWithin,initial.requestedIntent]);
+  const state=settled?.key===key?settled:null;
+  const loading=state?state.initialPending:!!initial.initialPending;
+  const expanding=state?state.expanding:!!initial.enrichmentPending;
+  return <div data-examples-state={loading?"loading":expanding?"expanding":state?.failed?"failed":"settled"}>
+    {expanding&&<p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{progressText("expandingExamples")}</p>}
+    {state?.failed&&<p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{progressText("examplesUnavailable")}</p>}
+    <SearchResultsView key={key} {...(state?.props??initial)} initialPending={loading} enrichmentPending={expanding} expansionFailed={state?.failed}/>
+  </div>;
 }
