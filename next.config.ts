@@ -43,6 +43,11 @@ try {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
+  // Canonical/robots must be in the initial head even on uncached dynamic
+  // responses. Next 15 otherwise streams async metadata into the body.
+  // Keep identical markup for people and crawlers, including no-JS readers.
+  htmlLimitedBots: /.*/,
+
   eslint: { 
     ignoreDuringBuilds: true 
   },

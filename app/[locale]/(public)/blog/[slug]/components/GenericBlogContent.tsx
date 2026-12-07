@@ -9,6 +9,7 @@ interface GenericBlogContentProps {
   formatContent: (content: string) => string;
   getVideoDubbingUrl: (locale: string) => string;
   locale: string;
+  trackInteractions?: boolean;
   slug: string;  // added 2026-05-30 — needed by BlogInlineClickTracker for per-blog click attribution
 }
 
@@ -19,6 +20,7 @@ export default function GenericBlogContent({
   getVideoDubbingUrl,
   locale,
   slug,
+  trackInteractions = true,
 }: GenericBlogContentProps) {
   // Optional hero + CTA block activates when i18n provides heroImage + heroCtaText + heroCtaHref.
   // Pattern ported from mbti-character-generator (33% engagement vs 0% for plain GenericBlogContent).
@@ -26,9 +28,7 @@ export default function GenericBlogContent({
   const designTarget = slug === "ai-packaging-design-guide" ? "/nano-template/food-product-packaging-design" : "/nano-template/industrial-design-concept-sketch";
   const hasHero = hasKey("heroImage") && hasKey("heroCtaText") && hasKey("heroCtaHref");
 
-  return (
-    <BlogInlineClickTracker blogSlug={slug}>
-    <BlogCodeBlockCopyTracker blogSlug={slug}>
+  const body = (
     <div className="space-y-6">
       {hasHero && (
         <section className="mb-8 not-prose">
@@ -291,7 +291,13 @@ export default function GenericBlogContent({
         </section>
       )}
     </div>
-    </BlogCodeBlockCopyTracker>
+  );
+  // Read-only editorial routes use the optional standalone tracking script.
+  // Their article must not acquire the workspace/auth client dependency graph.
+  if (!trackInteractions) return body;
+  return (
+    <BlogInlineClickTracker blogSlug={slug}>
+      <BlogCodeBlockCopyTracker blogSlug={slug}>{body}</BlogCodeBlockCopyTracker>
     </BlogInlineClickTracker>
   );
 }

@@ -9,24 +9,29 @@ function imageUrl(src: string) {
   return src.startsWith("/images/") && CDN_BASE ? `${CDN_BASE}${src}` : src;
 }
 
-export function EditorialHero({ slug, locale }: { slug: string; locale: string }) {
+export function EditorialHero({ slug, locale, ctaFirst = false }: { slug: string; locale: string; ctaFirst?: boolean }) {
   const entry = recentBlogEntries[slug];
   const [alt, label, caption] = locale === "zh" && entry.zh ? entry.zh : entry.en;
   const href = getCanonicalPath(locale, entry.target);
+  const cta = <a data-blog-cta="hero" href={href} className="my-4 inline-flex rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-semibold !text-white !no-underline">{label} →</a>;
   return <figure data-blog-hero={slug} className="my-8 max-w-3xl">
+    {ctaFirst && cta}
     <a href={href} aria-label={label} className="block rounded-2xl border border-slate-200 bg-white p-3">
       {/* A plain image avoids making this read-only article depend on a client image module. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={imageUrl(entry.image)} alt={alt} width={1200} height={800} fetchPriority="high" className="mx-auto h-auto max-h-96 w-full rounded-xl object-contain" />
+      <img src={imageUrl(entry.image)} alt={alt} width={entry.imageSize?.width ?? 1200} height={entry.imageSize?.height ?? 800} fetchPriority="high" className="mx-auto h-auto max-h-96 w-full rounded-xl object-contain" />
     </a>
     <figcaption className="mt-3 text-sm leading-6 text-slate-600">{caption}</figcaption>
-    <a data-blog-cta="hero" href={href} className="mt-4 inline-flex rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-semibold !text-white !no-underline">{label} →</a>
+    {!ctaFirst && cta}
   </figure>;
 }
 
-export function EditorialFooter({ slug, locale }: { slug: string; locale: string }) {
+export function EditorialFooter({ slug, locale, primary }: { slug: string; locale: string; primary?: { label: string; description: string; href: string } }) {
   const entry = recentBlogEntries[slug];
-  const [, label, description] = locale === "zh" && entry.zh ? entry.zh : entry.en;
+  const copy = entry ? (locale === "zh" && entry.zh ? entry.zh : entry.en) : undefined;
+  const label = primary?.label ?? copy?.[1] ?? "Explore Curify";
+  const description = primary?.description ?? copy?.[2] ?? "";
+  const href = primary?.href ?? getCanonicalPath(locale, entry?.target ?? "/tools");
   const current = blogs.find(blog => blog.slug === slug);
   const explicit = current?.relatedLinks ?? [];
   const related = (explicit.length ? explicit.map(id => blogs.find(blog => blog.slug === id)).filter(Boolean) : blogs.filter(blog => blog.slug !== slug && blog.category === current?.category)).slice(0, 3);
@@ -34,7 +39,7 @@ export function EditorialFooter({ slug, locale }: { slug: string; locale: string
     <aside className="rounded-2xl border bg-white p-6">
       <h2 className="text-xl font-semibold">{label}</h2>
       <p className="my-3 leading-7">{description}</p>
-      <a data-blog-cta="footer" href={getCanonicalPath(locale, entry.target)} className="inline-flex rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 font-semibold text-white">{label} →</a>
+      <a data-blog-cta="footer" href={href} className="inline-flex rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 font-semibold text-white">{label} →</a>
     </aside>
     <section aria-labelledby="related-articles" className="mt-12 border-t pt-8">
       <h2 id="related-articles" className="mb-6 text-2xl font-bold">Related articles</h2>
