@@ -61000,10 +61000,17 @@
       "image_url": "/images/nano_insp/template-custom-character-card-enfp-fiery-little-sun-male.jpg",
       "preview_image_url": "/images/nano_insp_preview/template-custom-character-card-enfp-fiery-little-sun-male-prev.jpg"
     },
-    "params": {},
+    "params": {
+      "gender": "Male",
+      "personality_traits": "Sunny, energetic, romantic, sincere",
+      "character_archetype": "Fiery Little Sun",
+      "character_title": "ENFP",
+      "tags": "Sunny, Energetic, Romantic, Sincere",
+      "character_name": "Cassian Vance"
+    },
     "locales": {
       "en": {
-        "title": "enfp fiery little sun male"
+        "title": "Cassian Vance — ENFP profile"
       }
     },
     "tags": [
@@ -61052,10 +61059,17 @@
       "image_url": "/images/nano_insp/template-custom-character-card-esfp-radiant-fireworks-female.jpg",
       "preview_image_url": "/images/nano_insp_preview/template-custom-character-card-esfp-radiant-fireworks-female-prev.jpg"
     },
-    "params": {},
+    "params": {
+      "gender": "Female",
+      "personality_traits": "Passionate, straightforward, vivid, authentic, joyful, brave",
+      "character_archetype": "Radiant Fireworks Girl",
+      "character_title": "ESFP",
+      "tags": "Passionate, Straightforward, Vivid, Authentic, Joyful, Brave",
+      "character_name": "Lyra Sparkfire"
+    },
     "locales": {
       "en": {
-        "title": "esfp radiant fireworks female"
+        "title": "Lyra Sparkfire — ESFP profile"
       }
     },
     "tags": [
@@ -61112,10 +61126,17 @@
       "image_url": "/images/nano_insp/template-custom-character-card-infj-ethereal-healer-female.jpg",
       "preview_image_url": "/images/nano_insp_preview/template-custom-character-card-infj-ethereal-healer-female-prev.jpg"
     },
-    "params": {},
+    "params": {
+      "gender": "Female",
+      "personality_traits": "Gentle, insightful, empathetic, quietly strong",
+      "character_archetype": "The Cool and Ethereal Healer",
+      "character_title": "INFJ",
+      "tags": "Cool Healer, Divine, Gentle and Powerful, Subtle Empathy",
+      "character_name": "Seraphina Moonwhisper"
+    },
     "locales": {
       "en": {
-        "title": "infj ethereal healer female"
+        "title": "Seraphina Moonwhisper — INFJ profile"
       }
     },
     "tags": [
@@ -61162,10 +61183,17 @@
       "image_url": "/images/nano_insp/template-custom-character-card-infj-silent-night-watchman-male.jpg",
       "preview_image_url": "/images/nano_insp_preview/template-custom-character-card-infj-silent-night-watchman-male-prev.jpg"
     },
-    "params": {},
+    "params": {
+      "gender": "Male",
+      "personality_traits": "Gentle, empathetic, lonely guardian",
+      "character_archetype": "The Silent Night Watchman",
+      "character_title": "INFJ",
+      "tags": "Gentle Divinity, Forbearance, Empathizer, Lonely Guardian",
+      "character_name": "Alaric Vance"
+    },
     "locales": {
       "en": {
-        "title": "infj silent night watchman male"
+        "title": "Alaric Vance — INFJ profile"
       }
     },
     "tags": [
@@ -61215,10 +61243,17 @@
       "image_url": "/images/nano_insp/template-custom-character-card-intj-solitary-strategist-male.jpg",
       "preview_image_url": "/images/nano_insp_preview/template-custom-character-card-intj-solitary-strategist-male-prev.jpg"
     },
-    "params": {},
+    "params": {
+      "gender": "Male",
+      "personality_traits": "Rational, strategic, reserved, solitary genius",
+      "character_archetype": "The Solitary Strategist",
+      "character_title": "INTJ",
+      "tags": "Rational asceticism, cunning, controlling, solitary genius",
+      "character_name": "Elias Thorne"
+    },
     "locales": {
       "en": {
-        "title": "intj solitary strategist male"
+        "title": "Elias Thorne — INTJ profile"
       }
     },
     "tags": [
@@ -61267,10 +61302,17 @@
       "image_url": "/images/nano_insp/template-custom-character-card-istp-cool-wild-rose-female.jpg",
       "preview_image_url": "/images/nano_insp_preview/template-custom-character-card-istp-cool-wild-rose-female-prev.jpg"
     },
-    "params": {},
+    "params": {
+      "gender": "Female",
+      "personality_traits": "Quiet, aloof, practical, independent",
+      "character_archetype": "Cool and Wild Rose",
+      "character_title": "ISTP",
+      "tags": "Cool, Taciturn, Wild, Cold on the Outside, Warm on the Inside",
+      "character_name": "Lyra Thorne"
+    },
     "locales": {
       "en": {
-        "title": "istp cool wild rose female"
+        "title": "Lyra Thorne — ISTP profile"
       }
     },
     "tags": [

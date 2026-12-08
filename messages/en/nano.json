@@ -1950,18 +1950,18 @@
     }
   },
   "template-custom-character-card": {
-    "category": "Character Design & Personality Cards",
-    "description": "Create custom character profile cards with personality traits, archetypes, and cinematic fantasy visuals. Ideal for storytelling, games, and creative content.",
-    "title": "Custom Character Cards (AI Personality & Archetype Generator) | Curify AI",
+    "category": "Fantasy Character Profile Cards",
+    "description": "Create illustrated fantasy character profile cards with a portrait, name and personality. Visual images, not SillyTavern or TavernAI import files.",
+    "title": "Fantasy Character Profile Card Generator",
     "content": {
       "sections": {
-        "what": "This template generates AI-powered custom character cards combining personality traits, archetypes, and narrative descriptions in a cinematic fantasy style.",
-        "who": "Designed for writers, game designers, artists, role-playing creators, and storytelling enthusiasts.",
+        "what": "Create an illustrated character profile with a portrait, name, personality traits and a short narrative in a vintage, tarot-inspired layout. These are visual cards for fictional characters, not downloadable chatbot definitions or SillyTavern/TavernAI import files. Text rendered inside a generated image may need correction.",
+        "who": "For writers, illustrators and game concept artists exploring fictional personalities, fantasy characters or MBTI-inspired archetypes. The examples are creative character concepts, not personality assessments.",
         "how": [
-          "Specify gender and personality traits.",
-          "Choose a character archetype and title.",
-          "Define character tags and name.",
-          "Generate a detailed character profile card with visuals and narrative."
+          "Choose an example or specify the character gender and personality traits.",
+          "Set the archetype and card title; an MBTI label can be used as a fictional character prompt.",
+          "Enter the name and tags that should appear on the card.",
+          "Generate and review the portrait, name and text. Use the result as a visual character reference; image generation does not export a chatbot character file."
         ],
         "prompts": [
           "Fantasy character card with personality traits.",
@@ -4369,15 +4369,16 @@
   },
   "template-fashion-nail-art-design": {
     "category": "Nail Art Design Template",
-    "description": "Nail art design template: pick a theme (sunflower, cherry blossom, ocean waves) and generate nail art designs as glossy, photorealistic gel manicure close-ups.",
-    "title": "Nail Art Design Template — Themed Gel Nail Art Designs",
+    "description": "Explore AI-generated gel nail art ideas, from cherry blossom to ocean waves. Pick a theme and create a manicure reference image.",
+    "title": "Nail Art Design Ideas & AI Generator",
     "content": {
       "sections": {
-        "what": "This nail art design template generates a glossy gel-finish photorealistic nail art close-up. Each nail alternates between a hand-painted thematic motif and a solid color with glitter or foil tip. Soft natural light with shallow depth of field foregrounds the nail detail; a subtly blurred background ties to the theme.",
+        "what": "Browse six themed nail art examples, including cherry blossom, lavender, ocean waves, roses, sunflowers and tropical flowers. This template generates photorealistic gel manicure close-ups with alternating motifs, solid colors and glitter or foil details. The images are AI-generated visual references, not photographs of completed salon work or step-by-step application tutorials.",
         "who": "Suitable for nail-art studios, beauty bloggers, ecommerce nail-polish brands, nail-tech educators making moodboards, and TikTok/Reels creators showcasing seasonal nail trends.",
         "how": [
-          "Pick a theme (Sunflower, Cherry Blossom, Ocean Waves, Lavender Fields, Vintage Roses, Butterfly Wings…).",
-          "Generate a photorealistic close-up with glossy gel finish, motif + solid alternating designs, and a subtle thematic background blur."
+          "Choose an existing example or enter a nail art theme, such as cherry blossom or ocean waves.",
+          "Generate your own gel manicure reference image. A reference photo is optional.",
+          "Review the nail shapes, small motifs and color combinations in the result. Details can vary between generations."
         ],
         "prompts": [
           "Generate a Cherry Blossom themed nail art with pink ombré base and gold foil tips.",
