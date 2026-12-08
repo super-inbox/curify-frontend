@@ -186,8 +186,10 @@ export default function Header() {
         </div>
       )}
 
-      {/* Language Switch — mobile/tablet only; desktop uses SiteTopBar's LocaleSwitcher */}
-      <div className="lg:hidden fixed right-6 top-4 z-[60] flex items-center gap-2">
+      {/* Mobile controls occupy normal flow so every page starts below them.
+          Desktop keeps its existing sidebar and SiteTopBar. */}
+      <div data-testid="mobile-site-toolbar"
+        className="relative z-[60] flex min-h-[66px] flex-wrap items-center justify-end gap-2 border-b border-gray-100 bg-white px-3 py-3 lg:hidden">
         <button
           onClick={() => setMobileSearchOpen(true)}
           className="flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-md bg-white text-gray-600 shadow-sm transition-colors hover:bg-gray-50"
@@ -212,6 +214,8 @@ export default function Header() {
 
         <div className="relative" ref={moreDropdownRef}>
           <button
+            aria-expanded={moreLanguagesOpen}
+            aria-label={t("more")}
             onClick={() => setMoreLanguagesOpen(!moreLanguagesOpen)}
             className={`flex cursor-pointer items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
               isCurrentMoreLang
