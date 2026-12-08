@@ -4304,23 +4304,23 @@
   },
   "template-fashion-inspired-gown-design-sheet": {
     "category": "Fashion Design Template",
-    "description": "Fashion design template for gowns: pick an inspiration (orchid, butterfly, waves) and get a dress template sheet with fashion sketch, technical flat and notes.",
+    "description": "Generate an AI gown design sheet from your inspiration: a fashion sketch, silhouette drawing and design notes. Browse watercolor, pencil and ink examples.",
     "title": "Fashion Design Template — Dress Sketch & Technical Flat",
     "content": {
       "sections": {
-        "what": "This fashion design template generates a professional design sheet for a couture gown inspired by a chosen subject. The layout centers a full-body fashion sketch of the gown on a croquis figure, with the inspiration subject (leaves, petals, butterfly wings) drawn at the top left, a black-and-white technical flat of the silhouette on the right with handwritten-style design notes, and subtle scribbles on a clean white background. The default look is a soft watercolor / digital illustration hybrid; describe a drawing style in the subject (pencil croquis sketch, ink-line sketch, black-and-white technical flats) to use it as a fashion sketch template or fashion drawing template instead.",
-        "who": "Suitable for fashion design students who want a dress template or fashion sketch template to start from, costume designers, atelier brands, design educators, fashion-illustrator portfolios, and creators building inspiration mood boards for couture concepts.",
+        "what": "Create a gown concept sheet from an inspiration such as a flower, butterfly or ocean waves. The generated image combines a dressed fashion figure, an inspiration study, a silhouette sketch and design notes. Existing examples include watercolor gowns, a magnolia pencil sketch, a lily-of-the-valley graphite drawing and a seashell ink study. Use the sheet to discuss a visual direction; check garment details and any generated text before sharing. It is an AI-generated image, not a blank croquis to draw over, an editable CAD/vector file, a sewing pattern or a measured production tech pack.",
+        "who": "For fashion students, costume designers and ateliers exploring gown concepts, portfolio illustrations or mood boards. Choose this generator when you want a completed visual concept; a blank fashion figure template serves a different task.",
         "how": [
-          "Enter an inspiration subject (e.g., Purple Orchid, Rainbow Butterfly, Cherry Blossom, Peacock Feather, Ocean Waves).",
-          "Optionally add a drawing style to the subject — \"magnolia, drawn as a black-and-white pencil fashion croquis sketch\" — for a monochrome sketch or technical-flat sheet.",
-          "The sheet auto-lays out a full-body gown illustration, inspiration sketch, technical silhouette, and design notes.",
-          "Generate a 4K fashion design sheet with handwritten annotations."
+          "Browse the existing gown examples and open one to inspect its illustration and inspiration.",
+          "Enter an inspiration in Design Inspiration Subject. Include the colors, fabric or silhouette you want in the same description.",
+          "For a sketch-led concept, add a drawing direction such as \"magnolia, black-and-white pencil fashion sketch\" or \"seashell, black ink-line sketch with one pale blue accent\".",
+          "Generate the sheet using the current credit price shown in the form. Review the silhouette, garment details and text; revise the description if the result misses your brief."
         ],
         "prompts": [
-          "Generate a Cherry Blossom couture gown design sheet with pink layered tulle.",
-          "Create a Peacock Feather fashion design sheet with iridescent technical sketches.",
-          "Generate an Ocean Waves gown design sheet with flowing blue organza panels.",
-          "Generate a Magnolia gown design sheet drawn as a black-and-white pencil fashion croquis sketch with front and back technical flats."
+          "Cherry blossom gown concept with layered pink tulle and a watercolor fashion illustration.",
+          "Peacock-feather gown concept in emerald silk and sapphire organza, with a silhouette study and design notes.",
+          "Magnolia gown, drawn as a black-and-white pencil fashion sketch with no color.",
+          "Seashell gown, in black ink-line sketch style with one pale blue accent."
         ]
       }
     }
