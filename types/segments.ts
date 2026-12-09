@@ -13,6 +13,7 @@ export interface Segment {
 }
 
 export interface ProjectDetails {
+  asl_delivery_status?: "partial" | "available" | "no_result" | null;
   project_id: string;
   name: string;
   final_video_signed_url: string | null;

@@ -433,7 +433,10 @@
       "aslCaveat": "手语识别仍在实验阶段，经常出错——使用前请先核对字幕。",
       "retryCta": "重试",
       "retryFailed": "无法启动，请再试一次。",
-      "detailsToggle": "技术细节"
+      "detailsToggle": "技术细节",
+      "aslNoResultTitle": "未生成可读字幕",
+      "aslNoResultBody": "这段视频暂未生成可读的 ASL 字幕，本次未扣除处理积分。你可以上传其他片段，或联系支持。",
+      "aslUploadAnother": "上传其他视频"
     }
   },
   "bulkCallout": {
@@ -453,7 +456,14 @@
     "aslUnverifiedTitle": "机器翻译 — 未经人工校验",
     "aslUnverifiedBody": "手语翻译目前仍是实验性功能，经常出错，而且错误往往读起来通顺、语气笃定。请先对照视频中的手语核对字幕，再使用或发布。",
     "aslLowConfidenceTitle": "我们无法准确识别这段视频",
-    "aslLowConfidenceBody": "这段视频过长或采样过于稀疏，我们无法可靠识别，下方字幕中有部分内容很可能是凭空生成的。请务必对照视频中的手语核对后再发布。"
+    "aslLowConfidenceBody": "这段视频过长或采样过于稀疏，我们无法可靠识别，下方字幕中有部分内容很可能是凭空生成的。请务必对照视频中的手语核对后再发布。",
+    "aslPartialTitle": "部分字幕已生成",
+    "aslPartialBody": "已为视频中的部分时段生成字幕。空白区间可能是停顿，也可能包含未识别出的手语；这些地方没有补写文字。",
+    "aslPartialReview": "这些 AI 字幕未经人工核验，请对照原片检查词义后再使用或分享。",
+    "aslUncaptionedIntervals": "较长的无字幕区间（1秒及以上）",
+    "aslNoResultLabel": "未生成可读字幕",
+    "aslPartialLabel": "部分字幕",
+    "aslReadUncertainBody": "部分手语未能可靠识别，AI 字幕可能有遗漏或错词。使用前请对照原视频核对。"
   },
   "topUpSuccess": {
     "confirming": "正在确认支付…",

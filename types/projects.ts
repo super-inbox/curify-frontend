@@ -48,6 +48,7 @@ export interface CreditRequirement {
 }
 
 export interface Project extends CreditRequirement {
+  asl_delivery_status?: "partial" | "available" | "no_result" | null;
   failure_code?: string | null;
   project_id: string;
   project_name: string;

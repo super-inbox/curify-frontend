@@ -1,3 +1,5 @@
+import { isAslNoResult } from "./aslDelivery";
+
 /**
  * What a failed video job offers the user, and in which language.
  *
@@ -40,6 +42,7 @@ export interface FailureStatusLike {
 }
 
 export interface FailureView {
+  isNoResult: boolean;
   /** i18n key to render as the headline message. */
   messageKey: string;
   /** The backend's raw English string, for a collapsed diagnostic. Never the headline. */
@@ -59,6 +62,7 @@ export function buildFailureView(
   hasMessage: (key: string) => boolean,
 ): FailureView {
   const code = status?.failure_code ?? null;
+  const noResult = isAslNoResult(code);
   const reason = status?.failure_reason ?? null;
   const suggestion = status?.asl_suggestion ?? null;
 
@@ -67,18 +71,19 @@ export function buildFailureView(
   // button.
   const alreadyAsl = status?.job_type === "asl_translation";
   const showAslOffer = Boolean(
-    code !== "INSUFFICIENT_CREDITS" && suggestion &&
+    !noResult && code !== "INSUFFICIENT_CREDITS" && suggestion &&
       suggestion.suggested_job_type &&
       !alreadyAsl,
   );
 
   return {
+    isNoResult: noResult,
     messageKey: code && hasMessage(code) ? code : "default",
     detail: reason && reason.trim() ? reason : null,
     // Default true only when the server said nothing: rows written before
     // `retryable` existed carry no opinion, and refusing those would strand
     // them. Anything the server marked terminal stays terminal.
-    showRetry: code !== "INSUFFICIENT_CREDITS" && status?.retryable !== false,
+    showRetry: !noResult && code !== "INSUFFICIENT_CREDITS" && status?.retryable !== false,
     showAslOffer,
     showTopUp: code === "INSUFFICIENT_CREDITS",
     aslStrength: showAslOffer ? (suggestion?.strength ?? null) : null,

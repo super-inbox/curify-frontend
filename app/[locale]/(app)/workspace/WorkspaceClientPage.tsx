@@ -68,6 +68,7 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
 
   const router = useRouter();
   const waitingT = useTranslations("awaitingCredits");
+  const aslT = useTranslations("jobWarnings");
 
   const savedIds: string[] = (user as any)?.saved_content_ids ?? [];
   const copiedIds: string[] = (user as any)?.copied_content_ids ?? [];
@@ -295,7 +296,7 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
                           className="object-cover"
                         />
                         <div className="absolute bottom-1 left-1 bg-black/70 text-white text-[11px] px-1.5 py-0.5 rounded">
-                          {project.job_settings.target_language?.toUpperCase() ?? ""} · {isAwaitingCredits(project) ? waitingT("title") : formatStatus(project.status)}
+                          {project.job_settings.target_language?.toUpperCase() ?? ""} · {project.asl_delivery_status === "no_result" ? (aslT.has("aslNoResultLabel") ? aslT("aslNoResultLabel") : "No readable captions") : project.asl_delivery_status === "partial" ? (aslT.has("aslPartialLabel") ? aslT("aslPartialLabel") : "Partial captions") : isAwaitingCredits(project) ? waitingT("title") : formatStatus(project.status)}
                         </div>
                         <div className="absolute bottom-1 right-1 bg-black/70 text-white text-[11px] px-1.5 py-0.5 rounded">
                           {duration}

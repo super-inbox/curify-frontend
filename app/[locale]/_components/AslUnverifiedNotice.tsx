@@ -1,5 +1,7 @@
 "use client";
 
+import React from "react";
+import { aslDeliveryView, captionTime } from "@/lib/aslDelivery";
 import { useTranslations } from "next-intl";
 import CalloutBox from "./CalloutBox";
 
@@ -26,8 +28,10 @@ import CalloutBox from "./CalloutBox";
  */
 export default function AslUnverifiedNotice({
   runtimeConfig,
+  onSeek,
 }: {
   runtimeConfig?: Record<string, unknown> | null;
+  onSeek?: (seconds: number) => void;
 }) {
   const t = useTranslations("jobWarnings");
 
@@ -39,14 +43,33 @@ export default function AslUnverifiedNotice({
   // dotted path as visible text. Guard the way magic/[id] does.
   const tr = (key: string, fallback: string) => (t.has(key) ? t(key) : fallback);
 
+  const delivery = aslDeliveryView(runtimeConfig);
+  if (delivery.partial) {
+    return (
+      <CalloutBox type="info" title={tr("aslPartialTitle", "Partial captions are ready")}>
+        <p>{tr("aslPartialBody", "Captions were generated for parts of this video. Blank intervals may be pauses or signing we could not read; no text was added there.")}</p>
+        <p className="mt-2">{tr("aslPartialReview", "These AI-generated captions are unverified. Review the words against the signing before relying on or sharing them.")}</p>
+        {delivery.intervals.length > 0 && <details className="mt-3">
+          <summary className="cursor-pointer">{tr("aslUncaptionedIntervals", "Intervals without captions")}</summary>
+          <ul className="mt-2 max-h-48 overflow-y-auto space-y-1">
+            {delivery.intervals.map((gap, i) => <li key={`${gap.start}-${gap.end}-${i}`}>
+              {onSeek ? <button type="button" className="underline underline-offset-2" onClick={() => onSeek(gap.start)}>{captionTime(gap.start)}–{captionTime(gap.end)}</button>
+                : <span>{captionTime(gap.start)}–{captionTime(gap.end)}</span>}
+            </li>)}
+          </ul>
+        </details>}
+      </CalloutBox>
+    );
+  }
+
   const title = lowConfidence
     ? tr("aslLowConfidenceTitle", "We could not read this video well")
     : tr("aslUnverifiedTitle", "Machine translation — not verified by a human");
 
   const body = lowConfidence
     ? tr(
-        "aslLowConfidenceBody",
-        "This video was too long or too sparsely sampled for us to read reliably, and parts of the transcript below are likely invented. Please do not publish these captions without checking them against the signing.",
+        "aslReadUncertainBody",
+        "Some signing could not be read confidently. These AI captions may omit signing or contain incorrect words. Please check them against the source video before use.",
       )
     : tr(
         "aslUnverifiedBody",
