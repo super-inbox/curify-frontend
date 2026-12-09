@@ -1029,7 +1029,7 @@
     "faq": {
       "title": "Questions Fréquemment Posées",
       "q1": "Le traducteur vidéo ASL est-il disponible aujourd'hui ?",
-      "a1": "Oui. Cela coûte {credits} crédits par minute, et c'est expérimental : la traduction est produite par un modèle de vision généraliste, non par un modèle entraîné sur la langue des signes, et elle se trompe fréquemment — parfois d'une manière qui paraît fluide et assurée. Considérez le résultat comme un brouillon à vérifier, pas comme une traduction finie, et ne le publiez jamais comme sous-titre d'accessibilité sans relecture.",
+      "a1": "Oui. La traduction coûte {credits} crédits par minute. Curify intègre le modèle Neon de Google ; nos tests internes ont montré une meilleure compréhension de l’ASL. La fonction reste expérimentale : le texte et les sous-titres anglais sont des brouillons à faire vérifier par une personne maîtrisant l’ASL avant publication.",
       "q2": "Fonctionne-t-il sur d'autres langues que l'ASL ?",
       "a2": "La démonstration actuelle cible spécifiquement la langue des signes américaine. Les langues des signes ne sont pas mutuellement intelligibles — BSL (britannique), Auslan (australien) et LSF (français) ont des grammaires et des vocabulaires différents. Nous examinons d'autres langues des signes en fonction de la demande des inscriptions à l'accès anticipé."
     },
@@ -1042,11 +1042,11 @@
       },
       "how": {
         "title": "Comment Curify traduit-il la vidéo ASL ?",
-        "p1": "Le traitement comporte quatre étapes. D'abord, des images sont échantillonnées dans la vidéo source à intervalles réguliers : le système ne regarde pas la vidéo en continu, et ce seul fait explique l'essentiel de ce qui suit.",
-        "p2": "Deuxièmement, ces images échantillonnées sont lues par un modèle vision-langage généraliste. Autant être précis : il n'y a ici aucun composant spécifique à la langue des signes — pas de suivi de la forme des mains, pas de modèle de vecteurs de mouvement, rien qui ait été entraîné sur l'ASL. Le modèle décrit ce qu'il voit sur des images fixes.",
-        "p3": "Troisièmement, cette description est convertie en phrases anglaises. Comme le modèle lit des images échantillonnées plutôt que du mouvement continu, il ne restitue pas de manière fiable ce que l'ASL porte par le mouvement et par les marqueurs non manuels : direction, aspect, et la grammaire faciale qui transforme une affirmation en question. Lors d'un test de contrôle, nous lui avons donné le même clip lu à l'envers et il n'a rien remarqué. Considérez le résultat comme une supposition approximative du sujet, pas comme une traduction.",
-        "p4": "Quatrièmement, le texte traduit est réajusté au timing source — chaque phrase anglaise est ancrée aux secondes de vidéo qui l'ont produite. Cela vous donne des sous-titres que vous pouvez directement intégrer dans un éditeur vidéo, ainsi qu'une exportation SRT qui se charge proprement dans YouTube.",
-        "p5": "La démonstration de cette page est le pipeline réel appliqué à un clip conversationnel en ASL. Vos propres téléversements passent par le même pipeline, avec les mêmes limites."
+        "p1": "Importez une vidéo en ASL où les mains, le visage et le haut du corps sont bien visibles.",
+        "p2": "Curify intègre le modèle Neon de Google pour aider à interpréter les vidéos en ASL et produire un brouillon en anglais.",
+        "p3": "Nos tests internes ont montré une meilleure compréhension de l’ASL. Les résultats varient selon la vidéo, et un anglais fluide peut omettre ou modifier le sens des signes.",
+        "p4": "Comparez le brouillon à la vidéo originale, notamment les noms, les nombres, la négation et le minutage, avant d’utiliser le texte ou les sous-titres.",
+        "p5": "La démonstration illustre l’expérience ; ce n’est ni un test de précision ni une garantie pour d’autres vidéos. Cet outil ne remplace pas un interprète qualifié."
       },
       "usecases": {
         "title": "Où la traduction vidéo ASL est importante",

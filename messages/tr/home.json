@@ -1114,7 +1114,7 @@
     "faq": {
       "title": "Sıkça Sorulan Sorular",
       "q1": "ASL video çevirmeni bugün mevcut mu?",
-      "a1": "Evet, kullanılabilir. Dakika başına {credits} kredidir ve aynı zamanda deneyseldir: çeviriyi işaret dili üzerinde eğitilmiş bir model değil, genel amaçlı bir görü modeli üretir ve sık sık yanılır — üstelik bazen akıcı ve kendinden emin görünen bir biçimde. Çıktıyı bitmiş bir çeviri değil, kontrol edilmesi gereken bir taslak olarak görün ve gözden geçirmeden erişilebilirlik altyazısı olarak asla yayımlamayın.",
+      "a1": "Evet. Çeviri dakika başına {credits} kredi tutar. Curify, Google’ın Neon modelini entegre eder; dahili testlerde ASL anlama konusunda iyileşmeler gözlemledik. Özellik hâlâ deneyseldir: İngilizce metin ve altyazılar taslaktır; yayımlamadan önce ASL bilen bir kişi tarafından kontrol edilmelidir.",
       "q2": "ASL dışındaki dillerde çalışıyor mu?",
       "a2": "Mevcut demo özellikle Amerikan İşaret Dili'ni hedefliyor. İşaret dilleri karşılıklı anlaşılabilir değildir — BSL (İngiliz), Auslan (Avustralya) ve LSF (Fransız) farklı dilbilgileri ve kelime dağarcıkları vardır. Erken erişim kayıtlarından gelen talebe göre ek işaret dillerini değerlendirmekteyiz."
     },
@@ -1127,11 +1127,11 @@
       },
       "how": {
         "title": "Curify ASL videosunu nasıl çeviriyor?",
-        "p1": "İşlem dört aşamada çalışır. Önce kaynak videodan belirli aralıklarla kareler alınır — sistem videoyu kesintisiz izlemez ve sonrasında gelen kısıtların çoğu yalnızca bu tek gerçekten doğar.",
-        "p2": "İkinci olarak, bu kareler genel amaçlı bir görsel-dil modeli tarafından okunur. Burada net olmakta fayda var: işaret diline özgü hiçbir bileşen yok — el şekli takibi yok, hareket vektörü modeli yok, ASL üzerinde eğitilmiş hiçbir parça yok. Model yalnızca durağan karelerde gördüğünü betimler.",
-        "p3": "Üçüncü olarak, bu betimleme İngilizce cümlelere dönüştürülür. Model sürekli hareketi değil örneklenmiş kareleri okuduğu için, ASL'nin hareketle ve el dışı işaretleyicilerle taşıdığı şeyleri — yön, görünüş ve bir cümleyi soruya çeviren yüz dilbilgisini — güvenilir biçimde geri getiremez. Bir kontrol testinde aynı klibi ters oynatıp verdik ve model fark etmedi. Çıktıyı bir çeviri değil, konuya dair kaba bir tahmin olarak değerlendirin.",
-        "p4": "Dördüncüsü, çevrilen metin kaynak zamanlamasına geri hizalanır — her İngilizce cümle, onu üreten video saniyelerine bağlıdır. Bu, doğrudan bir video düzenleyicisine yerleştirebileceğiniz altyazılar ve YouTube'a temiz bir şekilde yüklenen bir SRT dışa aktarımı sağlar.",
-        "p5": "Bu sayfadaki demo, gerçek işlem hattının gerçek bir ASL sohbet klibi üzerinde çalıştırılmasıdır. Kendi yüklemeleriniz de aynı hattan geçer — aynı sınırlarla birlikte."
+        "p1": "Ellerin, yüzün ve üst gövdenin net göründüğü bir ASL videosu yükleyin.",
+        "p2": "Curify, ASL videolarını yorumlamaya ve İngilizce taslak oluşturmaya yardımcı olmak için Google’ın Neon modelini entegre eder.",
+        "p3": "Dahili testlerde ASL anlama konusunda iyileşmeler gözlemledik. Sonuçlar videoya göre değişir; akıcı İngilizce, işaretlerin anlamını atlayabilir veya değiştirebilir.",
+        "p4": "Metni veya altyazıları kullanmadan önce taslağı kaynak videoyla karşılaştırın; adları, sayıları, olumsuz ifadeleri ve zamanlamayı kontrol edin.",
+        "p5": "Demo kullanım deneyimini gösterir; doğruluk ölçümü veya diğer videolar için bir garanti değildir. Araç, nitelikli bir tercümanın yerini tutmaz."
       },
       "usecases": {
         "title": "ASL video çevirisinin önemli olduğu yerler",

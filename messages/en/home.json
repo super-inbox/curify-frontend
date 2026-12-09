@@ -1002,7 +1002,7 @@
     "faq": {
       "title": "Frequently Asked Questions",
       "q1": "Is the ASL video translator available today?",
-      "a1": "Yes. It costs {credits} credits per minute, and it is experimental: the translation is produced by a general-purpose vision model, not a model trained on sign language, and it is frequently wrong — sometimes in ways that read as fluent and confident. Treat the output as a draft to check, not a finished translation, and never publish it as an accessibility caption without review.",
+      "a1": "Yes. Translation costs {credits} credits per minute. Curify integrates Google’s Neon model, with improvements in ASL understanding observed in internal testing. The feature remains experimental: treat English text and subtitles as drafts, and have a fluent ASL reviewer check them before publication.",
       "q2": "Does it work on languages other than ASL?",
       "a2": "The current demo targets American Sign Language specifically. Sign languages are not mutually intelligible — BSL (British), Auslan (Australian), and LSF (French) have different grammars and vocabularies. We are scoping additional sign languages based on demand from early-access signups.",
       "q3": "What should I check before uploading an ASL video?",
@@ -1019,11 +1019,11 @@
       },
       "how": {
         "title": "How does Curify translate ASL video?",
-        "p1": "The pipeline runs in four stages. First, frames are sampled from the source video at intervals — it does not watch the video continuously, and that single fact explains most of what follows.",
-        "p2": "Second, those sampled frames are read by a general vision-language model. This is the part worth being precise about: there is no sign-specific component here — no handshape tracker, no movement-vector model, nothing trained on ASL. The model describes what it can see in still images.",
-        "p3": "Third, that description is turned into English sentences. Because the model reads sampled frames rather than continuous motion, it does not reliably recover what ASL carries in movement and in non-manual markers — direction, aspect, and the facial grammar that turns a statement into a question. In a control test we fed it the same clip played backwards and it did not notice. Treat the output as a rough guess at the topic, not a translation.",
-        "p4": "Fourth, the translated text is aligned back to the source timing — each English sentence is anchored to the seconds of video that produced it. That gives you subtitles you can drop straight into a video editor, plus an SRT export that loads cleanly into YouTube.",
-        "p5": "The demo on this page is the live pipeline running on one real conversational ASL clip. Your own uploads run through the same pipeline, with the same limitations."
+        "p1": "Upload an ASL video with the signer’s hands, face and upper body clearly visible.",
+        "p2": "Curify integrates Google’s Neon model to help interpret ASL video and produce an English draft.",
+        "p3": "We have observed improvements in ASL understanding in internal testing. Results still vary by clip, and fluent English can miss or change the meaning of the signing.",
+        "p4": "Review the draft against the source video, including names, numbers, negation and timing, before using the text or subtitles.",
+        "p5": "The demo illustrates the experience; it is not an accuracy benchmark or a guarantee for other videos. The tool does not replace a qualified interpreter."
       },
       "usecases": {
         "title": "Where ASL video translation matters",
