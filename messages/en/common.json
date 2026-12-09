@@ -433,7 +433,10 @@
       "aslCaveat": "Sign-language reading is experimental and often inaccurate — please check the captions before you rely on them.",
       "retryCta": "Try again",
       "retryFailed": "We couldn't start that. Please try again.",
-      "detailsToggle": "Technical details"
+      "detailsToggle": "Technical details",
+      "aslNoResultTitle": "No readable captions were generated",
+      "aslNoResultBody": "We couldn't produce readable ASL captions for this video. No processing credits were deducted for this attempt. You can upload another clip or contact support.",
+      "aslUploadAnother": "Upload another video"
     }
   },
   "bulkCallout": {
@@ -453,7 +456,14 @@
     "aslUnverifiedTitle": "Machine translation — not verified by a human",
     "aslUnverifiedBody": "Sign language translation is experimental and often wrong, including in ways that read as fluent and confident. Please check these captions against the signing before relying on them or publishing them.",
     "aslLowConfidenceTitle": "We could not read this video well",
-    "aslLowConfidenceBody": "This video was too long or too sparsely sampled for us to read reliably, and parts of the transcript below are likely invented. Please do not publish these captions without checking them against the signing."
+    "aslLowConfidenceBody": "This video was too long or too sparsely sampled for us to read reliably, and parts of the transcript below are likely invented. Please do not publish these captions without checking them against the signing.",
+    "aslPartialTitle": "Partial captions are ready",
+    "aslPartialBody": "Captions were generated for parts of this video. Blank intervals may be pauses or signing we could not read; no text was added there.",
+    "aslPartialReview": "These AI-generated captions are unverified. Review the words against the signing before relying on or sharing them.",
+    "aslUncaptionedIntervals": "Uncaptioned intervals (1 second or longer)",
+    "aslNoResultLabel": "No readable captions",
+    "aslPartialLabel": "Partial captions",
+    "aslReadUncertainBody": "Some signing could not be read confidently. These AI captions may omit signing or contain incorrect words. Please check them against the source video before use."
   },
   "topUpSuccess": {
     "confirming": "Confirming your payment…",

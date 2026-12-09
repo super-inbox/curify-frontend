@@ -1,7 +1,7 @@
 "use client";
 import { trackTaskProject } from "@/services/taskTracking";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { useRouter, useParams } from "next/navigation";
 import { Tab } from "@headlessui/react";
@@ -9,6 +9,7 @@ import { Music2 } from "lucide-react";
 import clsx from "clsx";
 import ExportDialog from "../../../_componentForPage/ExportDialog";
 import AslUnverifiedNotice from "../../../_components/AslUnverifiedNotice";
+import AslNoResultNotice from "../../../_components/AslNoResultNotice";
 import { ProjectDetails } from "@/types/segments";
 import { projectService } from "@/services/projects";
 import { useSetAtom } from "jotai";
@@ -25,6 +26,17 @@ export default function ProjectDetailsPage() {
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
 
   const router = useRouter();
+  const sourceVideoRef = useRef<HTMLVideoElement>(null);
+  const resultVideoRef = useRef<HTMLVideoElement>(null);
+  const seekAslInterval = (seconds: number) => {
+    for (const video of [sourceVideoRef.current, resultVideoRef.current]) {
+      if (!video) continue;
+      const seek = () => { video.currentTime = seconds; };
+      if (video.readyState >= 1) seek();
+      else video.addEventListener("loadedmetadata", seek, { once: true });
+    }
+    (resultVideoRef.current ?? sourceVideoRef.current)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
   const [projectDetails, setProjectDetails] = useState<ProjectDetails | null>(null);
   const [isExportDialogOpen, setIsExportDialogOpen] = useState(false);
   const [exportFiles, setExportFiles] = useState<File[]>([]);
@@ -330,11 +342,17 @@ export default function ProjectDetailsPage() {
     );
   }
 
+  if (projectDetails.asl_delivery_status === "no_result") {
+    return <div className="min-h-screen flex items-center justify-center p-6">
+      <AslNoResultNotice onUpload={() => router.push(`/${locale || "en"}/tools/asl-video-translator`)} />
+    </div>;
+  }
+
   return (
     <>
       <div className="min-h-screen bg-white p-6 pt-20 flex flex-col">
         {/* Renders only for ASL jobs; a no-op for every other job type. */}
-        <AslUnverifiedNotice runtimeConfig={projectDetails.runtime_config} />
+        <AslUnverifiedNotice runtimeConfig={projectDetails.runtime_config && { ...projectDetails.runtime_config, asl_delivery_status: projectDetails.asl_delivery_status }} onSeek={seekAslInterval} />
         <div className="flex justify-between items-center mb-6">
           <Link
             href="/workspace"
@@ -442,7 +460,7 @@ export default function ProjectDetailsPage() {
               <Tab.Panels className="mt-4">
                 <Tab.Panel className="aspect-[16/9] relative bg-black rounded-xl overflow-hidden">
                   {projectDetails.original_video_signed_url ? (
-                    <video
+                    <video ref={sourceVideoRef}
                       src={projectDetails.original_video_signed_url}
                       controls
                       className="absolute w-full h-full object-contain"
@@ -456,7 +474,7 @@ export default function ProjectDetailsPage() {
 
                 <Tab.Panel className="aspect-[16/9] relative bg-black rounded-xl overflow-hidden">
                   {projectDetails.final_video_signed_url ? (
-                    <video
+                    <video ref={resultVideoRef}
                       src={projectDetails.final_video_signed_url}
                       controls
                       className="absolute w-full h-full object-contain"

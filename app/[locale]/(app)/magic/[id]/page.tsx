@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAtom } from "jotai";
 import { modalAtom, topUpContextAtom } from "@/app/atoms/atoms";
 import Loading from "../Loading";
+import AslNoResultNotice from "../../../_components/AslNoResultNotice";
 import { projectService } from "@/services/projects";
 import { ProjectStatus, ProjectStatusUpdate } from "@/types/projects";
 import { buildFailureView, type FailureView } from "@/lib/failureActions";
@@ -198,9 +199,9 @@ export default function Magic() {
   if (failure) {
     return (
       <div className="w-full h-screen flex flex-col items-center justify-center gap-4 text-center px-6">
-        <p className="text-red-600 text-lg font-semibold max-w-md">
-          {t(failure.messageKey)}
-        </p>
+        {failure.isNoResult
+          ? <AslNoResultNotice onUpload={() => router.push("/tools/asl-video-translator")} />
+          : <p className="text-red-600 text-lg font-semibold max-w-md">{t(failure.messageKey)}</p>}
 
         {failure.showAslOffer && (
           <div className="flex flex-col items-center gap-2 max-w-md">
