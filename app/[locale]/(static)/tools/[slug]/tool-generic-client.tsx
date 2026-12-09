@@ -2,6 +2,7 @@
 "use client";
 
 import { preload } from "react-dom";
+import AslEvaluationEvidence from "@/app/[locale]/_components/AslEvaluationEvidence";
 
 
 import { WeddingRetouchEvidence, WeddingGenerationEvidence } from "@/app/[locale]/_components/WeddingEvidence";
@@ -360,6 +361,8 @@ export default function ToolGenericClient({
           </p>
         )}
       </div>
+
+      {slug === "asl-video-translator" && (locale === "en" || locale === "zh") && <AslEvaluationEvidence locale={locale} />}
 
       {slug === "wedding-photo-editing" && <WeddingRetouchEvidence locale={locale} source={`tool/${slug}`} />}
       {slug === "ai-wedding-photo-generator" && <WeddingGenerationEvidence locale={locale} source={`tool/${slug}`} />}

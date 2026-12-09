@@ -24,6 +24,16 @@ export default function NeonEvaluation() {
     <h3 className="mt-8 text-xl font-semibold">What we will validate next</h3>
     <p>A frozen 24-case review queue samples gains, regressions, short clips, unclear outputs and mechanically clean controls across different article clusters. Its semantic labels are still UNKNOWN. Reviewers should inspect video with model names hidden, then record objects, actions, relationships, negation, quantities, omissions and unsupported additions. Deliberately selected cases cannot estimate population accuracy. Completing the remaining 252 Neon clips is a later budgeted step, not work already done.</p>
     <p>For readers building their own review process, our <a href="/blog/asl-resources">ASL learning and reference resources</a> help distinguish dictionaries, instruction and practice. The <a href="/tools/asl-video-translator">ASL video translator</a> produces a draft to review; a stronger research score does not remove that responsibility.</p>
+    <section id="asl-review-kit" aria-labelledby="asl-review-kit-title" className="my-6 scroll-mt-24 rounded-xl border border-indigo-200 bg-white p-5">
+      <h3 id="asl-review-kit-title" className="text-xl font-semibold">Use the ASL evaluation review kit</h3>
+      <p>Inspect the dated aggregate results or reuse a blank worksheet for your own permission-cleared clips. Record source evidence for meaning, omissions, unsupported additions and timing. The worksheet starts with UNKNOWN judgments; downloading it does not establish expert review.</p>
+      <ul className="mt-3 space-y-2">
+        <li><a href="/resources/asl-evaluation/2026-12-04/summary.json" download>Download the paired aggregate results (JSON)</a></li>
+        <li><a href="/resources/asl-evaluation/2026-12-04/review-template.json" download>Download a blank review worksheet (JSON)</a></li>
+        <li><a href="/resources/asl-evaluation/2026-12-04/review-protocol.md">Read the review procedure and citation note</a></li>
+      </ul>
+      <p className="mt-3 text-sm">Resource version: December 9, 2026. No source videos, private transcripts or datasets are redistributed. These files describe the December 4 research snapshot, not a live production accuracy score.</p>
+    </section>
     <p className="text-sm text-neutral-600">Source: internal paired-evaluation reports dated December 4, 2026. Uni-Sign's labels denote our saved configurations, not a claim to reproduce every upstream result. We publish aggregate findings and reference-assisted error summaries without user footage, transcripts, account details or private inspection records.</p>
   </section>;
 }

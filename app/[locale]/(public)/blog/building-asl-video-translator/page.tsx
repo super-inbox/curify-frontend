@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default function AslEngineeringArticle() {
   return (
     <><BlogInlineClickTracker blogSlug="building-asl-video-translator"><article lang="en" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-10 text-neutral-800 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:my-4 [&_p]:leading-8 [&_a]:text-indigo-700 [&_a]:underline [&_li]:my-2">
-      <p className="text-sm font-medium uppercase tracking-wide">Curify engineering · October 13, 2026 · Updated December 4, 2026</p>
+      <p className="text-sm font-medium uppercase tracking-wide">Curify engineering · October 13, 2026 · Updated December 9, 2026 · Research snapshot: December 4</p>
       <h1 className="text-3xl font-bold leading-tight md:text-5xl">{title}</h1>
       <p><a href="#neon-fleurs-271">Latest: Gemini 4 Neon on 271 FLEURS-ASL clips →</a></p>
       <RecentBlogHero slug="building-asl-video-translator" locale={"en"} />

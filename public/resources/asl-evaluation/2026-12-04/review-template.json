@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "title": "ASL video-to-English review worksheet",
+  "protocol_url": "https://www.curify-ai.com/resources/asl-evaluation/2026-12-04/review-protocol.md",
+  "instructions": [
+    "Use only permission-cleared material. Leave personal or student information out of any shared worksheet.",
+    "Hide model names while reviewing the source video; unblind only after judgments are recorded.",
+    "UNKNOWN means not established. Missing reviewer evidence is not a pass.",
+    "Compare clip-level meaning before prose fluency or automatic metric scores."
+  ],
+  "case": {
+    "case_id": null,
+    "video_permission_confirmed": false,
+    "source_version_or_hash": null,
+    "source_interval_seconds": {
+      "start": null,
+      "end": null
+    },
+    "model_version_hidden_during_review": true,
+    "model_version_after_unblinding": null,
+    "reference_origin": null,
+    "review_basis": "UNKNOWN",
+    "reviewer_qualification_and_consent": null
+  },
+  "checks": {
+    "objects_and_entities": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "actions": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "relationships_and_spatial_reference": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "names_and_fingerspelling": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "numbers_and_quantities": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "questions_and_negation": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "facial_and_nonmanual_information": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "omissions": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "unsupported_additions": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    },
+    "subtitle_timing": {
+      "status": "UNKNOWN",
+      "video_time_evidence": null,
+      "notes": null
+    }
+  },
+  "decision": {
+    "meaning": "UNKNOWN",
+    "allowed_values": [
+      "preserved",
+      "changed",
+      "mixed",
+      "UNKNOWN"
+    ],
+    "correction": null,
+    "remaining_uncertainty": null,
+    "publication_approved": false
+  },
+  "review_completed_at": null
+}

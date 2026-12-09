@@ -1,0 +1,99 @@
+{
+  "checked_on": "2026-12-09",
+  "environment": "local Next dev on port3046, base af850e46",
+  "typescript": "tsc --noEmit --incremental false passed",
+  "http": [
+    {
+      "path": "/tools/asl-video-translator",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 555910,
+      "evidence": true,
+      "kit": false,
+      "canonical": "https://www.curify-ai.com/tools/asl-video-translator"
+    },
+    {
+      "path": "/zh/tools/asl-video-translator",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 338951,
+      "evidence": true,
+      "kit": false,
+      "canonical": "https://www.curify-ai.com/zh/tools/asl-video-translator"
+    },
+    {
+      "path": "/blog/building-asl-video-translator",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 701003,
+      "evidence": false,
+      "kit": true,
+      "canonical": "https://www.curify-ai.com/blog/building-asl-video-translator"
+    },
+    {
+      "path": "/resources/asl-evaluation/2026-12-04/summary.json",
+      "status": 200,
+      "type": "application/json; charset=UTF-8",
+      "bytes": 3275,
+      "evidence": false,
+      "kit": false
+    },
+    {
+      "path": "/resources/asl-evaluation/2026-12-04/review-template.json",
+      "status": 200,
+      "type": "application/json; charset=UTF-8",
+      "bytes": 2457,
+      "evidence": false,
+      "kit": false
+    },
+    {
+      "path": "/resources/asl-evaluation/2026-12-04/review-protocol.md",
+      "status": 200,
+      "type": "text/markdown; charset=UTF-8",
+      "bytes": 3487,
+      "evidence": false,
+      "kit": false
+    }
+  ],
+  "browser": [
+    {
+      "page": "zh tool",
+      "width": 1280,
+      "overflow": false,
+      "create_before_evidence": true,
+      "case_details_expand": "passed"
+    },
+    {
+      "page": "zh tool",
+      "width": 390,
+      "document_width": 376,
+      "evidence_width": 328
+    },
+    {
+      "page": "en tool",
+      "width": 1280,
+      "create_before_evidence": true
+    },
+    {
+      "page": "en tool",
+      "width": 390,
+      "document_width": 376,
+      "evidence_width": 328
+    },
+    {
+      "page": "engineering",
+      "width": 1280,
+      "tool_to_methods_link": "navigated to existing article/fragment",
+      "review_kit_links": "three expected public resource URLs in DOM"
+    }
+  ],
+  "resource_integrity": "271+252=523; duration subgroups sum271; five methods and15 metric cells match existing public article;10 worksheet checks UNKNOWN; publication approval false; public files scanned for private identifiers",
+  "native_browser_download": "blocked: user declined download permission for localhost; not retried; previous HTTP/JSON checks passed",
+  "console_limits": [
+    "Shared SearchBar randomized placeholder hydration mismatch in unchanged component; not attributed to new evidence module.",
+    "ApiClient fetch-failed in local environment; no generation or account funnel tested."
+  ],
+  "deployment_status": "not_deployed; local preview and remote review branch only",
+  "new_inference": false,
+  "expert_review_completed": false
+}

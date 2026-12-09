@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "title": "Curify ASL paired evaluation — December 4, 2026",
+  "evaluation_date": "2026-12-04",
+  "resource_updated_on": "2026-12-09",
+  "citation": {
+    "author": "Curify engineering team",
+    "url": "https://www.curify-ai.com/blog/building-asl-video-translator#neon-fleurs-271"
+  },
+  "scope": {
+    "dataset": "FLEURS-ASL internal evaluation queue",
+    "completed_clips": 271,
+    "queue_clips": 523,
+    "not_attempted_at_evaluation": 252,
+    "source_videos": 79,
+    "article_clusters": 61,
+    "sentence_interval_minutes": 72.64,
+    "shared_clip_ids": true
+  },
+  "methods": [
+    {
+      "name": "Neon native video, 8 FPS",
+      "bleurt20_x100": 36.56,
+      "corpus_chrf": 24.3,
+      "bleu_intl": 2.32,
+      "severe_repetition_clips": 0
+    },
+    {
+      "name": "Uni-Sign U0",
+      "bleurt20_x100": 28.51,
+      "corpus_chrf": 20.59,
+      "bleu_intl": 0.77,
+      "severe_repetition_clips": 61
+    },
+    {
+      "name": "Uni-Sign U1-H-v3",
+      "bleurt20_x100": 31.32,
+      "corpus_chrf": 20.96,
+      "bleu_intl": 0.47,
+      "severe_repetition_clips": 106
+    },
+    {
+      "name": "Uni-Sign U2-H-v3",
+      "bleurt20_x100": 31.66,
+      "corpus_chrf": 21.45,
+      "bleu_intl": 0.64,
+      "severe_repetition_clips": 113
+    },
+    {
+      "name": "Production recipe / 3.5 Flash-Lite compatibility model",
+      "bleurt20_x100": 21.27,
+      "corpus_chrf": 16.93,
+      "bleu_intl": 0.09,
+      "severe_repetition_clips": 1
+    }
+  ],
+  "duration_subgroups": [
+    {
+      "seconds": "<=10",
+      "clips": 58,
+      "neon_bleurt20_x100": 29.22,
+      "u0_bleurt20_x100": 33.77,
+      "u2_bleurt20_x100": 35.08
+    },
+    {
+      "seconds": ">10–20",
+      "clips": 137,
+      "neon_bleurt20_x100": 36.31,
+      "u0_bleurt20_x100": 28.98,
+      "u2_bleurt20_x100": 31.91
+    },
+    {
+      "seconds": ">20",
+      "clips": 76,
+      "neon_bleurt20_x100": 42.6,
+      "u0_bleurt20_x100": 23.67,
+      "u2_bleurt20_x100": 28.58
+    }
+  ],
+  "review_example": {
+    "basis": "Reference-assisted text comparison; not blind ASL video adjudication",
+    "reference_event": "Attempts to contact the Nobel winner Bob Dylan were unsuccessful.",
+    "output_event": "The output retained Nobel, Bob Dylan and the Swedish Academy but described committee turmoil instead.",
+    "finding": "Matching entities did not preserve the central event.",
+    "verbatim_transcript": false
+  },
+  "limits": [
+    "Historical internal research subset, not an evaluation of every current user upload.",
+    "Text-overlap metrics are not accuracy percentages.",
+    "RGB/pose inputs, sampling and output budgets differ; this is not a model-only causal comparison.",
+    "Budget stopping, interim inspection and reused development data limit generalization.",
+    "Short-clip subgroup results do not establish a deployment routing threshold.",
+    "Reference-assisted text review is distinct from independent fluent ASL video review.",
+    "The production-recipe baseline changed model for API compatibility; it is not an exact replay of an older deployment."
+  ],
+  "rights_note": "No source videos, private transcripts, user information, model weights or upstream datasets are redistributed. Consult original dataset terms for any source reuse."
+}
