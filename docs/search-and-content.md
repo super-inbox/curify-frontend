@@ -942,3 +942,6 @@ completed core analysis remains November 7; this is not a completed weekly analy
 - 2026-12-04: [Mixed-reference audit and systemic preview/task findings](https://github.com/super-inbox/visual-search-adhoc/blob/173644f/search-audits/daily_reports/2026-12-04/mixed-reference-review/README.md), six live queries and two intent controls; external reliability and Examples ranking remain open.
 
 - 2026-12-05: [Search shell and actual progress verification](https://github.com/super-inbox/visual-search-adhoc/blob/e5b8ae8/search-audits/daily_reports/2026-12-05/search-shell-progress/README.md) — independent Examples/template/reference loading, streamed stages/counts, 298 automated tests; local cold-start and external-recall limits recorded. Deployment pending.
+
+## 2026-12-10 Search interaction analytics
+Template and Web reference active interactions are tracked separately; automatic selection is not a click. Generate opens are separate from Chip Clicks. Pending deployment. [Audit and metric definitions](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261210/search-audits/2026-12-10/search-interaction-metrics.md).
