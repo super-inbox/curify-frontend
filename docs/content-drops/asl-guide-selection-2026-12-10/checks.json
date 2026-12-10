@@ -1,0 +1,78 @@
+{
+  "en": {
+    "http": 200,
+    "canonical": [
+      "https://www.curify-ai.com/blog/asl-video-translator"
+    ],
+    "robots": [],
+    "comparison_cards": 3,
+    "external_sources": [
+      "https://rylo.com/sign/translate/",
+      "https://www.handspeak.com/word/asl-eng/",
+      "https://www.sign-speak.com/"
+    ],
+    "new_comparison_in_server_html": true,
+    "sitemap_lastmod": "2026-12-10T00:00:00.000Z"
+  },
+  "zh": {
+    "http": 200,
+    "canonical": [
+      "https://www.curify-ai.com/zh/blog/asl-video-translator"
+    ],
+    "robots": [],
+    "comparison_cards": 3,
+    "external_sources": [
+      "https://rylo.com/sign/translate/",
+      "https://www.handspeak.com/word/asl-eng/",
+      "https://www.sign-speak.com/"
+    ],
+    "new_comparison_in_server_html": true,
+    "sitemap_lastmod": "2026-12-10T00:00:00.000Z"
+  },
+  "browser": {
+    "en": {
+      "desktop": {
+        "viewport": 1280,
+        "document": 1266,
+        "comparison": 700
+      },
+      "mobile": {
+        "viewport": 390,
+        "document": 376,
+        "comparison": 312
+      }
+    },
+    "zh": {
+      "desktop": {
+        "viewport": 1280,
+        "document": 1266,
+        "comparison": 700
+      },
+      "mobile": {
+        "viewport": 390,
+        "document": 376,
+        "comparison": 312,
+        "scroll_region_client": 310,
+        "table_scroll_width": 640
+      }
+    },
+    "hero_loaded": true,
+    "related_images_loaded": true,
+    "top_cta_destination": "http://localhost:3046/zh/tools/asl-video-translator",
+    "comparison_sources_account_tested": false,
+    "existing_console_issues": [
+      "SearchBar random-placeholder hydration mismatch",
+      "ApiClient fetch-failed"
+    ],
+    "backend_tracking_delivery_verified": false
+  },
+  "checks": {
+    "typescript": "passed (second run after dev route types regenerated)",
+    "ICU": "288 ASL namespace strings parsed across 10 locales",
+    "production_deployment": "not performed or verified",
+    "authored_new_sections": [
+      "en",
+      "zh"
+    ]
+  }
+}

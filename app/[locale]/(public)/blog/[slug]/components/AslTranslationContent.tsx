@@ -1,4 +1,6 @@
 import AslTaskComparison from './AslTaskComparison';
+import AslProductSelection from './AslProductSelection';
+import BlogInlineClickTracker from './BlogInlineClickTracker';
 import { getVideoDubbingUrl, getSubtitleGeneratorUrl } from "../utils/blog-helpers";
 import { formatAslContent } from "../utils/content-formatters";
 
@@ -60,10 +62,13 @@ export default function AslTranslationContent({ slug, t, tEn, locale }: AslTrans
   };
   
   return (
+    <BlogInlineClickTracker blogSlug={slug}>
     <div className="space-y-6">
       <p className="text-lg font-semibold text-indigo-600 mb-4">
         {safeT("intro")}
       </p>
+
+      {(locale === 'en' || locale === 'zh') && <p className="leading-7">{locale === 'zh' ? '已有手语视频时，先选择视频转英文路径；只卡在一个单词时，先查反向词典。学习课程与词典可从 ' : 'For signed footage, choose a video-to-English workflow; for one unfamiliar sign, start with reverse lookup. Find lessons and dictionaries in our '}<a className="text-indigo-700 underline" href={`${locale === 'zh' ? '/zh' : ''}/blog/asl-resources`}>{locale === 'zh' ? 'ASL 资源指南' : 'ASL resources guide'}</a>{locale === 'zh' ? ' 找起。下文比较具体产品的输入、结果和人工工作。' : '. Below, compare specific products by input, output and review work.'}</p>}
 
       <div className="border-l-4 border-indigo-500 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/30 dark:to-purple-900/30 p-6 rounded-lg my-2 not-prose">
         <p className="font-semibold mb-2">{safeT("toolCtaTitle")}</p>
@@ -141,6 +146,7 @@ export default function AslTranslationContent({ slug, t, tEn, locale }: AslTrans
       </section>
 
       <AslTaskComparison locale={locale} />
+      <AslProductSelection locale={locale} />
 
       <section>
         <h2 className="text-2xl font-bold mb-4">{safeT("curifyTitle")}</h2>
@@ -162,5 +168,6 @@ export default function AslTranslationContent({ slug, t, tEn, locale }: AslTrans
         />
       </section>
     </div>
+    </BlogInlineClickTracker>
   );
 }

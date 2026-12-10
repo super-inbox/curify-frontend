@@ -749,3 +749,11 @@ Existing `building-asl-video-translator` URL/title retained. Added a dated 271-c
 ## 2026-12-04 — Skills review: correct the testing claim
 
 `best-claude-code-design-skills` keeps its URL and source-review body. All ten titles/meta descriptions now state document/source review rather than “Actually Tested”; catalog title/meta/lastmod synchronized. No third-party skill was installed or executed. Ten-language ICU and rendered H1/description/canonical/mobile checks passed. See `content-drops/skills-source-review-2026-12-04/README.md`; this is a branch correction awaiting merge/deployment, not a new test result or observed SEO gain.
+
+
+## 2026-12-10：ASL 指南深化（EN/ZH）
+
+- 原路由 /blog/asl-video-translator，保留有效工具标题与上传入口；新产品比较只在EN/ZH呈现，其余语言保留既有指南，未冒称已更新十语言。
+- 先读 docs/blog-writing-guidelines.md（12/03规范）；不机械添加同义词FAQ。已有任务表保留；新增三个产品的输入/交付/人工工作/费用与限制、公开资料方法和利益关系、三个选择情景。
+- 首图链接工具、上下CTA、相关ASL文章与正文点击追踪；比较来源为官方页面，非同片/账号实测，不列准确率冠军。当前源码检查不等于生产发布。
+- 完整验收与交付记录见 docs/content-drops/asl-guide-selection-2026-12-10/README.md。
