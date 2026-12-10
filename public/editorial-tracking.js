@@ -39,6 +39,14 @@
       write("_curify_session_view_fired", "1");
       track(location.pathname, "view");
     }
+    document.addEventListener("copy", function (event) {
+      try {
+        var element = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
+        if (!element || !element.closest("article") || !element.closest("pre, code")) return;
+        var slug = location.pathname.split("/").filter(Boolean).pop();
+        track("blog-copy:" + slug, "copy");
+      } catch (_) {}
+    });
     document.addEventListener("click", function (event) {
       try {
         var link = event.target instanceof Element ? event.target.closest("a[href]") : null;

@@ -20,7 +20,7 @@ export default async function EditorialLayout({ children, params }: {
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  // This group currently contains one English-authored article; its page metadata
+  // This group contains English-authored articles; their page metadata
   // noindexes non-English fallback routes and canonicalizes them to English.
   return <html lang="en"><body>
     <a href="#article-content" className="sr-only focus:not-sr-only">Skip to article</a>
@@ -42,7 +42,7 @@ export default async function EditorialLayout({ children, params }: {
     </nav>
     <main id="article-content" className="min-h-screen bg-[#FDFDFD] lg:ml-[70px]">
       <nav aria-label="Breadcrumb" className="mx-auto max-w-6xl px-4 pt-6 text-sm text-gray-500 md:px-8 lg:px-10 xl:ml-16 xl:mr-64">
-        <a href="/">Home</a> / <a href="/blog">Blog</a> / ASL resources
+        <a href="/">Home</a> / <a href="/blog">Blog</a>
       </nav>
       {children}
     </main>

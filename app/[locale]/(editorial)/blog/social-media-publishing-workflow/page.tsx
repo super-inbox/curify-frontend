@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import BlogCTACard from "@/app/[locale]/_components/BlogCTACard";
-import { RecentBlogHero } from "@/app/[locale]/_components/RecentBlogEngagement";
-import RelatedBlogs from "@/app/[locale]/_components/RelatedBlogs";
+import { EditorialHero, EditorialFooter } from "@/app/[locale]/_components/EditorialBlogEngagement";
 import { getCanonicalUrl, getLanguagesMap } from "@/lib/canonical";
 import { recentBlogEntries } from "@/lib/recent-blog-entries";
 import blogs from "@/public/data/blogs.json";
-import BlogInlineClickTracker from "../[slug]/components/BlogInlineClickTracker";
 import { PublishingWorkflowBody } from "./article";
 
 const slug = "social-media-publishing-workflow";
@@ -40,7 +37,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function SocialMediaPublishingWorkflow() {
   return (
     <div className="mx-auto max-w-5xl px-1 py-10 sm:px-6 md:py-16">
-      <BlogInlineClickTracker blogSlug={slug}>
         <article
           lang="en"
           className="text-base leading-7 text-slate-800 md:text-lg md:leading-8
@@ -59,12 +55,10 @@ export default function SocialMediaPublishingWorkflow() {
             </p>
             <p>The editor exports four videos. By the end of the day, two accounts have posted, one video is still processing, and a fourth is waiting for someone to sign in and publish it. The files are ready. The release status lives in three different places.</p>
           </header>
-          <RecentBlogHero slug={slug} locale="en" ctaFirst />
+          <EditorialHero slug={slug} locale="en" ctaFirst />
           <PublishingWorkflowBody />
         </article>
-      </BlogInlineClickTracker>
-      <BlogCTACard
-        category={hero.category}
+      <EditorialFooter
         slug={slug}
         locale="en"
         primary={{
@@ -73,7 +67,6 @@ export default function SocialMediaPublishingWorkflow() {
           href: "/contact",
         }}
       />
-      <RelatedBlogs currentSlug={slug} locale="en" />
     </div>
   );
 }

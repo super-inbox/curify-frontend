@@ -267,6 +267,7 @@ export const KNOWN_BLOG_SLUGS: string[] = [
   "red-carpet-ai-looks",
   "self-improving-multimodal-search",
   "series-infographic-vs-notebooklm",
+  "social-media-publishing-workflow",
   "storyboard-labeling",
   "storyboard-to-pipeline",
   "style-transfer-ai-guide",
