@@ -9,6 +9,7 @@ const slug = "social-media-publishing-workflow";
 const route = `/blog/${slug}`;
 const article = blogs.find((blog) => blog.slug === slug)!;
 const hero = recentBlogEntries[slug];
+const publishedOn = "2026-12-05";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.title,
       description: article.metaDescription,
       url: canonical,
-      publishedTime: article.lastmod,
+      publishedTime: publishedOn,
+      modifiedTime: article.lastmod,
       images: [{ url: new URL(hero.image, canonical).href, ...hero.imageSize, alt: hero.en[0] }],
     },
   };
@@ -51,7 +53,7 @@ export default function SocialMediaPublishingWorkflow() {
               {article.title}
             </h1>
             <p className="text-sm text-slate-600">
-              Curify · <time dateTime={article.lastmod}>{article.date}</time> · {article.readTime}
+              Curify · <time dateTime={publishedOn}>{article.date}</time> · {article.readTime}
             </p>
             <p>The editor exports four videos. By the end of the day, two accounts have posted, one video is still processing, and a fourth is waiting for someone to sign in and publish it. The files are ready. The release status lives in three different places.</p>
           </header>

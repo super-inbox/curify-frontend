@@ -107,6 +107,14 @@ export function PublishingWorkflowBody() {
 
       <p>On a manual route, send one reminder with the correct publish package and account. A creator editor may let the operator schedule the post ahead of time. Save that schedule and check the actual live result in the queue.</p>
 
+      <h3>What happened when a browser-assisted batch stalled</h3>
+
+      <p>In a December pilot, a small short-video team tried browser-assisted scheduling across several accounts. The operator reported repeated interruptions and said the batch stayed on its first Xiaohongshu job until they asked it to move to another page. In one attempt, the assistant stopped because it could not reliably identify the final submit button. When the operator stepped away, they could no longer tell how many posts had gone live.</p>
+
+      <p>On our own Xiaohongshu posts, we have used an assistant to fill the form and an operator to click publish. To make that handoff repeatable, save the account, asset version, scheduled time, last verified step, and next person responsible. If the result of an earlier submission is unclear, mark the job as <strong>Needs verification</strong> and check the creator dashboard before retrying. Other eligible jobs can continue while that one waits.</p>
+
+      <p>The team later reported getting the workflow running with a different browser assistant. Keep the queue and archive in files both tools can read so a change of assistant carries the same account, asset and status records forward. To judge whether the change helped, compare confirmed scheduling or publication results and the time an operator spends watching or recovering a run.</p>
+
       <h2>4. Archive each post with the exact file that went out</h2>
 
       <p>Keep video and images in shared cloud storage. In the archive row, store the final version, cover, caption, published URL, platform ID and actual live time. Give the operator a way to find the original file from the post URL. If a link or caption changes after publication, record the new revision alongside the original values. Git is useful for the small text files around the work, such as scripts, captions and workflow templates. <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener noreferrer">GitHub file and repository limits</a></p>
@@ -201,6 +209,9 @@ export function PublishingWorkflowBody() {
 
       <h3>What is the difference between uploaded, scheduled and published?</h3>
       <p>Uploaded means the platform received the asset. Scheduled means a release time is saved. Published means the post has gone live, which you confirm with a platform status or the live post.</p>
+
+      <h3>How do I recover a social media publishing batch after the browser stops?</h3>
+      <p>Check each interrupted job in its creator dashboard and save the last verified state in the queue. Have the operator finish a prepared submission or verify an uncertain one before retrying. Continue jobs that can run independently.</p>
 
       <h3>How do I automate a social media performance report?</h3>
       <p>Start with one report export that includes a usable post identifier. Match rows to published posts, retain the source and metric definitions, and read each post at a common age where possible. Replace the manual import with an authorized interface once the report works.</p>
