@@ -1,3 +1,6 @@
+import EnfpGuide from "./EnfpGuide";
+import PersonalityExampleLink from "@/app/[locale]/_components/PersonalityExampleLink";
+import { getMbtiExamplePath } from "@/lib/mbti-example-links";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_URL, CDN_BASE } from "@/lib/constants";
@@ -65,21 +68,30 @@ export default async function PersonalityTypePage({ params }: Props) {
   if (!MBTI_META[mbti as keyof typeof MBTI_META]) notFound();
   const meta = getMbtiMeta(mbti as MBTIType, locale);
 
+  const isEnfpPilot = mbti === "ENFP" && ["en", "zh"].includes(locale);
   const chars = (mbtiCharacters as Record<string, Array<{name:string;img:string;ip:string;templateSlug:string}>>) [mbti] ?? [];
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
       <div className="mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-16">
+        {isEnfpPilot && <header className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-purple-500">{locale === "zh" ? "ENFP 视觉指南 · Curify" : "ENFP visual guide · Curify"}</p>
+          <h1 className="mt-2 text-5xl font-black tracking-tight text-neutral-900">ENFP</h1>
+          <p className="mt-3 text-xl font-semibold text-neutral-700">{meta.tagline}</p>
+          <p className="mt-2 text-sm leading-6 text-neutral-600">{locale === "zh" ? "了解四种偏好，比较人物卡片，再选择是否创建或分享。" : "Understand the four preferences, compare character cards, then choose whether to create or share."}</p>
+          <a href="#enfp-meaning" className="mt-2 inline-block text-sm font-semibold text-purple-700 underline">{locale === "zh" ? "阅读 ENFP 含义 ↓" : "Read what ENFP means ↓"}</a>
+        </header>}
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
 
           {/* Left: character gallery */}
           <div className="lg:sticky lg:top-8 lg:w-[42%] lg:shrink-0">
             <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-neutral-400">
-              Your type across universes
+              {isEnfpPilot ? (locale === "zh" ? "ENFP 人物卡片 · 创意解读" : "ENFP character cards · creative interpretations") : "Your type across universes"}
             </p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-3">
-              {chars.slice(0, 6).map((char) => (
-                <div key={char.name} className="relative overflow-hidden rounded-2xl shadow-sm">
+            <div className={isEnfpPilot ? "grid grid-cols-3 gap-3 lg:grid-cols-2 xl:grid-cols-3" : "grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-3"}>
+              {chars.slice(0, 6).map((char) => {
+                const content = <>
+
                   <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -95,14 +107,17 @@ export default async function PersonalityTypePage({ params }: Props) {
                       {char.ip}
                     </span>
                   </div>
-                </div>
-              ))}
+                </>;
+                return isEnfpPilot ? (
+                  <PersonalityExampleLink key={char.name} href={getMbtiExamplePath(char, locale)} name={char.name} locale={locale}>{content}</PersonalityExampleLink>
+                ) : <div key={char.name} className="relative overflow-hidden rounded-2xl shadow-sm">{content}</div>;
+              })}
             </div>
           </div>
 
           {/* Right: hero + CTAs */}
           <div className="flex-1 min-w-0">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-purple-500">
+            {!isEnfpPilot && <><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-purple-500">
               Visual Personality Test · Curify
             </p>
             <h1 className="text-6xl font-black tracking-tight text-neutral-900 lg:text-7xl">{mbti}</h1>
@@ -111,6 +126,8 @@ export default async function PersonalityTypePage({ params }: Props) {
               {meta.description}
             </p>
 
+            </>}
+            {isEnfpPilot && <EnfpGuide locale={locale} />}
             {/* Client: generate buttons + poster + share */}
             <div className="mt-8">
               <PersonalityResultClient mbti={mbti} locale={locale} chars={chars} />

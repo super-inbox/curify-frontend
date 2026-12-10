@@ -286,8 +286,11 @@ export default function ExampleImagesGrid({
   fixedCols,
   imageContext,
   curatedQueries = [],
+  showAllExamples = false,
 }: {
   curatedQueries?: CuratedQueryCardData[];
+  /** Small curated galleries can expose every example in the initial HTML. */
+  showAllExamples?: boolean;
   items: Item[];
   maxRows?: number;
   locale?: string;
@@ -323,7 +326,7 @@ export default function ExampleImagesGrid({
 
   const [expanded, setExpanded] = useState(false);
 
-  const visible = expanded ? items : items.slice(0, limit);
+  const visible = showAllExamples || expanded ? items : items.slice(0, limit);
 
   // Pre-compute the carousel context string (from + ids) once per render
   // so every card on this grid shares the same slice. usePathname /
@@ -385,7 +388,7 @@ export default function ExampleImagesGrid({
         })}
       </div>
 
-      {items.length > limit && (
+      {!showAllExamples && items.length > limit && (
         <div className="mt-5 flex justify-center">
           <button
             type="button"

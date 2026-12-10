@@ -1,3 +1,4 @@
+import { getCanonicalUrl } from "@/lib/canonical";
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import { MBTI_TYPES, getMbtiMeta } from "@/lib/mbti-meta";
@@ -9,13 +10,6 @@ import path from "path";
 export const runtime = "nodejs";
 
 const CDN_BASE = process.env.NEXT_PUBLIC_CDN_BASE ?? "https://cdn.curify-ai.com";
-
-const RARITY: Record<string, number> = {
-  INTJ:2, INTP:3, ENTJ:2, ENTP:3,
-  INFJ:2, INFP:4, ENFJ:3, ENFP:8,
-  ISTJ:12,ISFJ:14,ESTJ:9, ESFJ:12,
-  ISTP:5, ISFP:9, ESTP:4, ESFP:9,
-};
 
 // Light-mode palette per type
 const PALETTE: Record<string, { bg: string; typeColor: string; accent: string; badgeBg: string; badgeBorder: string }> = {
@@ -87,7 +81,6 @@ export async function GET(req: NextRequest) {
   const meta   = getMbtiMeta(type as MBTIType, locale);
   const chars  = (mbtiCharacters as Record<string, Array<{name:string;img:string;ip:string}>>)[type] ?? [];
   const shown  = chars.slice(0, 3);
-  const pct    = RARITY[type] ?? 4;
   const pal    = PALETTE[type] ?? PALETTE.INTJ;
 
   const fontPath = path.join(process.cwd(), "public/fonts/Inter-Bold.ttf");
@@ -126,10 +119,10 @@ export async function GET(req: NextRequest) {
           {/* Top bar */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ color: pal.accent, fontSize: 16, letterSpacing: 5, textTransform: "uppercase" }}>
-              Visual Personality Test
+              Personality character cards
             </span>
             <span style={{ color: "#9ca3af", fontSize: 16, letterSpacing: 2 }}>
-              curify.ai
+              www.curify-ai.com
             </span>
           </div>
 
@@ -166,7 +159,7 @@ export async function GET(req: NextRequest) {
             padding: "7px 18px",
           }}>
             <span style={{ color: pal.accent, fontSize: 15, fontWeight: 600 }}>
-              ✦ Only {pct}% of people share this personality type
+              Fictional character typings are interpretations
             </span>
           </div>
 
@@ -200,10 +193,10 @@ export async function GET(req: NextRequest) {
             {/* CTA column */}
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", flex: 1, paddingLeft: 8 }}>
               <div style={{ display: "flex", color: pal.typeColor, fontSize: 18, fontWeight: 700 }}>
-                Which personality type are you?
+                Explore this personality guide
               </div>
               <div style={{ display: "flex", color: pal.accent, fontSize: 16, marginTop: 8, fontWeight: 600 }}>
-                curify.ai →
+                {getCanonicalUrl(locale, `/personality/${type}`).replace("https://", "")}
               </div>
             </div>
           </div>

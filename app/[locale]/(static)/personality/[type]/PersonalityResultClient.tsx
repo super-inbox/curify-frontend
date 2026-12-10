@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { getCanonicalUrl } from "@/lib/canonical";
 import { Lock, Sparkles } from "lucide-react";
 import { useAtom } from "jotai";
 import { userAtom, drawerAtom } from "@/app/atoms/atoms";
@@ -24,7 +25,7 @@ export default function PersonalityResultClient({
 
   const handleGenerate = (slug: string) => {
     if (!user) { setDrawer("signin"); return; }
-    window.open(`/${locale}/nano-template/${slug}`, "_blank");
+    window.open(`/${locale}/nano-template/${slug.replace(/^template-/, "")}`, "_blank");
   };
 
   const ips = [...new Set(chars.map((c) => c.ip))].slice(0, 4);
@@ -72,15 +73,15 @@ export default function PersonalityResultClient({
       {/* Share + retake */}
       <div className="flex items-center justify-between">
         <ShareButton
-          url={typeof window !== "undefined" ? window.location.pathname : `/${locale}/personality/${mbti}`}
-          title={`I'm ${mbti} — find out your personality type`}
+          url={getCanonicalUrl(locale, `/personality/${mbti}`)}
+          title={`${mbti} character cards — Curify`}
         />
         <Link
           href={`/${locale}`}
           className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white px-5 py-3 text-sm font-semibold text-neutral-700 shadow-sm hover:bg-purple-50 hover:text-purple-700 transition-colors"
         >
           <Sparkles className="h-4 w-4" />
-          Take the quiz
+          Explore Curify
         </Link>
       </div>
     </div>

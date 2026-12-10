@@ -5,6 +5,7 @@ import { ImageIcon, Download, Loader2 } from "lucide-react";
 import type { MBTIType } from "@/lib/mbti-meta";
 import { getMbtiMeta } from "@/lib/mbti-meta";
 import { useTracking } from "@/services/useTracking";
+import { getCanonicalUrl } from "@/lib/canonical";
 
 const CAPTIONS: Record<string, string> = {
   INTJ: "Rare. Strategic. Always 10 steps ahead. 🧠",
@@ -32,43 +33,49 @@ export default function MBTIPosterShare({ mbti, locale }: { mbti: MBTIType; loca
 
   const meta = getMbtiMeta(mbti, locale);
   const namePrefix = name.trim() ? `${name.trim()} got` : "I got";
-  const caption = `${namePrefix} ${mbti} — ${meta.tagline}!\n\n${CAPTIONS[mbti] ?? ""}\n\nFind out your personality type 👉 curify.ai/${locale}/personality/${mbti}`;
+  const caption = `${namePrefix} ${mbti} — ${meta.tagline}!\n\n${CAPTIONS[mbti] ?? ""}\n\nExplore the ${mbti} guide 👉 ${getCanonicalUrl(locale, `/personality/${mbti}`)}`;
 
   const posterUrl = name.trim()
     ? `/api/personality-poster?type=${mbti}&locale=${locale}&name=${encodeURIComponent(name.trim())}`
     : `/api/personality-poster?type=${mbti}&locale=${locale}`;
 
+  const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const handleShare = async () => {
-    // Mobile: use native share sheet with blob
-    if (typeof navigator !== "undefined" && navigator.canShare) {
-      setStatus("loading");
-      try {
-        const res = await fetch(posterUrl);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const blob = await res.blob();
-        const file = new File([blob], `${mbti}-personality.png`, { type: "image/png" });
-        if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `I'm ${mbti} — ${meta.tagline}`, text: caption });
-          track({ contentId: mbti, contentType: "mbti_quiz", actionType: "share" });
-          setStatus("done");
-          setTimeout(() => setStatus("idle"), 3000);
-          return;
-        }
-      } catch {
-        // fall through to direct download
+    setStatus("loading");
+    try {
+      const res = await fetch(posterUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      if (!blob.type.startsWith("image/")) throw new Error("Invalid poster response");
+      const file = new File([blob], `${mbti}-personality.png`, { type: blob.type });
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: `${mbti} — ${meta.tagline}`, text: caption });
+        track({ contentId: mbti, contentType: "mbti_quiz", actionType: "share" });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${mbti}-personality-card.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        // Download requested, not proof of a saved file or published post.
+        track({ contentId: mbti, contentType: "mbti_quiz", actionType: "download" });
       }
+      setStatus("done");
+    } catch (error) {
+      setStatus(error instanceof Error && error.name === "AbortError" ? "idle" : "error");
     }
-
-    // Desktop: direct anchor download
-    track({ contentId: mbti, contentType: "mbti_quiz", actionType: "download" });
-    const a = document.createElement("a");
-    a.href = posterUrl;
-    a.download = `${mbti}-personality-card.png`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setStatus("done");
-    setTimeout(() => setStatus("idle"), 3000);
+  };
+  const copyCaption = async () => {
+    try {
+      await navigator.clipboard.writeText(caption);
+      setCopied(true);
+      setCopyFailed(false);
+      track({ contentId: `${mbti}:poster-caption`, contentType: "mbti_quiz", actionType: "copy" });
+    } catch { setCopied(false); setCopyFailed(true); }
   };
 
   return (
@@ -84,7 +91,7 @@ export default function MBTIPosterShare({ mbti, locale }: { mbti: MBTIType; loca
           />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-neutral-800 mb-1.5">Your shareable poster is ready</p>
+          <p className="text-sm font-semibold text-neutral-800 mb-1.5">Preview your personality poster</p>
           <input
             type="text"
             value={name}
@@ -105,15 +112,17 @@ export default function MBTIPosterShare({ mbti, locale }: { mbti: MBTIType; loca
         {status === "loading" ? (
           <><Loader2 className="h-4 w-4 animate-spin" /> Preparing…</>
         ) : status === "done" ? (
-          <><Download className="h-4 w-4" /> Downloading!</>
+          <><Download className="h-4 w-4" /> Request completed</>
         ) : (
           <><ImageIcon className="h-4 w-4" /> Save &amp; Share Poster</>
         )}
       </button>
 
-      <p className="mt-2 text-center text-[11px] text-neutral-400">
-        Caption is pre-written — just paste &amp; post
-      </p>
+      {status === "error" && <p role="alert" className="mt-2 text-sm text-red-700">Could not prepare the poster. Please try again.</p>}
+      <label className="mt-3 block text-xs font-medium text-neutral-600" htmlFor="mbti-caption">Share caption and page link</label>
+      <textarea id="mbti-caption" readOnly value={caption} rows={5} className="mt-1 w-full rounded-lg border border-neutral-200 bg-white p-2 text-xs text-neutral-700" />
+      <button type="button" onClick={copyCaption} className="mt-2 text-sm font-semibold text-purple-700 underline">{copied ? "Caption copied" : "Copy caption"}</button>
+      <p className="mt-2 text-xs text-neutral-500" aria-live="polite">{copyFailed ? "Copy is unavailable here. Select the caption above and copy it manually." : copied ? "Paste the caption into your own post." : "Sharing opens your device’s options, or requests a poster download."}</p>
     </div>
   );
 }

@@ -186,12 +186,17 @@ export default async function NanoTemplatePage({ params }: Props) {
     orderedImageIds
   );
 
+  const isNailPilot = templateId === "template-fashion-nail-art-design";
   const otherNanoCards = buildOtherTemplateCards(
     reg,
     contentLocale,
     translateNano,
     template.template_id,
-    templateTopics
+    templateTopics,
+    isNailPilot ? [
+      "template-beauty-step-by-step-guide", "template-hairstyle-color-recommendation",
+      "template-hairstyle-guide-infographic",
+    ] : undefined
   );
 
   // Tier 3 tag row: geo tags for lifestyle, language pairs for language, visual tags for design
@@ -243,17 +248,28 @@ export default async function NanoTemplatePage({ params }: Props) {
         </aside>
       )}
 
-      <section className="mt-8">
+      {isNailPilot && ["en", "zh"].includes(localeStr) && <p className="mt-4 text-sm text-neutral-600">{localeStr === "zh" ? "浏览六款灵感，打开查看细节，或使用分享按钮保留链接。" : "Browse six ideas, open one for a closer look, or keep the link with its share button."}</p>}
+      <section className="mt-8" id={isNailPilot ? "nail-ideas" : undefined}>
 <ExampleImagesGrid
           items={section2Images}
           locale={pageLocale}
           maxRows={2}
+          showAllExamples={isNailPilot}
           batch={!!template.batch}
           desktopOpensExample
           showCaption
           imageContext={categoryLabel || undefined}
         />
 </section>
+      {isNailPilot && ["en", "zh"].includes(localeStr) && (
+        <section className="mt-6 rounded-2xl border border-purple-100 bg-purple-50/60 p-5" aria-labelledby="nail-browse-heading">
+          <h2 id="nail-browse-heading" className="text-lg font-bold text-neutral-900">{localeStr === "zh" ? "先选一款美甲灵感" : "Find a nail idea before making your own"}</h2>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">{localeStr === "zh" ? "想要柔和配色，可以看樱花和薰衣草；喜欢冷色，可以对比海浪；想要更鲜明的花卉主题，可以看玫瑰、向日葵和热带花卉。打开图片查看细节，使用分享按钮保留链接或发给美甲师讨论。" : "For a softer palette, compare cherry blossom and lavender. For cooler colors, start with ocean waves. For a brighter floral theme, compare rose, sunflower and tropical flowers. Open an image for a closer look; use its share button to keep the link or discuss it with your nail artist."}</p>
+          <p className="mt-2 text-sm leading-6 text-neutral-600">{localeStr === "zh" ? "这些是 AI 生成的视觉参考，不是施工教程。与美甲师确认甲型、长度、材料和实际可实现的细节。下方生成入口可用于尝试自己的主题。" : "These are AI-generated visual references, not application tutorials. Check shape, length, materials and achievable details with your nail artist. The generator below is optional if you want to explore your own theme."}</p>
+          <a href="#nail-ideas" className="mt-3 inline-block text-sm font-semibold text-purple-700 underline">{localeStr === "zh" ? "返回六款示例 ↑" : "Back to the six examples ↑"}</a>
+        </section>
+      )}
+
 
 <section className="mt-8">
   <NanoTemplateDetailClient

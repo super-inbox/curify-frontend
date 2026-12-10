@@ -319,12 +319,13 @@ export function buildOtherTemplateCards(
   contentLocale: PageLocale,
   translateNano: (key: string) => string,
   excludeTemplateId: string,
-  currentTemplateTopics?: string[]
+  currentTemplateTopics?: string[],
+  allowedTemplateIds?: readonly string[]
 ) {
   const currentSet = new Set(normalizeTopicArray(currentTemplateTopics));
 
   const ranked = reg.templates
-    .filter((tpl) => tpl.id !== excludeTemplateId)
+    .filter((tpl) => tpl.id !== excludeTemplateId && (!allowedTemplateIds || allowedTemplateIds.includes(tpl.id)))
     .map((tpl) => {
       const tplTopics = normalizeTopicArray(tpl.topics);
       let overlap = 0;

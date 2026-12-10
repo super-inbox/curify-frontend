@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-10 Asia/Shanghai",
+  "environment": "local development port 3050",
+  "pages": [
+    {
+      "path": "/personality/ENFP",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/personality/ENFP",
+      "h1_count": 1,
+      "assertions": "passed"
+    },
+    {
+      "path": "/nano-template/fashion-nail-art-design",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "h1_count": 1,
+      "assertions": "passed"
+    },
+    {
+      "path": "/zh/personality/ENFP",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/zh/personality/ENFP",
+      "h1_count": 1,
+      "assertions": "passed"
+    },
+    {
+      "path": "/zh/nano-template/fashion-nail-art-design",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "h1_count": 1,
+      "assertions": "passed"
+    }
+  ],
+  "invalid_poster_type": 400,
+  "poster": {
+    "status": 200,
+    "content_type": "image/png",
+    "width": 1080,
+    "height": 1080
+  },
+  "production_deployed": false,
+  "google_recrawl_confirmed": false
+}
