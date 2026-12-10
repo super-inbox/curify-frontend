@@ -245,7 +245,7 @@ export default function GenerableTemplatesSection({
       pendingAfterAuth.current = true;
       track({
         contentId: `auth-modal:search-generate:${query}`,
-        contentType: "topic_capsule",
+        contentType: "nano_inspiration_reproduce_section",
         actionType: "click",
       });
       setDrawer("signin");
@@ -253,7 +253,7 @@ export default function GenerableTemplatesSection({
     }
 
     setBatchDirections(selectedDirections.map(d=>({...d,params:{...d.params}})));
-    track({contentId:`search-material-batch::open::${query}`,contentType:'topic_capsule',actionType:'click'});
+    track({contentId:`search-material-batch::open::${query}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'});
   }, [isRunning,isPlanning,plan,selectedDirections,user,setDrawer,track,query]);
 
   useEffect(() => {
@@ -423,21 +423,24 @@ export default function GenerableTemplatesSection({
                     <label className="relative z-20 flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold text-purple-700">
                       <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning || isConfirming || unavailableReferenceIds.includes(item.template_id)}
                         aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${displayName}`}
-                        onChange={event => setSelectedIds(current => event.target.checked
-                          ? [...current, item.template_id] : current.filter(id => id !== item.template_id))}
+                        onChange={event => {
+                          if (event.target.checked) track({contentId:`search-result:${item.kind === 'web_reference' ? 'web' : 'template'}:select:${item.template_id}`, contentType:'nano_inspiration_reproduce_section', actionType:'click'});
+                          setSelectedIds(current => event.target.checked ? [...current, item.template_id] : current.filter(id => id !== item.template_id));
+                        }}
                         className="h-4 w-4 accent-purple-600" />
                       {item.input_pending ? (locale.startsWith("zh") ? "需上传图片" : "Image required") : `${plan.credits_per_image} ${locale.startsWith("zh") ? "积分" : "credits"}`}
                     </label>
                     {item.kind !== "web_reference" && <Link
                       href={`/${locale}/nano-template/${toSlug(item.template_id)}?${new URLSearchParams(item.params).toString()}#reproduce`}
                       aria-label={`${copy.customize} ${displayName}`}
+                      onClick={()=>track({contentId:`search-result:template:open:${item.template_id}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'})}
                       className="after:absolute after:inset-0 after:z-10 cursor-pointer inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-purple-600"
                     >
                       {copy.customize}
                     </Link>}
                   </div>
                   {item.kind === "web_reference" && <div className="px-3 pb-3"><button type="button" disabled={isRunning || isConfirming || unavailableReferenceIds.includes(item.template_id)}
-                    onClick={()=>setMaterialDirection({...item,title:displayName})}
+                    onClick={()=>{track({contentId:`search-result:web:open:${item.template_id}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'});setMaterialDirection({...item,title:displayName});}}
                     className="w-full cursor-pointer rounded-xl border border-purple-200 bg-purple-50 px-3 py-2 text-sm font-semibold text-purple-700 transition hover:bg-purple-100 disabled:cursor-not-allowed disabled:opacity-50">
                     {locale.startsWith('zh') ? '用我的素材制作' : 'Make with my material'} →
                   </button></div>}
