@@ -309,10 +309,13 @@ export async function generateMetadata({
 
   // MBTI: inject "MBTI" head term right after the character name so the
   // SERP title bolds the matched query ("kobe bryant mbti" etc).
-  const pageTitle = isMbtiTemplate
+  // Nail discovery examples describe the visible design; keep their existing
+  // noindex/canonical-to-parent policy, without generator boilerplate in captions.
+  const isNailDiscovery = slug === "fashion-nail-art-design" && ["en", "zh"].includes(rawLocale);
+  const pageTitle = isNailDiscovery ? title : isMbtiTemplate
     ? (titleHasMbti ? title : `${mbtiTitle} — Nano Banana Character Card`)
     : `${title} — Nano Banana Prompt Generator`;
-  const ogTitleStr = isMbtiTemplate
+  const ogTitleStr = isNailDiscovery ? title : isMbtiTemplate
     ? `${mbtiTitle} | Nano Banana`
     : `${title} | Nano Banana`;
 

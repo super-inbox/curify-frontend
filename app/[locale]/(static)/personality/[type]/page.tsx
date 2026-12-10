@@ -27,8 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!MBTI_META[mbti as keyof typeof MBTI_META]) return {};
   const meta = getMbtiMeta(mbti as MBTIType, locale);
 
-  const title = `${mbti} — ${meta.tagline}`;
-  const description = meta.description;
+  const isEnfpPilot = mbti === "ENFP" && ["en", "zh"].includes(locale);
+  const title = isEnfpPilot
+    ? (locale === "zh" ? "ENFP 人格：含义、偏好与虚构人物卡片" : "ENFP Personality: Meaning & Fictional Character Cards")
+    : `${mbti} — ${meta.tagline}`;
+  const description = isEnfpPilot
+    ? (locale === "zh" ? "了解 ENFP 四个字母的含义和日常偏好，浏览六张虚构人物卡片，比较不同解读并分享喜欢的示例。" : "Understand what ENFP means, explore everyday preferences, and browse six fictional character cards. Read, compare and share your favorites.")
+    : meta.description;
   const canonicalUrl = getCanonicalUrl(locale, `/personality/${mbti}`);
 
   // Use the first character's image as OG image
