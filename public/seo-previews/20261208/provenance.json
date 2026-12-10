@@ -1,0 +1,36 @@
+{
+  "source_repo": "super-inbox/curify-gallery",
+  "public_preview_only": true,
+  "recipes": [
+    {
+      "id": "template-fashion-nail-art-design-cherry-blossom",
+      "source": "daily_inspirations/May_8/template-fashion-nail-art-design-cherry-blossom.jpg",
+      "mode": "subject-cover",
+      "width": 512,
+      "height": 683,
+      "bytes": 51066,
+      "source_sha256": "822f03f497a25d93741370911a5ca5bfadd4eb62eeceed480bbc4fa57739abbd",
+      "sha256": "9056ee1805db1512232c6f727d95daeac7a2c02e1601418795d2d3477f7a91f8"
+    },
+    {
+      "id": "template-custom-character-card-enfp-fiery-little-sun-male",
+      "source": "daily_inspirations/Apr_3/template-custom-character-card-enfp-fiery-little-sun-male.jpg",
+      "mode": "whole-card",
+      "width": 512,
+      "height": 683,
+      "bytes": 111278,
+      "source_sha256": "2090f124dc61ef8ad0beccea0fe6bc2bd01a3801ea4231633d14bf8d52807e78",
+      "sha256": "a9b230ea9c9c16f6910eb50537e4855cdcb381e1fc2625843d4ae808565b9595"
+    },
+    {
+      "id": "template-fashion-inspired-gown-design-sheet-butterfly",
+      "source": "daily_inspirations/May_7/template-fashion-inspired-gown-design-sheet-butterfly.jpg",
+      "mode": "whole-sheet",
+      "width": 512,
+      "height": 683,
+      "bytes": 50162,
+      "source_sha256": "b1ce78deef99402a65d70bfacd022fd291fd8c29dcb281f1d683208f2663ca22",
+      "sha256": "2f45af418b7a53ea9c158f243b7fbe811067f9e84507071836c904d93657c540"
+    }
+  ]
+}

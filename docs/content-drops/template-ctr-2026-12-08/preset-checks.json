@@ -1,0 +1,31 @@
+[
+  {
+    "id": "template-fashion-nail-art-design-cherry-blossom",
+    "parameters": [
+      "theme"
+    ],
+    "prefill": true
+  },
+  {
+    "id": "template-custom-character-card-enfp-fiery-little-sun-male",
+    "parameters": [
+      "gender",
+      "personality_traits",
+      "character_archetype",
+      "character_title",
+      "tags",
+      "character_name"
+    ],
+    "prefill": true
+  },
+  {
+    "id": "template-fashion-inspired-gown-design-sheet-butterfly",
+    "parameters": [
+      "inspiration_subject"
+    ],
+    "prefill": true
+  },
+  {
+    "languageSwitchPreservesQuery": true
+  }
+]
