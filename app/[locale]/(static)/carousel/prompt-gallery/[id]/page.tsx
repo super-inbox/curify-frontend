@@ -1,3 +1,4 @@
+import { getPromptGalleryCanonical } from "@/lib/example_seo_policy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -22,7 +23,8 @@ export async function generateMetadata({
   const { id } = await params;
   return {
     alternates: {
-      canonical: `/nano-banana-pro-prompts/${id}`,
+      canonical: getPromptGalleryCanonical(decodeURIComponent(id)),
+      languages: {},
     },
     robots: { index: false, follow: true },
   };

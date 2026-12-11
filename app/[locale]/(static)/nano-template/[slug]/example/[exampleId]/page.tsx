@@ -1,3 +1,4 @@
+import { getCharacterCollection, hasCharacterCollections } from "@/lib/character_collections";
 import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
 // app/[locale]/nano-template/[slug]/example/[exampleId]/page.tsx
 
@@ -34,7 +35,6 @@ import {
   VerticalKnowledgeSection,
 } from "@/app/[locale]/_components/VerticalKnowledge";
 import { getCanonicalUrl } from "@/lib/canonical";
-import { templateExamplesIndexable } from "@/lib/example_indexing";
 import { SITE_URL } from "@/lib/constants";
 
 import { toSlug, getTemplateView, type RawNanoImageRecord } from "@/lib/nano_utils";
@@ -43,7 +43,10 @@ import {
   buildCircularExampleNav,
   getExampleI18n,
 } from "@/lib/nano_example_utils";
-import { routing } from "@/i18n/routing";
+import { getExampleSeoPolicy } from "@/lib/example_seo_policy";
+import { resolveTemplateCore } from "@/lib/nano_seo_utils";
+import CharacterCollectionLink from "@/app/[locale]/_components/CharacterCollectionLink";
+import FashionSketchResourceLink from "@/app/[locale]/_components/FashionSketchResourceLink";
 
 import {
   buildNanoPageContext,
@@ -257,55 +260,16 @@ export async function generateMetadata({
       ? `${mbtiTitle} personality type — AI-generated character card. Generate similar images with Nano Banana; full prompt + breakdown + example outputs.`
       : `Generate images like "${title}" with Nano Banana. See the full prompt, breakdown, and use cases for this ${categoryText} template.`);
 
-  // Build hreflang alternates for allow_i18n entries (10 locales) so Google
-  // groups the localized URLs together. For other entries, only en + zh
-  // (the locales they actually have meaningful content in).
-  const route = `/nano-template/${slug}/example/${rawExampleId}`;
-  const hreflangLocales: readonly string[] = allowI18n
-    ? routing.locales
-    : ["en", "zh"];
-  // Absolute URLs — Next.js only auto-absolutizes relative canonical/hreflang
-  // when metadataBase is set, which this route does NOT inherit. A relative
-  // canonical is why GSC classified every example page as "Duplicate without
-  // user-selected canonical" (2026-07-11 audit). Prepend SITE_URL like the
-  // template-detail page's getCanonicalUrl does.
-  const languages: Record<string, string> = {};
-  for (const lng of hreflangLocales) {
-    const prefix = lng === "en" ? "" : `/${lng}`;
-    languages[lng] = `${SITE_URL}${prefix}${route}`;
-  }
-  // x-default mirrors the canonical (root-domain English path).
-  languages["x-default"] = `${SITE_URL}${route}`;
-
-  // Generator-demo templates (expression sheets, product mockups, sticker packs):
-  // each example is one thin variation of the tool, so the TEMPLATE is the SEO
-  // target — noindex the example page and canonical it to the template page so
-  // authority consolidates on the generator instead of splitting across hundreds
-  // of variations. Info-heavy examples (MBTI, HSK, culture/recipe infographics)
-  // stay indexed. Classifier reuses topics; see lib/example_indexing.
-  const examplesIndexable = templateExamplesIndexable(
-    templateTopics,
-    templateIndexExamples,
-    templateNeedsUserImage
-  );
-
-  // Non-allow_i18n entries on non-en/zh locales render with template-level
-  // fallbacks (thin) — noindex them to avoid SEO penalties for thin content.
-  const localeThin = !allowI18n && rawLocale !== "en" && rawLocale !== "zh";
-  const noindex = !examplesIndexable || localeThin;
-
-  // Canonical target:
-  //  - generator-demo → the TEMPLATE page (consolidate authority on the tool).
-  //  - locale-thin    → the EN example (the page Google should index).
-  //  - otherwise      → self.
-  // A noindex page that canonicals to itself sends conflicting signals — Google
-  // classifies it as "Duplicate without user-selected canonical".
-  const canonicalPath = !examplesIndexable
-    ? (rawLocale === "en" ? `/nano-template/${slug}` : `/${rawLocale}/nano-template/${slug}`)
-    : (() => {
-        const canonicalLocale = localeThin ? "en" : rawLocale;
-        return canonicalLocale === "en" ? route : `/${canonicalLocale}${route}`;
-      })();
+  const { canonical, languages, noindex } = getExampleSeoPolicy({
+    locale: rawLocale,
+    slug,
+    exampleId: example.id,
+    topics: templateTopics,
+    indexExamples: templateIndexExamples,
+    requiresImageUpload: templateNeedsUserImage,
+    allowI18n,
+    templateLocales: Object.keys(resolveTemplateCore(pageData.templateId)?.locales ?? {}),
+  });
 
   // MBTI: inject "MBTI" head term right after the character name so the
   // SERP title bolds the matched query ("kobe bryant mbti" etc).
@@ -328,7 +292,7 @@ export async function generateMetadata({
       images: ogImage ? [{ url: ogImage }] : undefined,
     },
     alternates: {
-      canonical: `${SITE_URL}${canonicalPath}`,
+      canonical,
       languages,
     },
     robots: noindex ? { index: false, follow: true } : undefined,
@@ -459,6 +423,11 @@ export default async function NanoExampleDetailPage({
           <ShareButton url={examplePageUrl} title={displayTitle} />
         </div>
       </header>
+
+      {hasCharacterCollections(rawLocale) && (getCharacterCollection(templateId) || templateId === "template-fashion-inspired-gown-design-sheet") && <div className="mb-4">
+        <CharacterCollectionLink templateId={templateId} locale={rawLocale} />
+        <FashionSketchResourceLink templateId={templateId} locale={rawLocale} />
+      </div>}
 
       {/* VerticalPageSchema — Pillar 2 ontology chip strip (example-level) */}
       <VerticalAttributeChips vertical={vertical} />

@@ -16,7 +16,7 @@ export default function CharacterCollections({ locale, contentLocale, translate 
     {CHARACTER_COLLECTIONS.map(group => {
       const cards = buildNanoFeedCards(nanoRegistry, contentLocale, { templateIds: [...group.templateIds], perTemplateMaxImages: 1, strictLocale: false, translate, limit: group.templateIds.length });
       const examples = group.templateIds.flatMap(id => buildTemplateImageGridItems(getImageViewsForTemplate(nanoRegistry, id, contentLocale).slice(0, 1)).map(item => ({ ...item, title: cards.find(card => card.template_id === id)?.category || item.title })));
-      return <section key={group.id} id={group.id} className="mb-10 scroll-mt-6" aria-labelledby={`${group.id}-heading`}>
+      return <section key={group.id} id={group.id} className="mb-10 scroll-mt-24" aria-labelledby={`${group.id}-heading`}>
         <h2 id={`${group.id}-heading`} className="text-2xl font-semibold tracking-tight text-neutral-900">{zh ? group.zh : group.en}</h2>
         <p className="mt-2 mb-4 max-w-3xl text-sm leading-6 text-neutral-600">{zh ? group.descriptionZh : group.description}</p>
         <ExampleImagesGrid items={examples} locale={locale} fixedCols={4} showAllExamples opensTemplate showCaption imageContext={zh ? group.zh : group.en} />

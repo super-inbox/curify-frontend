@@ -1,0 +1,30 @@
+{
+  "environment": "local preview3054; not production",
+  "checked_on": "2026-12-11",
+  "gown_example_to_resource": {
+    "source": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-butterfly",
+    "destination": "/resources/fashion-sketch-templates",
+    "h1": "Free fashion sketch templates",
+    "worksheets": 3,
+    "status": "passed_actual_click"
+  },
+  "character_example_to_group": {
+    "source": "/nano-template/custom-character-card/example/template-custom-character-card-enfp-fiery-little-sun-male",
+    "destination": "/topics/character#profile-cards",
+    "status": "passed_actual_click",
+    "heading_top_px": 96,
+    "scroll_margin_px": 96
+  },
+  "zh_mobile": {
+    "source": "/zh/nano-template/custom-character-card/example/template-custom-character-card-enfp-fiery-little-sun-male",
+    "destination": "/zh/topics/character#profile-cards",
+    "width": 390,
+    "document_width": 376,
+    "group_heading_top_px": 96,
+    "status": "passed_actual_click_no_horizontal_overflow"
+  },
+  "temporary_viewport_restored": true,
+  "character_single_grid_visual_review": "passed in combined branch; no repeated template strips",
+  "paid_generation_run": false,
+  "native_download_or_public_share_tested": false
+}
