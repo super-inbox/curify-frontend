@@ -20,3 +20,12 @@ it('preserves home click IDs and does not add consultation links to home', () =>
   fireEvent.click(screen.getByText('Translate an ASL video'));
   expect(track).toHaveBeenCalledWith({ contentId: 'home-task:asl:asl-captioned', contentType: 'tool_card' }, 'click');
 });
+
+it('plays the ASL demo independently from the task link without cropping the signer',()=>{
+ render(<Cards />);
+ const video=screen.getByLabelText('Sign in Motion ASL translation demo');
+ expect(video.tagName).toBe('VIDEO');expect(video.closest('a')).toBeNull();
+ expect(video.getAttribute('preload')).toBe('none');expect(video.hasAttribute('autoplay')).toBe(false);
+ expect(video.className).toContain('object-contain');expect(video.querySelector('source')?.getAttribute('src')).toBe('/task-examples/sign-in-motion.mp4');
+ fireEvent.play(video);expect(track).toHaveBeenCalledWith({contentId:'home-task:asl:demo-play',contentType:'tool_card'},'click');
+});
