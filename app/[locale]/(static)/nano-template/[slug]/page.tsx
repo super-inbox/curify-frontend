@@ -212,6 +212,7 @@ export default async function NanoTemplatePage({ params }: Props) {
             <h1 className="text-2xl font-bold text-neutral-900">{h1}</h1>
             <p className="mt-2 text-sm text-neutral-600">{intro}</p>
             <CharacterCollectionLink templateId={templateId} locale={pageLocale} />
+            {templateId === "template-fashion-inspired-gown-design-sheet" && (localeStr === "en" || localeStr === "zh") && <p className="mt-3 text-sm"><Link href="/resources/fashion-sketch-templates" className="font-semibold text-purple-700 underline">{localeStr === "zh" ? "想自己画？下载空白服装草图 PDF / SVG（英文资源）→" : "Want to draw your own? Download free blank fashion sketch PDFs and SVGs →"}</Link></p>}
 
             {/* VerticalPageSchema v1 — Pillar 2 ontology chip strip */}
             <VerticalAttributeChips vertical={vertical} />

@@ -358,6 +358,13 @@ export async function GET() {
     availableLocales: ["en"],
   });
 
+  urls += generateUrlEntry("en", "/resources/fashion-sketch-templates", {
+    lastmod: "2026-12-11T00:00:00.000Z",
+    changefreq: "monthly",
+    priority: "0.7",
+    availableLocales: ["en"],
+  });
+
   // Only the two translated business pages belong in the sitemap.
   // Other locales render English and canonicalize to the English URL.
   ["en", "zh"].forEach((locale) => {
