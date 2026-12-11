@@ -16,7 +16,7 @@ import {useTracking} from '@/services/useTracking';
 
 export default function VideoMaterialEntry({locale,variant='search'}:{locale:string;variant?:'search'|'sidebar'|'hero'}) {
   const zh=locale==='zh'; const user=useAtomValue(userAtom);const drawer=useSetAtom(drawerAtom);
-  const {track}=useTracking();const epoch=useRef(0);
+  const {track}=useTracking();const epoch=useRef(0);const resumeAfterLogin=useRef(false);
   const [open,setOpen]=useState(false),[file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[seconds,setSeconds]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState(''),[selected,setSelected]=useState<VideoTask['id']|null>(null);
   const [inputMode,setInputMode]=useState<'file'|'camera'|'youtube'>('file');
   const [recordAudio,setRecordAudio]=useState(true);
@@ -24,10 +24,10 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
   const [youtubeMeta,setYoutubeMeta]=useState<{duration_seconds:number;title?:string}|null>(null);
   const [uploaded,setUploaded]=useState<{video_id:string;blob_url:string}|null>(null);
   const event=(stage:string)=>track({contentId:`material-video:${stage}`,contentType:'menu_link',actionType:'click'});
-  const close=()=>{epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setSelected(null);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
+  const close=()=>{resumeAfterLogin.current=false;epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setSelected(null);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
   useEffect(()=>{if(!open)return;const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);
   useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
-  useEffect(()=>{epoch.current++;setUploaded(null);setBusy(false);},[user?.user_id]);
+  useEffect(()=>{epoch.current++;setUploaded(null);setBusy(false);if(user?.user_id&&resumeAfterLogin.current){resumeAfterLogin.current=false;setOpen(true);event("auth-resumed");}},[user?.user_id]);
   useEffect(()=>()=>{epoch.current++;},[]);
   const upload=async(candidate:File|null=file)=>{
     if(!candidate||!user?.user_id||busy)return;
@@ -105,7 +105,7 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
       </>}
       {preview&&<video className="w-full h-48 object-contain rounded-2xl bg-black mb-6" src={preview} controls preload="metadata" onLoadedMetadata={e=>{const n=e.currentTarget.duration;if(Number.isFinite(n)&&n>0)setSeconds(n);}} onError={()=>setError(zh?'无法预览或读取时长，请尝试 MP4 视频。':'Cannot read this video. Try an MP4 file.')} />}
       {busy&&<p role="status" className="my-4 text-sm">{zh?'正在上传视频…':'Uploading video…'}</p>}
-      {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>{setOpen(false);drawer('signin');}} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
+      {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>{resumeAfterLogin.current=true;setOpen(false);drawer('signin');}} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
       {!uploaded&&file&&!busy&&error&&user?.user_id&&<ButtonNormal onClick={()=>void upload()} className="mt-4 w-full">{zh?'重试上传':'Retry upload'}</ButtonNormal>}
       {uploaded&&<>
         <p className="mt-4 mb-2 text-sm text-[var(--c2)]">{zh?'选择任务':'Choose a task'}</p>

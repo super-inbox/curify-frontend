@@ -9,7 +9,7 @@ vi.mock('next/navigation',()=>({useRouter:()=>({push:m.push})}));
 vi.mock('@/services/video',()=>({videoService:{uploadVideo:m.upload,getYoutubeMetadata:m.metadata,uploadYoutubeVideo:m.youtube}}));
 vi.mock('../CameraVideoInput',()=>({default:({onConfirm,audio,maxSeconds}:any)=><button type="button" onClick={()=>onConfirm({file:new File(['v'],'record.webm',{type:'video/webm'}),durationSeconds:119})}>Confirm camera {String(audio)} {maxSeconds}</button>}));
 vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:m.track})}));
-beforeEach(()=>{vi.clearAllMocks();sessionStorage.clear();URL.createObjectURL=vi.fn(()=> 'blob:video');URL.revokeObjectURL=vi.fn();HTMLDialogElement.prototype.showModal=function(){this.open=true;};HTMLDialogElement.prototype.close=function(){this.open=false;};});
+beforeEach(()=>{vi.clearAllMocks();sessionStorage.clear();localStorage.clear();URL.createObjectURL=vi.fn(()=> 'blob:video');URL.revokeObjectURL=vi.fn();HTMLDialogElement.prototype.showModal=function(){this.open=true;};HTMLDialogElement.prototype.close=function(){this.open=false;};});
 afterEach(cleanup);
 function setup(select=true){const store=createStore();store.set(userAtom,{user_id:7} as any);const r=render(<Provider store={store}><VideoMaterialEntry locale="en"/></Provider>);fireEvent.click(screen.getByLabelText('Add video material'));if(!select)return r;fireEvent.change(document.querySelector('input[type=file]')!,{target:{files:[new File(['v'],'video.mp4',{type:'video/mp4'})]}});const video=document.querySelector('video')!;Object.defineProperty(video,'duration',{value:9});fireEvent.loadedMetadata(video);return r;}
 it('uploads once then explicitly hands off to settings with the same video',async()=>{
@@ -56,4 +56,28 @@ it('opens the same video source flow from the sidebar without navigating',()=>{
  expect(screen.getByText('YouTube')).toBeTruthy();
  expect(m.track).toHaveBeenCalledWith(expect.objectContaining({contentId:'material-video:open:sidebar'}));
  expect(m.push).not.toHaveBeenCalled();
+});
+
+it('resumes a selected file after sign-in without selecting it again or creating a paid task',async()=>{
+ const store=createStore();m.upload.mockResolvedValue({video_id:'resumed',blob_url:'https://test.invalid/resumed'});
+ render(<Provider store={store}><VideoMaterialEntry locale="en"/></Provider>);
+ fireEvent.click(screen.getByLabelText('Add video material'));
+ const file=new File(['v'],'before-login.mp4',{type:'video/mp4'});
+ fireEvent.change(document.querySelector('input[type=file]')!,{target:{files:[file]}});
+ expect(m.upload).not.toHaveBeenCalled();
+ fireEvent.click(screen.getByText('Sign in to continue'));
+ expect(screen.queryByRole('dialog')).toBeNull();
+ await act(async()=>store.set(userAtom,{user_id:7} as any));
+ await screen.findByText('Translate ASL signing');
+ expect(m.upload).toHaveBeenCalledTimes(1);expect(m.upload).toHaveBeenCalledWith(file);
+ expect(m.push).not.toHaveBeenCalled();expect(sessionStorage.getItem(MATERIAL_KEY)).toBeNull();
+});
+it('resumes the checked YouTube URL after sign-in without importing until confirmation',async()=>{
+ const store=createStore();m.metadata.mockResolvedValue({duration_seconds:75,title:'Retained lesson'});
+ render(<Provider store={store}><VideoMaterialEntry locale="en"/></Provider>);
+ fireEvent.click(screen.getByLabelText('Add video material'));fireEvent.click(screen.getByText('YouTube'));
+ fireEvent.change(screen.getByPlaceholderText('https://www.youtube.com/watch?v=…'),{target:{value:'https://youtu.be/abcdefghijk'}});
+ fireEvent.click(screen.getByText('Check video'));await screen.findByText('Retained lesson');
+ fireEvent.click(screen.getByText('Sign in to continue'));await act(async()=>store.set(userAtom,{user_id:7} as any));
+ expect(await screen.findByText('Retained lesson')).toBeTruthy();expect(screen.getByText('Import video')).toBeTruthy();expect(m.youtube).not.toHaveBeenCalled();
 });
