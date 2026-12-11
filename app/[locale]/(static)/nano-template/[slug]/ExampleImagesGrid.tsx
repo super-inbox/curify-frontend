@@ -1,5 +1,6 @@
 "use client";
 
+import detailGrid from "@/app/[locale]/_components/DetailBrowseGrid.module.css";
 import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
 import type { NanoPromptBase } from "@/types/nanoPrompts";
 import { mixSearchExamples } from "@/lib/gallerySearch";
@@ -242,7 +243,7 @@ function ExampleImageCard({
             type="button"
             onClick={handleDownload}
             disabled={isDownloading}
-            className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-1 text-sm font-bold text-white shadow-sm transition-colors hover:bg-purple-700 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100 disabled:opacity-60"
           >
             <Download className="h-3.5 w-3.5" />
             {isDownloading ? t("downloadingPack") : t("downloadPack")}
@@ -264,7 +265,7 @@ function ExampleImageCard({
               );
               document.getElementById("reproduce")?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-1 text-sm font-bold text-white shadow-sm transition-colors hover:bg-purple-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100"
           >
             <Sparkles className="h-3.5 w-3.5" />
             {intentCtaLabel(item.templateId, t("remixThis"))}
@@ -296,6 +297,7 @@ export default function ExampleImagesGrid({
   desktopHideFirstN = 0,
   showCaption = false,
   fixedCols,
+  featuredContent,
   imageContext,
   curatedQueries = [],
   showAllExamples = false,
@@ -331,6 +333,7 @@ export default function ExampleImagesGrid({
   imageContext?: string;
   /** Force a fixed column count (e.g. blog embeds). Undefined = responsive default, so all existing call sites are unaffected. */
   fixedCols?: number;
+  featuredContent?: React.ReactNode;
 }) {
   const responsiveCols = useCols();
   const cols = fixedCols ?? responsiveCols;
@@ -359,7 +362,8 @@ export default function ExampleImagesGrid({
 
   return (
     <div>
-      <div className={fixedCols === 4 ? "grid grid-cols-2 gap-3 sm:grid-cols-4" : fixedCols === 6 ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"}>
+      <div className={featuredContent ? detailGrid.grid : fixedCols === 2 ? "grid grid-cols-2 gap-3" : fixedCols === 4 ? "grid grid-cols-2 gap-3 sm:grid-cols-4" : fixedCols === 6 ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"}>
+        {featuredContent && <div className={detailGrid.lead}>{featuredContent}</div>}
         {topRightCell ? (
           <div className="col-start-2 row-start-1 sm:col-start-3 lg:col-start-5 xl:col-start-6">
             {topRightCell}

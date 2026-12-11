@@ -180,6 +180,7 @@ type TemplateExampleProps = {
   templateParameters: TemplateParameter[];
   templateAllowGeneration: boolean;
   templateRequiresImageUpload?: boolean;
+  templateOptionalImageUpload?: boolean;
   templateBatch: boolean;
   basePrompt: string;
   existingExamples: ExistingExampleRef[];
@@ -807,6 +808,7 @@ export default function CarouselClient(props: Props) {
               parameters={tProps.templateParameters}
               allowGeneration={tProps.templateAllowGeneration}
               requiresImageUpload={tProps.templateRequiresImageUpload}
+              optionalImageUpload={tProps.templateOptionalImageUpload}
               initialParams={slide.params}
               exampleId={slide.id}
               basePrompt={tProps.basePrompt}

@@ -1,3 +1,4 @@
+import detailGrid from "@/app/[locale]/_components/DetailBrowseGrid.module.css";
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -235,11 +236,9 @@ export default async function PromptDetailPage({
           </div>
         </header>
 
-        {/* Unified reproduce surface — Source · Make-it-yours · Production
-            tiles, full width (the old "More like this" right rail is removed;
-            related images below now run full width from the first item). All
-            generations ride the freeform pipeline (NANO_FREEFORM_GENERATION)
-            and land in the user's workspace. */}
+        <section aria-label="Create and explore related images">
+          <div className={detailGrid.grid}>
+            <div className={detailGrid.lead}>
         <GalleryReproduceSurface
           locale={locale}
           promptId={prompt.id}
@@ -251,7 +250,10 @@ export default async function PromptDetailPage({
           shareUrl={buildPromptPath(locale, prompt.id)}
           title={prompt.title}
         />
-
+            </div>
+            {related.map(p => <PromptCard key={p.id} prompt={p} />)}
+          </div>
+        </section>
         {/* Prev / next within the related set — kept for crawl + navigation
             now that the hero's overlay arrows are gone. */}
         {prevNext && (
@@ -271,19 +273,6 @@ export default async function PromptDetailPage({
           </div>
         )}
 
-        {related.length > 0 && (
-          <section className="mt-10">
-            <h2 className="mb-4 text-2xl font-bold text-gray-900">
-              Related Images
-            </h2>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {related.map((p) => (
-                <PromptCard key={p.id} prompt={p} />
-              ))}
-            </div>
-          </section>
-        )}
 
         {templateCards.length > 0 && (
           <section className="mt-12">

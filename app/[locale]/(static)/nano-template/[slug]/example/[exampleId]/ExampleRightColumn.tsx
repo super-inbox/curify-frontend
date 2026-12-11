@@ -7,6 +7,7 @@ import { useAtom } from "jotai";
 import { useTranslations } from "next-intl";
 import CdnImage from "@/app/[locale]/_components/CdnImage";
 import CopyPromptButton from "@/app/[locale]/_components/CopyPromptButton";
+import ReferenceImageUpload from "@/app/[locale]/_components/ReferenceImageUpload";
 import ShareButton from "@/app/[locale]/_components/ShareButton";
 import UnifiedActionBar from "@/app/[locale]/_components/UnifiedActionBar";
 import TopicNavRow from "@/app/[locale]/_components/TopicNavRow";
@@ -35,6 +36,7 @@ type Props = {
    *  template detail page (ReproduceTemplateSection) has. On this surface we
    *  can't generate inline, so route Generate to the detail page instead. */
   requiresImageUpload?: boolean;
+  optionalImageUpload?: boolean;
   initialParams: Record<string, string>;
   exampleId: string;
   basePrompt: string;
@@ -68,6 +70,7 @@ export default function ExampleRightColumn({
   parameters,
   allowGeneration,
   requiresImageUpload = false,
+  optionalImageUpload = false,
   initialParams,
   exampleId,
   basePrompt,
@@ -81,6 +84,8 @@ export default function ExampleRightColumn({
   showHeader,
   allTopics = [],
 }: Props) {
+  const [referenceImageUrl, setReferenceImageUrl] = useState<string | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [form, setForm] = useState<Record<string, string>>(initialParams);
   const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
   const [generatedExampleId, setGeneratedExampleId] = useState<string | null>(null);
@@ -100,6 +105,7 @@ export default function ExampleRightColumn({
 
   const { generate, dismissAndGenerate, isGenerating, duplicateWarning, clearWarning } =
     useDirectGenerate({
+      referenceImageUrl: referenceImageUrl ?? undefined,
       templateId,
       params: form,
       existingExamples,
@@ -313,6 +319,8 @@ export default function ExampleRightColumn({
         </div>
       )}
 
+      {optionalImageUpload && <ReferenceImageUpload value={referenceImageUrl} onChange={setReferenceImageUrl} onUploadingChange={setUploadingImage} required={false} label="Your image" hint="Describe your character or subject, upload a reference image, or use both." />}
+
       {/* Action row: generate + copy + share + batch */}
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
         {requiresImageUpload ? (
@@ -331,7 +339,7 @@ export default function ExampleRightColumn({
           <>
             <button
               onClick={generate}
-              disabled={isGenerating}
+              disabled={isGenerating || uploadingImage}
               type="button"
               className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-sm font-bold text-white hover:bg-purple-700 disabled:opacity-60 cursor-pointer"
             >

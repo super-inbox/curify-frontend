@@ -1,4 +1,5 @@
 "use client";
+import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
 
 import CuratedQueryCard from '@/app/[locale]/_components/CuratedQueryCard';
 import type { CuratedQueryCardData } from '@/lib/curatedQueryLink';
@@ -100,7 +101,7 @@ function ExampleTile({
         data-browse-preview={JSON.stringify({title:tile.title,image:tile.preview,createHref:remixHref,detailHref:examplePageHref,kind:"template"})}
         href={examplePageHref}
         onClick={trackClick}
-        className="relative aspect-[1/1] overflow-hidden bg-neutral-50"
+        className="relative aspect-[1/1] shrink-0 overflow-hidden bg-neutral-50"
       >
         <CdnImage
           unoptimized={false}
@@ -114,7 +115,7 @@ function ExampleTile({
       </Link>
       {tile.title ? (
         <p
-          className="px-3 pt-2 text-sm font-bold text-neutral-900 line-clamp-2"
+          className="mx-3 mt-2 min-h-10 text-sm font-bold leading-5 text-neutral-900 line-clamp-2"
           title={tile.title}
         >
           {tile.title}
@@ -124,7 +125,7 @@ function ExampleTile({
         <Link
           href={remixHref}
           onClick={trackClick}
-          className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-1 text-sm font-bold text-white shadow-sm transition-colors hover:bg-purple-700"
+          className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100"
         >
           <Sparkles className="h-3.5 w-3.5" />
           {t("remixThis")}
@@ -149,52 +150,7 @@ function GalleryPromptTile({
   prompt: TopRemixPrompt;
   locale: string;
 }) {
-  // Reuse the existing 'nano_gallery' content_type (backend rejects
-  // unknown values silently). Disambiguate the rail in admin SQL via
-  // content_id prefix "home-rail:" so we can split fused-rail clicks
-  // from gallery-list-page clicks without forking the enum.
-  const trackClick = useClickTracking(
-    `home-rail:${prompt.id}`,
-    "nano_gallery",
-    "cards"
-  );
-  const href = `/${locale}/nano-banana-pro-prompts/${prompt.id}`;
-  return (
-    <Link
-      href={href}
-      data-browse-preview={JSON.stringify({title:prompt.title,image:prompt.image_url,createHref:href,detailHref:href,kind:"gallery"})}
-      onClick={trackClick}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 via-purple-50 to-indigo-50 p-3 shadow-md transition-all duration-300 hover:border-indigo-300 hover:shadow-2xl"
-    >
-      {/* Remix badge — distinguishes from template tiles at a glance */}
-      <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-        <Sparkles className="h-3 w-3" />
-        Remix
-      </span>
-      <div className="relative mb-2 aspect-[1/1] overflow-hidden rounded-xl border border-indigo-100 bg-white shadow-inner">
-        <CdnImage
-          unoptimized={false}
-          sizes="(min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-          src={prompt.image_url}
-          alt={prompt.title}
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          loading="lazy"
-        />
-      </div>
-      <div className="flex-1">
-        <h3
-          className="line-clamp-2 text-sm font-semibold text-neutral-900"
-          title={prompt.title}
-        >
-          {prompt.title}
-        </h3>
-        <p className="mt-0.5 text-[11px] font-medium text-indigo-700">
-          Popular this month · {prompt.unique_copies_30d} remixes
-        </p>
-      </div>
-    </Link>
-  );
+  return <PromptCard imageAspect="square" trackingId={`home-rail:${prompt.id}`} prompt={{id:Number(prompt.id),title:prompt.title,imageURL:prompt.image_url,prompt:'',description:'',tags:[]}}/>;
 }
 
 // Search-query tile on the home fused row — adopts the WC slot's

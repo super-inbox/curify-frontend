@@ -1,4 +1,5 @@
 "use client";
+import { visibleDetailFormats } from "@/lib/detail-output-formats";
 import {useTemplateParameterForm} from "@/lib/useTemplateParameterForm";
 import { trackTaskStage } from "@/services/taskTracking";
 
@@ -75,6 +76,8 @@ export type WorkbenchCol1 =
     };
 
 type Props = {
+  /** Compact source + controls card for example detail pages. */
+  detailCard?: boolean;
   locale: string;
   templateId: string;
   /** Per-locale description, kept in the DOM (sr-only) for SEO. */
@@ -86,6 +89,7 @@ type Props = {
   basePrompt: string;
   allowGeneration: boolean;
   requiresImageUpload?: boolean;
+  optionalImageUpload?: boolean;
   existingExamples?: ExistingExampleRef[];
   useCaseFilter?: readonly string[];
   /** content_id for tracking (example page: `${templateId}:${exampleId}`; others: templateId). */
@@ -129,6 +133,7 @@ const LONG_VALUE_CHARS = 60;
 const PROMPT_PREVIEW_AUTOOPEN_MAX_CHARS = 700;
 
 export default function ReproduceWorkbench({
+  detailCard = false,
   locale,
   templateId,
   description,
@@ -138,6 +143,7 @@ export default function ReproduceWorkbench({
   basePrompt,
   allowGeneration,
   requiresImageUpload = false,
+  optionalImageUpload = false,
   existingExamples = [],
   trackingContentId,
   introVideoUrl,
@@ -196,6 +202,7 @@ export default function ReproduceWorkbench({
   // (B) The output format the Generate button produces. null = the default
   // "standard image" (base template generation); otherwise a workflow key whose
   // transform runs on Generate. Chosen ABOVE the Generate button.
+  const [expandedFormats, setExpandedFormats] = useState(false);
   const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
   // Chosen ratio for the "Resize for socials" format ("all" = every size).
   const [resizeAspect, setResizeAspect] = useState<string>("1x1");
@@ -446,16 +453,16 @@ export default function ReproduceWorkbench({
   const needsImage = requiresImageUpload && !referenceImageUrl;
   // In upload mode the reference upload is column 1; in source mode it stays in
   // column 2 (only rendered there for image2image templates).
-  const uploadInCol2 = col1.mode === "source" && requiresImageUpload;
+  const uploadInCol2 = col1.mode === "source" && (requiresImageUpload || optionalImageUpload);
   // "result" mode = a finished project loaded to keep producing. Column 2 is
   // hidden, so column 1 + column 3 widen to fill the 12-col grid.
   const resultMode = col1.mode === "result";
-  const col1Span = resultMode ? "lg:col-span-4" : "lg:col-span-3";
+  const col1Span = detailCard ? "lg:col-span-6" : resultMode ? "lg:col-span-4" : "lg:col-span-3";
   // (d) Design-work tiles now live in column 2 (as "output formats"), so column 2
   // is wider and column 3 (the result panel only) is narrower. Result mode keeps
   // the old split (col 2 is hidden; tiles fall back into the wide column 3).
-  const col2Span = "lg:col-span-5";
-  const col3Span = resultMode ? "lg:col-span-8" : "lg:col-span-4";
+  const col2Span = detailCard ? "lg:col-span-6" : "lg:col-span-5";
+  const col3Span = detailCard ? "lg:col-span-12" : resultMode ? "lg:col-span-8" : "lg:col-span-4";
 
   const onFormChange = (name: string, value: string) => {
     if (form[name] !== value && !editedTargets.current.has(trackingContentId)) {
@@ -862,9 +869,9 @@ export default function ReproduceWorkbench({
             {/* image2image upload lives in column 2 only in "source" mode. */}
             {uploadInCol2 && (
               <ReferenceImageUpload
-                required
+                required={requiresImageUpload}
                 label="Your image"
-                hint="Upload the photo to transform — the template is applied to it."
+                hint={optionalImageUpload ? "Describe your character or subject above, upload a reference image, or use both." : "Upload the photo to transform — the template is applied to it."}
                 signInLabel="Sign in to upload your image"
                 onChange={setReferenceImageUrl}
                 onUploadingChange={setIsUploadingImage}
@@ -924,14 +931,14 @@ export default function ReproduceWorkbench({
                     <span className="text-[11px] text-neutral-400">{CREDITS_COST} credits</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    {[{ key: null as string | null, label: "Standard image", icon: Wand2 }, ...genFormats].map((opt) => {
+                    {[{ key: null as string | null, label: "Standard image", icon: Wand2 }, ...visibleDetailFormats(genFormats, expandedFormats, selectedFormat)].map((opt) => {
                       const active = (opt.key ?? null) === selectedFormat;
                       const Icon = opt.icon;
                       return (
                         <button
                           key={opt.key ?? "__standard"}
                           type="button"
-                          onClick={() => setSelectedFormat(opt.key ?? null)}
+                          onClick={() => {setSelectedFormat(opt.key ?? null); trackAction({...tracking, contentId: `output-format-select:${opt.key ?? "standard"}:${trackingContentId}`}, "click");}}
                           aria-pressed={active}
                           className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-center transition ${
                             active
@@ -947,6 +954,8 @@ export default function ReproduceWorkbench({
                       );
                     })}
                   </div>
+
+                  <button type="button" onClick={() => setExpandedFormats(v => !v)} aria-expanded={expandedFormats} className="mt-2 cursor-pointer text-xs font-semibold text-purple-700 hover:underline">{expandedFormats ? "Fewer formats" : "More formats"}</button>
 
                   {/* (1) Resize aspect-ratio picker — shown only when the resize
                       format is selected. "All" produces the full social bundle. */}
@@ -1026,7 +1035,7 @@ export default function ReproduceWorkbench({
 
               {/* Quick actions — PDF packs + the lesson-video reveal. Not "generate"
                   outputs, so they stay one-click tiles separate from the selector. */}
-              {quickActions.length > 0 && (
+              {!detailCard && quickActions.length > 0 && (
                 <div className="border-t border-neutral-100 pt-3">
                   <div className="grid grid-cols-3 gap-2">{quickActions.map(tileButton)}</div>
                 </div>
@@ -1037,7 +1046,7 @@ export default function ReproduceWorkbench({
         )}
 
         {/* ── 3. RESULT ─────────────────────────────────────────────── */}
-        <div className={`flex flex-col ${col3Span}`}>
+        <div hidden={detailCard && !latestUrl && !directGenerating && !freeformGenerating && !shownVideoUrl} className={`${detailCard && !latestUrl && !directGenerating && !freeformGenerating && !shownVideoUrl ? "hidden" : "flex"} flex-col ${col3Span}`}>
           <div className="mb-2 flex items-baseline justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
               {resultMode ? "2 · Turn it into design work" : "3 · Result"}

@@ -182,6 +182,7 @@ async function getPageData(localeStr: string, slug: string, rawExampleId: string
     templateParameters,
     templateAllowGeneration,
     templateRequiresImageUpload,
+    templateOptionalImageUpload: templateView?.image_input === "optional",
     templateNeedsUserImage,
     templateIndexExamples: templateView?.index_examples,
     templateIntroVideoUrl: templateView?.intro_video_url,
@@ -366,6 +367,7 @@ export default async function NanoExampleDetailPage({
     templateParameters,
     templateAllowGeneration,
     templateRequiresImageUpload,
+    templateOptionalImageUpload,
     templateIntroVideoUrl,
     basePrompt,
     existingExamples,
@@ -463,10 +465,15 @@ export default async function NanoExampleDetailPage({
       {/* VerticalPageSchema — Pillar 2 ontology chip strip (example-level) */}
       <VerticalAttributeChips vertical={vertical} />
 
-      {/* Unified reproduce workbench — Source · Make-it-yours · Production tiles,
-          full width (the old "More like this" right rail is gone; related
-          images run full-width at the bottom). Mirrors the gallery surface so
-          the generate mental model is identical across template + gallery. */}
+      <section aria-label="Create and explore related images">
+        <ExampleImagesGrid
+          items={similarItems.length ? similarItems : gridItems}
+          locale={pageLocale}
+          maxRows={3}
+          fixedCols={6}
+          desktopOpensExample
+          showCaption
+          featuredContent={
       <ExampleReproduceSurface
         locale={rawLocale}
         templateId={templateId}
@@ -482,6 +489,7 @@ export default async function NanoExampleDetailPage({
         basePrompt={basePrompt}
         allowGeneration={templateAllowGeneration}
         requiresImageUpload={templateRequiresImageUpload}
+        optionalImageUpload={templateOptionalImageUpload}
         batchEnabled={templateBatch}
         exampleId={example.id}
         examplePageUrl={examplePageUrl}
@@ -517,7 +525,9 @@ export default async function NanoExampleDetailPage({
           )
         }
       />
-
+          }
+        />
+      </section>
       {/* Prev / next within the template's examples — kept for crawl +
           navigation now that the hero's overlay arrows are gone. */}
       {prevNext && (
@@ -537,35 +547,8 @@ export default async function NanoExampleDetailPage({
         </div>
       )}
 
-      <section className="mt-8">
-        {similarItems.length > 0 && (
-          <>
-            <h2 className="mb-4 text-lg font-bold text-neutral-900">
-              More like this
-            </h2>
-            {/* Full "More like this" set at the bottom (below the fold). The
-                old right-rail that showed the first 2 is gone — Column 3 is now
-                the production workbench — so the grid renders the complete set
-                from the first item. */}
-            <ExampleImagesGrid
-              curatedQueries={curatedQueries}
-              items={similarItems}
-              locale={pageLocale}
-              maxRows={2}
-              desktopOpensExample
-              showCaption
-            />
-          </>
-        )}
-        {similarItems.length === 0 && gridItems.length > 0 && (
-          <>
-            <h2 className="mb-4 text-lg font-bold text-neutral-900">
-              More from this template
-            </h2>
-            <ExampleImagesGrid curatedQueries={curatedQueries} items={gridItems} locale={pageLocale} maxRows={2} desktopOpensExample showCaption />
-          </>
-        )}
 
+      <section className="mt-8">
         <NanoTemplateDetailClient
           locale={pageLocale}
           template={{

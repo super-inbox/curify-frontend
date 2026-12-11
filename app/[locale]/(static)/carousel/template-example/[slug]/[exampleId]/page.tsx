@@ -168,6 +168,7 @@ export default async function TemplateExampleCarouselPage({
       templateParameters={templateParameters}
       templateAllowGeneration={templateAllowGeneration}
       templateRequiresImageUpload={templateRequiresImageUpload}
+      templateOptionalImageUpload={templateView?.image_input === "optional"}
       templateBatch={templateBatch}
       basePrompt={basePrompt}
       existingExamples={existingExamples}
