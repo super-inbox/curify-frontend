@@ -2,7 +2,7 @@
 
 ## Scope
 
-EN `/topics/character` and ZH `/zh/topics/character` retain their URLs and shared card styles. Updated title, description, visible introduction and Open Graph title explain the actual visual output. Three curated groups organize 20 existing templates: character profile cards (4), MBTI character cards (11), character design (5). Each group presents four existing artwork examples followed by its template choices. The remaining character visual templates and gallery prompts remain available below the collections. MBTI and character-IP topics have contextual links.
+EN `/topics/character` and ZH `/zh/topics/character` retain their URLs and shared card styles. Updated title, description, visible introduction and Open Graph title explain the actual visual output. Three curated groups organize 20 existing templates: character profile cards (4), MBTI character cards (11), character design (5). Each group presents one artwork card per template (4/11/5), directly linked to its template on mobile and desktop. The duplicate example-plus-template-list presentation has been removed. The remaining character visual templates and gallery prompts remain available below the collections. The remaining template list uses a compact, pale-gray bordered container and smaller heading to read as secondary navigation. MBTI and character-IP topics have contextual links.
 
 All 20 curated template detail pages have a contextual return link to the relevant character group in EN/ZH. Other templates and other locales retain their previous collection behavior. Existing canonical policy, index directives, sitemap, generation controls, pricing and source artwork are unchanged. This is visual artwork; chatbot import compatibility is not implied.
 
@@ -27,3 +27,7 @@ Evidence reuses the December 7 full-site GSC pull, Web final November 7–Decemb
 - `artist biography` 325 / 0 / 9.10: candidate only; verify biography-reading versus biography-making intent and current result owner before investing.
 
 These are query rows, not additive page totals. Position is not necessarily ordinary blue-link rank. The four clusters do not establish the same collection-architecture issue as character.
+
+## Follow-up simplification
+
+Removed the three duplicate template strips. Each of the 20 curated templates now has exactly one artwork tile with a template label and direct template destination on both desktop and mobile. Existing example-grid behavior elsewhere remains the default; direct template navigation is opt-in for these collections. The remaining visual templates use a quieter supplementary panel. Follow-up HTTP checks verify 4/11/5 rendered images and template links, no duplicate selection headings, and the secondary panel in both languages. Browser refresh encountered a CDP timeout in this follow-up, so its updated visual appearance was not re-confirmed in the browser.

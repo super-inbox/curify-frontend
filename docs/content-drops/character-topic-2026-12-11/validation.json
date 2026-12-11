@@ -65,5 +65,17 @@
     }
   ],
   "unrelated_nail_and_french_topic": "unchanged collection behavior",
-  "production_deployed": false
+  "production_deployed": false,
+  "simplification": {
+    "local_http": "passed EN/ZH",
+    "artwork_tiles_per_group": [
+      4,
+      11,
+      5
+    ],
+    "destination": "template page on desktop and mobile",
+    "duplicate_selection_headings": false,
+    "secondary_panel": "compact list, neutral background, smaller heading",
+    "browser_followup": "refresh timed out; updated appearance not visually re-confirmed"
+  }
 }

@@ -656,7 +656,8 @@ export default async function Page({ params }: Props) {
       )}
 
       <section className="mx-auto max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 mb-4">
+        <div className={characterHub ? "rounded-2xl border border-neutral-200 bg-neutral-50 p-4 sm:p-6" : undefined}>
+        <h2 className={characterHub ? "mb-2 text-xl font-semibold tracking-tight text-neutral-900" : "text-3xl font-semibold tracking-tight text-neutral-900 mb-4"}>
           {characterHub ? (localeStr === "zh" ? "更多人物视觉模板" : "More character visual templates") : templatesHeading}
         </h2>
         {characterHub && <p className="mb-4 text-sm text-neutral-600">{localeStr === "zh" ? "人物传记、海报与对比等更多形式；它们并非都属于角色卡。" : "Other formats include biographies, posters and comparisons; these are not all character cards."}</p>}
@@ -667,6 +668,7 @@ export default async function Page({ params }: Props) {
           showOtherTemplates={true}
           showOtherTemplateTitle={false}
         />
+        </div>
       </section>
 
       {/* Visible authored body for visual-format topics (how-to + uses + FAQ).
