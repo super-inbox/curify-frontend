@@ -1,5 +1,8 @@
 "use client";
 
+import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
+import type { NanoPromptBase } from "@/types/nanoPrompts";
+import { mixSearchExamples } from "@/lib/gallerySearch";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useClientSearchParams } from "@/lib/useClientSearchParams";
 import Link from "next/link";
@@ -287,8 +290,10 @@ export default function ExampleImagesGrid({
   imageContext,
   curatedQueries = [],
   showAllExamples = false,
+  galleryPrompts = [],
 }: {
   curatedQueries?: CuratedQueryCardData[];
+  galleryPrompts?: NanoPromptBase[];
   /** Small curated galleries can expose every example in the initial HTML. */
   showAllExamples?: boolean;
   items: Item[];
@@ -326,7 +331,8 @@ export default function ExampleImagesGrid({
 
   const [expanded, setExpanded] = useState(false);
 
-  const visible = showAllExamples || expanded ? items : items.slice(0, limit);
+  const combined = mixSearchExamples(items, galleryPrompts);
+  const visible = showAllExamples || expanded ? combined : combined.slice(0, limit);
 
   // Pre-compute the carousel context string (from + ids) once per render
   // so every card on this grid shares the same slice. usePathname /
@@ -348,7 +354,9 @@ export default function ExampleImagesGrid({
             {topRightCell}
           </div>
         ) : null}
-        {visible.map((it, i) => {
+        {visible.map((entry, i) => {
+          if (entry.kind === 'gallery') return <div key={`gallery:${entry.item.id}`} data-search-source="gallery"><PromptCard prompt={entry.item} /></div>;
+          const it = entry.item;
           // Hide the first N items on desktop only — they're already
           // visible in the companion rail above the fold. Mobile shows
           // all items because the rail is hidden there.
@@ -388,14 +396,14 @@ export default function ExampleImagesGrid({
         })}
       </div>
 
-      {!showAllExamples && items.length > limit && (
+      {!showAllExamples && combined.length > limit && (
         <div className="mt-5 flex justify-center">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
             className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-800 hover:bg-neutral-50"
           >
-            {expanded ? "See less" : `See more (${items.length - limit})`}
+            {expanded ? "See less" : `See more (${combined.length - limit})`}
           </button>
         </div>
       )}

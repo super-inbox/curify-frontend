@@ -19,9 +19,10 @@ import { nanoRegistry } from "@/lib/nano_utils";
 import { buildNanoFeedCards } from "@/lib/nano_page_data";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
 import RelatedTagsSection from "@/app/[locale]/_components/RelatedTagsSection";
-import PromptTryInTool from "./PromptTryInTool";
+import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
+import { resolveTopicPath } from "@/lib/topic_path_overrides";
 
-const TEMPLATE_CARDS_CAP = 30;
+const TEMPLATE_CARDS_CAP = 6;
 
 // Cache the prompt detail page for 4 hours with ISR. Prompts rarely
 // change and the page does a backend fetch per render, so caching
@@ -145,7 +146,8 @@ export default async function PromptDetailPage({
         perTemplateMaxImages: 2,
         strictLocale: false,
         translate: translateNano,
-        limit: 200,
+        templateIds: [...allowed],
+        limit: TEMPLATE_CARDS_CAP,
       });
       templateCards = all
         .filter((c) => allowed.has(c.template_id))
@@ -312,16 +314,10 @@ export default async function PromptDetailPage({
           subtitle="Tags from the same category clusters as this prompt."
         />
 
-        {/* W1.5 — Cross-link to a live tool. Every prompt detail page
-            gains one outbound link to /tools/* via tag-based match or
-            round-robin default. Previously the prompt-detail surface
-            had 0 outbound links to the tool family despite tools
-            having the highest per-page click yield. */}
-        <PromptTryInTool
-          locale={locale}
-          promptId={prompt.id}
-          tags={promptTags}
-        />
+        <section className="mt-10 pb-4">
+          <CuratedQueryFooter locale={locale} trackPrefix={`gallery-prompt-bottom:${prompt.id}`}
+            topics={[...new Set([...promptTags, ...mappedTopics])].map(tag => ({ slug: tag, label: tag, path: resolveTopicPath(tag) }))} />
+        </section>
       </main>
     </div>
   );

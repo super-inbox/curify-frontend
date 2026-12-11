@@ -1,7 +1,9 @@
+import galleryCatalog from "@/public/data/nanobanana.json";
+import { createGallerySearchIndex, searchGalleryIndex } from "@/lib/gallerySearch";
 import {makeExampleSubjectGate,makeExampleArtifactFit} from './exampleSubjectEvidence';
 import SearchTaskHelp from '@/app/[locale]/(public)/search/SearchTaskHelp';
 import { searchHelpIntent } from '@/lib/searchTaskHelp';
-import { productThreeViewGroups, retrievalQuery, needsConcreteSubject, concreteSubjectText, createSubjectMatcher, subjectGroups, sourceVideoUrl, matchesCuratedGallery } from "@/lib/searchQuality";
+import { productThreeViewGroups, retrievalQuery, needsConcreteSubject, concreteSubjectText, createSubjectMatcher, subjectGroups, sourceVideoUrl, matchesSubject, matchesCuratedGallery } from "@/lib/searchQuality";
 import VideoSourceChooser from "@/app/[locale]/(public)/search/VideoSourceChooser";
 import curatedGallery from "@/lib/generated/search-curated-gallery.json";
 import { withSearchAttribution } from "@/lib/search-attribution";
@@ -1369,13 +1371,14 @@ export async function buildSearchResults({ params, searchParams }: Props, option
       };
     });
 
-  // Gallery prompts: fetch from Redis when the query exactly matches a
-  // known nano-banana tag. Free-text queries skip this — we don't have
-  // a full-text search over gallery prompts yet. When the original
-  // query doesn't match a tag but one of the LLM rewrites does (e.g.
-  // user typed `唯美春天`, rewrite produced `watercolor` which IS a
-  // known tag), fetch for the first matching rewrite.
-  let galleryPrompts: NanoPromptBase[] = curatedGallery.filter(p => matchesCuratedGallery(query, p));
+  // Full-text gallery retrieval participates in the initial result pass.
+  const reviewedGallery = curatedGallery.filter(p => matchesCuratedGallery(query, p));
+  const reviewedIds = new Set(reviewedGallery.map(p => p.id));
+  let galleryPrompts: NanoPromptBase[] = [
+    ...reviewedGallery,
+    ...searchGalleryIndex(GALLERY_SEARCH_INDEX, query).filter(p =>
+      !reviewedIds.has(p.id) && matchesSubject(query, JSON.stringify(p))),
+  ].slice(0, 24);
   const galleryTagCandidates = subjectGroups(query).length ? [] : [query, ...usedRewrites.map((r) => r.toLowerCase().trim())];
   for (const candidate of options.phase === "initial" && !isBot ? [] : galleryTagCandidates) {
     if (galleryPrompts.length > 0) break;
@@ -1395,6 +1398,13 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     } catch (err) {
       console.error("Failed to fetch gallery prompts for tag", candidate, err);
     }
+  }
+
+  // Apply the same user-selected scope to both result sources.
+  if (effectiveWithin) galleryPrompts = galleryPrompts.filter(prompt => prompt.tags.includes(effectiveWithin));
+  if (intentSlug) {
+    const allowedTopics = getIntentClusterTopicSet(intentSlug);
+    galleryPrompts = galleryPrompts.filter(prompt => prompt.tags.some(tag => allowedTopics.has(tag)));
   }
 
   // Intent chip aggregator: derive exploration chips from topic co-occurrence
@@ -1454,3 +1464,5 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     />
   );
 }
+
+const GALLERY_SEARCH_INDEX = createGallerySearchIndex(galleryCatalog);

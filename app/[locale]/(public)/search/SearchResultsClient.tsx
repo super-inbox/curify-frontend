@@ -10,7 +10,6 @@ import { useTranslations } from "next-intl";
 
 import ExampleImagesGrid from "@/app/[locale]/(static)/nano-template/[slug]/ExampleImagesGrid";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
-import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
 import GenerableTemplatesSection from "./GenerableTemplatesSection";
 import TopicStrip, { type TopicStripItem } from "@/app/[locale]/_components/TopicStrip";
 import { resolveTopicPath } from "@/lib/topic_path_overrides";
@@ -408,13 +407,14 @@ function SearchResultsView({
           {/* Examples grid: same UI used on /topics, /nano-template
               detail, /inspiration-hub. Tracking, share, remix all carry over
               for free. */}
-          {gridItems.length > 0 && (
+          {(gridItems.length > 0 || galleryPrompts.length > 0) && (
             <section className="mb-10">
               <h2 className="mb-3 text-lg font-bold text-neutral-900">
                 Examples
               </h2>
               <ExampleImagesGrid
                 items={gridItems}
+                galleryPrompts={galleryPrompts}
                 locale={locale}
                 maxRows={3}
                 showCaption
@@ -443,29 +443,6 @@ function SearchResultsView({
             </section>
           )}
 
-          {/* Gallery prompts (bottom): Redis-backed nano-banana prompts
-              matching the query as an exact tag. Renders with the same
-              PromptCard used on /nano-banana-pro-prompts/tag/[slug]. */}
-          {galleryPrompts.length > 0 && (
-            <section className="mt-12">
-              <div className="mb-3 flex items-end justify-between gap-2">
-                <h2 className="text-lg font-bold text-neutral-900">
-                  Gallery Prompts
-                </h2>
-                <Link
-                  href={`/${locale}/nano-banana-pro-prompts/tag/${encodeURIComponent(query)}`}
-                  className="text-sm font-semibold text-blue-600 hover:text-blue-700"
-                >
-                  Browse all →
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {galleryPrompts.map((p) => (
-                  <PromptCard key={p.id} prompt={p} />
-                ))}
-              </div>
-            </section>
-          )}
         </>
       )}
 
