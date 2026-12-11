@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import LanguagePairSelector from "@/app/[locale]/_components/LanguagePairSelector";
 import ReferenceImageUpload from "@/app/[locale]/_components/ReferenceImageUpload";
 import CdnVideo from "@/app/[locale]/_components/CdnVideo";
+import { splitTemplateInputs } from "@/lib/template-input-layout";
 import { fillPrompt } from "@/lib/nano_pure";
 // Use the superset TemplateParameter (adds "daterange" + array placeholder) so
 // both the example page (nano_pure params) and the template-detail page
@@ -171,6 +172,12 @@ export default function ReproduceWorkbench({
   // demand. Hidden params stay in `form` (already seeded), so generation is
   // unaffected; only their inputs are tucked away to keep column 2 scannable.
   const [showAllParams, setShowAllParams] = useState(false);
+  const inputLayout = splitTemplateInputs(templateId, parameters);
+  const orderedParameters = inputLayout ? [...inputLayout.primary, ...inputLayout.advanced] : parameters;
+  const visibleInputCount = inputLayout ? inputLayout.primary.length : PARAM_COLLAPSE_AT;
+  const advancedInputCount = orderedParameters.length - visibleInputCount;
+  const isZh = locale.startsWith("zh");
+  useEffect(() => setShowAllParams(false), [templateId]);
   const [soonNote, setSoonNote] = useState<string | null>(null);
   const [, setTopUpContext] = useAtom(topUpContextAtom);
   const [unlockingClean, setUnlockingClean] = useState(false);
@@ -763,7 +770,14 @@ export default function ReproduceWorkbench({
           <div className="flex flex-1 flex-col gap-3">
             {parameters.length > 0 && (
               <div className="flex flex-col gap-3">
-                {(showAllParams ? parameters : parameters.slice(0, PARAM_COLLAPSE_AT)).map((p) => {
+                {inputLayout && (
+                  <p className="rounded-xl bg-purple-50 px-3 py-2 text-xs leading-relaxed text-purple-800">
+                    {templateId === "template-custom-character-card"
+                      ? (isZh ? "填写姓名和性格即可。称号与标签自动生成，视觉风格沿用样例；也可在高级设置中自定义。" : "Enter a name and personality. Titles and tags adapt automatically; the example visual style is preserved. Customize in Advanced settings.")
+                      : (isZh ? "先改这两项即可。其他设置已沿用样例，可在高级设置中调整。" : "Start with these two details. Other settings use the example defaults; adjust them in Advanced settings.")}
+                  </p>
+                )}
+                {(showAllParams ? orderedParameters : orderedParameters.slice(0, visibleInputCount)).map((p, index) => {
                   const value = form[p.name] ?? "";
                   const { displayPlaceholder, candidates } = normalizePrefills(p.placeholder);
                   const inputClass =
@@ -775,7 +789,8 @@ export default function ReproduceWorkbench({
                     isFreeText &&
                     (value.length > LONG_VALUE_CHARS || (displayPlaceholder?.length ?? 0) > LONG_VALUE_CHARS);
                   return (
-                    <div key={p.name}>
+                    <div key={p.name} className={inputLayout && index === visibleInputCount ? "border-t border-purple-100 pt-4" : undefined}>
+                      {inputLayout && index === visibleInputCount && <p className="mb-3 text-xs font-semibold text-purple-700">{isZh ? "高级设置" : "Advanced settings"}</p>}
                       <div className="mb-1 flex items-start justify-between gap-2">
                         <div className="text-xs font-semibold text-neutral-700">{p.label || p.name}</div>
                         {candidates.length > 0 && (
@@ -795,7 +810,7 @@ export default function ReproduceWorkbench({
                         )}
                       </div>
                       {p.type === "select" ? (
-                        <select value={value} onChange={(e) => onFormChange(p.name, e.target.value)} className={inputClass}>
+                        <select aria-label={p.label || p.name} value={value} onChange={(e) => onFormChange(p.name, e.target.value)} className={inputClass}>
                           {(p.options ?? []).map((opt) => (
                             <option key={opt} value={opt}>{opt}</option>
                           ))}
@@ -804,6 +819,7 @@ export default function ReproduceWorkbench({
                         <LanguagePairSelector value={value} onChange={(v) => onFormChange(p.name, v)} className={inputClass} />
                       ) : longText ? (
                         <textarea
+                          aria-label={p.label || p.name}
                           value={value}
                           onChange={(e) => onFormChange(p.name, e.target.value)}
                           placeholder={displayPlaceholder}
@@ -812,6 +828,7 @@ export default function ReproduceWorkbench({
                         />
                       ) : (
                         <input
+                          aria-label={p.label || p.name}
                           value={value}
                           onChange={(e) => onFormChange(p.name, e.target.value)}
                           placeholder={displayPlaceholder}
@@ -822,18 +839,21 @@ export default function ReproduceWorkbench({
                   );
                 })}
 
-                {parameters.length > PARAM_COLLAPSE_AT && (
+                {advancedInputCount > 0 && (
                   <button
                     type="button"
+                    aria-expanded={showAllParams}
                     onClick={() => setShowAllParams((v) => !v)}
-                    className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-purple-600 hover:text-purple-700"
+                    className="inline-flex w-fit cursor-pointer items-center gap-1 rounded-lg border border-purple-100 bg-purple-50 px-3 py-2 text-xs font-semibold text-purple-700 hover:bg-purple-100"
                   >
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform ${showAllParams ? "rotate-180" : ""}`}
                     />
-                    {showAllParams
-                      ? "Show fewer options"
-                      : `Show ${parameters.length - PARAM_COLLAPSE_AT} more option${parameters.length - PARAM_COLLAPSE_AT === 1 ? "" : "s"}`}
+                    {inputLayout
+                      ? (showAllParams
+                        ? (isZh ? "收起高级设置" : "Hide advanced settings")
+                        : (isZh ? `高级设置（${advancedInputCount}）` : `Advanced settings (${advancedInputCount})`))
+                      : (showAllParams ? "Show fewer options" : `Show ${advancedInputCount} more options`)}
                   </button>
                 )}
               </div>

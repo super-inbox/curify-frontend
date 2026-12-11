@@ -1,3 +1,4 @@
+import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
 import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
 // app/[locale]/nano-template/[slug]/example/[exampleId]/page.tsx
 
@@ -18,7 +19,6 @@ import { getWcTravelRecommendations } from "@/lib/wcTravelRail";
 import TopicNavRow from "@/app/[locale]/_components/TopicNavRow";
 import UseCaseChipsRow from "@/app/[locale]/_components/UseCaseChipsRow";
 import BulkDesignCallout from "@/app/[locale]/_components/BulkDesignCallout";
-import TopicStrip from "@/app/[locale]/_components/TopicStrip";
 import { resolveTopicPath } from "@/lib/topic_path_overrides";
 import { titleCaseFromSlug } from "@/lib/locale_utils";
 import { getTopicNavList } from "@/lib/topicRegistry";
@@ -625,11 +625,10 @@ export default async function NanoExampleDetailPage({
             pattern as the nano-template page bottom strip. */}
         {mergedTopics.length > 0 && (
           <section className="mt-10 pb-4">
-            <TopicStrip
+            <CuratedQueryFooter
               locale={rawLocale}
-              heading="Browse topics"
               trackPrefix={`example-bottom-strip:${slug}`}
-              items={mergedTopics.map((subSlug) => ({
+              topics={mergedTopics.map((subSlug) => ({
                 slug: subSlug,
                 path: resolveTopicPath(subSlug),
                 label: titleCaseFromSlug(subSlug),

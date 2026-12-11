@@ -5686,7 +5686,7 @@
     "id": "template-custom-character-card",
     "locales": {
       "en": {
-        "base_prompt": "（Custom Character Card Designer）You are a professional character card designer, specializing in creating vintage-style, tarot-inspired custom character profile posters. Based on the user's specified {gender}, {personality_traits}, and {character_archetype}, generate a vertical 3:4 premium custom character card, matching the dark fantasy, vintage aesthetic of the reference images. Card Layout: 1. Header: Large bold title \"{character_archetype} — {character_title} ({gender})\", ornate vintage decorative border. 2. Central Illustration: Cinematic hyper-detailed fantasy illustration of a {gender} character, visually embodying {personality_traits} and {character_archetype}, dark fantasy vintage oil painting style, cinematic lighting. 3. Bottom Text: TAGS (use the supplied tags: {tags}), NAME (use the supplied name: {character_name}), DESCRIPTION (150-200 word vivid character profile elaborating on {personality_traits}). Overall Style: Vintage tarot card aesthetic, ornate borders, aged paper texture, warm vintage color grading, clear typography, Curify watermark at top left, vertical 3:4 format, 4K ultra HD, direct image generation. Subject: Custom character card for {gender} with {personality_traits}.",
+        "base_prompt": "(Custom Character Card Designer) Create one premium fictional character profile card. Core identity: name = {character_name}; personality = {personality_traits}; gender = {gender}. Advanced creative settings: archetype = {character_archetype}; title = {character_title}; tags = {tags}.\nResolve settings before drawing: when an advanced setting says \"Auto — derive from personality\", invent that setting from the supplied personality. Never print the Auto instruction. Preserve explicitly customized advanced settings. Do not import sample identities or traits that were not requested.\nFixed visual style: vintage tarot-inspired dark fantasy illustration, ornate aged-paper border, warm cinematic oil-painting lighting, premium vertical 3:4 card. Keep this visual style even when the personality changes.\nLayout: header shows one concise character title exactly once; add an archetype subtitle only if it adds distinct meaning, never duplicate the title. Center: a detailed full-body character portrait expressing the specified personality. Bottom: NAME — {character_name} (preserve spelling exactly); TAGS — 4–6 short traits derived from personality unless custom tags were supplied; DESCRIPTION — a readable 60–90 word fictional profile consistent with the personality and portrait. Use clear, legible typography and a small Curify mark at the top left. Generate the finished card directly.",
         "parameters": [
           {
             "name": "gender",
@@ -5716,39 +5716,42 @@
             "label": "Character Archetype",
             "type": "text",
             "placeholder": [
+              "Auto — derive from personality",
               "The Silent Night Watchman",
               "The Solitary Strategist",
               "Fiery Little Sun",
               "Radiant Fireworks Girl",
               "Cool and Wild Rose"
             ],
-            "default": "Fiery Little Sun"
+            "default": "Auto — derive from personality"
           },
           {
             "name": "character_title",
             "label": "Character Title",
             "type": "text",
             "placeholder": [
+              "Auto — derive from personality",
               "The Silent Night Watchman",
               "The Solitary Strategist",
               "Fiery Little Sun",
               "Radiant Fireworks Girl",
               "Cool and Wild Rose"
             ],
-            "default": "Fiery Little Sun"
+            "default": "Auto — derive from personality"
           },
           {
             "name": "tags",
             "label": "Character Tags",
             "type": "text",
             "placeholder": [
+              "Auto — derive from personality",
               "Gentle Divinity, Forbearance, Empathizer, Lonely Guardian",
               "Rational asceticism, cunning, controlling, solitary genius",
               "Sunny, Energetic, Romantic, Sincere",
               "Passionate, Straightforward, Vivid, Authentic, Joyful, Brave",
               "Cool, Taciturn, Wild, Cold on the Outside, Warm on the Inside"
             ],
-            "default": "Sunny, Energetic, Romantic, Sincere"
+            "default": "Auto — derive from personality"
           },
           {
             "name": "character_name",

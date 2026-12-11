@@ -1958,9 +1958,9 @@
         "what": "Create an illustrated character profile with a portrait, name, personality traits and a short narrative in a vintage, tarot-inspired layout. These are visual cards for fictional characters, not downloadable chatbot definitions or SillyTavern/TavernAI import files. Text rendered inside a generated image may need correction.",
         "who": "For writers, illustrators and game concept artists exploring fictional personalities, fantasy characters or MBTI-inspired archetypes. The examples are creative character concepts, not personality assessments.",
         "how": [
-          "Choose an example or specify the character gender and personality traits.",
-          "Set the archetype and card title; an MBTI label can be used as a fictional character prompt.",
-          "Enter the name and tags that should appear on the card.",
+          "Choose an example, then enter the character name and personality traits.",
+          "Titles, archetypes and tags adapt to the personality by default. Open Advanced settings to customize them or change the gender; the example visual style is preserved.",
+          "Optionally upload a character reference image.",
           "Generate and review the portrait, name and text. Use the result as a visual character reference; image generation does not export a chatbot character file."
         ],
         "prompts": [
