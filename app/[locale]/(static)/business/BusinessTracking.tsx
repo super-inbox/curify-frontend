@@ -19,7 +19,7 @@ export default function BusinessTracking({ lang, children }: { lang: BusinessLan
   }, [lang, trackAction]);
 
   return (
-    <div id="business-page" lang={lang} className="mx-auto max-w-6xl px-5 py-10 text-neutral-900 sm:px-8 sm:py-10"
+    <div id="business-page" lang={lang} className="mx-auto w-full max-w-[1680px] px-4 py-10 text-neutral-900 md:px-6 lg:px-10"
       onClick={(event) => {
         const link = (event.target as Element).closest<HTMLElement>('[data-business-event]');
         if (!link || !event.currentTarget.contains(link)) return;

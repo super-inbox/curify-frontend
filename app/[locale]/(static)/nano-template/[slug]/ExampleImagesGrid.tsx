@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import CdnImage from "@/app/[locale]/_components/CdnImage";
 import ShareButton from "@/app/[locale]/_components/ShareButton";
 import { SITE_URL } from "@/lib/constants";
+import { getCanonicalPath } from "@/lib/canonical";
 import { toSlug, buildExampleImageAlt } from "@/lib/nano_pure";
 import { intentCtaLabel, intentCtaContentId } from "@/lib/output_intent";
 import { useClickTracking, useTracking, useVideoTracking } from "@/services/useTracking";
@@ -68,6 +69,7 @@ function ExampleImageCard({
   locale,
   carouselContext,
   desktopOpensExample = false,
+  opensTemplate = false,
   showCaption = false,
   imageContext,
 }: {
@@ -85,6 +87,8 @@ function ExampleImageCard({
    * example page actually converts at ~37%).
    */
   desktopOpensExample?: boolean;
+  /** Curated template collections route artwork directly to its template on every device. */
+  opensTemplate?: boolean;
   /**
    * When true, render a one-line truncated caption below the image with
    * the example's title. Off by default (preserves existing surfaces);
@@ -176,7 +180,7 @@ function ExampleImageCard({
       )}
       <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-4 opacity-0 transition-colors duration-200 group-hover:bg-black/20 group-hover:opacity-100">
         <span className="rounded-full bg-white/90 px-4 py-1.5 text-xs font-bold text-neutral-900 shadow backdrop-blur-sm">
-          {hasVideo ? "Play video →" : "View prompt →"}
+          {opensTemplate ? (locale === "zh" ? "查看模板 →" : "View template →") : hasVideo ? "Play video →" : "View prompt →"}
         </span>
       </div>
     </>
@@ -189,7 +193,11 @@ function ExampleImageCard({
 
   return (
     <div className="group rounded-3xl border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      {desktopOpensExample ? (
+      {opensTemplate ? (
+        <Link href={getCanonicalPath(locale, `/nano-template/${toSlug(item.templateId)}`)} onClick={tileOnClick} className="block relative overflow-hidden rounded-t-3xl">
+          {inner}
+        </Link>
+      ) : desktopOpensExample ? (
         <>
           {/* Mobile: carousel (Pinterest-style binge stays available) */}
           <Link
@@ -283,6 +291,7 @@ export default function ExampleImagesGrid({
   locale = "en",
   batch = false,
   desktopOpensExample = false,
+  opensTemplate = false,
   topRightCell,
   desktopHideFirstN = 0,
   showCaption = false,
@@ -302,6 +311,8 @@ export default function ExampleImagesGrid({
   batch?: boolean;
   /** See ExampleImageCard — bypasses the carousel on desktop. */
   desktopOpensExample?: boolean;
+  /** Curated template collections route artwork directly to its template on every device. */
+  opensTemplate?: boolean;
   /** Optional cell pinned to row 1, rightmost column (WC calendar widget etc.) */
   topRightCell?: React.ReactNode;
   /**
@@ -369,6 +380,7 @@ export default function ExampleImagesGrid({
                   locale={locale}
                   carouselContext={carouselContext}
                   desktopOpensExample={desktopOpensExample}
+                  opensTemplate={opensTemplate}
                   showCaption={showCaption}
                   imageContext={imageContext}
                 />
@@ -387,6 +399,7 @@ export default function ExampleImagesGrid({
                 locale={locale}
                 carouselContext={carouselContext}
                 desktopOpensExample={desktopOpensExample}
+                opensTemplate={opensTemplate}
                 showCaption={showCaption}
                 imageContext={imageContext}
               />

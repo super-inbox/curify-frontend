@@ -1,0 +1,81 @@
+{
+  "checked_on": "2026-12-11",
+  "environment": "local development port 3052",
+  "status": "passed",
+  "pages": [
+    {
+      "path": "/topics/character",
+      "http": 200,
+      "title": "AI Character Cards, MBTI & Character Design Templates | Curify Studio",
+      "h1": 1,
+      "canonical": "https://www.curify-ai.com/topics/character",
+      "groups": [
+        "profile-cards",
+        "mbti-characters",
+        "character-design"
+      ]
+    },
+    {
+      "path": "/nano-template/custom-character-card",
+      "http": 200,
+      "backlink": "/topics/character#profile-cards",
+      "canonical": "https://www.curify-ai.com/nano-template/custom-character-card"
+    },
+    {
+      "path": "/nano-template/mbti-ghibli",
+      "http": 200,
+      "backlink": "/topics/character#mbti-characters",
+      "canonical": "https://www.curify-ai.com/nano-template/mbti-ghibli"
+    },
+    {
+      "path": "/nano-template/character",
+      "http": 200,
+      "backlink": "/topics/character#character-design",
+      "canonical": "https://www.curify-ai.com/nano-template/character"
+    },
+    {
+      "path": "/zh/topics/character",
+      "http": 200,
+      "title": "AI 角色卡、MBTI 人物卡与角色设计模板 | Curify Studio",
+      "h1": 1,
+      "canonical": "https://www.curify-ai.com/zh/topics/character",
+      "groups": [
+        "profile-cards",
+        "mbti-characters",
+        "character-design"
+      ]
+    },
+    {
+      "path": "/zh/nano-template/custom-character-card",
+      "http": 200,
+      "backlink": "/zh/topics/character#profile-cards",
+      "canonical": "https://www.curify-ai.com/nano-template/custom-character-card"
+    },
+    {
+      "path": "/zh/nano-template/mbti-ghibli",
+      "http": 200,
+      "backlink": "/zh/topics/character#mbti-characters",
+      "canonical": "https://www.curify-ai.com/zh/nano-template/mbti-ghibli"
+    },
+    {
+      "path": "/zh/nano-template/character",
+      "http": 200,
+      "backlink": "/zh/topics/character#character-design",
+      "canonical": "https://www.curify-ai.com/zh/nano-template/character"
+    }
+  ],
+  "unrelated_nail_and_french_topic": "unchanged collection behavior",
+  "production_deployed": false,
+  "simplification": {
+    "local_http": "passed EN/ZH",
+    "artwork_tiles_per_group": [
+      4,
+      11,
+      5
+    ],
+    "destination": "template page on desktop and mobile",
+    "duplicate_selection_headings": false,
+    "secondary_panel": "compact list, neutral background, smaller heading",
+    "browser_followup": "refresh timed out; updated appearance not visually re-confirmed"
+  }
+}
