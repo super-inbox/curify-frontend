@@ -1,3 +1,5 @@
+import CharacterCollections from "@/app/[locale]/_components/CharacterCollections";
+import { CHARACTER_COLLECTION_TEMPLATE_IDS, hasCharacterCollections } from "@/lib/character_collections";
 import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import type { Metadata } from "next";
@@ -150,7 +152,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords,
     alternates: { canonical, languages },
     openGraph: {
-      title: `${displayName} | Nano Banana`,
+      title: slug === "character" && hasCharacterCollections(locale) ? title : `${displayName} | Nano Banana`,
       description,
       url: canonical,
     },
@@ -162,6 +164,7 @@ export default async function Page({ params }: Props) {
   setRequestLocale(localeStr);
 
   const contentLocale = resolveContentLocale(localeStr);
+  const characterHub = slug === "character" && hasCharacterCollections(localeStr);
 
   const tNano = await getTranslations({ locale: localeStr, namespace: "nano" });
   const translateNano = makeSafeTranslator(tNano);
@@ -497,7 +500,7 @@ export default async function Page({ params }: Props) {
               the fused rail — matches the inspiration-hub row pattern. Broad
               topics keep the sr-only treatment (their visible content is the
               example grid + format block). */}
-          {isNicheStyleTopic ? (
+          {isNicheStyleTopic || characterHub ? (
             <div className="mb-6 max-w-3xl">
               <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
                 {topicDisplayName}
@@ -509,7 +512,7 @@ export default async function Page({ params }: Props) {
                   description above; the fuller prose lives in the FAQ block
                   at the bottom, so we don't render two near-identical paras. */}
               {topicIntro ? (
-                <p className="sr-only whitespace-pre-line">{topicIntro}</p>
+                <p className={characterHub ? "mt-2 text-sm leading-6 text-neutral-600" : "sr-only whitespace-pre-line"}>{topicIntro}</p>
               ) : null}
             </div>
           ) : (
@@ -553,11 +556,13 @@ export default async function Page({ params }: Props) {
         </div>
       </section>
 
-      {(slug === 'character' || slug === 'mbti') && (
+      {(slug === 'mbti' || (slug === 'character' && !characterHub)) && (
         <section className="mx-auto max-w-[1600px] px-4 pb-6 sm:px-6 lg:px-8">
           <MBTIQuizCapsule />
         </section>
       )}
+
+      {characterHub && <CharacterCollections locale={localeStr} contentLocale={contentLocale} translate={translateNano} />}
 
       {/* Niche style-exploration topics: one fused rail (template examples +
           gallery prompts interleaved) instead of the separate grid + gallery
@@ -582,7 +587,7 @@ export default async function Page({ params }: Props) {
           ExampleImagesGrid on WC-family + sports pages. When the page
           has no gridItems, fall back to a standalone single-cell row.
           Auto-hides after July 19, 2026 via the widget itself. */}
-      {!isNicheStyleTopic && gridItems.length > 0 ? (
+      {!characterHub && !isNicheStyleTopic && gridItems.length > 0 ? (
         <section className="mx-auto max-w-[1600px] px-4 pb-8 sm:px-6 lg:px-8">
           <ExampleImagesGrid
             curatedQueries={curatedQueries}
@@ -652,11 +657,12 @@ export default async function Page({ params }: Props) {
 
       <section className="mx-auto max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 mb-4">
-          {templatesHeading}
+          {characterHub ? (localeStr === "zh" ? "更多人物视觉模板" : "More character visual templates") : templatesHeading}
         </h2>
+        {characterHub && <p className="mb-4 text-sm text-neutral-600">{localeStr === "zh" ? "人物传记、海报与对比等更多形式；它们并非都属于角色卡。" : "Other formats include biographies, posters and comparisons; these are not all character cards."}</p>}
         <NanoTemplateDetailClient
           locale={localeStr}
-          otherNanoCards={nanoCards.map(toTemplateStripCard)}
+          otherNanoCards={nanoCards.filter(card => !characterHub || !CHARACTER_COLLECTION_TEMPLATE_IDS.has(card.template_id)).map(toTemplateStripCard)}
           showReproduce={false}
           showOtherTemplates={true}
           showOtherTemplateTitle={false}

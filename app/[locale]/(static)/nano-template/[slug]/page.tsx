@@ -1,3 +1,4 @@
+import CharacterCollectionLink from "@/app/[locale]/_components/CharacterCollectionLink";
 import { GENERATION_DESTINATIONS } from "@/lib/generation-destinations";
 import { redirect as redirectToTool } from "next/navigation";
 import Link from "next/link";
@@ -210,6 +211,7 @@ export default async function NanoTemplatePage({ params }: Props) {
           <div>
             <h1 className="text-2xl font-bold text-neutral-900">{h1}</h1>
             <p className="mt-2 text-sm text-neutral-600">{intro}</p>
+            <CharacterCollectionLink templateId={templateId} locale={pageLocale} />
 
             {/* VerticalPageSchema v1 — Pillar 2 ontology chip strip */}
             <VerticalAttributeChips vertical={vertical} />
