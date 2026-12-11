@@ -62,3 +62,9 @@ describe('shared camera lifecycle', () => {
     Recorder.isTypeSupported.mockImplementation(type => type === 'video/webm');
   });
 });
+
+it('prefers MP4 over WebM when both are supported without renaming the bytes', () => {
+ Recorder.isTypeSupported.mockImplementation(() => true); createVideoRecorder(stream);
+ expect(Recorder.instances.at(-1)?.options?.mimeType).toBe('video/mp4;codecs=avc1.42E01E');
+ Recorder.isTypeSupported.mockImplementation(type => type === 'video/webm');
+});

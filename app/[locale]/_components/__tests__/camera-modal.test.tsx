@@ -19,14 +19,14 @@ vi.mock('../Icon', () => ({ default: () => null }));
 vi.mock('../CameraVideoInput', () => ({ default: ({ onConfirm, onCancel, audio, maxSeconds }: any) => <div>Capture {String(audio)} {maxSeconds}<button onClick={() => void onConfirm({ file: new File(['webm'], 'camera-recording.webm', { type: 'video/webm' }), durationSeconds: 119.5 })}>Confirm take</button><button onClick={onCancel}>Cancel capture</button></div> }));
 beforeEach(() => { sessionStorage.clear(); window.history.replaceState({}, "", "/"); mocks.upload.mockReset(); mocks.create.mockReset(); URL.createObjectURL = vi.fn(() => 'blob:recorded'); URL.revokeObjectURL = vi.fn(); });
 afterEach(cleanup);
-function setup(job: 'asl_translation' | 'subtitle_only' = 'asl_translation') {
+function setup(job: 'asl_translation' | 'subtitle_only' | 'video_transcript' = 'asl_translation') {
   const store = createStore(); store.set(modalAtom, 'add'); store.set(userAtom, { user_id: 999, non_expiring_credits: 100 } as any);
   store.set(createJobContextAtom, { toolId: job, slug: job, job_type: job });
   render(<Provider store={store}><CreateNewModal /></Provider>); return store;
 }
 it('uploads the confirmed actual MIME then opens existing settings, without creating a paid project', async () => {
   mocks.upload.mockResolvedValue({ video_id: 'test-video', blob_url: 'https://test.invalid/video.mp4' });
-  const store = setup(); fireEvent.click(screen.getByText('Record an ASL video · up to 2 minutes'));
+  const store = setup(); fireEvent.click(screen.getByText('Record video'));
   expect(screen.getByText('Capture false 120')).toBeTruthy(); expect(mocks.upload).not.toHaveBeenCalled();
   fireEvent.click(screen.getByText('Confirm take')); await waitFor(() => expect(store.get(modalAtom)).toBe('setting'));
   expect(mocks.upload.mock.calls[0][0].type).toBe('video/webm'); expect(mocks.create).not.toHaveBeenCalled();
@@ -34,18 +34,22 @@ it('uploads the confirmed actual MIME then opens existing settings, without crea
 });
 it('does not reopen settings after a late upload finishes on a closed modal', async () => {
   let resolve!: (v: any) => void; mocks.upload.mockReturnValue(new Promise(r => { resolve = r; }));
-  const store = setup(); fireEvent.click(screen.getByText('Record an ASL video · up to 2 minutes')); fireEvent.click(screen.getByText('Confirm take'));
+  const store = setup(); fireEvent.click(screen.getByText('Record video')); fireEvent.click(screen.getByText('Confirm take'));
   act(() => store.set(modalAtom, null)); await act(async () => resolve({ video_id: 'late', blob_url: 'https://test.invalid/late' }));
   expect(store.get(modalAtom)).toBeNull(); expect(mocks.create).not.toHaveBeenCalled();
 });
-it('does not introduce a camera button to other translation tools', () => {
-  setup('subtitle_only'); expect(screen.queryByText('Record an ASL video · up to 2 minutes')).toBeNull(); expect(screen.getByText('File upload')).toBeTruthy();
+it('offers the same three sources for subtitles and captures microphone audio without changing the task', () => {
+ const store=setup('subtitle_only'); expect(screen.getByText('File upload')).toBeTruthy();
+ expect(screen.getByRole('button',{name:'YouTube'})).toBeTruthy();
+ fireEvent.click(screen.getByText('Record video')); expect(screen.getByText('Capture true 120')).toBeTruthy();
+ expect(store.get(createJobContextAtom)?.job_type).toBe('subtitle_only');
+ fireEvent.click(screen.getByText('Cancel capture')); expect(screen.getByText('File upload')).toBeTruthy();
 });
 
 it('defaults to English and None, updates the quote, and submits an explicit stock voice', async () => {
   mocks.upload.mockResolvedValue({video_id:'v',blob_url:'https://test.invalid/v.mp4'});
   mocks.estimate.mockResolvedValue(20);mocks.create.mockResolvedValue({project_id:'p'});
-  const store=setup();fireEvent.click(screen.getByText('Record an ASL video · up to 2 minutes'));
+  const store=setup();fireEvent.click(screen.getByText('Record video'));
   fireEvent.click(screen.getByText('Confirm take'));await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
   expect(screen.getByText('English')).toBeTruthy();expect(screen.getByText('16')).toBeTruthy();
   fireEvent.click(screen.getByText('Female'));expect(screen.getByText('20')).toBeTruthy();
@@ -58,7 +62,7 @@ it('defaults to English and None, updates the quote, and submits an explicit sto
 });
 it('does not submit a voiced task if the backend quote differs', async () => {
   mocks.upload.mockResolvedValue({video_id:'v',blob_url:'https://test.invalid/v.mp4'});mocks.estimate.mockResolvedValue(16);
-  const store=setup();fireEvent.click(screen.getByText('Record an ASL video · up to 2 minutes'));
+  const store=setup();fireEvent.click(screen.getByText('Record video'));
   fireEvent.click(screen.getByText('Confirm take'));await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
   fireEvent.click(screen.getByText('Male'));fireEvent.click(screen.getByText('Translate Signing'));
   await waitFor(()=>expect(mocks.estimate).toHaveBeenCalled());expect(mocks.create).not.toHaveBeenCalled();
@@ -91,12 +95,14 @@ it('ignores a late YouTube metadata response after closing', async () => {
   let resolve!: (value:any)=>void;
   mocks.metadata.mockReturnValue(new Promise(r=>{resolve=r;}));
   const store=setup();
+  fireEvent.click(screen.getByRole('button',{name:'YouTube'}));
   fireEvent.change(screen.getByPlaceholderText('https://www.youtube.com/shorts/t84v79KXbFY'),{target:{value:'https://www.youtube.com/watch?v=example'}});
   fireEvent.click(screen.getByText('Check'));
   act(()=>store.set(modalAtom,null));
   await act(async()=>resolve({duration_seconds:90,title:'Late video'}));
   act(()=>store.set(modalAtom,'add'));
   expect(screen.queryByText('Late video')).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'YouTube'}));
   expect(screen.getByText('Check')).toBeTruthy();
 });
 
@@ -157,4 +163,10 @@ it('hands a recorded sidebar video to ASL settings from the default context',asy
  expect(screen.getByText('Translate Signing')).toBeTruthy();
  expect(screen.getByText('English')).toBeTruthy();
  expect(mocks.create).not.toHaveBeenCalled();
+});
+
+it('allows recording with audio for transcription while keeping its task configuration', () => {
+ const store=setup('video_transcript'); fireEvent.click(screen.getByText('Record video'));
+ expect(screen.getByText('Capture true 120')).toBeTruthy();
+ expect(store.get(createJobContextAtom)?.job_type).toBe('video_transcript');
 });
