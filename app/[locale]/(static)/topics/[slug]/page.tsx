@@ -574,6 +574,8 @@ export default async function Page({ params }: Props) {
         </section>
       )}
 
+      {slug === "fashion" && (localeStr === "en" || localeStr === "zh") && <aside className="mx-auto max-w-[1600px] px-4 pb-6 sm:px-6 lg:px-8"><a href="/resources/fashion-sketch-templates" className="text-sm font-semibold text-purple-700 underline">{localeStr === "zh" ? "空白服装草图：下载打印 PDF 与可编辑 SVG（英文资源）→" : "Blank fashion sketch worksheets: free printable PDFs and editable SVGs →"}</a></aside>}
+
       {/* Tool-first topics (selfie): the upload workbench leads, above the
           example grid. */}
       {workbenchAboveExamples && workbenchSection}

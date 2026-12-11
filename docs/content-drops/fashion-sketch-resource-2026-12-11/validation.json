@@ -1,0 +1,140 @@
+{
+  "local_only": true,
+  "checks": [
+    {
+      "path": "/resources/fashion-sketch-templates",
+      "http": 200,
+      "canonical": [
+        "https://www.curify-ai.com/resources/fashion-sketch-templates"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/LICENSE.txt",
+      "http": 200,
+      "bytes": 639,
+      "content_type": "text/plain; charset=UTF-8"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/front-back-a4.pdf",
+      "http": 200,
+      "bytes": 3146,
+      "content_type": "application/pdf"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/front-back-letter.pdf",
+      "http": 200,
+      "bytes": 3135,
+      "content_type": "application/pdf"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/front-back.svg",
+      "http": 200,
+      "bytes": 4951,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/single-a4.pdf",
+      "http": 200,
+      "bytes": 2927,
+      "content_type": "application/pdf"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/single-letter.pdf",
+      "http": 200,
+      "bytes": 2917,
+      "content_type": "application/pdf"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/single.svg",
+      "http": 200,
+      "bytes": 4567,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/six-ideas-a4.pdf",
+      "http": 200,
+      "bytes": 4738,
+      "content_type": "application/pdf"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/six-ideas-letter.pdf",
+      "http": 200,
+      "bytes": 4730,
+      "content_type": "application/pdf"
+    },
+    {
+      "asset": "/resources/fashion-sketches-v1/six-ideas.svg",
+      "http": 200,
+      "bytes": 11839,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "path": "/fr/resources/fashion-sketch-templates",
+      "http": 200,
+      "canonical": [
+        "https://www.curify-ai.com/resources/fashion-sketch-templates"
+      ],
+      "robots": [
+        "noindex, follow"
+      ]
+    },
+    {
+      "entry": "/nano-template/fashion-inspired-gown-design-sheet",
+      "resource_link": true
+    },
+    {
+      "entry": "/zh/nano-template/fashion-inspired-gown-design-sheet",
+      "resource_link": true
+    },
+    {
+      "entry": "/topics/fashion",
+      "resource_link": true
+    },
+    {
+      "entry": "/zh/topics/fashion",
+      "resource_link": true
+    },
+    {
+      "pdf": "front-back-a4.pdf",
+      "pages": 1,
+      "size": "595.276 x 841.89 pts (A4)"
+    },
+    {
+      "pdf": "front-back-letter.pdf",
+      "pages": 1,
+      "size": "612 x 792 pts (letter)"
+    },
+    {
+      "pdf": "single-a4.pdf",
+      "pages": 1,
+      "size": "595.276 x 841.89 pts (A4)"
+    },
+    {
+      "pdf": "single-letter.pdf",
+      "pages": 1,
+      "size": "612 x 792 pts (letter)"
+    },
+    {
+      "pdf": "six-ideas-a4.pdf",
+      "pages": 1,
+      "size": "595.276 x 841.89 pts (A4)"
+    },
+    {
+      "pdf": "six-ideas-letter.pdf",
+      "pages": 1,
+      "size": "612 x 792 pts (letter)"
+    }
+  ],
+  "sitemap": "EN only",
+  "browser": {
+    "desktop_width": 1280,
+    "desktop_document_width": 1266,
+    "mobile_width": 390,
+    "mobile_document_width": 376,
+    "three_previews_loaded": true,
+    "prefilled_gown_brief_and_reciprocal_link": "verified; no generation run"
+  }
+}
