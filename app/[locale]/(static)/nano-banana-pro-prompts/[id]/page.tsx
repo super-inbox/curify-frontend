@@ -14,11 +14,9 @@ import type { NanoPrompt } from "@/types/nanoPrompts";
 import PromptCard from "../PromptCard";
 import { resolveContentLocale, makeSafeTranslator } from "@/lib/locale_utils";
 import { getTopicsForTag, getTemplatesForTopic } from "@/lib/topicRegistry";
-import { getRelatedTagsForPrompt } from "@/lib/relatedTags";
 import { nanoRegistry } from "@/lib/nano_utils";
 import { buildNanoFeedCards } from "@/lib/nano_page_data";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
-import RelatedTagsSection from "@/app/[locale]/_components/RelatedTagsSection";
 import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
 import { resolveTopicPath } from "@/lib/topic_path_overrides";
 
@@ -279,7 +277,7 @@ export default async function PromptDetailPage({
               Related Images
             </h2>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {related.map((p) => (
                 <PromptCard key={p.id} prompt={p} />
               ))}
@@ -306,13 +304,6 @@ export default async function PromptDetailPage({
             />
           </section>
         )}
-
-        <RelatedTagsSection
-          tags={getRelatedTagsForPrompt(promptTags, { limit: 12, liveOnly: true })}
-          locale={locale}
-          title="Related Tags"
-          subtitle="Tags from the same category clusters as this prompt."
-        />
 
         <section className="mt-10 pb-4">
           <CuratedQueryFooter locale={locale} trackPrefix={`gallery-prompt-bottom:${prompt.id}`}

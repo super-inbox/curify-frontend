@@ -18,8 +18,8 @@ export default function CharacterCollections({ locale, contentLocale, translate 
       const examples = group.templateIds.flatMap(id => buildTemplateImageGridItems(getImageViewsForTemplate(nanoRegistry, id, contentLocale).slice(0, 1)).map(item => ({ ...item, title: cards.find(card => card.template_id === id)?.category || item.title })));
       return <section key={group.id} id={group.id} className="mb-10 scroll-mt-6" aria-labelledby={`${group.id}-heading`}>
         <h2 id={`${group.id}-heading`} className="text-2xl font-semibold tracking-tight text-neutral-900">{zh ? group.zh : group.en}</h2>
-        <p className="mt-2 mb-4 max-w-3xl text-sm leading-6 text-neutral-600">{zh ? group.descriptionZh : group.description}</p>
-        <ExampleImagesGrid items={examples} locale={locale} fixedCols={4} showAllExamples opensTemplate showCaption imageContext={zh ? group.zh : group.en} />
+        <p className="mt-2 mb-4 text-sm leading-6 text-neutral-600">{zh ? group.descriptionZh : group.description}</p>
+        <ExampleImagesGrid items={examples} locale={locale} fixedCols={6} showAllExamples opensTemplate showCaption imageContext={zh ? group.zh : group.en} />
         {group.id === 'mbti-characters' && <Link href={getCanonicalPath(locale, '/topics/mbti')} className="mt-3 inline-block text-sm font-semibold text-purple-700 underline">{zh ? '浏览更多 MBTI 人物内容 →' : 'Explore more MBTI character visuals →'}</Link>}
         {group.id === 'character-design' && <Link href={getCanonicalPath(locale, '/topics/character-ip')} className="mt-3 inline-block text-sm font-semibold text-purple-700 underline">{zh ? '浏览更多角色 IP 设计 →' : 'Explore more character IP design →'}</Link>}
       </section>;

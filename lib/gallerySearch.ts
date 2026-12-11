@@ -1,7 +1,8 @@
 import type { NanoPromptBase } from "@/types/nanoPrompts";
 type GalleryRecord = { id: number; title: string; description?: string; promptText?: string; prompt?: string; imageUrl?: string; imageURL?: string; tags?: string[]; aliases?: string[] };
 const normalize = (text: string) => (text ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const stem = (word: string) => /^[a-z]{4,}s$/.test(word) ? word.slice(0, -1) : word;
+const irregularPlurals: Record<string, string> = { women: 'woman', men: 'man', people: 'person' };
+const stem = (word: string) => irregularPlurals[word] ?? (/^[a-z]{4,}s$/.test(word) ? word.slice(0, -1) : word);
 const tokens = (text: string) => normalize(text).split(/\s+/).filter(Boolean).map(stem);
 const stop = new Set(['a', 'an', 'the', 'of', 'with', 'and', 'for', 'create', 'generate', 'please']);
 export function createGallerySearchIndex(records: readonly GalleryRecord[]) {

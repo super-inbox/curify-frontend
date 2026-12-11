@@ -88,6 +88,7 @@ function TemplateStripCard({ card, trackPrefix = "template-strip", visual = fals
   return (
     <Link
       href={href}
+      data-browse-preview={thumbnail ? JSON.stringify({title:card.category || card.id,image:thumbnail,createHref:`${href}#reproduce`,detailHref:href,kind:"template"}) : undefined}
       ref={(node) => { viewRef.current = visual ? node : null; }}
       onClick={trackCardClick}
       className={visual
@@ -108,7 +109,7 @@ function TemplateStripCard({ card, trackPrefix = "template-strip", visual = fals
             alt=""
             fill
             sizes={visual ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px" : "48px"}
-            className={visual ? "object-contain p-3 transition-transform duration-200 group-hover:scale-[1.03]" : "object-cover"}
+            className={visual ? "object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]" : "object-cover"}
             loading="lazy"
           />
         </div>

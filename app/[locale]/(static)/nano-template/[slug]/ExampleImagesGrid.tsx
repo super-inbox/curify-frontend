@@ -192,7 +192,7 @@ function ExampleImageCard({
   };
 
   return (
-    <div className="group rounded-3xl border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div data-browse-preview={!hasVideo && !item.batch ? JSON.stringify({title:item.title,image:item.preview,createHref:remixHref,detailHref:examplePageHref,kind:"template"}) : undefined} className="group rounded-3xl border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       {opensTemplate ? (
         <Link href={getCanonicalPath(locale, `/nano-template/${toSlug(item.templateId)}`)} onClick={tileOnClick} className="block relative overflow-hidden rounded-t-3xl">
           {inner}
@@ -359,7 +359,7 @@ export default function ExampleImagesGrid({
 
   return (
     <div>
-      <div className={fixedCols === 4 ? "grid grid-cols-2 gap-3 sm:grid-cols-4" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"}>
+      <div className={fixedCols === 4 ? "grid grid-cols-2 gap-3 sm:grid-cols-4" : fixedCols === 6 ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"}>
         {topRightCell ? (
           <div className="col-start-2 row-start-1 sm:col-start-3 lg:col-start-5 xl:col-start-6">
             {topRightCell}

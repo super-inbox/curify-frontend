@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Copy, Check, Sparkles } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import CdnImage from '@/app/[locale]/_components/CdnImage';
 import type { NanoPromptBase } from '@/types/nanoPrompts';
@@ -31,6 +31,7 @@ const normalizeCdnImageUrl = (imageUrl: string | null | undefined): string => {
 
 export default function PromptCard({ prompt }: PromptCardProps) {
   const t = useTranslations('actionButtons');
+  const locale = useLocale();
   const [copied, setCopied] = useState(false);
   const [hasImgError, setHasImgError] = useState(false);
 
@@ -59,6 +60,7 @@ export default function PromptCard({ prompt }: PromptCardProps) {
   return (
     <Link
       href={`/nano-banana-pro-prompts/${prompt.id}`}
+      data-browse-preview={JSON.stringify({title:prompt.title,image:normalizedUrl,createHref:`/${locale}/nano-banana-pro-prompts/${prompt.id}`,detailHref:`/${locale}/nano-banana-pro-prompts/${prompt.id}`,kind:"gallery"})}
       onClick={trackClick}
       className="group block overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
       aria-label={`View details for ${prompt.title}`}
@@ -102,7 +104,7 @@ export default function PromptCard({ prompt }: PromptCardProps) {
             this just makes the generate intent the visible lead instead of
             Copy. Copy is demoted to a secondary icon-only action. */}
         <div className="mt-2 flex items-center gap-2">
-          <span className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-purple-600 px-3 py-1.5 text-xs font-bold text-white transition-colors group-hover:bg-purple-700">
+          <span data-browse-direct className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-purple-600 px-3 py-1.5 text-xs font-bold text-white transition-colors group-hover:bg-purple-700">
             <Sparkles className="h-3.5 w-3.5" />
             {t('remixThis')}
           </span>

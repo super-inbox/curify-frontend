@@ -8,6 +8,7 @@ import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
 import ExampleImagesGrid from "@/app/[locale]/(static)/nano-template/[slug]/ExampleImagesGrid";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
 import GenerableTemplatesSection from "./GenerableTemplatesSection";
@@ -407,14 +408,13 @@ function SearchResultsView({
           {/* Examples grid: same UI used on /topics, /nano-template
               detail, /inspiration-hub. Tracking, share, remix all carry over
               for free. */}
-          {(gridItems.length > 0 || galleryPrompts.length > 0) && (
+          {gridItems.length > 0 && (
             <section className="mb-10">
               <h2 className="mb-3 text-lg font-bold text-neutral-900">
                 Examples
               </h2>
               <ExampleImagesGrid
                 items={gridItems}
-                galleryPrompts={galleryPrompts}
                 locale={locale}
                 maxRows={3}
                 showCaption
@@ -443,6 +443,14 @@ function SearchResultsView({
             </section>
           )}
 
+          {galleryPrompts.length > 0 && (
+            <section className="mt-10" aria-label="Gallery prompts">
+              <h2 className="mb-3 text-lg font-bold text-neutral-900">Gallery prompts</h2>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                {galleryPrompts.map(prompt => <PromptCard key={prompt.id} prompt={prompt} />)}
+              </div>
+            </section>
+          )}
         </>
       )}
 

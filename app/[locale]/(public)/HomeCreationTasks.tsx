@@ -21,7 +21,6 @@ export default function HomeCreationTasks({ surface = 'home' }: { surface?: 'hom
         </div>}
         <div className="p-3"><h3 className="text-base font-bold leading-snug group-hover:text-purple-700">{task.title[ix]}</h3><p className="mt-2 text-sm leading-5 text-neutral-600">{task.description[ix]}</p></div>
       </Link>
-      {task.id === 'asl' && <p className="px-3 pb-3 text-xs leading-4 text-neutral-500">{zh ? 'Sign in Motion · 关键点为演示叠加，非导出效果。' : 'Sign in Motion · Tracking overlay is for demonstration, not the exported result.'}</p>}
       {surface === 'business' && <div className="border-t border-neutral-100 px-3 py-3"><Link locale={lang} href={{ pathname: '/contact', query: { subject: `${zh ? '批量制作' : 'Bulk production'}: ${task.title[ix]}`, source: `business:${lang}:task:${task.id}`, task_id: task.id } }} onClick={() => trackAction({ contentId: `business-task:${task.id}:inquiry`, contentType: 'menu_link' }, 'click')} className="text-sm font-semibold text-purple-700 hover:underline">{zh ? '批量制作 / 咨询合作 →' : 'Bulk production / discuss a project →'}</Link></div>}
     </article>)}</div>
 

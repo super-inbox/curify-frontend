@@ -1,3 +1,4 @@
+import BrowsePreviewLocal from "../_components/BrowsePreviewLocal";
 import CreateNewModal from "@/app/[locale]/(static)/tools/CreateNewModal";
 import "../../globals.css";
 import { NextIntlClientProvider } from "next-intl";
@@ -65,6 +66,7 @@ export default function SiteShell({
                 <TopUpModal />
                 <SignDrawer />
                 <CreateNewModal />
+                <BrowsePreviewLocal locale={locale} />
 
                 <SiteTopBar locale={locale} />
 

@@ -97,6 +97,7 @@ function ExampleTile({
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:border-neutral-300 hover:shadow-lg">
       <Link
+        data-browse-preview={JSON.stringify({title:tile.title,image:tile.preview,createHref:remixHref,detailHref:examplePageHref,kind:"template"})}
         href={examplePageHref}
         onClick={trackClick}
         className="relative aspect-[1/1] overflow-hidden bg-neutral-50"
@@ -161,6 +162,7 @@ function GalleryPromptTile({
   return (
     <Link
       href={href}
+      data-browse-preview={JSON.stringify({title:prompt.title,image:prompt.image_url,createHref:href,detailHref:href,kind:"gallery"})}
       onClick={trackClick}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 via-purple-50 to-indigo-50 p-3 shadow-md transition-all duration-300 hover:border-indigo-300 hover:shadow-2xl"
     >
