@@ -1,3 +1,4 @@
+import detailGrid from "@/app/[locale]/_components/DetailBrowseGrid.module.css";
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,14 +15,13 @@ import type { NanoPrompt } from "@/types/nanoPrompts";
 import PromptCard from "../PromptCard";
 import { resolveContentLocale, makeSafeTranslator } from "@/lib/locale_utils";
 import { getTopicsForTag, getTemplatesForTopic } from "@/lib/topicRegistry";
-import { getRelatedTagsForPrompt } from "@/lib/relatedTags";
 import { nanoRegistry } from "@/lib/nano_utils";
 import { buildNanoFeedCards } from "@/lib/nano_page_data";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
-import RelatedTagsSection from "@/app/[locale]/_components/RelatedTagsSection";
-import PromptTryInTool from "./PromptTryInTool";
+import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
+import { resolveTopicPath } from "@/lib/topic_path_overrides";
 
-const TEMPLATE_CARDS_CAP = 30;
+const TEMPLATE_CARDS_CAP = 6;
 
 // Cache the prompt detail page for 4 hours with ISR. Prompts rarely
 // change and the page does a backend fetch per render, so caching
@@ -145,7 +145,8 @@ export default async function PromptDetailPage({
         perTemplateMaxImages: 2,
         strictLocale: false,
         translate: translateNano,
-        limit: 200,
+        templateIds: [...allowed],
+        limit: TEMPLATE_CARDS_CAP,
       });
       templateCards = all
         .filter((c) => allowed.has(c.template_id))
@@ -235,11 +236,9 @@ export default async function PromptDetailPage({
           </div>
         </header>
 
-        {/* Unified reproduce surface — Source · Make-it-yours · Production
-            tiles, full width (the old "More like this" right rail is removed;
-            related images below now run full width from the first item). All
-            generations ride the freeform pipeline (NANO_FREEFORM_GENERATION)
-            and land in the user's workspace. */}
+        <section aria-label="Create and explore related images">
+          <div className={detailGrid.grid}>
+            <div className={detailGrid.lead}>
         <GalleryReproduceSurface
           locale={locale}
           promptId={prompt.id}
@@ -251,7 +250,10 @@ export default async function PromptDetailPage({
           shareUrl={buildPromptPath(locale, prompt.id)}
           title={prompt.title}
         />
-
+            </div>
+            {related.map(p => <PromptCard key={p.id} prompt={p} />)}
+          </div>
+        </section>
         {/* Prev / next within the related set — kept for crawl + navigation
             now that the hero's overlay arrows are gone. */}
         {prevNext && (
@@ -271,19 +273,6 @@ export default async function PromptDetailPage({
           </div>
         )}
 
-        {related.length > 0 && (
-          <section className="mt-10">
-            <h2 className="mb-4 text-2xl font-bold text-gray-900">
-              Related Images
-            </h2>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {related.map((p) => (
-                <PromptCard key={p.id} prompt={p} />
-              ))}
-            </div>
-          </section>
-        )}
 
         {templateCards.length > 0 && (
           <section className="mt-12">
@@ -305,23 +294,10 @@ export default async function PromptDetailPage({
           </section>
         )}
 
-        <RelatedTagsSection
-          tags={getRelatedTagsForPrompt(promptTags, { limit: 12, liveOnly: true })}
-          locale={locale}
-          title="Related Tags"
-          subtitle="Tags from the same category clusters as this prompt."
-        />
-
-        {/* W1.5 — Cross-link to a live tool. Every prompt detail page
-            gains one outbound link to /tools/* via tag-based match or
-            round-robin default. Previously the prompt-detail surface
-            had 0 outbound links to the tool family despite tools
-            having the highest per-page click yield. */}
-        <PromptTryInTool
-          locale={locale}
-          promptId={prompt.id}
-          tags={promptTags}
-        />
+        <section className="mt-10 pb-4">
+          <CuratedQueryFooter locale={locale} trackPrefix={`gallery-prompt-bottom:${prompt.id}`}
+            topics={[...new Set([...promptTags, ...mappedTopics])].map(tag => ({ slug: tag, label: tag, path: resolveTopicPath(tag) }))} />
+        </section>
       </main>
     </div>
   );

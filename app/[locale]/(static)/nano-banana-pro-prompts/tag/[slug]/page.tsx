@@ -256,7 +256,7 @@ export default async function TagPage({ params }: Props) {
               </h3>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {prompts.map((prompt, i) => (
                 <PromptCard key={`${prompt.id}-${i}`} prompt={prompt} />
               ))}

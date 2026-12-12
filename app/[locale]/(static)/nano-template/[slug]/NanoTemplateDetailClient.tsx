@@ -10,17 +10,6 @@ import type { NanoTemplateStripCard } from "@/lib/nano_pure";
 import ReproduceTemplateSection, { type SampleImage } from "./ReproduceTemplateSection";
 import type { NanoTemplateForDetail } from "@/lib/nano_prompt_utils";
 
-function countCommonTopics(a?: string[], b?: string[]) {
-  if (!a?.length || !b?.length) return 0;
-
-  const setA = new Set(a.map((x) => x.trim().toLowerCase()).filter(Boolean));
-
-  return b.reduce((count, x) => {
-    const normalized = x.trim().toLowerCase();
-    return setA.has(normalized) ? count + 1 : count;
-  }, 0);
-}
-
 export default function NanoTemplateDetailClient(props: {
   locale: string;
   template?: NanoTemplateForDetail;
@@ -34,6 +23,7 @@ export default function NanoTemplateDetailClient(props: {
   sampleImage?: SampleImage;
 }) {
   const t = useTranslations("nanoTemplate");
+  const isZh = props.locale.startsWith("zh");
   const [parameterOverrides, setParameterOverrides] = useState<Record<string, string>>();
 
   const {
@@ -50,7 +40,6 @@ export default function NanoTemplateDetailClient(props: {
   // own save-auth handshake.
 
   const shouldShowReproduce = showReproduce && !!template;
-  const currentTopics = template?.topics;
 
   return (
     <>
@@ -59,27 +48,24 @@ export default function NanoTemplateDetailClient(props: {
       )}
       {shouldShowReproduce && <ReproduceTemplateSection template={template} sampleImage={sampleImage} parameterOverrides={parameterOverrides} />}
 
-      {showOtherTemplates && (
+      {showOtherTemplates && otherNanoCards.length > 0 && (
         <section className={shouldShowReproduce ? "mt-10" : ""}>
           {showOtherTemplateTitle && (
             <div className="mb-3">
               <h2 className="text-lg font-bold text-neutral-900">
-                {t("otherTemplates.title")}
+                {isZh ? "试试这些相关模板" : props.locale === "en" ? "More templates for your next creation" : t("otherTemplates.title")}
               </h2>
               <p className="mt-1 text-sm text-neutral-600">
-                {t("otherTemplates.subtitle")}
+                {isZh ? "先看效果，找到喜欢的方向，再换成你的内容。" : props.locale === "en" ? "Find a look you like, then make it yours." : t("otherTemplates.subtitle")}
               </p>
             </div>
           )}
 
           <TemplateStrip
-            cards={[...otherNanoCards].sort(
-              (a, b) =>
-                countCommonTopics(currentTopics, b.topics) -
-                countCommonTopics(currentTopics, a.topics)
-            )}
+            cards={otherNanoCards}
             trackPrefix="other-templates-strip"
-            maxRows={18}
+            maxRows={6}
+            visual
           />
         </section>
       )}

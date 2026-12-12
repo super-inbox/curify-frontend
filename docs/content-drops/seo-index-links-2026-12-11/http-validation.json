@@ -1,0 +1,368 @@
+{
+  "environment": "local dev3054; not production deployment",
+  "policy_cases": [
+    {
+      "path": "/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "target": "https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "noindex": false,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "hreflang_count": 11,
+      "robots": [],
+      "h1": 1
+    },
+    {
+      "path": "/carousel/template-example/mbti-naruto/template-mbti-naruto-itachi",
+      "target": "https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "target": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "noindex": false,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "hreflang_count": 11,
+      "robots": [],
+      "h1": 1
+    },
+    {
+      "path": "/fr/carousel/template-example/mbti-naruto/template-mbti-naruto-itachi",
+      "target": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/fr/carousel/template-example/mbti-naruto/template-mbti-naruto-itachi?ids=template-mbti-naruto-itachi&from=%2Ftopics%2Ffashion&media=image",
+      "target": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/ko/nano-template/mbti-generic/example/template-mbti-generic-employee-estj",
+      "target": "https://www.curify-ai.com/ko/nano-template/mbti-generic/example/template-mbti-generic-employee-estj",
+      "noindex": false,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/ko/nano-template/mbti-generic/example/template-mbti-generic-employee-estj",
+      "hreflang_count": 11,
+      "robots": [],
+      "h1": 1
+    },
+    {
+      "path": "/fr/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "target": "https://www.curify-ai.com/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "noindex": true,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/fr/carousel/template-example/mbti-contrast/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "target": "https://www.curify-ai.com/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/zh/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "target": "https://www.curify-ai.com/zh/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "noindex": false,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/zh/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "hreflang_count": 3,
+      "robots": [],
+      "h1": 1
+    },
+    {
+      "path": "/zh/carousel/template-example/mbti-contrast/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "target": "https://www.curify-ai.com/zh/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/zh/nano-template/mbti-contrast/example/template-mbti-spring-festival--ESTJ-vs-INTP-high-speed-rail",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/nano-template/fashion-nail-art-design/example/template-fashion-nail-art-design-cherry-blossom",
+      "target": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "noindex": true,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/carousel/template-example/fashion-nail-art-design/template-fashion-nail-art-design-cherry-blossom",
+      "target": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/carousel/template-example/fashion-nail-art-design/template-fashion-nail-art-design-cherry-blossom?ids=template-fashion-nail-art-design-cherry-blossom&from=%2Ftopics%2Ffashion&media=image",
+      "target": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/zh/nano-template/fashion-nail-art-design/example/template-fashion-nail-art-design-cherry-blossom",
+      "target": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "noindex": true,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/zh/carousel/template-example/fashion-nail-art-design/template-fashion-nail-art-design-cherry-blossom",
+      "target": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/fr/nano-template/fashion-nail-art-design/example/template-fashion-nail-art-design-cherry-blossom",
+      "target": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "noindex": true,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/fr/carousel/template-example/fashion-nail-art-design/template-fashion-nail-art-design-cherry-blossom",
+      "target": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/fashion-nail-art-design",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/nano-template/portrait-retouching-blueprint/example/template-portrait-retouching-blueprint-en%201",
+      "target": "https://www.curify-ai.com/nano-template/portrait-retouching-blueprint",
+      "noindex": true,
+      "viewer": false,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/portrait-retouching-blueprint",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/carousel/template-example/portrait-retouching-blueprint/template-portrait-retouching-blueprint-en%201",
+      "target": "https://www.curify-ai.com/nano-template/portrait-retouching-blueprint",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/portrait-retouching-blueprint",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/carousel/prompt-gallery/1416?from=%2Ftopics%2Fproduct",
+      "target": "https://www.curify-ai.com/nano-banana-pro-prompts/1416",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-banana-pro-prompts/1416",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    },
+    {
+      "path": "/zh/carousel/prompt-gallery/1416?from=%2Ftopics%2Fproduct",
+      "target": "https://www.curify-ai.com/nano-banana-pro-prompts/1416",
+      "noindex": true,
+      "viewer": true,
+      "http": 200,
+      "canonical": "https://www.curify-ai.com/nano-banana-pro-prompts/1416",
+      "hreflang_count": 0,
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": 1
+    }
+  ],
+  "backlink_cases": [
+    {
+      "path": "/nano-template/custom-character-card/example/template-custom-character-card-enfp-fiery-little-sun-male",
+      "scoped_link": "/topics/character#profile-cards",
+      "count": 1
+    },
+    {
+      "path": "/zh/nano-template/custom-character-card/example/template-custom-character-card-enfp-fiery-little-sun-male",
+      "scoped_link": "/zh/topics/character#profile-cards",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/mbti-ghibli/example/template-mbti-ghibli-ashitaka",
+      "scoped_link": "/topics/character#mbti-characters",
+      "count": 1
+    },
+    {
+      "path": "/zh/nano-template/mbti-ghibli/example/template-mbti-ghibli-ashitaka",
+      "scoped_link": "/zh/topics/character#mbti-characters",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/character/example/template-character-crayon-shinchan-shinnosuke-nohara",
+      "scoped_link": "/topics/character#character-design",
+      "count": 1
+    },
+    {
+      "path": "/zh/nano-template/character/example/template-character-crayon-shinchan-shinnosuke-nohara",
+      "scoped_link": "/zh/topics/character#character-design",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-butterfly",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-cherry-blossom",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-ice-crystal",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-ocean-waves",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-phoenix",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-purple-flower",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-rice-dumpling",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-magnolia-pencil-croquis-sketch",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-lily-of-the-valley-pencil-drawing",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-seashell-ink-line-sketch",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-monstera-technical-flat-drawing",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    },
+    {
+      "path": "/nano-template/fashion-inspired-gown-design-sheet/example/template-fashion-inspired-gown-design-sheet-peacock-couture-20261020",
+      "scoped_link": "/resources/fashion-sketch-templates",
+      "count": 1
+    }
+  ],
+  "zh_gown_sample": "passed",
+  "unrelated_and_fr_controls": "passed",
+  "combined_destinations": "HTTP200",
+  "unit_tests": "15 passed",
+  "typescript": "checked separately",
+  "paid_generation_run": false
+}

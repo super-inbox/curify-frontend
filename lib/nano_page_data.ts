@@ -1,3 +1,4 @@
+import { getRelatedTemplatePriority } from "@/lib/template-input-layout";
 import { getTranslations } from "next-intl/server";
 
 import {
@@ -333,6 +334,8 @@ export function buildOtherTemplateCards(
       return { id: tpl.id, overlap, rank: tpl.rank_score ?? 1 };
     })
     .sort((a, b) => {
+      const family = getRelatedTemplatePriority(excludeTemplateId, b.id) - getRelatedTemplatePriority(excludeTemplateId, a.id);
+      if (family) return family;
       if (b.overlap !== a.overlap) return b.overlap - a.overlap;
       return b.rank - a.rank;
     })

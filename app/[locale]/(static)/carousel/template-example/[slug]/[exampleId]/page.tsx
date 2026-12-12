@@ -1,3 +1,5 @@
+import { getExampleSeoPolicy } from "@/lib/example_seo_policy";
+import { resolveTemplateCore } from "@/lib/nano_seo_utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -30,17 +32,33 @@ type SearchParams = {
   from?: string;
 };
 
-// noindex + canonical to the example detail page — the carousel is a UX
-// surface for the same content, not a separate SEO target.
+// Viewer stays excluded; the shared policy resolves the final detail/template
+// target and locale, independently of ids/from/media viewer state.
 export async function generateMetadata({
   params,
 }: {
   params: Promise<PageParams>;
 }): Promise<Metadata> {
-  const { slug, exampleId: rawExampleId } = await params;
+  const { locale, slug, exampleId: rawExampleId } = await params;
+  setRequestLocale(locale);
+  const ctx = await buildNanoPageContext(locale, slug);
+  const example = getNanoExampleById(ctx.templateId, decodeURIComponent(rawExampleId), ctx.contentLocale);
+  if (!example) notFound();
+  const template = getTemplateView(ctx.reg, ctx.templateId, ctx.contentLocale);
+  const { canonical } = getExampleSeoPolicy({
+    locale,
+    slug,
+    exampleId: example.id,
+    topics: template?.topics ?? [],
+    indexExamples: template?.index_examples,
+    requiresImageUpload: template?.image_input === 'required' || template?.requires_image_upload,
+    allowI18n: !!example.allow_i18n,
+    templateLocales: Object.keys(resolveTemplateCore(ctx.templateId)?.locales ?? {}),
+  });
   return {
     alternates: {
-      canonical: `/nano-template/${slug}/example/${rawExampleId}`,
+      canonical,
+      languages: {},
     },
     robots: { index: false, follow: true },
   };
@@ -168,6 +186,7 @@ export default async function TemplateExampleCarouselPage({
       templateParameters={templateParameters}
       templateAllowGeneration={templateAllowGeneration}
       templateRequiresImageUpload={templateRequiresImageUpload}
+      templateOptionalImageUpload={templateView?.image_input === "optional"}
       templateBatch={templateBatch}
       basePrompt={basePrompt}
       existingExamples={existingExamples}

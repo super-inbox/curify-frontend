@@ -1,5 +1,9 @@
 "use client";
 
+import detailGrid from "@/app/[locale]/_components/DetailBrowseGrid.module.css";
+import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
+import type { NanoPromptBase } from "@/types/nanoPrompts";
+import { mixSearchExamples } from "@/lib/gallerySearch";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useClientSearchParams } from "@/lib/useClientSearchParams";
 import Link from "next/link";
@@ -10,6 +14,7 @@ import { useTranslations } from "next-intl";
 import CdnImage from "@/app/[locale]/_components/CdnImage";
 import ShareButton from "@/app/[locale]/_components/ShareButton";
 import { SITE_URL } from "@/lib/constants";
+import { getCanonicalPath } from "@/lib/canonical";
 import { toSlug, buildExampleImageAlt } from "@/lib/nano_pure";
 import { intentCtaLabel, intentCtaContentId } from "@/lib/output_intent";
 import { useClickTracking, useTracking, useVideoTracking } from "@/services/useTracking";
@@ -65,6 +70,7 @@ function ExampleImageCard({
   locale,
   carouselContext,
   desktopOpensExample = false,
+  opensTemplate = false,
   showCaption = false,
   imageContext,
 }: {
@@ -82,6 +88,8 @@ function ExampleImageCard({
    * example page actually converts at ~37%).
    */
   desktopOpensExample?: boolean;
+  /** Curated template collections route artwork directly to its template on every device. */
+  opensTemplate?: boolean;
   /**
    * When true, render a one-line truncated caption below the image with
    * the example's title. Off by default (preserves existing surfaces);
@@ -173,7 +181,7 @@ function ExampleImageCard({
       )}
       <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-4 opacity-0 transition-colors duration-200 group-hover:bg-black/20 group-hover:opacity-100">
         <span className="rounded-full bg-white/90 px-4 py-1.5 text-xs font-bold text-neutral-900 shadow backdrop-blur-sm">
-          {hasVideo ? "Play video →" : "View prompt →"}
+          {opensTemplate ? (locale === "zh" ? "查看模板 →" : "View template →") : hasVideo ? "Play video →" : "View prompt →"}
         </span>
       </div>
     </>
@@ -185,8 +193,12 @@ function ExampleImageCard({
   };
 
   return (
-    <div className="group rounded-3xl border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      {desktopOpensExample ? (
+    <div data-browse-preview={!hasVideo && !item.batch ? JSON.stringify({title:item.title,image:item.preview,createHref:remixHref,detailHref:examplePageHref,kind:"template"}) : undefined} className="group rounded-3xl border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      {opensTemplate ? (
+        <Link href={getCanonicalPath(locale, `/nano-template/${toSlug(item.templateId)}`)} onClick={tileOnClick} className="block relative overflow-hidden rounded-t-3xl">
+          {inner}
+        </Link>
+      ) : desktopOpensExample ? (
         <>
           {/* Mobile: carousel (Pinterest-style binge stays available) */}
           <Link
@@ -231,7 +243,7 @@ function ExampleImageCard({
             type="button"
             onClick={handleDownload}
             disabled={isDownloading}
-            className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-1 text-sm font-bold text-white shadow-sm transition-colors hover:bg-purple-700 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100 disabled:opacity-60"
           >
             <Download className="h-3.5 w-3.5" />
             {isDownloading ? t("downloadingPack") : t("downloadPack")}
@@ -253,7 +265,7 @@ function ExampleImageCard({
               );
               document.getElementById("reproduce")?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-1 text-sm font-bold text-white shadow-sm transition-colors hover:bg-purple-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100"
           >
             <Sparkles className="h-3.5 w-3.5" />
             {intentCtaLabel(item.templateId, t("remixThis"))}
@@ -280,15 +292,19 @@ export default function ExampleImagesGrid({
   locale = "en",
   batch = false,
   desktopOpensExample = false,
+  opensTemplate = false,
   topRightCell,
   desktopHideFirstN = 0,
   showCaption = false,
   fixedCols,
+  featuredContent,
   imageContext,
   curatedQueries = [],
   showAllExamples = false,
+  galleryPrompts = [],
 }: {
   curatedQueries?: CuratedQueryCardData[];
+  galleryPrompts?: NanoPromptBase[];
   /** Small curated galleries can expose every example in the initial HTML. */
   showAllExamples?: boolean;
   items: Item[];
@@ -297,6 +313,8 @@ export default function ExampleImagesGrid({
   batch?: boolean;
   /** See ExampleImageCard — bypasses the carousel on desktop. */
   desktopOpensExample?: boolean;
+  /** Curated template collections route artwork directly to its template on every device. */
+  opensTemplate?: boolean;
   /** Optional cell pinned to row 1, rightmost column (WC calendar widget etc.) */
   topRightCell?: React.ReactNode;
   /**
@@ -315,6 +333,7 @@ export default function ExampleImagesGrid({
   imageContext?: string;
   /** Force a fixed column count (e.g. blog embeds). Undefined = responsive default, so all existing call sites are unaffected. */
   fixedCols?: number;
+  featuredContent?: React.ReactNode;
 }) {
   const responsiveCols = useCols();
   const cols = fixedCols ?? responsiveCols;
@@ -326,7 +345,8 @@ export default function ExampleImagesGrid({
 
   const [expanded, setExpanded] = useState(false);
 
-  const visible = showAllExamples || expanded ? items : items.slice(0, limit);
+  const combined = mixSearchExamples(items, galleryPrompts);
+  const visible = showAllExamples || expanded ? combined : combined.slice(0, limit);
 
   // Pre-compute the carousel context string (from + ids) once per render
   // so every card on this grid shares the same slice. usePathname /
@@ -342,13 +362,16 @@ export default function ExampleImagesGrid({
 
   return (
     <div>
-      <div className={fixedCols === 4 ? "grid grid-cols-2 gap-3 sm:grid-cols-4" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"}>
+      <div className={featuredContent ? detailGrid.grid : fixedCols === 2 ? "grid grid-cols-2 gap-3" : fixedCols === 4 ? "grid grid-cols-2 gap-3 sm:grid-cols-4" : fixedCols === 6 ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"}>
+        {featuredContent && <div className={detailGrid.lead}>{featuredContent}</div>}
         {topRightCell ? (
           <div className="col-start-2 row-start-1 sm:col-start-3 lg:col-start-5 xl:col-start-6">
             {topRightCell}
           </div>
         ) : null}
-        {visible.map((it, i) => {
+        {visible.map((entry, i) => {
+          if (entry.kind === 'gallery') return <div key={`gallery:${entry.item.id}`} data-search-source="gallery"><PromptCard prompt={entry.item} /></div>;
+          const it = entry.item;
           // Hide the first N items on desktop only — they're already
           // visible in the companion rail above the fold. Mobile shows
           // all items because the rail is hidden there.
@@ -361,6 +384,7 @@ export default function ExampleImagesGrid({
                   locale={locale}
                   carouselContext={carouselContext}
                   desktopOpensExample={desktopOpensExample}
+                  opensTemplate={opensTemplate}
                   showCaption={showCaption}
                   imageContext={imageContext}
                 />
@@ -379,6 +403,7 @@ export default function ExampleImagesGrid({
                 locale={locale}
                 carouselContext={carouselContext}
                 desktopOpensExample={desktopOpensExample}
+                opensTemplate={opensTemplate}
                 showCaption={showCaption}
                 imageContext={imageContext}
               />
@@ -388,14 +413,14 @@ export default function ExampleImagesGrid({
         })}
       </div>
 
-      {!showAllExamples && items.length > limit && (
+      {!showAllExamples && combined.length > limit && (
         <div className="mt-5 flex justify-center">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
             className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-800 hover:bg-neutral-50"
           >
-            {expanded ? "See less" : `See more (${items.length - limit})`}
+            {expanded ? "See less" : `See more (${combined.length - limit})`}
           </button>
         </div>
       )}

@@ -13,6 +13,7 @@ import {
 } from "@/app/atoms/atoms";
 import Modal from "../../_components/Modal";
 import Upload from "../../_components/Upload";
+import VideoSourceTabs, {type VideoSource} from "../../_components/VideoSourceTabs";
 import CameraVideoInput from "../../_components/CameraVideoInput";
 import type { CameraTake } from "@/lib/media/use-camera-recording";
 import { useLocale } from "next-intl";
@@ -34,7 +35,8 @@ export default function CreateNewModal() {
   const router = useRouter();
   const zh = useLocale() === "zh";
   const { trackAction } = useTracking();
-  const [cameraOpen, setCameraOpen] = useState(false);
+  const [inputMode, setInputMode] = useState<VideoSource>("file");
+  const cameraOpen = inputMode === "camera";
   const cameraEpoch = useRef(0);
   const [modalState, setModalState] = useAtom(modalAtom);
   const [user] = useAtom(userAtom);
@@ -94,11 +96,11 @@ export default function CreateNewModal() {
   // Closing/changing the modal or account invalidates an in-flight camera upload.
   useEffect(() => {
     cameraEpoch.current++;
-    setCameraOpen(false);
+    setInputMode("file");
     return () => { cameraEpoch.current++; };
   }, [modalState, job_type, user?.user_id]);
 
-  const cameraTrack = (stage: string) => trackAction({ contentId: `asl-video-translator::camera:${stage}`, contentType: 'menu_link' }, 'click');
+  const cameraTrack = (stage: string) => trackAction({ contentId: `${job_type === "asl_translation" ? "asl-video-translator" : jobCtx?.slug || job_type}::camera:${stage}`, contentType: 'menu_link' }, 'click');
   const handleCameraTake = async (take: CameraTake) => {
     const epoch = cameraEpoch.current;
     const result = await videoService.uploadVideo(take.file);
@@ -395,16 +397,21 @@ export default function CreateNewModal() {
   // after closing the modal or changing the account/tool.
   let fileUploadEpoch: number | null = null;
   const title = ui.title;
+  const videoSources = ui.allowUpload && ui.allowYoutube;
+  const selectSource = (mode: VideoSource) => {
+    cameraEpoch.current++; setInputMode(mode); setYoutubeMeta(null);
+    if (mode === "camera") cameraTrack("open");
+  };
 
   return (
     <>
       <Modal title={title} open={modalState === "add"}>
         {!localPreviewUrl ? (
           <div className="flex flex-col items-center w-full">
-            {job_type === 'asl_translation' && !cameraOpen && <button type="button" className="mb-4 w-full max-w-md rounded-lg border border-purple-300 px-4 py-3 font-semibold text-purple-700" disabled={isUploading || probingYoutube} onClick={() => { setCameraOpen(true); cameraTrack('open'); }}>{zh ? '录制手语视频 · 最长 2 分钟' : 'Record an ASL video · up to 2 minutes'}</button>}
-            {job_type === 'asl_translation' && cameraOpen && modalState === 'add' && <CameraVideoInput zh={zh} maxSeconds={120} audio={false} onConfirm={handleCameraTake} onCancel={() => setCameraOpen(false)} onEvent={cameraTrack} />}
+            {videoSources && <VideoSourceTabs value={inputMode} onChange={selectSource} disabled={isUploading || probingYoutube} zh={zh}/>}
+            {videoSources && cameraOpen && modalState === 'add' && <CameraVideoInput zh={zh} maxSeconds={120} audio={job_type !== 'asl_translation'} onConfirm={handleCameraTake} onCancel={() => selectSource('file')} onEvent={cameraTrack} />}
             {!cameraOpen && <>
-            {ui.allowUpload ? (
+            {ui.allowUpload && (!videoSources || inputMode === "file") ? (
               <Upload
                 acceptedKinds={ui.acceptedKinds}
                 extractAudio={ui.audioOnly}
@@ -440,7 +447,7 @@ export default function CreateNewModal() {
               />
             ) : null}
 
-            {ui.allowUpload && ui.allowYoutube ? (
+            {!videoSources && ui.allowUpload && ui.allowYoutube ? (
               <div className="flex items-center gap-3 w-full max-w-md my-6">
                 <div className="flex-1 h-px bg-gray-300" />
                 <span className="text-gray-500 text-sm font-medium">OR</span>
@@ -448,7 +455,7 @@ export default function CreateNewModal() {
               </div>
             ) : null}
 
-            {ui.allowYoutube ? (
+            {ui.allowYoutube && (!videoSources || inputMode === "youtube") ? (
               <div className="w-full max-w-md">
                 <div className="flex gap-2">
                   <input

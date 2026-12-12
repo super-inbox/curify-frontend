@@ -83,7 +83,7 @@ export default function ReferenceImageUpload({
 
   const [internalPreview, setInternalPreview] = useState<string | null>(null);
   // Controlled when `value` is supplied; uncontrolled otherwise.
-  const previewUrl = value !== undefined ? value : internalPreview;
+  const previewUrl = value?.startsWith("images/uploads/") ? internalPreview || value : value !== undefined ? value : internalPreview;
   const setPreviewUrl = (url: string | null) => { setInternalPreview(url); onPreviewChange?.(url); };
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -133,12 +133,13 @@ export default function ReferenceImageUpload({
 
       {previewUrl ? (
         <div className="relative inline-block overflow-hidden rounded-xl border border-neutral-300 bg-neutral-50">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {previewUrl.startsWith("images/uploads/") ? <span className="block px-4 py-3 text-sm">✓ {label}</span> : (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={previewUrl}
             alt="Reference"
             className={compact ? "block max-h-24 w-auto object-contain" : "max-h-48 w-full object-contain"}
-          />
+          />)}
           {compact && (
             <button
               type="button"

@@ -157,7 +157,8 @@ export default function middleware(req: NextRequest) {
   // 2) Run i18n middleware
   // next-intl's rewrite may re-enter middleware with its locale header.
   // Continue to the route instead of canonicalizing that internal URL again.
-  const res = internalEnglishTools ? NextResponse.next() : intlMiddleware(req);
+  const internalDesignRoute = (url.pathname === "/en" || url.pathname === "/en/workspace") && req.headers.get("x-next-intl-locale") === "en";
+  const res = internalEnglishTools || internalDesignRoute ? NextResponse.next() : intlMiddleware(req);
 
   // 3) Pass pathname to layout
   res.headers.set("x-pathname", url.pathname);

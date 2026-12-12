@@ -1,0 +1,15 @@
+{
+  "before_revisions": [
+    "144f07c3",
+    "4af672f6"
+  ],
+  "existing": "example→template breadcrumb/category and generic topic links already existed; retained",
+  "confirmed_missing": "direct character group fragment link and gown blank-download resource link absent from the original shared example route",
+  "new_scope": {
+    "character": "EN/ZH examples belonging to the20 curated template IDs; reuses existing group link component",
+    "fashion": "EN/ZH examples belonging to template-fashion-inspired-gown-design-sheet;12 catalog examples",
+    "unrelated": "no new link wrapper for other templates/locales"
+  },
+  "http_verification": "3 group representatives EN/ZH; all12 gown EN examples + one ZH sample; unrelated EN nail and FR knowledge controls",
+  "not_implemented": "new Nail/Product collection hierarchy, global discovery-card routing or whole-site link replacement"
+}

@@ -94,6 +94,8 @@ type Props = {
    *  pages, so the manifest gate would wrongly drop format topics like
    *  art-prints / illustration. Defaults to true (manifest-gated). */
   requireThumbnail?: boolean;
+  /** Longer curated search queries should remain fully readable. */
+  descriptiveLabels?: boolean;
 };
 
 function TopicTile({
@@ -102,6 +104,7 @@ function TopicTile({
   trackPrefix,
   compact,
   priority,
+  descriptiveLabels,
 }: {
   item: TopicStripItem;
   locale: string;
@@ -113,6 +116,7 @@ function TopicTile({
    *  tiles in the sticky topbar to avoid bloating the LCP candidate
    *  set. */
   priority?: boolean;
+  descriptiveLabels?: boolean;
 }) {
   const { bg, ring } = paletteFor(item.slug);
   const thumbnail = imageFor(item.slug);
@@ -126,10 +130,14 @@ function TopicTile({
   // "Product & E-commerce" wrap to a second line instead of truncating, and let
   // the tile size to its content (min-w floor, no fixed width) so short labels
   // like "Packaging" don't reserve dead space.
-  const sizeClass = compact
+  const sizeClass = descriptiveLabels
+    ? "min-h-[88px] w-full sm:w-[360px] max-w-full flex-shrink-0"
+    : compact
     ? "h-[56px] min-w-[132px] max-w-[210px] flex-shrink-0"
     : "h-[88px] min-w-[180px] flex-1";
-  const labelClass = compact
+  const labelClass = descriptiveLabels
+    ? "text-base font-semibold leading-snug text-neutral-900"
+    : compact
     ? "line-clamp-2 text-sm font-semibold leading-tight text-neutral-900"
     : "line-clamp-2 text-base font-semibold leading-tight text-neutral-900";
   const padClass = compact ? "px-3 py-2" : "px-4 py-3";
@@ -168,6 +176,7 @@ export default function TopicStrip({
   className,
   singleRow,
   requireThumbnail = true,
+  descriptiveLabels = false,
 }: Props) {
   const t = useTranslations();
   void t; // reserved for future "See more" UX
@@ -190,7 +199,9 @@ export default function TopicStrip({
   //     (Canva landing-page treatment)
   //   - singleRow: always a single horizontal scroll rail; used in the
   //     sticky topbar where we have ~56px of vertical budget total
-  const layoutClass = singleRow
+  const layoutClass = descriptiveLabels
+    ? "flex flex-wrap gap-3"
+    : singleRow
     ? "flex gap-2 overflow-x-auto pb-1"
     : "flex gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-5 xl:grid-cols-6";
 
@@ -212,6 +223,7 @@ export default function TopicStrip({
             locale={locale}
             trackPrefix={trackPrefix}
             compact={singleRow}
+            descriptiveLabels={descriptiveLabels}
           />
         ))}
       </div>

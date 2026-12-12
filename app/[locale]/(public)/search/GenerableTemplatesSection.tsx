@@ -273,7 +273,7 @@ export default function GenerableTemplatesSection({
 
   return (
     <section aria-label={copy.title(query)} aria-busy={isPlanning} data-reference-state={isSearchingWeb?"loading":"settled"} className="mb-10">
-      {batchDirections && <SearchMaterialBatch directions={batchDirections} query={query} locale={locale} onClose={()=>setBatchDirections(null)} onUpdate={next=>setItems(current=>current.map(item=>item.template_id===next.template_id?next:item))} />}
+      {batchDirections && <SearchMaterialBatch directions={batchDirections} query={query} locale={locale} onClose={()=>setBatchDirections(null)} />}
       {materialDirection && <SearchOwnMaterial key={materialDirection.template_id} direction={materialDirection} query={query} locale={locale} onClose={()=>setMaterialDirection(null)} />}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>

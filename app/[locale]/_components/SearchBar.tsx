@@ -1,5 +1,6 @@
 "use client";
 
+import DesignShortcuts from "./DesignShortcuts";
 import VideoMaterialEntry from "./VideoMaterialEntry";
 import { prefetchSearchGenerationPlan } from "@/lib/searchPlanClient";
 import { sourceVideoUrl } from "@/lib/searchQuality";
@@ -46,6 +47,7 @@ export default function SearchBar({ locale }: Props) {
   // On /search results page: prefill from ?q= and disable rotation
   // (refine mode — matches Google/Bing/Pinterest convention). Match any
   // path ending in /search so locale prefix (/en/search, /zh/search) works.
+  const isHome = pathname === "/" || pathname === "/"+locale || pathname === "/"+locale+"/";
   const isSearchPage = (pathname ?? "").endsWith("/search");
   const urlQuery = searchParams?.get("q") ?? "";
 
@@ -287,6 +289,7 @@ export default function SearchBar({ locale }: Props) {
 
   return (
     <div ref={containerRef} className="relative w-full">
+      <div className={isHome ? "rounded-2xl border-2 border-blue-200 bg-white shadow-sm focus-within:border-blue-500" : undefined}>
       <form onSubmit={handleSubmit}>
         <div className="relative flex items-center">
           <VideoMaterialEntry locale={locale} />
@@ -298,7 +301,7 @@ export default function SearchBar({ locale }: Props) {
             onChange={(e) => setQuery(e.target.value)}
             onFocus={onInputFocus}
             placeholder={rotatingPlaceholder}
-            className="w-full rounded-2xl border-2 border-blue-200 bg-white py-3.5 pl-12 pr-24 text-base text-neutral-900 placeholder:text-neutral-500 shadow-sm hover:border-blue-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all"
+            className={isHome ? "w-full rounded-2xl bg-white py-3 pl-12 pr-24 text-base text-neutral-900 focus:outline-none" : "w-full rounded-2xl border-2 border-blue-200 bg-white py-3.5 pl-12 pr-24 text-base text-neutral-900 placeholder:text-neutral-500 shadow-sm hover:border-blue-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all"}
           />
           {query && (
             <button
@@ -311,6 +314,8 @@ export default function SearchBar({ locale }: Props) {
           )}
         </div>
       </form>
+      {isHome && <DesignShortcuts locale={locale} query={query} close={()=>setOpen(false)} />}
+      </div>
 
       {/* Suggestions dropdown */}
       {open && (

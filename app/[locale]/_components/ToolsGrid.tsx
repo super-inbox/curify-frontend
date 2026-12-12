@@ -40,7 +40,7 @@
 // tool id. Coming-soon saves additionally fire a `favorite` — that is the
 // signal-collection mechanism, see below.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useAtom } from "jotai";
 import { useTranslations } from "next-intl";
@@ -49,7 +49,6 @@ import {
   modalAtom,
   userAtom,
   drawerAtom,
-  clientMountedAtom,
   createJobContextAtom,
 } from "@/app/atoms/atoms";
 import { isInlineTool, type ToolDef } from "@/lib/tools-registry";
@@ -73,7 +72,9 @@ export default function ToolsGrid({ tools, gridClassName, copyOverrides }: Props
   const [, setCreateJobCtx] = useAtom(createJobContextAtom);
   const [user] = useAtom(userAtom);
   const [, setDrawerState] = useAtom(drawerAtom);
-  const [clientMounted] = useAtom(clientMountedAtom);
+  // This grid can hydrate after the surrounding app has already mounted.
+  const [clientMounted, setClientMounted] = useState(false);
+  useEffect(() => setClientMounted(true), []);
   const t = useTranslations();
   const { trackAction, track } = useTracking();
 

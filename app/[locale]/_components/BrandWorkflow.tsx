@@ -86,7 +86,6 @@ export default async function BrandWorkflow({ locale }: { locale: string }) {
               the brand ladder onto this slug — that would render two workflow
               sections on /topics/branding. This page keeps its bespoke section
               and gains the run action; both point at the same brand ladder. */}
-          {/* Same coming-soon treatment as TopicWorkflow's action. */}
           <RunWorkflowComingSoon domain="brand" />
         </div>
         <p className="mt-1 text-sm text-neutral-600">
@@ -94,8 +93,7 @@ export default async function BrandWorkflow({ locale }: { locale: string }) {
             "Build a complete brand identity in five steps — from a color system to a reusable brand kit."}
         </p>
         <p className="mt-1 text-xs text-neutral-500">
-          {t("topicWorkflows.runAllHint") ||
-            "Review the brief first — 5 steps, ~50 credits, and you pick a creative direction before anything is generated. Or start from any single step below."}
+          {locale.startsWith("zh") ? "在工作区选择起点，确认积分后再生成。" : "Choose a starting point in Workspace and review credits before generating."}
         </p>
 
         <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">

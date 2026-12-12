@@ -4,18 +4,19 @@ import {useAtomValue,useSetAtom} from 'jotai';
 import {userAtom,drawerAtom} from '@/app/atoms/atoms';
 import {videoService} from '@/services/video';
 import Upload from './Upload';
+import VideoSourceTabs from './VideoSourceTabs';
 import CameraVideoInput from './CameraVideoInput';
 import type {CameraTake} from '@/lib/media/use-camera-recording';
 import {youtubeSource} from '@/lib/searchQuality';
 import {VIDEO_TASKS,MATERIAL_KEY,videoPlaybackUrl,type VideoTask} from '@/lib/material-video';
 import Modal from './Modal';
 import ButtonNormal from './button/ButtonNormal';
-import { Upload as UploadIcon, Video, Plus, Youtube, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Video, Plus, ArrowRight, CheckCircle2 } from 'lucide-react';
 import {useTracking} from '@/services/useTracking';
 
-export default function VideoMaterialEntry({locale,variant='search'}:{locale:string;variant?:'search'|'sidebar'}) {
+export default function VideoMaterialEntry({locale,variant='search'}:{locale:string;variant?:'search'|'sidebar'|'hero'}) {
   const zh=locale==='zh'; const user=useAtomValue(userAtom);const drawer=useSetAtom(drawerAtom);
-  const {track}=useTracking();const epoch=useRef(0);
+  const {track}=useTracking();const epoch=useRef(0);const resumeAfterLogin=useRef(false);
   const [open,setOpen]=useState(false),[file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[seconds,setSeconds]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState(''),[selected,setSelected]=useState<VideoTask['id']|null>(null);
   const [inputMode,setInputMode]=useState<'file'|'camera'|'youtube'>('file');
   const [recordAudio,setRecordAudio]=useState(true);
@@ -23,10 +24,10 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
   const [youtubeMeta,setYoutubeMeta]=useState<{duration_seconds:number;title?:string}|null>(null);
   const [uploaded,setUploaded]=useState<{video_id:string;blob_url:string}|null>(null);
   const event=(stage:string)=>track({contentId:`material-video:${stage}`,contentType:'menu_link',actionType:'click'});
-  const close=()=>{epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setSelected(null);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
+  const close=()=>{resumeAfterLogin.current=false;epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setSelected(null);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
   useEffect(()=>{if(!open)return;const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);
   useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
-  useEffect(()=>{epoch.current++;setUploaded(null);setBusy(false);},[user?.user_id]);
+  useEffect(()=>{epoch.current++;setUploaded(null);setBusy(false);if(user?.user_id&&resumeAfterLogin.current){resumeAfterLogin.current=false;setOpen(true);event("auth-resumed");}},[user?.user_id]);
   useEffect(()=>()=>{epoch.current++;},[]);
   const upload=async(candidate:File|null=file)=>{
     if(!candidate||!user?.user_id||busy)return;
@@ -80,23 +81,15 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
     event(`handoff:${task.id}`);window.dispatchEvent(new CustomEvent("curify-material-ready",{detail:{file}}));close();
   };
   return <>
-    <button type="button" aria-label={variant==='sidebar'?(zh?'开始视频项目':'Start video project'):(zh?'添加视频素材':'Add video material')} title={zh?'开始视频项目':'Start video project'} onClick={()=>{setOpen(true);event(variant==='sidebar'?'open:sidebar':'open');}} className={variant==='sidebar'?"group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-blue-600 transition-colors hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500":"absolute right-11 cursor-pointer rounded-full p-2 text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500"}>
-      {variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={3} className="absolute left-[4px] top-[8px]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
+    <button type="button" aria-label={variant==='hero'?(zh?'开始视频任务':'Start video task'):variant==='sidebar'?(zh?'开始视频项目':'Start video project'):(zh?'添加视频素材':'Add video material')} title={zh?'开始视频项目':'Start video project'} onClick={()=>{setOpen(true);event(variant==='sidebar'?'open:sidebar':variant==='hero'?'open:hero':'open');}} className={variant==='hero'?"inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-purple-700":variant==='sidebar'?"group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-blue-600 transition-colors hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500":"absolute right-11 cursor-pointer rounded-full p-2 text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500"}>
+      {variant==='hero'?<><Video size={18} aria-hidden="true"/>{zh?'开始视频任务':'Start video task'}</>:variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={3} className="absolute left-[4px] top-[8px]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
       {variant==='sidebar'&&<span className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{zh?'开始视频项目':'Start video project'}</span>}
     </button>
     {open&&<Modal title={zh?'创建视频任务':'Create video task'} open={open} onClose={close}>
       <div className="w-full min-w-0">
       <p className="mb-5 text-sm leading-relaxed text-[var(--c2)]">{zh?'上传一次，再选择任务。确认设置和积分后才开始生成。':'Upload once, then choose a task. Generation starts only after you review settings and credits.'}</p>
       {!uploaded&&!file&&<>
-        <div className="mb-5 grid grid-cols-3 gap-1 rounded-xl bg-[rgba(var(--c1-rgb),0.04)] p-1" role="group" aria-label={zh?'视频来源':'Video source'}>
-          {(['file','camera','youtube'] as const).map(mode=>{
-            const SourceIcon=mode==='file'?UploadIcon:mode==='camera'?Video:Youtube;
-            return <button key={mode} type="button" disabled={busy} aria-pressed={inputMode===mode} onClick={()=>changeMode(mode)} className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg px-2 py-3 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p-blue)] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-row ${inputMode===mode?'bg-white text-[var(--p-blue)] shadow-sm':'text-[var(--c2)] hover:bg-white/60'}`}>
-              <SourceIcon size={17} aria-hidden="true" />
-              {mode==='file'?(zh?'上传视频':'Upload file'):mode==='camera'?(zh?'录制视频':'Record video'):'YouTube'}
-            </button>;
-          })}
-        </div>
+        <VideoSourceTabs value={inputMode} onChange={changeMode} disabled={busy} zh={zh}/>
         {inputMode==='file'&&!busy&&<Upload compact acceptedKinds="video" onUploaded={()=>{}} onFileSelected={selectFile} onUploadError={message=>setError(message)} />}
         {inputMode==='camera'&&open&&user?.user_id&&<>
           <label className="flex items-center gap-2 mb-3 text-sm"><input type="checkbox" checked={recordAudio} disabled={busy} onChange={e=>setRecordAudio(e.target.checked)}/>{zh?'录制麦克风声音（语音字幕／配音需要）':'Record microphone audio (for speech subtitles / dubbing)'}</label>
@@ -112,7 +105,7 @@ export default function VideoMaterialEntry({locale,variant='search'}:{locale:str
       </>}
       {preview&&<video className="w-full h-48 object-contain rounded-2xl bg-black mb-6" src={preview} controls preload="metadata" onLoadedMetadata={e=>{const n=e.currentTarget.duration;if(Number.isFinite(n)&&n>0)setSeconds(n);}} onError={()=>setError(zh?'无法预览或读取时长，请尝试 MP4 视频。':'Cannot read this video. Try an MP4 file.')} />}
       {busy&&<p role="status" className="my-4 text-sm">{zh?'正在上传视频…':'Uploading video…'}</p>}
-      {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>{setOpen(false);drawer('signin');}} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
+      {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>{resumeAfterLogin.current=true;setOpen(false);drawer('signin');}} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
       {!uploaded&&file&&!busy&&error&&user?.user_id&&<ButtonNormal onClick={()=>void upload()} className="mt-4 w-full">{zh?'重试上传':'Retry upload'}</ButtonNormal>}
       {uploaded&&<>
         <p className="mt-4 mb-2 text-sm text-[var(--c2)]">{zh?'选择任务':'Choose a task'}</p>

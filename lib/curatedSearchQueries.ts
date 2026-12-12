@@ -165,3 +165,19 @@ export function recommendCuratedQueries(
     .slice(0, Math.max(0, Math.min(3, limit)))
     .map(q => ({ id: q.id, family: q.family, query: q.locales[locale]! }));
 }
+
+/** Footer exploration uses the topic's library, not the current example's
+ * subject/capability. Keep the stricter example matcher above for inline cards. */
+export function recommendTopicCuratedQueries(
+  topics: readonly string[], locale: string, limit = 6,
+): CuratedQueryCardData[] {
+  if (process.env.CURATED_QUERY_CARDS_ENABLED === 'false' || !['en', 'zh'].includes(locale)) return [];
+  const orderedTopics = [...new Set(topics.map(topic => topic.trim().toLowerCase()).filter(Boolean))];
+  const rank = (query: Query) => Math.min(...query.topics.map(topic => orderedTopics.indexOf(topic)).filter(index => index >= 0));
+  const seen = new Set<string>();
+  return CURATED_QUERIES.filter(query => query.status === 'active' && query.locales[locale] && Number.isFinite(rank(query)))
+    .sort((a, b) => rank(a) - rank(b) || Number(b.variant === 'long') - Number(a.variant === 'long') || a.id.localeCompare(b.id))
+    .filter(query => { if (seen.has(query.family)) return false; seen.add(query.family); return true; })
+    .slice(0, Math.max(0, Math.min(6, limit)))
+    .map(query => ({ id: query.id, family: query.family, query: query.locales[locale]! }));
+}

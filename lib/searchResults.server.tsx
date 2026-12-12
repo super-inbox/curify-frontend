@@ -1,7 +1,9 @@
+import galleryCatalog from "@/public/data/nanobanana.json";
+import { createGallerySearchIndex, searchGalleryIndex } from "@/lib/gallerySearch";
 import {makeExampleSubjectGate,makeExampleArtifactFit} from './exampleSubjectEvidence';
 import SearchTaskHelp from '@/app/[locale]/(public)/search/SearchTaskHelp';
 import { searchHelpIntent } from '@/lib/searchTaskHelp';
-import { productThreeViewGroups, retrievalQuery, needsConcreteSubject, concreteSubjectText, createSubjectMatcher, subjectGroups, sourceVideoUrl, matchesCuratedGallery } from "@/lib/searchQuality";
+import { productThreeViewGroups, retrievalQuery, needsConcreteSubject, concreteSubjectText, createSubjectMatcher, subjectGroups, sourceVideoUrl, matchesSubject, matchesCuratedGallery } from "@/lib/searchQuality";
 import VideoSourceChooser from "@/app/[locale]/(public)/search/VideoSourceChooser";
 import curatedGallery from "@/lib/generated/search-curated-gallery.json";
 import { withSearchAttribution } from "@/lib/search-attribution";
@@ -1080,6 +1082,8 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // We do NOT redirect to a topic page even if a rewrite/decomp slot
   // matches one — that would override the user's intent.
   let usedRewrites: string[] = [];
+  let galleryExpansionPaths: string[] = [];
+  let gallerySubject = "";
   let usedPathsCount = 1;  // original always counts
   const pathHitsById = new Map<string, number>();
   // Baseline records (hit by the original query) each count as one path.
@@ -1106,6 +1110,8 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     // decomposed subject-only and perspective rewrites for this audited family.
     const preserveThreeView = productThreeViewGroups(query).length > 0;
     const extraPaths = flattenPaths(query, multi).filter(path => !preserveThreeView || acceptsSubject(path));
+    galleryExpansionPaths = extraPaths;
+    gallerySubject = multi.decomposition.subject?.trim() ?? "";
     if (extraPaths.length > 0) {
       const rewriteSet = new Set(multi.rewrites.map((r) => r.trim().toLowerCase()));
       for (const path of extraPaths) {
@@ -1369,32 +1375,52 @@ export async function buildSearchResults({ params, searchParams }: Props, option
       };
     });
 
-  // Gallery prompts: fetch from Redis when the query exactly matches a
-  // known nano-banana tag. Free-text queries skip this — we don't have
-  // a full-text search over gallery prompts yet. When the original
-  // query doesn't match a tag but one of the LLM rewrites does (e.g.
-  // user typed `唯美春天`, rewrite produced `watercolor` which IS a
-  // known tag), fetch for the first matching rewrite.
-  let galleryPrompts: NanoPromptBase[] = curatedGallery.filter(p => matchesCuratedGallery(query, p));
-  const galleryTagCandidates = subjectGroups(query).length ? [] : [query, ...usedRewrites.map((r) => r.toLowerCase().trim())];
-  for (const candidate of options.phase === "initial" && !isBot ? [] : galleryTagCandidates) {
-    if (galleryPrompts.length > 0) break;
-    if (!NANO_PROMPT_TAG_SET.has(candidate)) continue;
-    try {
-      // Fetch 3x the visible cap so the post-filter has room to drop
-      // revealing-imagery prompts (marked with `revealing-female` by
-      // scripts/tag_revealing_female.py) while still landing on ~12
-      // family-friendly results.
-      const raw = await nanoPromptsService.getNanoPromptsByTag(candidate, {
-        limit: 36,
-      });
-      galleryPrompts = raw
-        .filter((p) => !(p.tags ?? []).includes("revealing-female"))
-        .slice(0, 12);
-      if (galleryPrompts.length > 0) break;
-    } catch (err) {
-      console.error("Failed to fetch gallery prompts for tag", candidate, err);
+  // Full-text gallery retrieval participates in the initial result pass.
+  const reviewedGallery = curatedGallery.filter(p => matchesCuratedGallery(query, p));
+  const reviewedIds = new Set(reviewedGallery.map(p => p.id));
+  let galleryPrompts: NanoPromptBase[] = [
+    ...reviewedGallery,
+    ...searchGalleryIndex(GALLERY_SEARCH_INDEX, query).filter(p =>
+      !reviewedIds.has(p.id) && matchesSubject(query, JSON.stringify(p))),
+  ].slice(0, 24);
+  // Reuse the existing LLM rewrites/decomposition; no separate paid call.
+  // Keep exact matches first, then append expanded queries and known tags.
+  const galleryById = new Map(galleryPrompts.map(prompt => [prompt.id, prompt]));
+  const galleryQueries = [...new Set([query, ...galleryExpansionPaths])].slice(0, 9);
+  for (const expanded of galleryQueries.slice(1)) {
+    for (const prompt of searchGalleryIndex(GALLERY_SEARCH_INDEX, expanded, 12)) {
+      if (matchesSubject(query, JSON.stringify(prompt)) && !galleryById.has(prompt.id)) galleryById.set(prompt.id, prompt);
     }
+  }
+  const galleryTagCandidates = [...new Set(galleryQueries.flatMap(path => {
+    const normalized = path.toLowerCase().trim();
+    return [normalized, normalized.replace(/\s+/g, '-')];
+  }))].filter(tag => NANO_PROMPT_TAG_SET.has(tag)).slice(0, 3);
+  if (options.phase !== "initial" && !isBot) {
+    const results = await Promise.allSettled(galleryTagCandidates.map(tag =>
+      nanoPromptsService.getNanoPromptsByTag(tag, { limit: 36 })));
+    for (const result of results) {
+      if (result.status !== 'fulfilled') continue;
+      for (const prompt of result.value) {
+        if (!(prompt.tags ?? []).includes('revealing-female') &&
+            matchesSubject(query, JSON.stringify(prompt)) && !galleryById.has(prompt.id)) {
+          galleryById.set(prompt.id, prompt);
+        }
+      }
+    }
+  }
+  // A broad output/style tag must not replace the requested subject.
+  const expandedGallery = [...galleryById.values()];
+  const subjectIds = gallerySubject
+    ? new Set(searchGalleryIndex(createGallerySearchIndex(expandedGallery), gallerySubject, expandedGallery.length).map(p => p.id))
+    : null;
+  galleryPrompts = expandedGallery.filter(p => !subjectIds || reviewedIds.has(p.id) || subjectIds.has(p.id)).slice(0, 24);
+
+  // Apply the same user-selected scope to both result sources.
+  if (effectiveWithin) galleryPrompts = galleryPrompts.filter(prompt => prompt.tags.includes(effectiveWithin));
+  if (intentSlug) {
+    const allowedTopics = getIntentClusterTopicSet(intentSlug);
+    galleryPrompts = galleryPrompts.filter(prompt => prompt.tags.some(tag => allowedTopics.has(tag)));
   }
 
   // Intent chip aggregator: derive exploration chips from topic co-occurrence
@@ -1454,3 +1480,5 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     />
   );
 }
+
+const GALLERY_SEARCH_INDEX = createGallerySearchIndex(galleryCatalog);
