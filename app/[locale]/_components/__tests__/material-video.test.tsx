@@ -1,10 +1,12 @@
 import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {Provider,createStore} from 'jotai';
-import {userAtom} from '@/app/atoms/atoms';
+import {clientMountedAtom,userAtom} from '@/app/atoms/atoms';
 import VideoMaterialEntry from '../VideoMaterialEntry';
 import {MATERIAL_KEY} from '@/lib/material-video';
 const m=vi.hoisted(()=>({upload:vi.fn(),metadata:vi.fn(),youtube:vi.fn(),push:vi.fn(),track:vi.fn()}));
+const imageUpload=vi.hoisted(()=>vi.fn());
+vi.mock('@/services/image',()=>({imageService:{uploadImage:imageUpload}}));
 vi.mock('next/navigation',()=>({useRouter:()=>({push:m.push})}));
 vi.mock('@/services/video',()=>({videoService:{uploadVideo:m.upload,getYoutubeMetadata:m.metadata,uploadYoutubeVideo:m.youtube}}));
 vi.mock('../CameraVideoInput',()=>({default:({onConfirm,audio,maxSeconds}:any)=><button type="button" onClick={()=>onConfirm({file:new File(['v'],'record.webm',{type:'video/webm'}),durationSeconds:119})}>Confirm camera {String(audio)} {maxSeconds}</button>}));
@@ -80,4 +82,22 @@ it('resumes the checked YouTube URL after sign-in without importing until confir
  fireEvent.click(screen.getByText('Check video'));await screen.findByText('Retained lesson');
  fireEvent.click(screen.getByText('Sign in to continue'));await act(async()=>store.set(userAtom,{user_id:7} as any));
  expect(await screen.findByText('Retained lesson')).toBeTruthy();expect(screen.getByText('Import video')).toBeTruthy();expect(m.youtube).not.toHaveBeenCalled();
+});
+
+it('opens video by default and returns the uploaded image to search without creating a video',async()=>{
+ const store=createStore();
+ store.set(userAtom,{user_id:7} as any);
+ store.set(clientMountedAtom,true);
+ const attach=vi.fn();
+ imageUpload.mockResolvedValue({image_id:'a',blob_url:'images/uploads/7/a.jpg'});
+ render(<Provider store={store}><VideoMaterialEntry locale="en" onImage={attach}/></Provider>);
+ fireEvent.click(screen.getByLabelText('Add video or image'));
+ expect(screen.getByText('Create video task')).toBeTruthy();
+ fireEvent.click(screen.getByText('Image'));
+ fireEvent.change(document.querySelector('input[type=file]')!,{target:{files:[new File(['img'],'robot.jpg',{type:'image/jpeg'})]}});
+ await waitFor(()=>expect(attach).toHaveBeenCalledWith('images/uploads/7/a.jpg','blob:video'));
+ expect(m.upload).not.toHaveBeenCalled();
+ expect(screen.queryByText('Add design image')).toBeNull();
+ fireEvent.click(screen.getByLabelText('Add video or image'));
+ expect(screen.getByText('Create video task')).toBeTruthy();
 });

@@ -46,3 +46,14 @@ it('requires an upload only when a selected template requires it',async()=>{
  mount();const button=await screen.findByRole('button',{name:'Generate 2 images · 10 credits'});expect((button as HTMLButtonElement).disabled).toBe(true);
  fireEvent.click(screen.getByRole('button',{name:'Upload subject'}));await waitFor(()=>expect((button as HTMLButtonElement).disabled).toBe(false));
 });
+
+it('keeps parameters visible before the upload and carries edits into Workspace',async()=>{
+ mount();await generateButton();
+ const product=screen.getByRole('textbox',{name:'product'});
+ expect(product.closest('details')).toBeNull();
+ expect(product.compareDocumentPosition(screen.getByRole('button',{name:'Upload subject'})) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ fireEvent.change(product,{target:{value:'coffee'}});
+ fireEvent.click(await generateButton());
+ await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));
+ expect(mock.handoff.mock.calls[0][1].tasks[0].params.product).toBe('coffee');
+});

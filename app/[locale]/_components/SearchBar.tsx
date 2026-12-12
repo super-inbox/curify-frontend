@@ -1,5 +1,7 @@
 "use client";
 
+import { useAtomValue } from "jotai";
+import { userAtom } from "@/app/atoms/atoms";
 import DesignShortcuts from "./DesignShortcuts";
 import VideoMaterialEntry from "./VideoMaterialEntry";
 import { prefetchSearchGenerationPlan } from "@/lib/searchPlanClient";
@@ -42,12 +44,17 @@ const PLACEHOLDER_PREFIX = "✨ ";
 type Props = { locale: string };
 
 export default function SearchBar({ locale }: Props) {
+  const owner = useAtomValue(userAtom)?.user_id;
+  const [photo, setPhoto] = useState<{url:string; preview:string} | null>(null);
+  useEffect(() => { setPhoto(null); }, [owner]);
+  useEffect(() => () => {
+    if (photo?.preview.startsWith("blob:")) URL.revokeObjectURL(photo.preview);
+  }, [photo]);
   const pathname = usePathname();
   const searchParams = useClientSearchParams();
   // On /search results page: prefill from ?q= and disable rotation
   // (refine mode — matches Google/Bing/Pinterest convention). Match any
   // path ending in /search so locale prefix (/en/search, /zh/search) works.
-  const isHome = pathname === "/" || pathname === "/"+locale || pathname === "/"+locale+"/";
   const isSearchPage = (pathname ?? "").endsWith("/search");
   const urlQuery = searchParams?.get("q") ?? "";
 
@@ -289,10 +296,16 @@ export default function SearchBar({ locale }: Props) {
 
   return (
     <div ref={containerRef} className="relative w-full">
-      <div className={isHome ? "rounded-2xl border-2 border-blue-200 bg-white shadow-sm focus-within:border-blue-500" : undefined}>
+      <div className="rounded-2xl border-2 border-blue-200 bg-white shadow-sm focus-within:border-blue-500">
       <form onSubmit={handleSubmit}>
         <div className="relative flex items-center">
-          <VideoMaterialEntry locale={locale} />
+          <VideoMaterialEntry locale={locale} onOpen={()=>setOpen(false)} onImage={(url, preview)=>setPhoto({url,preview})} />
+          {photo && <button type="button" aria-label={locale==="zh"?"移除设计素材":"Remove design image"} onClick={()=>setPhoto(null)}
+            className="absolute right-24 h-9 w-9 cursor-pointer rounded-lg border border-purple-200 bg-purple-50">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photo.preview} alt="" className="h-full w-full rounded-lg object-cover"/>
+            <X size={14} className="absolute -right-1 -top-1 rounded-full bg-neutral-800 text-white"/>
+          </button>}
           <button type="submit" aria-label="Search" className="absolute left-4 text-blue-500"><Search className="h-5 w-5" /></button>
           <input
             ref={inputRef}
@@ -301,7 +314,7 @@ export default function SearchBar({ locale }: Props) {
             onChange={(e) => setQuery(e.target.value)}
             onFocus={onInputFocus}
             placeholder={rotatingPlaceholder}
-            className={isHome ? "w-full rounded-2xl bg-white py-3 pl-12 pr-24 text-base text-neutral-900 focus:outline-none" : "w-full rounded-2xl border-2 border-blue-200 bg-white py-3.5 pl-12 pr-24 text-base text-neutral-900 placeholder:text-neutral-500 shadow-sm hover:border-blue-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all"}
+            className={`w-full rounded-2xl bg-white py-3 pl-12 text-base text-neutral-900 focus:outline-none ${photo?"pr-36":"pr-24"}`}
           />
           {query && (
             <button
@@ -314,7 +327,7 @@ export default function SearchBar({ locale }: Props) {
           )}
         </div>
       </form>
-      {isHome && <DesignShortcuts locale={locale} query={query} close={()=>setOpen(false)} />}
+      <DesignShortcuts subject={photo?.url || ""} locale={locale} query={query} close={()=>setOpen(false)} />
       </div>
 
       {/* Suggestions dropdown */}
