@@ -1,3 +1,4 @@
+import { trackBrowseProject } from "./browseExperiment";
 import type { CreditRequirement } from "@/types/projects";
 import { apiClient } from "./api";
 
@@ -35,13 +36,15 @@ export const nanoGenerateService = {
     data: NanoGenerateRequest,
     options: { locale?: string } = {},
   ): Promise<NanoGenerateResponse> {
-    return apiClient.request<NanoGenerateResponse>("/nano-templates/generate", {
+    const result = await apiClient.request<NanoGenerateResponse>("/nano-templates/generate", {
       method: "POST",
       headers: options.locale
         ? { "Accept-Language": options.locale }
         : undefined,
       body: JSON.stringify(data),
     });
+    if (result.success) trackBrowseProject(result.project_id);
+    return result;
   },
 
   // Poll the async generation's project status. Returns the inner data of the

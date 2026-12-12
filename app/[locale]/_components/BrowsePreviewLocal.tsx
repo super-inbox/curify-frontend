@@ -7,7 +7,10 @@ import { X } from 'lucide-react';
 import CdnImage from './CdnImage';
 import BrowsePreviewForm from './BrowsePreviewForm';
 import { useAtomValue } from 'jotai';
-import { drawerAtom, modalAtom, userAtom } from '@/app/atoms/atoms';
+import { usePathname } from "next/navigation";
+import { assignVisitor, experiment, exposureKey } from "@/lib/browseExperiment";
+import { useTracking } from "@/services/useTracking";
+import { drawerAtom, modalAtom } from '@/app/atoms/atoms';
 
 type Preview = { title: string; image: string; createHref: string; detailHref: string; kind: string };
 const readPreview = (node: Element): Preview | null => {
@@ -18,7 +21,6 @@ const readPreview = (node: Element): Preview | null => {
   } catch { return null; }
 };
 
-/** Account-155-only preview in all environments. Everyone else keeps original links. */
 export default function BrowsePreviewLocal({ locale }: { locale: string }) {
   const [selection, setSelection] = useState<Preview | null>(null);
   const [choices, setChoices] = useState<Preview[]>([]);
@@ -26,14 +28,48 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
   const [busy,setBusy] = useState(false);
   const drawer = useAtomValue(drawerAtom);
   const modal = useAtomValue(modalAtom);
-  const user = useAtomValue(userAtom);
-  const eligible = String(user?.user_id ?? '') === '155';
+  const path = usePathname();
+  const {track, trackOnUnload} = useTracking();
   useEffect(() => {
-    if (!eligible) {
-      setSelection(null);
-      setChoices([]);
-      return;
+    setSelection(null);
+    setChoices([]);
+    const assignment = assignVisitor();
+    if (!assignment || typeof IntersectionObserver === 'undefined') return;
+    const {visitor,arm} = assignment;
+    const record = (stage: string, kind: string) => {
+      const view = stage === 'view';
+      (view ? track : trackOnUnload)({
+        contentId:[experiment,arm,visitor,stage,kind].join(':'),
+        actionType:view?'view':'click',contentType:'menu_link',viewMode:'cards'
+      });
+    };
+    let seen = false;
+    function expose(item: Preview) {
+      if (seen) return;
+      seen = true;
+      observer.disconnect();
+      mutations.disconnect();
+      try {
+        if (!localStorage.getItem(exposureKey)) localStorage.setItem(exposureKey,String(Date.now()));
+      } catch { /* Storage may be disabled after assignment. */ }
+      record('view',item.kind);
     }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.25) continue;
+        const item = readPreview(entry.target);
+        if (item) { expose(item); break; }
+      }
+    },{threshold:0.25});
+    const watch = (root: Element) => {
+      if (root.matches('[data-browse-preview]')) observer.observe(root);
+      root.querySelectorAll('[data-browse-preview]').forEach(card=>observer.observe(card));
+    };
+    const mutations = new MutationObserver(records => {
+      for (const record of records) record.addedNodes.forEach(node=>{if(node instanceof Element)watch(node)});
+    });
+    mutations.observe(document.body,{childList:true,subtree:true});
+    watch(document.body);
     const click = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target instanceof Element ? event.target : null;
@@ -45,6 +81,9 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
       if (anchor && (anchor.hash === '#reproduce' || anchor.target === '_blank' || anchor.hasAttribute('download'))) return;
       const item = readPreview(card);
       if (!item) return;
+      expose(item);
+      record('click',item.kind);
+      if (arm === 'A') return;
       event.preventDefault();
       event.stopPropagation();
       const grid = card.closest('.grid');
@@ -54,10 +93,14 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
       setSelection(item);
     };
     document.addEventListener('click', click, true);
-    return () => document.removeEventListener('click', click, true);
-  }, [eligible]);
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+      document.removeEventListener('click', click, true);
+    };
+  }, [path,track,trackOnUnload]);
 
-  if (!eligible) return null;
+  if (!selection) return null;
 
   return <Dialog unmount={false} open={!!selection && !drawer && !modal} onClose={() => {if(!busy)setSelection(null)}} className="fixed inset-0 z-[120]">
     <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm" aria-hidden="true" />
@@ -66,7 +109,7 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
         {selection && <>
           <button autoFocus disabled={busy} aria-label={zh ? '关闭预览' : 'Close preview'} onClick={() => setSelection(null)} className="absolute right-3 top-3 z-10 rounded-full border border-neutral-200 bg-white p-2 text-neutral-700 shadow-sm hover:bg-neutral-100 cursor-pointer"><X size={22} /></button>
           <section className="min-w-0 flex-1 p-5 sm:p-8 lg:overflow-y-auto">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-purple-700">{zh ? '个人体验预览' : 'Personal preview'}</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-purple-700">{zh ? '预览' : 'Preview'}</p>
             <DialogTitle className="pr-10 text-xl font-semibold leading-snug text-neutral-900 sm:text-2xl">{selection.title}</DialogTitle>
             <div className="relative mt-5 h-[42dvh] min-h-56 overflow-hidden rounded-2xl bg-neutral-50 lg:h-[53dvh]">
               <CdnImage src={selection.image} alt={selection.title} fill sizes="(min-width:1024px) 800px, 100vw" className="object-contain" />

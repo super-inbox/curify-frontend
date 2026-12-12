@@ -1,3 +1,4 @@
+import { trackBrowseProject } from "./browseExperiment";
 import { apiClient } from "./api";
 
 // Freeform image generation: user-edited prompt (+ optional reference image)
@@ -25,9 +26,11 @@ export interface FreeformGenerateResponse {
 export const freeformGenerateService = {
   capabilities: () => apiClient.request<{subject_and_style:boolean;credits_per_image:number}>("/nano-freeform/capabilities", {method:"GET"}),
   async generate(data: FreeformGenerateRequest): Promise<FreeformGenerateResponse> {
-    return apiClient.request<FreeformGenerateResponse>("/nano-freeform/generate", {
+    const result = await apiClient.request<FreeformGenerateResponse>("/nano-freeform/generate", {
       method: "POST",
       body: JSON.stringify(data),
     });
+    if (result.success) trackBrowseProject(result.project_id);
+    return result;
   },
 };
