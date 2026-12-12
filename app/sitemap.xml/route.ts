@@ -396,6 +396,13 @@ export async function GET() {
     });
   });
 
+  ["en", "zh"].forEach(locale => {
+    urls += generateUrlEntry(locale, "/tools/mcp/packaging", {
+      lastmod: "2026-12-12T00:00:00.000Z", changefreq: "monthly", priority: "0.7",
+      availableLocales: ["en", "zh"],
+    });
+  });
+
   // Static routes
   STATIC_ROUTES.forEach((route) => {
     LOCALES.forEach((locale) => {

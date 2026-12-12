@@ -188,6 +188,7 @@ export default function ToolGenericClient({
       <SearchRedirectTracker surface="tool" />
       <h1 className="text-4xl font-bold mb-4 text-[var(--c1)]">{t("title")}</h1>
       <p className="text-lg mb-6">{t("description", toolCredits)}</p>
+      {slug === "packaging-mockup" && <Link href="/tools/mcp/packaging?source=packaging-tool" className="mb-6 inline-block text-[var(--p-blue)] underline">{locale === "zh" ? "在 Claude 或 Codex 中使用包装 MCP" : "Use Packaging MCP in Claude or Codex"}</Link>}
       {slug === "asl-video-translator" && (
         <Link href="/tools/mcp?source=asl-tool" className="mb-6 inline-block underline">
           {locale === "zh" ? "在 Claude 或 Codex 中使用 ASL MCP" : "Use ASL MCP in Claude or Codex"}
@@ -209,7 +210,8 @@ export default function ToolGenericClient({
               </div>
             ))}
           </div>
-          {slug === "asl-video-translator" && (locale === "en" || locale === "zh") && (
+          {slug === "packaging-mockup" && <Link href="/tools/mcp/packaging?source=packaging-tool" className="mb-6 inline-block text-[var(--p-blue)] underline">{locale === "zh" ? "在 Claude 或 Codex 中使用包装 MCP" : "Use Packaging MCP in Claude or Codex"}</Link>}
+      {slug === "asl-video-translator" && (locale === "en" || locale === "zh") && (
             <div className="mt-5 flex flex-col items-start gap-3">
               <a className="underline" href={locale === "zh" ? "/zh/blog/asl-video-translator" : "/blog/asl-video-translator"}>
                 {locale === "zh" ? "ASL 视频翻译指南：选择适合任务的方法" : "ASL video translation guide: choose the right approach for your task"}
@@ -362,6 +364,7 @@ export default function ToolGenericClient({
         )}
       </div>
 
+      {slug === "packaging-mockup" && <Link href="/tools/mcp/packaging?source=packaging-tool" className="mb-6 inline-block text-[var(--p-blue)] underline">{locale === "zh" ? "在 Claude 或 Codex 中使用包装 MCP" : "Use Packaging MCP in Claude or Codex"}</Link>}
       {slug === "asl-video-translator" && (locale === "en" || locale === "zh") && <AslEvaluationEvidence locale={locale} />}
 
       {slug === "wedding-photo-editing" && <WeddingRetouchEvidence locale={locale} source={`tool/${slug}`} />}
