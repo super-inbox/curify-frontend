@@ -47,9 +47,9 @@ export default function McpIntroduction({ zh }: { zh: boolean }) {
   return (
     <div className="mx-auto max-w-[1400px] px-6 pb-24 text-[var(--c1)] sm:px-10">
       <header className="mb-12">
-        <h1 className="mb-5 text-3xl font-semibold leading-tight sm:text-4xl xl:text-5xl">
+        <h2 className="mb-5 text-3xl font-semibold leading-tight sm:text-4xl xl:text-5xl">
           {zh ? "在 Claude 和 Codex 中翻译 ASL 视频" : "Translate ASL videos in Claude and Codex"}
-        </h1>
+        </h2>
         <p className="max-w-2xl text-lg leading-relaxed text-[var(--c2)]">
           {zh ? "用 Curify 生成英文草稿、SRT 字幕和带字幕的视频。账户和积分与网站共用。"
             : "Use Curify to create English drafts, SRT subtitles and captioned videos. Use the same account and credits as the website."}
@@ -79,7 +79,7 @@ export default function McpIntroduction({ zh }: { zh: boolean }) {
               <button className="rounded-lg border border-current px-4 py-2 text-sm" onClick={() => copy(url)}>{zh ? "复制地址" : "Copy URL"}</button>
             </div>
             {client === "codex" && <pre className="mt-4 overflow-x-auto rounded-lg bg-black/5 p-4 text-sm">
-              { `codex mcp add curify-asl --url ${url}\ncodex mcp login curify-asl` }
+              { `codex mcp add curify-asl --url ${url}\ncodex mcp login curify-asl --scopes asl:read,asl:write,packaging:read,packaging:write` }
             </pre>}
             <p className="mt-4 text-sm">{zh ? "当前为小范围试点，处理任务需要账户已开通 NEON 试点。" : "Limited pilot. Processing requires NEON pilot access on your account."}</p>
             <button disabled={busy} onClick={start} className="mt-5 rounded-lg border border-current px-5 py-3 disabled:opacity-50">
