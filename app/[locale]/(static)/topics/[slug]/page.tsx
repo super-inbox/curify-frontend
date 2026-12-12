@@ -459,38 +459,35 @@ export default async function Page({ params }: Props) {
           redirect from /search). Lets search_cycle5_pull.py attribute
           bare-country redirects as a distinct "had-redirect" bucket. */}
       <SearchRedirectTracker />
-      {slug === "asl" && (
-        <aside className="mx-auto my-4 max-w-3xl rounded-xl border border-purple-200 bg-purple-50 p-5">
-          <h2 className="font-semibold">{tTopicsRoot("aslVideoTranslator.title")}</h2>
-          <p className="mt-2 text-sm">{tTopicsRoot("aslVideoTranslator.metadata.description")}</p>
-          <a
-            className="mt-3 inline-block rounded-lg bg-purple-700 px-4 py-2 font-semibold text-white hover:bg-purple-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
-            href={`${localeStr === "en" ? "" : `/${localeStr}`}/tools/asl-video-translator`}
-          >
-            {tTopicsRoot("aslVideoTranslator.cta")} →
-          </a>
-        </aside>
-      )}
-      {localeStr === "en" && ["animal", "portrait"].includes(slug) && (
-        <aside className="mx-auto my-4 max-w-3xl rounded-xl border border-purple-200 bg-purple-50 p-5">
-          <h2 className="font-semibold">{slug === "animal" ? "Create a portrait of your pet" : "Create a wedding-inspired portrait"}</h2>
-          <p className="mt-2 text-sm">Upload your reference photo and choose a portrait style.</p>
-          <a className="mt-3 inline-block font-semibold text-purple-800 underline" href={slug === "animal" ? "/tools/ai-pet-portrait-generator" : "/tools/ai-wedding-photo-generator"}>Open the portrait generator →</a>
-          {slug === "portrait" && <p className="mt-3 text-sm"><a className="text-purple-800 underline" href="/blog/choose-photo-for-ai-wedding-portraits">How to choose a couple photo and review the result</a></p>}
-        </aside>
-      )}
-      {slug === "mockups" && ["en", "zh"].includes(localeStr) && (
-        <aside className="mx-auto my-4 max-w-3xl rounded-xl border border-purple-200 bg-purple-50 p-5">
-          <h2 className="font-semibold">{localeStr === "zh" ? "已经有包装刀版图？" : "Already have a packaging dieline?"}</h2>
-          <p className="mt-2 text-sm">{localeStr === "zh" ? "上传 PNG/JPG，填写成品盒宽、高、深，生成正面或 45° 包装样机。" : "Upload PNG/JPG artwork, enter your box dimensions, and generate a front or 45° mockup."}</p>
-          <a className="mt-3 inline-block font-semibold text-purple-800 underline" href={localeStr === "en" ? "/tools/packaging-mockup" : "/zh/tools/packaging-mockup"}>
-            {localeStr === "zh" ? "打开包装样机工具 →" : "Open the packaging mockup tool →"}
-          </a>
-        </aside>
-      )}
       <section className="mx-auto max-w-[1600px] px-4 pt-2 pb-4 sm:px-6 lg:px-8">
 
         <div>
+          {/* "Explore further" — topic-specific next-tier + co-occurrence topics,
+              rendered with the same TopicStrip tile UI as the entry bar. Uses
+              requireThumbnail=false so hand-derived format topics (art-prints,
+              illustration…) that lack a manifest thumbnail still show as tiles.
+              This replaces the old bottom "Explore More" strip. */}
+          {furtherTopicIds.length > 0 && (
+            <div className="mb-4">
+              <TopicStrip
+                locale={localeStr}
+                heading={
+                  translateTopics("topicPage.furtherExplorationHeading") ||
+                  "Explore further"
+                }
+                trackPrefix={`topic-explore-further:${slug}`}
+                requireThumbnail={false}
+                singleRow
+                items={furtherTopicIds.map((subSlug) => ({
+                  slug: subSlug,
+                  path: resolveTopicPath(subSlug),
+                  label:
+                    translateTopics(`topics.${subSlug}.displayName`) ||
+                    titleCaseFromSlug(subSlug),
+                }))}
+              />
+            </div>
+          )}
           {/* Localized description + intro are kept in the DOM (so Google
               and screen readers see them) but visually hidden via sr-only.
               They're our main per-locale prose used to differentiate
@@ -526,32 +523,7 @@ export default async function Page({ params }: Props) {
             </>
           )}
 
-          {/* "Explore further" — topic-specific next-tier + co-occurrence topics,
-              rendered with the same TopicStrip tile UI as the entry bar. Uses
-              requireThumbnail=false so hand-derived format topics (art-prints,
-              illustration…) that lack a manifest thumbnail still show as tiles.
-              This replaces the old bottom "Explore More" strip. */}
-          {furtherTopicIds.length > 0 && (
-            <div className="mt-4">
-              <TopicStrip
-                locale={localeStr}
-                heading={
-                  translateTopics("topicPage.furtherExplorationHeading") ||
-                  "Explore further"
-                }
-                trackPrefix={`topic-explore-further:${slug}`}
-                requireThumbnail={false}
-                singleRow
-                items={furtherTopicIds.map((subSlug) => ({
-                  slug: subSlug,
-                  path: resolveTopicPath(subSlug),
-                  label:
-                    translateTopics(`topics.${subSlug}.displayName`) ||
-                    titleCaseFromSlug(subSlug),
-                }))}
-              />
-            </div>
-          )}
+
 
         </div>
       </section>
@@ -690,6 +662,29 @@ export default async function Page({ params }: Props) {
           navSubTopics + tier-3 tagSubTopics) was removed: the top "Explore
           further" row now covers that same next-tier exploration. */}
 
+      {slug === "asl" && (
+        <aside className="mx-auto max-w-[1600px] px-4 pb-6 text-sm sm:px-6 lg:px-8">
+          <a
+            className="mt-3 inline-block rounded-lg bg-purple-700 px-4 py-2 font-semibold text-white hover:bg-purple-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+            href={`${localeStr === "en" ? "" : `/${localeStr}`}/tools/asl-video-translator`}
+          >
+            {tTopicsRoot("aslVideoTranslator.cta")} →
+          </a>
+        </aside>
+      )}
+      {localeStr === "en" && ["animal", "portrait"].includes(slug) && (
+        <aside className="mx-auto max-w-[1600px] px-4 pb-6 text-sm sm:px-6 lg:px-8">
+          <a className="mt-3 inline-block font-semibold text-purple-800 underline" href={slug === "animal" ? "/tools/ai-pet-portrait-generator" : "/tools/ai-wedding-photo-generator"}>Open the portrait generator →</a>
+          {slug === "portrait" && <p className="mt-3 text-sm"><a className="text-purple-800 underline" href="/blog/choose-photo-for-ai-wedding-portraits">How to choose a couple photo and review the result</a></p>}
+        </aside>
+      )}
+      {slug === "mockups" && ["en", "zh"].includes(localeStr) && (
+        <aside className="mx-auto max-w-[1600px] px-4 pb-6 text-sm sm:px-6 lg:px-8">
+          <a className="mt-3 inline-block font-semibold text-purple-800 underline" href={localeStr === "en" ? "/tools/packaging-mockup" : "/zh/tools/packaging-mockup"}>
+            {localeStr === "zh" ? "打开包装样机工具 →" : "Open the packaging mockup tool →"}
+          </a>
+        </aside>
+      )}
       {/* Top-query suggestions — rendered at the bottom of the page so they
           act as exploration prompts AFTER the user has scanned the content
           grid above. Only renders when the topic has a curated list in

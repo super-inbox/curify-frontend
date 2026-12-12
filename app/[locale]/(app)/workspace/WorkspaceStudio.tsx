@@ -21,7 +21,6 @@ import {
   Images,
   Film,
   Bookmark,
-  FolderOpen,
   Menu,
   Check,
   RefreshCw,
@@ -32,7 +31,7 @@ import ReferenceImageUpload from "@/app/[locale]/_components/ReferenceImageUploa
 import CdnImage from "@/app/[locale]/_components/CdnImage";
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 import { CDN_BASE } from "@/lib/constants";
-import type { StudioDraft, StudioTask } from "@/lib/workspaceStudio";
+import { confirmedTasks, type StudioDraft, type StudioTask } from "@/lib/workspaceStudio";
 import type { AgentPlan } from "@/lib/agent/plan";
 import { trackGenerationStage } from "@/services/generationFunnel";
 import { trackEvent } from "@/services/useTracking";
@@ -78,6 +77,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
   const [loaded, setLoaded] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
+  const [composer, setComposer] = useState<HTMLDivElement | null>(null);
   const [tab, setTab] = useState<"projects" | "images" | "videos" | "saved">("projects");
   const [input, setInput] = useState("");
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -258,6 +258,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
     if (lock.current) return;
     const s = blank();
     commit([s, ...listRef.current]);
+    setTab("projects");
     switchSession(s.id);
   };
   const append = (id: string, message: Message) =>
@@ -284,7 +285,12 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
     const price = priceFor(tasks);
     if (balance < price) {
       setTopUp({ required: price, available: balance, jobLabel: current.title, surface: "workspace-studio" });
-      trackEvent({ contentId: "paywall:workspace-studio", contentType: "topic_capsule", actionType: "click", viewMode: "cards" });
+      trackEvent({
+        contentId: "paywall:workspace-studio",
+        contentType: "topic_capsule",
+        actionType: "click",
+        viewMode: "cards",
+      });
       setModal("topup");
       return;
     }
@@ -327,7 +333,8 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
   useEffect(() => {
     if (checking || !loaded || !current?.autoStart || lock.current || uploading) return;
     if (owner.current !== `curify-studio-v1:${userId ?? "guest"}`) return;
-    const tasks = current.messages.flatMap((m) => m.tasks || []).filter((t) => t.status !== "completed");
+    // Auto-submit only the latest confirmed turn, never older drafts or failed jobs.
+    const tasks = confirmedTasks(current.messages);
     if (!tasks.length) {
       update(current.id, (s) => ({ ...s, autoStart: false }));
       return;
@@ -353,7 +360,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
   }, [checking, loaded, current?.id, current?.autoStart, current?.subject, userId, balance, uploading]);
   async function send() {
     const request = input.trim();
-    if (!request || !current || lock.current) return;
+    if (!request || !current || uploading || checking || current.autoStart || lock.current) return;
     const sid = current.id;
     setInput("");
     setError("");
@@ -368,25 +375,29 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
     }
     // A follow-up is an edit of an explicitly selected result, not a new search.
     if (selected) {
-      append(sid, {
-        id: uid(),
-        role: "assistant",
-        text: text(
-          "This creates a new version and keeps your original.",
-          "将基于选中图片创建新版本，保留原图。",
-        ),
-        tasks: [
+      update(sid, (s) => ({
+        ...s,
+        autoStart: true,
+        messages: [
+          ...s.messages,
           {
             id: uid(),
-            kind: "freeform",
-            title: request,
-            prompt: `Edit the provided image: ${request}. Preserve the elements not requested to change.`,
-            reference: selected.url,
-            preview: selected.url,
-            status: "ready",
+            role: "assistant",
+            text: text("Creating a new version from the selected image.", "正在基于选中图片制作新版本。"),
+            tasks: [
+              {
+                id: uid(),
+                kind: "freeform",
+                title: request,
+                prompt: `Edit the provided image: ${request}\nPreserve the elements not requested to change.`,
+                reference: selected.url,
+                preview: selected.url,
+                status: "ready",
+              },
+            ],
           },
         ],
-      });
+      }));
       return;
     }
     lock.current = true;
@@ -520,7 +531,6 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
         <nav className="mt-4 space-y-1 px-2">
           {(
             [
-              { key: "projects", label: text("Projects", "项目"), icon: FolderOpen },
               { key: "images", label: text("Images", "图片"), icon: Images },
               { key: "videos", label: text("Videos", "视频"), icon: Film },
               { key: "saved", label: text("Saved", "收藏"), icon: Bookmark },
@@ -528,9 +538,10 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
           ).map((n) => (
             <button
               key={n.key}
+              aria-pressed={tab === n.key}
               title={n.label}
               onClick={() => {
-                setTab(n.key);
+                setTab(tab === n.key && !collapsed ? "projects" : n.key);
                 setCollapsed(false);
               }}
               className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${tab === n.key ? "bg-white font-semibold text-purple-700 shadow-sm" : "text-neutral-600 hover:bg-neutral-100"}`}
@@ -731,6 +742,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
             {current?.entry && (
               <DesignStart
                 key={current.id}
+                composer={composer}
                 entry={current.entry}
                 subject={current.subject}
                 zh={zh}
@@ -775,126 +787,133 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                 )}
                 <p className="whitespace-pre-wrap text-sm leading-6 text-neutral-700">{m.text}</p>
                 {m.tasks && (
-                  <div
-                    className={`grid grid-cols-1 gap-3 ${m.tasks.length > 1 ? "xl:grid-cols-2" : "max-w-2xl"}`}
-                  >
+                  <div className="grid grid-cols-1 gap-3">
                     {m.tasks.map((t) => (
                       <article
                         key={t.id}
-                        className="overflow-hidden rounded-2xl border border-neutral-200 bg-white"
+                        className={`overflow-hidden rounded-2xl border border-neutral-200 bg-white ${t.result || t.preview ? "sm:grid sm:grid-cols-[36%_minmax(0,1fr)]" : ""}`}
                       >
-                        <div className="flex items-start justify-between gap-2 p-4">
-                          <h3 className="text-sm font-semibold">{t.title}</h3>
-                          <span
-                            className={`shrink-0 text-xs ${t.status === "failed" ? "text-red-600" : "text-purple-600"}`}
-                          >
-                            {t.status === "running" ? (
-                              <Loader2 size={16} className="animate-spin" />
-                            ) : t.status === "completed" ? (
-                              <Check size={16} />
-                            ) : (
-                              text(t.status, t.status === "ready" ? "待制作" : "失败")
-                            )}
-                          </span>
-                        </div>
                         {t.kind === "video" && t.result ? (
                           <video
                             controls
                             playsInline
                             src={t.result}
-                            className="mx-auto max-h-96 max-w-full"
+                            className="w-full max-h-64 self-center"
                           />
                         ) : (
                           (t.result || t.preview) && (
-                            <div className="relative mx-3 h-48 overflow-hidden rounded-xl bg-neutral-50">
+                            <a
+                              href={t.result || t.preview}
+                              aria-label={text("Open image", "打开图片") + " · " + t.title}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="relative block h-44 cursor-zoom-in overflow-hidden bg-neutral-50 sm:h-full sm:min-h-44"
+                            >
                               <CdnImage
                                 src={t.result || t.preview!}
                                 alt={t.title}
                                 fill
                                 className="object-contain"
                               />
-                            </div>
+                            </a>
                           )
                         )}
-                        {t.kind === "freeform" && t.prompt && (
-                          <details className="px-4 py-3 text-xs text-neutral-600">
-                            <summary className="cursor-pointer">
-                              {text("Prompt & instructions", "提示词与要求")}
-                            </summary>
-                            <textarea
-                              aria-label={`${t.title}: prompt`}
-                              disabled={busy || !!t.projectId}
-                              value={t.prompt}
-                              onChange={(e) => patchTask(current.id, t.id, { prompt: e.target.value })}
-                              rows={5}
-                              className="mt-2 w-full rounded-lg border p-2"
-                            />
-                          </details>
-                        )}
-                        {t.params && (
-                          <div className="space-y-2 px-4 pb-4 pt-3">
-                            {Object.entries(t.params).map(([key, value]) => (
-                              <label key={key} className="block text-[11px] text-neutral-500">
-                                {key.replace(/_/g, " ")}
-                                <input
-                                  aria-label={`${t.title}: ${key}`}
-                                  disabled={busy || !!t.projectId || t.status === "completed"}
-                                  value={value}
-                                  onChange={(e) =>
-                                    patchTask(current.id, t.id, {
-                                      params: { ...t.params, [key]: e.target.value },
-                                    })
-                                  }
-                                  className="mt-1 w-full rounded-lg border bg-white px-2 py-1.5 text-xs text-neutral-800 disabled:bg-neutral-50"
-                                />
-                              </label>
-                            ))}
+                        <div className="min-w-0 break-words">
+                          {" "}
+                          <div className="flex items-start justify-between gap-2 p-4">
+                            <h3 className="text-sm font-semibold">{t.title}</h3>
+                            <span
+                              className={`shrink-0 text-xs ${t.status === "failed" ? "text-red-600" : "text-purple-600"}`}
+                            >
+                              {t.status === "running" ? (
+                                <Loader2 size={16} className="animate-spin" />
+                              ) : t.status === "completed" ? (
+                                <Check size={16} />
+                              ) : (
+                                text(t.status, t.status === "ready" ? "待制作" : "失败")
+                              )}
+                            </span>
                           </div>
-                        )}
-                        {t.error && (
-                          <p role="alert" className="p-3 text-xs text-red-600">
-                            {t.error}
-                          </p>
-                        )}
-                        <div className="flex flex-wrap gap-2 p-3">
-                          {t.result && t.kind === "video" ? (
-                            <a href={t.result} target="_blank" rel="noreferrer">
-                              {text("Open video", "打开视频")}
-                            </a>
-                          ) : t.result ? (
-                            <>
-                              <button
-                                onClick={() => chooseAsset(t.result!, t.title)}
-                                className="cursor-pointer rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-700"
-                              >
-                                {text("Use for next edit", "基于此图继续修改")}
-                              </button>
-                              <a
-                                href={t.result}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="rounded-full bg-neutral-100 px-3 py-1.5 text-xs"
-                              >
-                                {text("Open image", "打开图片")}
-                              </a>
-                            </>
-                          ) : t.projectId && t.status !== "running" ? (
-                            <button
-                              disabled={busy}
-                              onClick={() => void run([t])}
-                              className="text-xs text-purple-700 underline"
-                            >
-                              {text("Check project · no new charge", "查看项目进度 · 不重复扣费")}
-                            </button>
-                          ) : null}
-                          {t.projectId && (
-                            <Link
-                              className="text-xs text-neutral-400 underline"
-                              href={`/${locale}/workspace?view=library`}
-                            >
-                              {text("In your workspace", "已存入工作区")}
-                            </Link>
+                          {t.kind === "freeform" && t.prompt && (
+                            <details className="px-4 py-3 text-xs text-neutral-600">
+                              <summary className="cursor-pointer">
+                                {text("Prompt & instructions", "提示词与要求")}
+                              </summary>
+                              <textarea
+                                aria-label={`${t.title}: prompt`}
+                                disabled={busy || !!t.projectId}
+                                value={t.prompt}
+                                onChange={(e) => patchTask(current.id, t.id, { prompt: e.target.value })}
+                                rows={5}
+                                className="mt-2 w-full rounded-lg border p-2"
+                              />
+                            </details>
                           )}
+                          {t.params && (
+                            <div className="space-y-2 px-4 pb-4 pt-3">
+                              {Object.entries(t.params).map(([key, value]) => (
+                                <label key={key} className="block text-[11px] text-neutral-500">
+                                  {key.replace(/_/g, " ")}
+                                  <input
+                                    aria-label={`${t.title}: ${key}`}
+                                    disabled={busy || !!t.projectId || t.status === "completed"}
+                                    value={value}
+                                    onChange={(e) =>
+                                      patchTask(current.id, t.id, {
+                                        params: { ...t.params, [key]: e.target.value },
+                                      })
+                                    }
+                                    className="mt-1 w-full rounded-lg border bg-white px-2 py-1.5 text-xs text-neutral-800 disabled:bg-neutral-50"
+                                  />
+                                </label>
+                              ))}
+                            </div>
+                          )}
+                          {t.error && (
+                            <p role="alert" className="p-3 text-xs text-red-600">
+                              {t.error}
+                            </p>
+                          )}
+                          <div className="flex flex-wrap gap-2 p-3">
+                            {t.result && t.kind === "video" ? (
+                              <a href={t.result} target="_blank" rel="noreferrer">
+                                {text("Open video", "打开视频")}
+                              </a>
+                            ) : t.result ? (
+                              <>
+                                <button
+                                  onClick={() => chooseAsset(t.result!, t.title)}
+                                  className="cursor-pointer rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-700"
+                                >
+                                  {text("Use for next edit", "基于此图继续修改")}
+                                </button>
+                                <a
+                                  href={t.result}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="rounded-full bg-neutral-100 px-3 py-1.5 text-xs"
+                                >
+                                  {text("Open image", "打开图片")}
+                                </a>
+                              </>
+                            ) : t.projectId && t.status !== "running" ? (
+                              <button
+                                disabled={busy}
+                                onClick={() => void run([t])}
+                                className="text-xs text-purple-700 underline"
+                              >
+                                {text("Check project · no new charge", "查看项目进度 · 不重复扣费")}
+                              </button>
+                            ) : null}
+                            {t.projectId && (
+                              <Link
+                                className="text-xs text-neutral-400 underline"
+                                href={`/${locale}/workspace?view=library`}
+                              >
+                                {text("In your workspace", "已存入工作区")}
+                              </Link>
+                            )}
+                          </div>
                         </div>
                       </article>
                     ))}
@@ -911,6 +930,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
             <div ref={tail} />
           </div>
         </div>
+        <div className="shrink-0" ref={setComposer} />
         {!current?.entry && (
           <div className="shrink-0 border-t bg-white px-4 py-3 sm:px-8">
             <div className="mx-auto max-w-4xl">
@@ -919,7 +939,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                   {error}
                 </p>
               )}
-              {!!pending.length && (
+              {!busy && !!pending.length && (
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs text-neutral-500">
                     {pending.length} {text("tasks", "项任务")} · {cost}{" "}
@@ -967,7 +987,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                   />
                 </div>
               )}
-              {current?.subject && (
+              {current?.subject && !selected && (
                 <p className="mb-2 text-xs text-purple-700">
                   {text("Your material is attached to this project.", "已添加项目素材。")}{" "}
                   <button
@@ -1011,11 +1031,19 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                     {text("Add material", "添加素材")}
                   </button>
                   <button
-                    aria-label="Send message"
-                    disabled={!input.trim() || busy || uploading}
+                    aria-label={
+                      selected
+                        ? text(
+                            `Generate edit · ${IMAGE_GENERATION_CREDITS} credits`,
+                            `生成修改 · ${IMAGE_GENERATION_CREDITS} 积分`,
+                          )
+                        : "Send message"
+                    }
+                    disabled={!input.trim() || busy || uploading || checking || current?.autoStart}
                     onClick={() => void send()}
-                    className="cursor-pointer rounded-full bg-purple-600 p-2 text-white disabled:opacity-40"
+                    className="flex cursor-pointer items-center gap-2 rounded-full bg-purple-600 px-3 py-2 text-xs text-white disabled:opacity-40"
                   >
+                    {selected && `${IMAGE_GENERATION_CREDITS} ${text("credits", "积分")}`}
                     <ArrowUp size={18} />
                   </button>
                 </div>

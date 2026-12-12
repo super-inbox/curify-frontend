@@ -130,3 +130,10 @@ it("dispatches the video once, preserves the accepted id and charges only new jo
   expect(productVideoService.generateFromAgent).toHaveBeenCalledTimes(1);
   expect(nanoGenerateService.generate).not.toHaveBeenCalled();
 });
+
+import { confirmedTasks } from "@/lib/workspaceStudio";
+it("auto-starts only unsubmitted work in the confirmed turn",()=>{
+  const edit:StudioTask={...task,id:"shirt",kind:"freeform",reference:"sticker.png"};
+  expect(confirmedTasks([{tasks:[task,{...task,status:"failed"}]}, {tasks:[edit,{...task,projectId:"paid"}]}])).toEqual([edit]);
+  expect(confirmedTasks([{tasks:[task]},{}])).toEqual([]);
+});

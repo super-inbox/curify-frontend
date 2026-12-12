@@ -52,3 +52,8 @@ export function openWorkspaceStudio(locale: string, draft: StudioDraft) {
   }
   window.location.assign(`${locale === "en" ? "" : "/" + locale}/workspace?view=studio&draft=${id}`);
 }
+
+/** A confirmation belongs to a single turn, including when resuming after sign-in. */
+export function confirmedTasks(messages: {tasks?: StudioTask[]}[]) {
+  return messages.at(-1)?.tasks?.filter(task => task.status === "ready" && !task.projectId) ?? [];
+}

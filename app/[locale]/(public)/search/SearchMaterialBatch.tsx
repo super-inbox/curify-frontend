@@ -59,18 +59,19 @@ export default function SearchMaterialBatch({directions,query,locale,onClose}:{d
  }
  return <Modal title={zh?'制作已选效果':'Create selected designs'} open={!drawer&&!modal} onClose={()=>{if(!busy)onClose()}}>
   <div className="space-y-4">
-   <p className="text-sm text-neutral-600">{zh?`已选择 ${directions.length} 个效果。上传一次素材，可用于本批所有效果。`:`${directions.length} designs selected. Upload once to use your material across this batch.`}</p>
+   <p className="text-sm text-neutral-600">{zh?`已选择 ${directions.length} 个效果。上传一次素材，可用于本批所有效果。`:directions.length===1?"Customize your design.":`${directions.length} designs selected. Upload once for all designs.`}</p>
    <fieldset disabled={busy} className="space-y-3 disabled:opacity-70">
-    <ReferenceImageUpload value={preview} onPreviewChange={setPreview} onChange={setSubject} onUploadingChange={setUploading} variant="compact" required={required} optionalLabel={zh?'（选填）':'(optional)'} label={zh?'我的主体图片':'My subject image'} signInLabel={zh?'登录后上传图片':'Sign in to upload an image'} hint={required?(zh?'已选模板需要主体图片。':'A selected template requires a subject image.'):(zh?'不上传也可生成；上传后，将你的产品或人物用于每个效果。':'Generate without uploading, or use your product or person in every design.')} />
-    {directions.map((d,i)=><details key={d.template_id} className="rounded-xl border border-purple-100 bg-purple-50 p-3"><summary className="cursor-pointer text-sm font-semibold">{d.title}</summary>
-      {configs[i]?.parameters.map(p=><label key={p.name} className="mt-2 block text-sm">{p.label??p.name}<input className="mt-1 w-full rounded-lg border bg-white px-3 py-2" value={params[i][p.name]??''} onChange={e=>setParams(current=>current.map((v,n)=>n===i?{...v,[p.name]:e.target.value}:v))}/></label>)}
+    {directions.map((d,i)=><section key={d.template_id} className="space-y-2">
+      {configs[i]?.parameters.map(p=><label key={p.name} className="block text-sm font-semibold">{p.label??p.name}<input className="mt-1 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 font-normal" value={params[i][p.name]??''} onChange={e=>setParams(current=>current.map((v,n)=>n===i?{...v,[p.name]:e.target.value}:v))}/></label>)}
       {d.kind==='web_reference'&&<p className="mt-2 text-xs text-neutral-600">{subject?(zh?'保留你的主体，借鉴参考图的光线与构图。':'Preserve your subject; borrow the reference lighting and composition.'):query}</p>}
-     </details>)}
+     <p className="text-xs text-neutral-500">{d.title.replace(/^Nano Banana Prompt:\s*|\s*\| Curify AI$/g,"")}</p>
+     </section>)}
+    <ReferenceImageUpload value={preview} onPreviewChange={setPreview} onChange={setSubject} onUploadingChange={setUploading} variant="compact" required={required} optionalLabel={zh?'（选填）':'(optional)'} label={zh?'我的主体图片':'My subject image'} signInLabel={zh?'登录后上传图片':'Sign in to upload an image'} hint={required?(zh?'已选模板需要主体图片。':'A selected template requires a subject image.'):(zh?'不上传也可生成；上传后，将你的产品或人物用于每个效果。':'Generate without uploading, or use your product or person in every design.')} />
    </fieldset>
 
    {error&&<p role="alert" className="text-sm text-red-700">{error}{!ready&&<button onClick={()=>setVersion(v=>v+1)} className="ml-2 cursor-pointer underline">{zh?'重试':'Retry'}</button>}</p>}
    {ready?<p className="text-sm font-semibold text-purple-700">{zh?`本次待提交：${credits} 积分 · 可用 ${balance}`:`New submissions: ${credits} credits · Available ${balance}`}</p>:<p>{zh?'正在读取制作选项…':'Loading production options…'}</p>}
-   {!!directions.length&&<button disabled={!valid||busy} onClick={generate} className="w-full cursor-pointer rounded-xl bg-[var(--p-blue)] px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy?(zh?'正在制作…':'Creating…'):(zh?`生成 ${directions.length} 张 · ${credits} 积分`:`Generate ${directions.length} images · ${credits} credits`)}</button>}
+   {!!directions.length&&<button disabled={!valid||busy} onClick={generate} className="w-full cursor-pointer rounded-xl bg-[var(--p-blue)] px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy?(zh?'正在制作…':'Creating…'):(zh?`生成 ${directions.length} 张 · ${credits} 积分`:`Generate ${directions.length} ${directions.length===1?"image":"images"} · ${credits} credits`)}</button>}
 
   </div>
  </Modal>
