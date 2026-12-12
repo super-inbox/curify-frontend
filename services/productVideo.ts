@@ -1,3 +1,4 @@
+import {PRODUCT_VIDEO_CREDITS} from "@/lib/pricing";
 import { apiClient } from "./api";
 
 // Structured product-video generation. Mirrors services/nanoGenerate.ts:
@@ -28,6 +29,11 @@ export interface ProductVideoStatus {
 }
 
 export const productVideoService = {
+  async generateFromAgent(data: ProductVideoRequest): Promise<ProductVideoResponse> {
+    return apiClient.request<ProductVideoResponse>("/design-agent/product-video", {
+      method:"POST", body:JSON.stringify({...data,quoted_credits:PRODUCT_VIDEO_CREDITS}),
+    });
+  },
   async generate(data: ProductVideoRequest): Promise<ProductVideoResponse> {
     return apiClient.request<ProductVideoResponse>("/product-video/generate", {
       method: "POST",

@@ -1,4 +1,5 @@
 "use client";
+import {openWorkspaceStudio} from "@/lib/workspaceStudio";
 import { PRODUCTION_TILES } from "@/lib/gallery_production_tiles";
 import { visibleDetailFormats } from "@/lib/detail-output-formats";
 import { useTracking } from "@/services/useTracking";
@@ -62,10 +63,10 @@ export default function GalleryReproduceSurface({
     viewMode: "cards" as const,
   };
 
-  // State flows through the hook's lifecycle callbacks so a post-signin
+  // Keep legacy sign-in drafts recoverable through the hook's lifecycle callbacks so a post-signin
   // auto-resumed generation (fired inside the hook, not from run()) restores
   // the right tile spinner and lands in the tray identically to a direct click.
-  const { generate, isGenerating } = useFreeformGenerate({
+  const { isGenerating } = useFreeformGenerate({
     tracking,
     onStart: (args) => setActiveKey((args.meta?.key as string) ?? "custom"),
     onSuccess: (url, args) => {
@@ -89,13 +90,10 @@ export default function GalleryReproduceSurface({
     referenceUrl?: string,
   ) => {
     if (isGenerating) return;
-    generate({
-      prompt,
-      referenceImageUrl: referenceUrl,
-      sourcePromptId: String(promptId),
-      tracking: { ...tracking, contentId: `gallery-${key}:${String(promptId)}` },
-      meta: { key, label },
-    });
+    openWorkspaceStudio(locale,{mode:"execute",title,source:"gallery:"+promptId,tasks:[{
+      id:crypto.randomUUID(),kind:"freeform",title:label,prompt,reference:referenceUrl,
+      preview:sourceReferenceUrl,sourcePromptId:String(promptId),status:"ready"
+    }]});
   };
 
   const selectedTile = PRODUCTION_TILES.find(tile => tile.key === selectedFormat);

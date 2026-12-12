@@ -4,10 +4,8 @@ import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {render,screen,fireEvent,waitFor,cleanup,act} from '@testing-library/react';
 import {createStore,Provider} from 'jotai';
 vi.mock('@/app/atoms/atoms',async()=>{const {atom}=await import('jotai');return {userAtom:atom(null),drawerAtom:atom(null),modalAtom:atom(null),topUpContextAtom:atom(null)};});
-const mock=vi.hoisted(()=>({generate:vi.fn(),reference:vi.fn(),poll:vi.fn(),profile:vi.fn(),track:vi.fn(),cap:vi.fn(),update:vi.fn()}));
-vi.mock('@/services/searchOwnMaterial',()=>({generateWithOwnMaterial:mock.generate}));
-vi.mock('@/services/searchGenerationBatch',()=>({startReferenceGeneration:mock.reference,isFatalSearchGenerationError:(e:Error)=>/credit/i.test(e.message)}));
-vi.mock('@/services/pollNanoResult',()=>({pollNanoResult:mock.poll}));
+const mock=vi.hoisted(()=>({handoff:vi.fn(),profile:vi.fn(),track:vi.fn(),cap:vi.fn()}));
+vi.mock('@/lib/workspaceStudio',async importOriginal=>({...await importOriginal<typeof import('@/lib/workspaceStudio')>(),openWorkspaceStudio:mock.handoff}));
 vi.mock('@/services/auth',()=>({authService:{getProfile:mock.profile}}));
 vi.mock('@/services/freeformGenerate',()=>({freeformGenerateService:{capabilities:mock.cap}}));
 vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:mock.track})}));
@@ -16,36 +14,32 @@ import {userAtom,modalAtom,topUpContextAtom} from '@/app/atoms/atoms';
 import Surface from '@/app/[locale]/(public)/search/SearchMaterialBatch';
 let store:ReturnType<typeof createStore>;
 const directions:any[]=[{kind:'template',template_id:'template-1',title:'Packaging',params:{product:'snacks'}},{kind:'web_reference',template_id:'web-1',title:'Web reference',params:{},prompt:'snack packaging'}];
-beforeEach(()=>{vi.resetAllMocks();URL.revokeObjectURL=vi.fn();store=createStore();store.set(userAtom,{non_expiring_credits:20} as any);mock.cap.mockResolvedValue({subject_and_style:true,credits_per_image:5});mock.profile.mockResolvedValue({non_expiring_credits:20});mock.generate.mockResolvedValue({success:true,project_id:'template-project'});mock.reference.mockResolvedValue({success:true,project_id:'web-project'});mock.poll.mockResolvedValue('/result.jpg');vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({requiresImage:false,parameters:[{name:'product'}],credits:5})})));});
+beforeEach(()=>{vi.resetAllMocks();URL.revokeObjectURL=vi.fn();store=createStore();store.set(userAtom,{non_expiring_credits:20} as any);mock.cap.mockResolvedValue({subject_and_style:true,credits_per_image:5});mock.profile.mockResolvedValue({non_expiring_credits:20});vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({requiresImage:false,parameters:[{name:'product'}],credits:5})})));});
 afterEach(()=>{cleanup();vi.unstubAllGlobals()});
-function mount(){render(<Provider store={store}><Surface directions={directions} query="snack package" locale="en" onClose={()=>{}} onUpdate={mock.update}/></Provider>)}
+function mount(){render(<Provider store={store}><Surface directions={directions} query="snack package" locale="en" onClose={()=>{}}/></Provider>)}
 async function generateButton(){const button=await screen.findByRole('button',{name:'Generate 2 images · 10 credits'});await waitFor(()=>expect((button as HTMLButtonElement).disabled).toBe(false));return button;}
 it('allows a mixed batch without upload and submits only once on double click',async()=>{
  mount();const button=await generateButton();fireEvent.click(button);fireEvent.click(button);
- await waitFor(()=>expect(screen.getAllByRole('link',{name:'Download image'})).toHaveLength(2));
- expect(mock.generate).toHaveBeenCalledTimes(1);expect(mock.generate).toHaveBeenCalledWith(expect.objectContaining({subject:undefined,params:{product:'snacks'}}));
- expect(mock.reference).toHaveBeenCalledTimes(1);expect(mock.cap).not.toHaveBeenCalled();
+ await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));
+ expect(mock.handoff).toHaveBeenCalledWith('en',expect.objectContaining({mode:'execute',subject:undefined,tasks:[
+   expect.objectContaining({kind:'template',params:{product:'snacks'}}),
+   expect.objectContaining({kind:'web',prompt:'snack package'})
+ ]}));
+ expect(mock.cap).not.toHaveBeenCalled();
 });
 it('reuses one uploaded subject for every selected effect',async()=>{
  mount();await generateButton();fireEvent.click(screen.getByRole('button',{name:'Upload subject'}));fireEvent.click(await generateButton());
- await waitFor(()=>expect(screen.getAllByRole('link',{name:'Download image'})).toHaveLength(2));
- expect(mock.generate).toHaveBeenCalledTimes(2);expect(mock.generate.mock.calls.every(([input])=>input.subject==='subject-path')).toBe(true);expect(mock.reference).not.toHaveBeenCalled();
+ await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));
+ expect(mock.handoff.mock.calls[0][1]).toMatchObject({subject:'subject-path',tasks:[{kind:'template'},{kind:'web'}]});
 });
 it('checks mixed-batch capability before creating any paid project',async()=>{
  mock.cap.mockResolvedValue({subject_and_style:false,credits_per_image:5});mount();await generateButton();fireEvent.click(screen.getByRole('button',{name:'Upload subject'}));fireEvent.click(await generateButton());
- await screen.findByRole('alert');expect(mock.generate).not.toHaveBeenCalled();expect(mock.reference).not.toHaveBeenCalled();
-});
-it('resumes accepted projects and skips completed ones after a polling timeout',async()=>{
- mock.poll.mockRejectedValueOnce(Error('Still processing')).mockResolvedValue('/result.jpg');mount();fireEvent.click(await generateButton());
- await screen.findByRole('button',{name:'Continue unfinished tasks'});
- fireEvent.click(screen.getByRole('button',{name:'Continue unfinished tasks'}));
- await waitFor(()=>expect(screen.getAllByRole('link',{name:'Download image'})).toHaveLength(2));
- expect(mock.generate).toHaveBeenCalledTimes(1);expect(mock.reference).toHaveBeenCalledTimes(1);expect(mock.poll.mock.calls.map(([id])=>id)).toEqual(['template-project','web-project','template-project']);
+ await screen.findByRole('alert');expect(mock.handoff).not.toHaveBeenCalled();
 });
 it('preserves uploaded material through top-up and quotes the entire selection',async()=>{
  mock.profile.mockResolvedValueOnce({non_expiring_credits:0}).mockResolvedValue({non_expiring_credits:20});mount();await generateButton();fireEvent.click(screen.getByRole('button',{name:'Upload subject'}));fireEvent.click(await generateButton());
- await waitFor(()=>expect(store.get(modalAtom)).toBe('topup'));expect(store.get(topUpContextAtom)).toMatchObject({required:10});expect(mock.generate).not.toHaveBeenCalled();
- act(()=>store.set(modalAtom,null));fireEvent.click(await generateButton());await waitFor(()=>expect(mock.generate).toHaveBeenCalledTimes(2));expect(mock.generate.mock.calls.every(([input])=>input.subject==='subject-path')).toBe(true);
+ await waitFor(()=>expect(store.get(modalAtom)).toBe('topup'));expect(store.get(topUpContextAtom)).toMatchObject({required:10});expect(mock.handoff).not.toHaveBeenCalled();
+ act(()=>store.set(modalAtom,null));fireEvent.click(await generateButton());await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));expect(mock.handoff.mock.calls[0][1].subject).toBe('subject-path');
 });
 it('requires an upload only when a selected template requires it',async()=>{
  vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({requiresImage:true,parameters:[],credits:5})})));

@@ -19,12 +19,12 @@ import ReferenceImageUpload from "@/app/[locale]/_components/ReferenceImageUploa
 import { useFactoryExport } from "@/services/useFactoryExport";
 import { factoryExportService, PACKAGING_MOCKUP_CREDITS } from "@/services/factoryExport";
 
-export default function PackagingMockupForm() {
+export default function PackagingMockupForm({initialImage}:{initialImage?:string} = {}) {
   const user = useAtomValue(userAtom);
   const setDrawer = useSetAtom(drawerAtom);
   const setModal = useSetAtom(modalAtom);
   const setTopUpContext = useSetAtom(topUpContextAtom);
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(initialImage||null);
   const [uploading, setUploading] = useState(false);
   const [w, setW] = useState(117);
   const [h, setH] = useState(114);
@@ -61,7 +61,7 @@ export default function PackagingMockupForm() {
       }}>Buy credits</button>
 
       <div className="mt-4">
-        <ReferenceImageUpload
+        <ReferenceImageUpload value={imageUrl}
           variant="full"
           required
           signInHint="Sign in to upload. Generation requires eligible paid credits."

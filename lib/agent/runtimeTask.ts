@@ -20,7 +20,7 @@ export type RuntimeTaskType = "design_vote" | "tryon_poster";
 const VOTE_RE =
   /投票|哪款|哪个设计|包装.*(?:好|质感)|vote|which\s+(?:design|packaging)|compare/i;
 const TRYON_RE =
-  /自拍|穿搭|试穿|电商海报|outfit|try[- ]?on|ecommerce\s+poster/i;
+  /自拍|穿搭|试穿|outfit|selfie|try[- ]?on/i;
 
 export function runtimeTaskType(query: string): RuntimeTaskType | null {
   if (VOTE_RE.test(query)) return "design_vote";

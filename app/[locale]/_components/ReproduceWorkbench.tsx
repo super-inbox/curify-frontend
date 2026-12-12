@@ -19,6 +19,7 @@ import { fillPrompt } from "@/lib/nano_pure";
 // (nano_prompt_utils params) assign cleanly.
 import { normalizePrefills, type TemplateParameter } from "@/lib/nano_prompt_utils";
 import type { ExistingExampleRef } from "@/lib/editDistance";
+import { openWorkspaceStudio } from "@/lib/workspaceStudio";
 import { useDirectGenerate } from "@/services/useDirectGenerate";
 import { useFreeformGenerate } from "@/services/useFreeformGenerate";
 import { getTemplateWorkflows, videoShowWorkflow, packPdfWorkflow } from "@/lib/template_workflows";
@@ -230,6 +231,10 @@ export default function ReproduceWorkbench({
 
   const { generate, dismissAndGenerate, isGenerating: directGenerating, duplicateWarning, clearWarning } =
     useDirectGenerate({
+      onConfirmed: () => openWorkspaceStudio(locale,{mode:"execute",title:col1.mode==="source"?col1.title:templateId,source:trackingContentId,tasks:[{
+        id:crypto.randomUUID(),kind:"template",title:col1.mode==="source"?col1.title:templateId,
+        templateId,params:{...form},reference:referenceImageUrl||undefined,requiresImage:requiresImageUpload,status:"ready"
+      }]}),
       templateId,
       params: form,
       existingExamples,
@@ -442,6 +447,12 @@ export default function ReproduceWorkbench({
   // generation (the plain image); any other selection runs that format's transform
   // on the current source/hero.
   const handlePrimaryGenerate = () => {
+    if (needsImage) {
+      openWorkspaceStudio(locale,{mode:"prepare",title:templateId,source:trackingContentId,tasks:[{
+        id:crypto.randomUUID(),kind:"template",title:templateId,templateId,params:{...form},requiresImage:true,status:"ready"
+      }]});
+      return;
+    }
     if (selectedWf) {
       runWorkflow(selectedWf);
       return;
@@ -991,7 +1002,7 @@ export default function ReproduceWorkbench({
                       type="button"
                       ref={generateRef}
                       onClick={handlePrimaryGenerate}
-                      disabled={anyGenerating || needsImage || isUploadingImage}
+                      disabled={anyGenerating || isUploadingImage}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-bold text-white hover:bg-purple-700 disabled:opacity-60"
                     >
                       {(selectedWf ? activeKey === selectedWf.key : directGenerating) ? (

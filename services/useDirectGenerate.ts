@@ -47,6 +47,7 @@ function userError(message: string): Error {
 }
 
 type Options = {
+  onConfirmed?: () => void;
   templateId: string;
   params: Record<string, string>;
   existingExamples?: ExistingExampleRef[];
@@ -81,6 +82,7 @@ export function useDirectGenerate({
   onSuccess,
   referenceImageUrl,
   onReusedExisting,
+  onConfirmed,
 }: Options) {
   const [user] = useAtom(userAtom);
   const [, setDrawerState] = useAtom(drawerAtom);
@@ -193,6 +195,11 @@ export function useDirectGenerate({
     bypassRef.current = false;
     setDuplicateWarning(null);
 
+    if (onConfirmed) {
+      isGeneratingRef.current = false;
+      onConfirmed();
+      return;
+    }
     try {
       setIsGenerating(true);
       isGeneratingRef.current = true;
