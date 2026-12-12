@@ -6,10 +6,8 @@ import ReproduceWorkbench from "@/app/[locale]/_components/ReproduceWorkbench";
 import type { TemplateParameter } from "@/lib/nano_pure";
 import type { ExistingExampleRef } from "@/lib/editDistance";
 
-// Thin wrapper over the shared 3-column ReproduceWorkbench. The example page's
-// column 1 is the example image ("source" mode) — the reference-image upload
-// (for image2image templates) stays in column 2. The template-detail page and
-// the ecommerce-photo tool render the same workbench in "upload" mode instead.
+// Example details reuse the existing generation workflow in a compact
+// source + settings card; template/tool workbenches keep their default layout.
 type Props = {
   locale: string;
   templateId: string;
@@ -25,6 +23,7 @@ type Props = {
   basePrompt: string;
   allowGeneration: boolean;
   requiresImageUpload?: boolean;
+  optionalImageUpload?: boolean;
   batchEnabled?: boolean;
   exampleId: string;
   examplePageUrl: string;
@@ -47,6 +46,7 @@ export default function ExampleReproduceSurface({
   basePrompt,
   allowGeneration,
   requiresImageUpload = false,
+  optionalImageUpload = false,
   batchEnabled = false,
   exampleId,
   existingExamples = [],
@@ -56,6 +56,7 @@ export default function ExampleReproduceSurface({
 }: Props) {
   return (
     <ReproduceWorkbench
+      detailCard
       locale={locale}
       templateId={templateId}
       description={description}
@@ -64,6 +65,7 @@ export default function ExampleReproduceSurface({
       basePrompt={basePrompt}
       allowGeneration={allowGeneration}
       requiresImageUpload={requiresImageUpload}
+      optionalImageUpload={optionalImageUpload}
       existingExamples={existingExamples}
       useCaseFilter={useCaseFilter}
       trackingContentId={`${templateId}:${exampleId}`}

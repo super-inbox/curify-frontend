@@ -13,7 +13,7 @@ import {
   makeNanoTemplateUrl,
   getLocaleFromPath,
 } from "@/lib/nano_pure";
-import { useClickTracking, useTracking } from "@/services/useTracking";
+import { useClickTracking, useViewTracking, useTracking } from "@/services/useTracking";
 import { userAtom, drawerAtom } from "@/app/atoms/atoms";
 
 // Template strip — compact one-row-per-template UI to differentiate
@@ -38,9 +38,10 @@ export type TemplateStripCardProps = {
   /** Tracking prefix — splits clicks per surface in admin SQL.
    *  Defaults to 'template-strip'. */
   trackPrefix?: string;
+  visual?: boolean;
 };
 
-function TemplateStripCard({ card, trackPrefix = "template-strip" }: TemplateStripCardProps) {
+function TemplateStripCard({ card, trackPrefix = "template-strip", visual = false }: TemplateStripCardProps) {
   const pathname = usePathname();
   const pageLocale = getLocaleFromPath(pathname);
   const t = useTranslations("actionButtons");
@@ -49,6 +50,7 @@ function TemplateStripCard({ card, trackPrefix = "template-strip" }: TemplateStr
   const [saved, setSaved] = useState(false);
   const [showSavedToast, setShowSavedToast] = useState(false);
 
+  const viewRef = useViewTracking(`${trackPrefix}:${card.id}`, "nano_inspiration_template_card", "list");
   const trackCardClick = useClickTracking(
     `${trackPrefix}:${card.id}`,
     "nano_inspiration_template_card",
@@ -86,11 +88,15 @@ function TemplateStripCard({ card, trackPrefix = "template-strip" }: TemplateStr
   return (
     <Link
       href={href}
+      data-browse-preview={thumbnail ? JSON.stringify({title:card.category || card.id,image:thumbnail,createHref:`${href}#reproduce`,detailHref:href,kind:"template"}) : undefined}
+      ref={(node) => { viewRef.current = visual ? node : null; }}
       onClick={trackCardClick}
-      className="group relative flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-3 py-2.5 shadow-sm transition-all duration-200 hover:border-neutral-300 hover:shadow-md"
+      className={visual
+        ? "group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition hover:border-purple-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600"
+        : "group relative flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-3 py-2.5 shadow-sm transition-all duration-200 hover:border-neutral-300 hover:shadow-md"}
     >
       {thumbnail ? (
-        <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-neutral-50">
+        <div className={visual ? "relative aspect-[4/3] w-full overflow-hidden bg-neutral-50" : "relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-neutral-50"}>
           <CdnImage
             src={thumbnail}
             // Decorative: the <p> below is this link's accessible name, so a
@@ -102,25 +108,26 @@ function TemplateStripCard({ card, trackPrefix = "template-strip" }: TemplateStr
             // TopicStrip's identical 48px-thumbnail-plus-label pattern.
             alt=""
             fill
-            sizes="48px"
-            className="object-cover"
+            sizes={visual ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px" : "48px"}
+            className={visual ? "object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]" : "object-cover"}
             loading="lazy"
           />
         </div>
       ) : (
-        <div className="h-12 w-12 flex-shrink-0 rounded-lg bg-neutral-100" />
+        <div className={visual ? "aspect-[4/3] w-full bg-neutral-100" : "h-12 w-12 flex-shrink-0 rounded-lg bg-neutral-100"} />
       )}
 
-      <div className="min-w-0 flex-1">
+      <div className={visual ? "flex w-full flex-1 flex-col border-t border-neutral-100 p-3" : "min-w-0 flex-1"}>
         <p
-          className="line-clamp-1 text-sm font-bold text-neutral-900"
+          className={visual ? "line-clamp-2 min-h-10 text-sm font-semibold text-neutral-900" : "line-clamp-1 text-sm font-bold text-neutral-900"}
           title={card.category || card.id}
         >
           {card.category || card.id}
         </p>
+        {visual && <span className="mt-3 text-xs font-semibold text-purple-700 group-hover:underline">{pageLocale === "zh" ? "查看模板 →" : "View template →"}</span>}
       </div>
 
-      <div className="relative flex-shrink-0">
+      {!visual && <div className="relative flex-shrink-0">
         <button
           type="button"
           onClick={handleSave}
@@ -138,7 +145,7 @@ function TemplateStripCard({ card, trackPrefix = "template-strip" }: TemplateStr
             Saved! View in your workspace →
           </div>
         )}
-      </div>
+      </div>}
     </Link>
   );
 }
@@ -148,6 +155,7 @@ export type TemplateStripProps = {
   /** Tracking prefix per surface (e.g. 'home-fallback-template-strip',
    *  'blog-template-strip', 'other-templates-strip'). */
   trackPrefix?: string;
+  visual?: boolean;
   /** Optional cap — defaults to 24. Strips are dense; >24 rows scrolls
    *  out of comfortable view. */
   maxRows?: number;
@@ -157,13 +165,14 @@ export default function TemplateStrip({
   cards,
   trackPrefix = "template-strip",
   maxRows = 24,
+  visual = false,
 }: TemplateStripProps) {
   if (cards.length === 0) return null;
   const visible = cards.slice(0, maxRows);
   return (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className={visual ? "grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6" : "grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"}>
       {visible.map((card) => (
-        <TemplateStripCard key={card.id} card={card} trackPrefix={trackPrefix} />
+        <TemplateStripCard key={card.id} card={card} trackPrefix={trackPrefix} visual={visual} />
       ))}
     </div>
   );

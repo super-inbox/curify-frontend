@@ -25,7 +25,7 @@ type Tab = "generated" | "saved";
 function ImageCard({ card, locale }: { card: ResolvedCard; locale: string }) {
   return (
     <Link
-      href={`/${locale}/nano-template/${card.slug}/example/${encodeURIComponent(card.id)}`}
+      href={card.href ?? `/${locale}/nano-template/${card.slug}/example/${encodeURIComponent(card.id)}`}
       className="group block overflow-hidden rounded-xl border border-neutral-100 bg-white shadow-sm hover:shadow-md transition"
     >
       <div className="relative aspect-square bg-neutral-100">

@@ -52,13 +52,16 @@ export default async function BusinessPage({ params }: Props) {
   return (
     <BusinessTracking lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+      <div className="mx-auto max-w-[1088px]">
       <header className="max-w-4xl border-b border-neutral-200 pb-10">
         <p className="text-xs font-bold tracking-[0.2em] text-purple-700">{c.eyebrow}</p>
         <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{c.title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-neutral-600">{c.intro}</p>
         <div className="mt-6 flex flex-wrap gap-4"><a href="#partnership" data-business-event="brief-link" className="rounded-full bg-purple-700 px-6 py-3 font-semibold text-white">{c.cta} →</a><a data-business-event="examples" href="#examples" className="rounded-full border border-neutral-300 px-6 py-3 font-semibold">{c.examplesCta} ↓</a></div>
       </header>
+      </div>
       <HomeCreationTasks surface="business" />
+      <div className="mx-auto max-w-[1088px]">
       <Portfolio lang={lang} />
 
       <section className="mt-20" aria-labelledby="sectors-title">
@@ -94,6 +97,7 @@ export default async function BusinessPage({ params }: Props) {
         ))}</div>
       </section>
       <aside className="mt-12 border-t border-neutral-200 pt-8 text-sm text-neutral-600">{c.enterprise} <Link data-business-event="enterprise" locale={lang} href="/enterprise" className="font-semibold text-purple-700 hover:underline">{c.enterpriseCta} →</Link></aside>
+      </div>
     </BusinessTracking>
   );
 }

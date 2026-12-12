@@ -1,4 +1,5 @@
 import FashionSketchResourceLink from "@/app/[locale]/_components/FashionSketchResourceLink";
+import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
 import CharacterCollectionLink from "@/app/[locale]/_components/CharacterCollectionLink";
 import { GENERATION_DESTINATIONS } from "@/lib/generation-destinations";
 import { redirect as redirectToTool } from "next/navigation";
@@ -18,7 +19,6 @@ import NanoTemplateDetailClient from "./NanoTemplateDetailClient";
 
 import BulkDesignCallout from "@/app/[locale]/_components/BulkDesignCallout";
 import TopicNavRow from "@/app/[locale]/_components/TopicNavRow";
-import TopicStrip from "@/app/[locale]/_components/TopicStrip";
 import { resolveTopicPath } from "@/lib/topic_path_overrides";
 import { titleCaseFromSlug } from "@/lib/locale_utils";
 
@@ -315,62 +315,6 @@ export default async function NanoTemplatePage({ params }: Props) {
   />
 </section>
 
-      {/* Page-specific guidance precedes the commercial ask. */}
-      {h2What || h2Who || h2How.length > 0 || h2Prompts.length > 0 ? (
-        <section className="mt-10">
-                    <h2 className="text-lg font-bold text-neutral-900">About this template</h2>
-
-          {h2What ? (
-            <div className="mt-4">
-              <h3 className="text-base font-semibold text-neutral-900">
-                What is this template?
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-neutral-700">{h2What}</p>
-            </div>
-          ) : null}
-
-          {h2Who ? (
-            <div className="mt-5">
-              <h3 className="text-base font-semibold text-neutral-900">
-                Who should use it?
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-neutral-700">{h2Who}</p>
-            </div>
-          ) : null}
-
-          {h2How.length > 0 ? (
-            <div className="mt-5">
-              <h3 className="text-base font-semibold text-neutral-900">
-                How to use it
-              </h3>
-              <ol className="mt-2 list-decimal pl-5 text-sm leading-6 text-neutral-700">
-                {h2How.map((s, i) => (
-                  <li key={i} className="mt-1">
-                    {s}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ) : null}
-
-          {h2Prompts.length > 0 ? (
-            <div className="mt-5">
-              <h3 className="text-base font-semibold text-neutral-900">
-                Example prompts
-              </h3>
-              <ul className="mt-2 list-disc pl-5 text-sm leading-6 text-neutral-700">
-                {h2Prompts.map((s, i) => (
-                  <li key={i} className="mt-1">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </section>
-      ) : null}
-
-
       <section className="mt-8">
        
         <NanoTemplateDetailClient
@@ -426,6 +370,62 @@ export default async function NanoTemplatePage({ params }: Props) {
         </section>
       )}
 
+      {/* Detailed guidance stays below related templates, immediately before bulk production. */}
+      {h2What || h2Who || h2How.length > 0 || h2Prompts.length > 0 ? (
+        <section className="mt-10">
+                    <h2 className="text-lg font-bold text-neutral-900">About this template</h2>
+
+          {h2What ? (
+            <div className="mt-4">
+              <h3 className="text-base font-semibold text-neutral-900">
+                What is this template?
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-neutral-700">{h2What}</p>
+            </div>
+          ) : null}
+
+          {h2Who ? (
+            <div className="mt-5">
+              <h3 className="text-base font-semibold text-neutral-900">
+                Who should use it?
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-neutral-700">{h2Who}</p>
+            </div>
+          ) : null}
+
+          {h2How.length > 0 ? (
+            <div className="mt-5">
+              <h3 className="text-base font-semibold text-neutral-900">
+                How to use it
+              </h3>
+              <ol className="mt-2 list-decimal pl-5 text-sm leading-6 text-neutral-700">
+                {h2How.map((s, i) => (
+                  <li key={i} className="mt-1">
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+
+          {h2Prompts.length > 0 ? (
+            <div className="mt-5">
+              <h3 className="text-base font-semibold text-neutral-900">
+                Example prompts
+              </h3>
+              <ul className="mt-2 list-disc pl-5 text-sm leading-6 text-neutral-700">
+                {h2Prompts.map((s, i) => (
+                  <li key={i} className="mt-1">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+
       <section className="mt-10">
         <BulkDesignCallout source={`nano-template/${slug}`} subject={categoryLabel || undefined} />
       </section>
@@ -446,11 +446,10 @@ export default async function NanoTemplatePage({ params }: Props) {
         if (merged.length === 0) return null;
         return (
           <section className="mt-10 pb-4">
-            <TopicStrip
+            <CuratedQueryFooter
               locale={pageLocale}
-              heading="Browse topics"
               trackPrefix="nano-template-bottom-strip"
-              items={merged.map((subSlug) => ({
+              topics={merged.map((subSlug) => ({
                 slug: subSlug,
                 path: resolveTopicPath(subSlug),
                 label: titleCaseFromSlug(subSlug),

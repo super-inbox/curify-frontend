@@ -1,10 +1,12 @@
 "use server";
 
+import galleryPrompts from "@/public/data/nanobanana.json";
 import nanoImages from "@/public/data/nano_inspiration.json";
 import { toSlug } from "@/lib/nano_utils";
 
 export type ResolvedCard = {
   id: string;
+  href?: string;
   image_url: string;
   preview_image_url: string;
   title: string;
@@ -36,6 +38,12 @@ export async function resolveNanoIds(
 
   return ids
     .map((id) => {
+      const galleryId = id.match(/^nano_banana_prompts:(\d+)$/)?.[1];
+      if (galleryId) {
+        const gallery = galleryPrompts.find(p => String(p.id) === galleryId);
+        if (!gallery) return null;
+        return {id, href: `/${locale}/nano-banana-pro-prompts/${galleryId}`, image_url: gallery.imageUrl, preview_image_url: gallery.imageUrl, title: gallery.title, slug: '', locale};
+      }
       // Case 1: compound "templateId:imageId" from ExampleImagesGrid
       let r: any = null;
       if (id.includes(":")) {

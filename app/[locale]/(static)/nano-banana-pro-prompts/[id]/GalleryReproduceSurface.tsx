@@ -1,4 +1,7 @@
 "use client";
+import { PRODUCTION_TILES } from "@/lib/gallery_production_tiles";
+import { visibleDetailFormats } from "@/lib/detail-output-formats";
+import { useTracking } from "@/services/useTracking";
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 
 import { useRef, useState } from "react";
@@ -10,7 +13,6 @@ import CdnImage from "@/app/[locale]/_components/CdnImage";
 import PostGenerationExports from "@/app/[locale]/_components/PostGenerationExports";
 import ReferenceImageUpload from "@/app/[locale]/_components/ReferenceImageUpload";
 import { useFreeformGenerate } from "@/services/useFreeformGenerate";
-import { PRODUCTION_TILES } from "@/lib/gallery_production_tiles";
 
 type Props = {
   locale: string;
@@ -39,6 +41,9 @@ export default function GalleryReproduceSurface({
   sourceImageAlt,
   title,
 }: Props) {
+  const { trackAction } = useTracking();
+  const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
+  const [expandedFormats, setExpandedFormats] = useState(false);
   const t = useTranslations("actionButtons");
 
   const [editedPrompt, setEditedPrompt] = useState(initialPrompt);
@@ -49,10 +54,6 @@ export default function GalleryReproduceSurface({
   // Which trigger is currently running ("custom" or a tile key) — drives the
   // per-control spinner. The hook serializes generations (one at a time).
   const [activeKey, setActiveKey] = useState<string | null>(null);
-  // Selected output format (on par with the template-example workbench): null =
-  // the edited prompt itself; otherwise a production-tile key whose transform
-  // runs on Generate.
-  const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
   const resultSeq = useRef(0);
 
   const tracking = {
@@ -97,26 +98,11 @@ export default function GalleryReproduceSurface({
     });
   };
 
-  // Production tiles transform the image the user is working with: their own
-  // upload when present, otherwise the gallery source image.
-  const tileReference = referenceImageUrl ?? sourceReferenceUrl;
-
-  const selectedTile = selectedFormat
-    ? PRODUCTION_TILES.find((tl) => tl.key === selectedFormat) ?? null
-    : null;
-
-  const promptIsBlank = !editedPrompt.trim();
-  // Generate runs the SELECTED output format: the edited prompt (default) or the
-  // chosen production tile's transform on the current reference image.
-  const handleGenerate = () => {
-    if (selectedTile) {
-      run(selectedTile.key, selectedTile.label, selectedTile.prompt, tileReference);
-    } else {
-      run("custom", "Custom prompt", editedPrompt, referenceImageUrl ?? undefined);
-    }
-  };
-  const generateDisabled =
-    isGenerating || isUploadingImage || (!selectedTile && promptIsBlank);
+  const selectedTile = PRODUCTION_TILES.find(tile => tile.key === selectedFormat);
+  const handleGenerate = () => selectedTile
+    ? run(selectedTile.key, selectedTile.label, selectedTile.prompt, referenceImageUrl ?? sourceReferenceUrl)
+    : run("custom", "Custom prompt", editedPrompt, referenceImageUrl ?? undefined);
+  const generateDisabled = isGenerating || isUploadingImage || (!selectedTile && !editedPrompt.trim());
 
   const latest = results[0] ?? null;
 
@@ -126,16 +112,14 @@ export default function GalleryReproduceSurface({
     "mb-2 text-[11px] font-bold uppercase tracking-wider text-neutral-500";
 
   return (
-    <section className="mt-2 rounded-3xl border border-neutral-200 bg-neutral-50/50 p-4 sm:p-6">
-      {/* items-stretch makes all three columns equal height; each column is a
-          flex-col with a flex-1 element (image / spacer / result) absorbing the
-          slack so the heights stay balanced regardless of content. */}
+    <section className="rounded-3xl border border-neutral-200 bg-neutral-50/50 p-4 sm:p-6">
+      {/* Source and controls share the card; results expand below when needed. */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
         {/* ── 1. SOURCE ─────────────────────────────────────────────── */}
-        <div className="flex flex-col lg:col-span-3">
+        <div className="flex flex-col lg:col-span-6">
           <div className={labelCls}>1 · Source</div>
           <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm">
-            <div className="relative min-h-[200px] flex-1 overflow-hidden rounded-xl bg-neutral-100">
+            <div className="relative h-[320px] min-h-[320px] lg:h-auto lg:min-h-[460px] flex-1 overflow-hidden rounded-xl bg-neutral-100">
               <CdnImage
                 src={sourceImageUrl}
                 alt={sourceImageAlt || title}
@@ -147,7 +131,7 @@ export default function GalleryReproduceSurface({
         </div>
 
         {/* ── 2. INTERACTION ────────────────────────────────────────── */}
-        <div className="flex flex-col lg:col-span-4">
+        <div className="flex flex-col lg:col-span-6">
           <div className={labelCls}>2 · Make it yours</div>
           <div className="flex flex-1 flex-col gap-3">
             {/* Prompt folds into a disclosure, same as the template-example
@@ -191,42 +175,15 @@ export default function GalleryReproduceSurface({
             <ReferenceImageUpload
               onChange={setReferenceImageUrl}
               onUploadingChange={setIsUploadingImage}
-              hint="When attached, your prompt and the output formats use this image instead of the source."
+              hint="When attached, your prompt uses this image as the subject reference."
             />
 
-            {/* Output format — chosen ABOVE Generate (on par with the template
-                example workbench). Default = the edited prompt; other options run
-                that production transform on the current reference. */}
             <div className="mt-auto">
-              <div className="mb-2 flex items-baseline justify-between">
-                <span className={labelCls + " mb-0"}>Output format</span>
-                <span className="text-[11px] text-neutral-400">{IMAGE_GENERATION_CREDITS} credits</span>
-              </div>
+              <p className={labelCls}>Output format</p>
               <div className="grid grid-cols-3 gap-2">
-                {[{ key: null as string | null, label: "Custom prompt", icon: Sparkles }, ...PRODUCTION_TILES].map((opt) => {
-                  const active = (opt.key ?? null) === selectedFormat;
-                  const Icon = opt.icon;
-                  return (
-                    <button
-                      key={opt.key ?? "__custom"}
-                      type="button"
-                      onClick={() => setSelectedFormat(opt.key ?? null)}
-                      aria-pressed={active}
-                      className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-center transition ${
-                        active
-                          ? "border-purple-500 bg-purple-50 ring-1 ring-purple-300"
-                          : "border-neutral-200 bg-white hover:border-purple-300"
-                      }`}
-                    >
-                      <span className={`inline-flex h-6 w-6 items-center justify-center rounded-lg ${active ? "bg-purple-600 text-white" : "bg-purple-50 text-purple-600"}`}>
-                        <Icon className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="text-[11px] font-semibold leading-tight text-neutral-700">{opt.label}</span>
-                    </button>
-                  );
-                })}
+                {[{key: '', label: 'Custom prompt', icon: Sparkles}, ...visibleDetailFormats(PRODUCTION_TILES, expandedFormats, selectedFormat)].map(opt => <button type="button" key={opt.key} aria-pressed={(selectedFormat ?? '') === opt.key} onClick={() => {setSelectedFormat(opt.key || null); trackAction({...tracking, contentId: `output-format-select:${opt.key || 'custom'}:gallery:${promptId}`}, 'click');}} className={`cursor-pointer rounded-xl border p-2 text-xs font-semibold ${(selectedFormat ?? '') === opt.key ? 'border-purple-500 bg-purple-50 text-purple-700' : 'border-neutral-200 bg-white'}`}><opt.icon className="mx-auto mb-1 h-4 w-4" />{opt.label}</button>)}
               </div>
-
+              <button type="button" onClick={() => setExpandedFormats(v => !v)} aria-expanded={expandedFormats} className="mt-2 cursor-pointer text-xs font-semibold text-purple-700 hover:underline">{expandedFormats ? 'Fewer formats' : 'More formats'}</button>
               <button
                 type="button"
                 disabled={generateDisabled}
@@ -236,16 +193,14 @@ export default function GalleryReproduceSurface({
                 {activeKey ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                 {activeKey
                   ? t("generating")
-                  : selectedTile
-                    ? `Generate · ${selectedTile.label}`
-                    : `Generate (${IMAGE_GENERATION_CREDITS} credits)`}
+                  : `Generate (${IMAGE_GENERATION_CREDITS} credits)`}
               </button>
             </div>
           </div>
         </div>
 
         {/* ── 3. PRODUCTION ─────────────────────────────────────────── */}
-        <div className="flex flex-col lg:col-span-5">
+        <div hidden={!latest && !isGenerating} className={`${latest || isGenerating ? "flex" : "hidden"} flex-col lg:col-span-12`}>
           <div className={labelCls}>3 · Result</div>
 
           {/* Result lives in this panel — latest generation fills the slack so
