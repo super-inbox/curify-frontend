@@ -73,10 +73,10 @@ export async function importSearchReference(direction: SearchGenerationDirection
   return uploaded.blob_url;
 }
 
-export async function startReferenceGeneration(direction: SearchGenerationDirection): Promise<NanoGenerateResponse> {
+export async function startReferenceGeneration(direction: SearchGenerationDirection, attribution?: import("@/lib/journey").Attribution): Promise<NanoGenerateResponse> {
   if (!direction.prompt) throw new Error('Reference prompt unavailable.');
   const reference = await importSearchReference(direction);
-  return freeformGenerateService.generate({prompt:direction.prompt, reference_image_url:reference, source_prompt_id:direction.template_id});
+  return freeformGenerateService.generate({attribution,prompt:direction.prompt, reference_image_url:reference, source_prompt_id:direction.template_id});
 }
 
 export async function runSearchGenerationBatch(

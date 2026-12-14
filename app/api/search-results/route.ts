@@ -11,6 +11,21 @@ export async function POST(request:Request) {
   const within=typeof body.within==='string' ? body.within.slice(0,100) : '';
   const intent=typeof body.intent==='string' ? body.intent.slice(0,100) : '';
   const started=performance.now();
+  if(request.headers.get('accept')?.includes('application/x-ndjson')){
+    const encoder=new TextEncoder();let closed=false;
+    const stream=new ReadableStream({
+      async start(controller){
+        const emit=(event:unknown)=>{if(!closed&&!request.signal.aborted)controller.enqueue(encoder.encode(JSON.stringify(event)+'\n'));};
+        try{
+          const element=await buildSearchResults({params:Promise.resolve({locale:body.locale}),searchParams:Promise.resolve({q:body.query,within,intent})},{phase:body.phase==='initial'?'initial':'expanded',onProgress:stage=>emit({type:'progress',stage}),onPartial:props=>emit({type:'results',props})});
+          const props=element.props as SearchResultsProps;
+          if(typeof props.query!=='string')throw Error('not_search_results');
+          emit({type:'results',props});emit({type:'done'});
+        }catch{emit({type:'error'});}finally{if(!closed){closed=true;controller.close();}}
+      },cancel(){closed=true;}
+    });
+    return new Response(stream,{headers:{'Content-Type':'application/x-ndjson','Cache-Control':'no-store','X-Accel-Buffering':'no'}});
+  }
   try {
     const element=await buildSearchResults({params:Promise.resolve({locale:body.locale}),searchParams:Promise.resolve({q:body.query,within,intent})},{phase:body.phase==='initial'?'initial':'expanded'});
     const props=element.props as SearchResultsProps;

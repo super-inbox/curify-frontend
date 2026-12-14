@@ -4,7 +4,6 @@ import Drawer from "../../_components/Drawer";
 import { useAtom, useSetAtom } from "jotai";
 import { drawerAtom, authLoadingAtom, userAtom } from "@/app/atoms/atoms";
 import Image from "next/image";
-import Input from "../../_components/Input";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import GoogleLoginButton from "../../_components/button/GoogleLoginButton";
@@ -13,6 +12,7 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { authService } from "@/services/auth";
 import { resetAnonymousCopyCount } from "@/lib/copyGating";
+import { useAuthDrawerExposure } from "@/services/useAuthDrawerExposure";
 import { trackAuthSuccess } from "@/services/funnelEvents";
 
 const OTP_LENGTH = 6;
@@ -24,7 +24,7 @@ function OtpBoxes({
 }: {
   value: string;
   onChange: (v: string) => void;
-  onComplete: () => void;
+  onComplete: (code: string) => void;
 }) {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -38,7 +38,7 @@ function OtpBoxes({
     const next = digits.map((d, idx) => (idx === i ? ch : d)).join("");
     onChange(next);
     if (ch && i < OTP_LENGTH - 1) focus(i + 1);
-    if (next.replace(/\s/g, "").length === OTP_LENGTH && ch) onComplete();
+    if (next.replace(/\s/g, "").length === OTP_LENGTH && ch) onComplete(next);
   };
 
   const handleKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -51,7 +51,7 @@ function OtpBoxes({
     e.preventDefault();
     onChange(pasted.padEnd(OTP_LENGTH, "").slice(0, OTP_LENGTH));
     focus(Math.min(pasted.length, OTP_LENGTH - 1));
-    if (pasted.length === OTP_LENGTH) onComplete();
+    if (pasted.length === OTP_LENGTH) onComplete(pasted);
   };
 
   useEffect(() => {
@@ -89,25 +89,21 @@ export default function SignDrawer() {
   const [authLoading] = useAtom(authLoadingAtom);
   const setDrawerState = useSetAtom(drawerAtom);
   const setUser = useSetAtom(userAtom);
-  const safeState = state || "signup";
+  const mode = state === "signin" || state === "signup" ? state : null;
+  const headerRef = useAuthDrawerExposure(mode, authLoading);
   const { locale } = useParams();
   const t = useTranslations("signDrawer");
 
   const [email, setEmail] = useState("");
-  const [emailValid, setEmailValid] = useState(false);
+  const address = email.trim();
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address);
+  const [emailTouched, setEmailTouched] = useState(false);
+  const invalidEmail = emailTouched && !!address && !emailValid;
   const [otp, setOtp] = useState("");
   const [step, setStep] = useState(1);
   const [errorMsg, setErrorMsg] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
-
-  const messages: Record<string, Record<string, string>> = {
-    signup: { welcome: t("welcomeSignup"), button: t("signUp") },
-    signin: { welcome: t("welcomeSignin"), button: t("signIn") },
-  };
-
-  const effectiveState = messages[safeState] ? safeState : "signup";
-  const content = messages[effectiveState];
 
   const otpComplete = otp.replace(/\D/g, "").length === OTP_LENGTH;
 
@@ -116,7 +112,7 @@ export default function SignDrawer() {
     setErrorMsg("");
     setIsSending(true);
     try {
-      await authService.sendOtp(email);
+      await authService.sendOtp(address);
       setOtp("");
       setStep(2);
     } catch (err: any) {
@@ -131,12 +127,12 @@ export default function SignDrawer() {
     }
   };
 
-  const handleOtpSubmit = async () => {
-    if (!otpComplete || isVerifying) return;
+  const handleOtpSubmit = async (code: string = otp) => {
+    if (!/^\d{6}$/.test(code) || isVerifying) return;
     setErrorMsg("");
     setIsVerifying(true);
     try {
-      const result = await authService.verifyOtp(email, otp);
+      const result = await authService.verifyOtp(address, code);
       localStorage.setItem("access_token", result.data.access_token);
       localStorage.setItem("refresh_token", result.data.refresh_token);
       setUser(result.data.user);
@@ -162,12 +158,13 @@ export default function SignDrawer() {
   const resetFlow = () => {
     setStep(1);
     setEmail("");
+    setEmailTouched(false);
     setOtp("");
     setErrorMsg("");
   };
 
   return (
-    <Drawer size="medium" open={state === "signin" || state === "signup"}>
+    <Drawer size="medium" open={mode !== null}>
       {authLoading && (
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-xl">
           <div className="relative w-12 h-12 mb-5">
@@ -188,7 +185,7 @@ export default function SignDrawer() {
       )}
 
       {/* Header */}
-      <div className="relative">
+      <div ref={headerRef} className="relative">
         {step === 2 && (
           <button onClick={resetFlow} className="absolute left-0 top-0 p-1 text-gray-500 hover:text-gray-700">
             <ChevronLeftIcon className="h-6 w-6" />
@@ -201,35 +198,54 @@ export default function SignDrawer() {
 
       {step === 1 ? (
         <>
-          <p className="mt-3 mb-8 w-full text-center text-lg font-medium">{content.welcome}</p>
+          <p className="mt-3 mb-8 w-full text-center text-lg font-medium">{mode === "signin" ? t("welcomeSignin") : t("welcomeSignup")}</p>
 
           <div className="flex flex-col gap-4 items-center w-full max-w-sm mx-auto px-2">
             <div className="w-full">
               <GoogleLoginButton variant="drawer" />
             </div>
             <div className="text-sm text-gray-400">{t("or")}</div>
-            <Input
-              value={email}
-              placeholder={t("emailPlaceholder")}
-              onChange={setEmail}
-              setValid={setEmailValid}
-              rules={[{ pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, errorMsg: t("invalidEmail") }]}
-            />
-            {errorMsg && <p className="text-red-500 text-xs text-center">{errorMsg}</p>}
-
-            <button
-              onClick={handleEmailSubmit}
-              disabled={isSending}
-              className={`
-                w-full py-3 rounded-lg text-base font-semibold transition-all duration-200
-                ${emailValid
-                  ? "bg-[var(--p-blue)] text-white hover:bg-[var(--p-blue-hover)] cursor-pointer shadow-sm"
-                  : "bg-neutral-100 text-neutral-400 cursor-not-allowed"
-                }
-              `}
+            <form
+              className="flex w-full flex-col gap-4"
+              noValidate
+              onSubmit={(event) => {
+                event.preventDefault();
+                void handleEmailSubmit();
+              }}
             >
-              {isSending ? t("sending") : content.button}
-            </button>
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="send"
+                value={email}
+                aria-label={t("emailPlaceholder")}
+                placeholder={t("emailPlaceholder")}
+                aria-invalid={invalidEmail}
+                readOnly={isSending}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setErrorMsg("");
+                  setEmailTouched(false);
+                }}
+                onBlur={() => setEmailTouched(true)}
+                className="w-full rounded-[0.675rem] px-4 py-3 text-[var(--c4)] shadow-[inset_0_0_0_1px_rgba(var(--c4-rgb),1)] outline-none focus:shadow-[inset_0_0_0_1px_rgba(var(--p-blue),1)] sm:text-sm"
+              />
+              {(invalidEmail || errorMsg) && (
+                <p role="alert" className="text-red-500 text-xs text-center">
+                  {invalidEmail ? t("invalidEmail") : errorMsg}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={!emailValid || isSending}
+                className="w-full py-3 rounded-lg text-base font-semibold transition-all duration-200 enabled:cursor-pointer enabled:bg-[var(--p-blue)] enabled:text-white enabled:hover:bg-[var(--p-blue-hover)] enabled:shadow-sm disabled:bg-neutral-100 disabled:text-neutral-400 disabled:cursor-not-allowed"
+              >
+                {isSending ? t("sending") : t("continueWithEmail")}
+              </button>
+            </form>
           </div>
         </>
       ) : (
@@ -240,7 +256,7 @@ export default function SignDrawer() {
             <h2 className="text-lg font-semibold text-neutral-900">Check your inbox</h2>
             <p className="text-sm text-neutral-500 text-center max-w-xs">
               We sent a <span className="font-medium text-neutral-700">{OTP_LENGTH}-digit code</span> to{" "}
-              <span className="font-medium text-neutral-700">{email}</span>
+              <span className="font-medium text-neutral-700">{address}</span>
             </p>
             <p className="text-xs text-neutral-400 mt-1">Check spam if you don't see it</p>
           </div>
@@ -255,7 +271,7 @@ export default function SignDrawer() {
             {errorMsg && <p className="text-red-500 text-sm text-center">{errorMsg}</p>}
 
             <button
-              onClick={handleOtpSubmit}
+              onClick={() => void handleOtpSubmit()}
               disabled={isVerifying}
               className={`
                 w-full py-3 rounded-lg text-base font-semibold transition-all duration-200

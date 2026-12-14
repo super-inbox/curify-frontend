@@ -1,4 +1,5 @@
 "use client";
+import {journey,sessionId,type Attribution} from "@/lib/journey";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { projectService } from "@/services/projects";
 import DesignStart from "./DesignStart";
@@ -47,6 +48,8 @@ import type { Project } from "@/types/projects";
 
 type Message = { id: string; role: "user" | "assistant"; text: string; tasks?: StudioTask[] };
 type Session = {
+  searchId?: string;
+  domain?: string;
   entry?: DesignEntry;
   id: string;
   title: string;
@@ -56,6 +59,16 @@ type Session = {
   autoStart?: boolean;
   updated: number;
 };
+function context(s:Session,task?:StudioTask):Attribution {
+  const source=s.source.split(":")[0];
+  const entry_source = source==="shortcut" || source==="workflow" || source==="gallery" ||
+    source==="workspace" || source==="search" ? source : "template";
+  return {entry_source,session_id:sessionId(),search_id:s.searchId,
+    search_mode:s.searchId?(source==="search"?"agentic":"regular"):undefined,
+    agent_session_id:s.id,workflow_domain:s.entry?.domain??s.domain,
+    turn_id:task?s.messages.find(m=>m.tasks?.some(t=>t.id===task.id))?.id:undefined,
+    task_id:task?.id,parent_project_id:task?.parentProjectId};
+}
 const uid = () => crypto.randomUUID();
 const blank = (): Session => ({
   id: uid(),
@@ -89,7 +102,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
   const [error, setError] = useState("");
-  const [selected, setSelected] = useState<{ url: string; title: string } | null>(null);
+  const [selected, setSelected] = useState<{ url: string; title: string; projectId?: string } | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
   const [saved, setSaved] = useState<ResolvedCard[]>([]);
   const [libraryError, setLibraryError] = useState("");
@@ -99,6 +112,12 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
   const owner = useRef("");
   const tail = useRef<HTMLDivElement>(null);
   const current = sessions.find((s) => s.id === active);
+  const startedSessions=useRef(new Set<string>());
+  useEffect(()=>{
+    if(!current || startedSessions.current.has(current.id))return;
+    startedSessions.current.add(current.id);
+    journey("agent_session_started",context(current),{has_material:!!current.subject});
+  },[current]);
   const userId = user?.user_id;
   const [deletion, setDeletion] = useState<{
     session: Session;
@@ -188,6 +207,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
           const d = JSON.parse(raw) as StudioDraft;
           const s = {
             ...blank(),
+            id: draftId, searchId:d.searchId, domain:d.entry?.domain,
             title: d.title,
             source: d.source,
             entry: d.entry,
@@ -334,11 +354,13 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
   async function run(tasks: StudioTask[]) {
     if (lock.current || !current || uploading || !tasks.length) return;
     if (!user) {
+      journey("agent_blocked",context(current,tasks[0]),{kind:"auth"});
       setDrawer("signin");
       return;
     }
     const missing = tasks.find((t) => t.requiresImage && !t.reference && !current.subject);
     if (missing) {
+      journey("agent_blocked",context(current,tasks[0]),{kind:"image"});
       setError(
         text(`Upload a subject image for ${missing.title}.`, `请先为「${missing.title}」上传主体图片。`),
       );
@@ -347,6 +369,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
     }
     const price = priceFor(tasks);
     if (balance < price) {
+      journey("agent_blocked",context(current,tasks[0]),{kind:"credits"});
       setTopUp({ required: price, available: balance, jobLabel: current.title, surface: "workspace-studio" });
       trackEvent({
         contentId: "paywall:workspace-studio",
@@ -367,19 +390,25 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
       for (const task of tasks) {
         if (owner.current !== account) break;
         const origin = "studio:" + current.source.split(":")[0] + ":" + task.kind;
+        const attribution=context(current,task);
+        if(!task.projectId)journey("agent_task_requested",attribution,{kind:task.kind});
         if (!task.projectId) trackGenerationStage("request", origin);
         patchTask(sid, task.id, { status: "running", error: undefined });
         try {
-          const result = await executeStudioTask(task, locale, subject, (id) =>
-            patchTask(sid, task.id, { projectId: id }),
-          );
+          let projectId=task.projectId;
+          const result = await executeStudioTask(task, locale, subject, (id) => {
+            projectId=id;
+            journey("agent_task_accepted",attribution,{project_id:id});
+            patchTask(sid, task.id, { projectId: id });
+          },attribution);
           if (owner.current !== account) break;
           trackGenerationStage("success", origin);
           patchTask(sid, task.id, { status: "completed", result });
-          if (task.kind !== "video") setSelected({ url: result, title: task.title });
+          if (task.kind !== "video") setSelected({ url: result, title: task.title, projectId });
         } catch (e) {
           const msg = e instanceof Error ? e.message : "Generation failed";
           if (owner.current !== account) break;
+          journey("agent_task_failed",attribution);
           trackGenerationStage("failure", origin);
           patchTask(sid, task.id, { status: "failed", error: msg });
           if (isFatalSearchGenerationError(e)) break;
@@ -427,6 +456,9 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
     const sid = current.id;
     setInput("");
     setError("");
+    const turnId=uid();
+    const turn={...context(current),turn_id:turnId,parent_project_id:selected?.projectId};
+    journey("agent_message_sent",turn,{has_material:!!(selected||current.subject)});
     append(sid, { id: uid(), role: "user", text: request });
     if (current.messages.length === 0) update(sid, (s) => ({ ...s, title: request.slice(0, 70) }));
     if (!selected && /\b(product|e-?commerce)\b|商品|电商/i.test(request)) {
@@ -438,13 +470,14 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
     }
     // A follow-up is an edit of an explicitly selected result, not a new search.
     if (selected) {
+      journey("agent_followup_started",turn);
       update(sid, (s) => ({
         ...s,
         autoStart: true,
         messages: [
           ...s.messages,
           {
-            id: uid(),
+            id: turnId,
             role: "assistant",
             text: text("Creating a new version from the selected image.", "正在基于选中图片制作新版本。"),
             tasks: [
@@ -453,6 +486,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                 kind: "freeform",
                 title: request,
                 prompt: `Edit the provided image: ${request}\nPreserve the elements not requested to change.`,
+                parentProjectId:selected.projectId,
                 reference: selected.url,
                 preview: selected.url,
                 status: "ready",
@@ -507,8 +541,9 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
         } else if (step.tool_id !== "search_templates") unsupported.push(step.label || step.tool_id);
       }
       // Do not silently execute a partial workflow as a finished deliverable.
+      journey("agent_plan_ready",turn,{count:tasks.length});
       append(sid, {
-        id: uid(),
+        id: turnId,
         role: "assistant",
         text: [
           plan.routing.clarification,
@@ -544,7 +579,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
     (p) => !!p.image_path || /nano_.*generation/.test(String(p.job_settings?.job_type)),
   );
   const videoProjects = projects.filter((p) => !imageProjects.includes(p));
-  const chooseAsset = (url: string, title: string) => {
+  const chooseAsset = (url: string, title: string, projectId?:string) => {
     if (current?.entry) {
       if (current.entry.domain === "product") {
         setError(text("Upload a product photo in the form.", "请在表单上传商品照片。"));
@@ -552,7 +587,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
         return;
       }
       update(current.id, (s) => ({ ...s, subject: url }));
-    } else setSelected({ url, title });
+    } else setSelected({ url, title, projectId });
     setMobileNav(false);
   };
   if (!mounted || !loaded)
@@ -775,7 +810,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                           <button
                             key={p.project_id}
                             disabled={!p.image_path}
-                            onClick={() => chooseAsset(assetUrl(p.image_path), p.project_name)}
+                            onClick={() => chooseAsset(assetUrl(p.image_path), p.project_name,p.project_id)}
                             className="overflow-hidden rounded-xl border bg-white text-left disabled:opacity-50"
                           >
                             <div className="relative aspect-square bg-neutral-100">
@@ -893,11 +928,19 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                 subject={current.subject}
                 zh={zh}
                 busy={busy}
-                change={(entry, subject) => update(current.id, (s) => ({ ...s, entry, subject }))}
-                submit={(task) =>
+                change={(entry, subject) => {
+                  if(entry.choice!==current.entry?.choice)journey("agent_direction_selected",context(current),{kind:String(entry.choice)});
+                  update(current.id, (s) => ({ ...s, entry, subject,domain:entry.domain }));
+                }}
+                submit={(task) => {
+                  const turnId = uid();
+                  const origin = {...context(current),turn_id:turnId,task_id:task.id};
+                  journey("agent_generate_clicked",origin,{count:1,kind:task.kind,has_material:!!current.subject});
+                  journey("agent_plan_ready",origin,{count:1,kind:task.kind});
                   update(current.id, (s) => ({
                     ...s,
                     title: task.title,
+                    domain:s.entry?.domain,
                     entry: undefined,
                     autoStart: true,
                     messages: [
@@ -908,18 +951,23 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                         text: [task.title, s.entry?.brief].filter(Boolean).join(" · "),
                       },
                       {
-                        id: uid(),
+                        id: turnId,
                         role: "assistant",
                         text: text("Your task is ready.", "已准备好制作。"),
                         tasks: [task],
                       },
                     ],
-                  }))
-                }
+                  }));
+                }}
               />
             )}
             {current?.messages.map((m) => (
               <div
+                onClickCapture={e=>{
+                  const link=(e.target as Element).closest("a");
+                  const task=m.tasks?.find(t=>t.result && t.result===link?.getAttribute("href"));
+                  if(task)journey("agent_result_opened",context(current,task),{project_id:task.projectId});
+                }}
                 key={m.id}
                 className={
                   m.role === "user" ? "ml-auto max-w-xl rounded-2xl bg-neutral-100 px-5 py-3" : "space-y-4"
@@ -1028,7 +1076,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                             ) : t.result ? (
                               <>
                                 <button
-                                  onClick={() => chooseAsset(t.result!, t.title)}
+                                  onClick={() => chooseAsset(t.result!, t.title,t.projectId)}
                                   className="cursor-pointer rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-700"
                                 >
                                   {text("Use for next edit", "基于此图继续修改")}
@@ -1045,7 +1093,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                             ) : t.projectId && t.status !== "running" ? (
                               <button
                                 disabled={busy}
-                                onClick={() => void run([t])}
+                                onClick={() => {journey("agent_generate_clicked",context(current,t),{count:1});void run([t]);}}
                                 className="text-xs text-purple-700 underline"
                               >
                                 {text("Check project · no new charge", "查看项目进度 · 不重复扣费")}
@@ -1093,7 +1141,7 @@ export default function WorkspaceStudio({ locale }: { locale: string }) {
                   </span>
                   <button
                     disabled={busy || uploading}
-                    onClick={() => void run(pending)}
+                    onClick={() => {if(current)journey("agent_generate_clicked",context(current,pending[0]),{count:pending.length});void run(pending);}}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
                   >
                     <Sparkles size={16} />

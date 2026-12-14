@@ -1,4 +1,5 @@
 "use client";
+import inputStyles from "./WorkbenchInputs.module.css";
 import { visibleDetailFormats } from "@/lib/detail-output-formats";
 import {useTemplateParameterForm} from "@/lib/useTemplateParameterForm";
 import { trackTaskStage } from "@/services/taskTracking";
@@ -183,6 +184,14 @@ export default function ReproduceWorkbench({
   const orderedParameters = inputLayout ? [...inputLayout.primary, ...inputLayout.advanced] : parameters;
   const visibleInputCount = inputLayout ? inputLayout.primary.length : PARAM_COLLAPSE_AT;
   const advancedInputCount = orderedParameters.length - visibleInputCount;
+  const primaryInputs = orderedParameters.slice(0, visibleInputCount);
+  const pairShortInputs = primaryInputs.length === 2 && primaryInputs.every((p) => {
+    const { displayPlaceholder } = normalizePrefills(p.placeholder);
+    return p.type !== "language_pair" &&
+      !/\n/.test(form[p.name] ?? "") &&
+      (form[p.name]?.length ?? 0) <= LONG_VALUE_CHARS &&
+      (displayPlaceholder?.length ?? 0) <= LONG_VALUE_CHARS;
+  });
   const isZh = locale.startsWith("zh");
   useEffect(() => setShowAllParams(false), [templateId]);
   const [soonNote, setSoonNote] = useState<string | null>(null);
@@ -447,6 +456,17 @@ export default function ReproduceWorkbench({
   // generation (the plain image); any other selection runs that format's transform
   // on the current source/hero.
   const handlePrimaryGenerate = () => {
+    // Anonymous visitors must be able to sign in before uploading required assets.
+    if (!user) {
+      if (!selectedWf && !needsImage && !isUploadingImage) {
+        generate(); // Preserve the existing post-login resume for ready inputs.
+        return;
+      }
+      track({ contentId: `auth-modal:generate:${templateId}`, contentType: tracking.contentType, actionType: "click" });
+      setDrawer("signin");
+      return;
+    }
+    if (anyGenerating || isUploadingImage) return;
     if (needsImage) {
       openWorkspaceStudio(locale,{mode:"prepare",title:templateId,source:trackingContentId,tasks:[{
         id:crypto.randomUUID(),kind:"template",title:templateId,templateId,params:{...form},requiresImage:true,status:"ready"
@@ -787,9 +807,10 @@ export default function ReproduceWorkbench({
           <div className={labelCls}>{col1.mode === "upload" ? "2 · Prompt & generate" : "2 · Make it yours"}</div>
           <div className="flex flex-1 flex-col gap-3">
             {parameters.length > 0 && (
-              <div className="flex flex-col gap-3">
+              <div className={inputStyles.container}>
+              <div className={`${inputStyles.fields} ${pairShortInputs ? inputStyles.paired : ""}`}>
                 {inputLayout && (
-                  <p className="rounded-xl bg-purple-50 px-3 py-2 text-xs leading-relaxed text-purple-800">
+                  <p className={`${inputStyles.fullWidth} rounded-xl bg-purple-50 px-3 py-2 text-xs leading-relaxed text-purple-800`}>
                     {templateId === "template-custom-character-card"
                       ? (isZh ? "填写姓名和性格即可。称号与标签自动生成，视觉风格沿用样例；也可在高级设置中自定义。" : "Enter a name and personality. Titles and tags adapt automatically; the example visual style is preserved. Customize in Advanced settings.")
                       : (isZh ? "先改这两项即可。其他设置已沿用样例，可在高级设置中调整。" : "Start with these two details. Other settings use the example defaults; adjust them in Advanced settings.")}
@@ -807,25 +828,11 @@ export default function ReproduceWorkbench({
                     isFreeText &&
                     (value.length > LONG_VALUE_CHARS || (displayPlaceholder?.length ?? 0) > LONG_VALUE_CHARS);
                   return (
-                    <div key={p.name} className={inputLayout && index === visibleInputCount ? "border-t border-purple-100 pt-4" : undefined}>
+                    <div key={p.name} className={`${index >= primaryInputs.length ? inputStyles.fullWidth : ""} min-w-0 ${inputLayout && index === visibleInputCount ? "border-t border-purple-100 pt-4" : ""}`}>
                       {inputLayout && index === visibleInputCount && <p className="mb-3 text-xs font-semibold text-purple-700">{isZh ? "高级设置" : "Advanced settings"}</p>}
                       <div className="mb-1 flex items-start justify-between gap-2">
                         <div className="text-xs font-semibold text-neutral-700">{p.label || p.name}</div>
-                        {candidates.length > 0 && (
-                          <div className="flex flex-wrap justify-end gap-1">
-                            {candidates.slice(0, 4).map((cand) => (
-                              <button
-                                key={`${p.name}-${cand}`}
-                                type="button"
-                                onClick={() => onFormChange(p.name, cand)}
-                                title={cand}
-                                className="max-w-[9rem] cursor-pointer truncate rounded-full border border-neutral-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-50"
-                              >
-                                {cand}
-                              </button>
-                            ))}
-                          </div>
-                        )}
+
                       </div>
                       {p.type === "select" ? (
                         <select aria-label={p.label || p.name} value={value} onChange={(e) => onFormChange(p.name, e.target.value)} className={inputClass}>
@@ -853,6 +860,21 @@ export default function ReproduceWorkbench({
                           className={inputClass}
                         />
                       )}
+                        {candidates.length > 0 && (
+                          <div className="mt-1.5 flex flex-wrap gap-1">
+                            {candidates.slice(0, 4).map((cand) => (
+                              <button
+                                key={`${p.name}-${cand}`}
+                                type="button"
+                                onClick={() => onFormChange(p.name, cand)}
+                                title={cand}
+                                className="max-w-[9rem] cursor-pointer truncate rounded-full border border-neutral-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-neutral-700 hover:bg-neutral-50"
+                              >
+                                {cand}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                     </div>
                   );
                 })}
@@ -862,7 +884,7 @@ export default function ReproduceWorkbench({
                     type="button"
                     aria-expanded={showAllParams}
                     onClick={() => setShowAllParams((v) => !v)}
-                    className="inline-flex w-fit cursor-pointer items-center gap-1 rounded-lg border border-purple-100 bg-purple-50 px-3 py-2 text-xs font-semibold text-purple-700 hover:bg-purple-100"
+                    className={`${inputStyles.fullWidth} inline-flex w-fit cursor-pointer items-center gap-1 rounded-lg border border-purple-100 bg-purple-50 px-3 py-2 text-xs font-semibold text-purple-700 hover:bg-purple-100`}
                   >
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform ${showAllParams ? "rotate-180" : ""}`}
@@ -875,6 +897,7 @@ export default function ReproduceWorkbench({
                   </button>
                 )}
               </div>
+              </div>
             )}
 
             {/* image2image upload lives in column 2 only in "source" mode. */}
@@ -882,7 +905,7 @@ export default function ReproduceWorkbench({
               <ReferenceImageUpload
                 required={requiresImageUpload}
                 label="Your image"
-                hint={optionalImageUpload ? "Describe your character or subject above, upload a reference image, or use both." : "Upload the photo to transform — the template is applied to it."}
+                hint={optionalImageUpload ? (isZh ? "可添加参考图片，也可以直接按以上设置生成。" : "Add a reference image, or generate directly using the settings above.") : "Upload the photo to transform — the template is applied to it."}
                 signInLabel="Sign in to upload your image"
                 onChange={setReferenceImageUrl}
                 onUploadingChange={setIsUploadingImage}
@@ -1003,7 +1026,7 @@ export default function ReproduceWorkbench({
                       ref={generateRef}
                       onClick={handlePrimaryGenerate}
                       disabled={anyGenerating || isUploadingImage}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-bold text-white hover:bg-purple-700 disabled:opacity-60"
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-bold text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {(selectedWf ? activeKey === selectedWf.key : directGenerating) ? (
                         <Loader2 className="h-4 w-4 animate-spin" />

@@ -3,6 +3,7 @@ import type { CreditRequirement } from "@/types/projects";
 import { apiClient } from "./api";
 
 export interface NanoGenerateRequest {
+  attribution?: import("@/lib/journey").Attribution;
   template_id: string;
   params: Record<string, string>;
   example_id: string;

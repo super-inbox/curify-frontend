@@ -1,5 +1,6 @@
 'use client';
 
+import {searchContext, sessionId, searchEvent} from "@/lib/journey";
 import {useEffect, useRef, useState} from 'react';
 import {useAtom, useAtomValue, useSetAtom} from 'jotai';
 import {Loader2} from 'lucide-react';
@@ -84,7 +85,8 @@ export default function SearchOwnMaterial({direction,query,locale,onClose}: {
         const available = profile ? (profile.non_expiring_credits ?? 0)+(profile.expiring_credits ?? 0) : balance;
         if (available < config.credits) {paywall(available);return;}
         event('submit');
-        const response = await generateWithOwnMaterial({direction,subject:subject ?? undefined,
+        searchEvent('search_generate_clicked',{kind:'own',count:1});
+        const response = await generateWithOwnMaterial({attribution:{...searchContext(),session_id:sessionId(),task_id:crypto.randomUUID()},direction,subject:subject ?? undefined,
           params,brief,styleParts:parts,locale,requiresImage:config.requiresImage,quotedCredits:config.credits});
         if (!response.success) {
           if (/insufficient|not enough.*credit/i.test(response.message ?? '')) {paywall(available);return;}

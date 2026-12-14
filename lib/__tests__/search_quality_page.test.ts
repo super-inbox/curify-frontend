@@ -278,9 +278,9 @@ it('ranks the anatomy structure example ahead of adjacent human science',async()
  expect(r.props.inspirations.some((x:any)=>x.id.includes('human-brain-usage'))).toBe(true);
 });
 
-it('returns the shell before example retrieval while preserving tool routing',async()=>{
+it('returns local examples in the first response while preserving tool routing',async()=>{
  const shell:any=await Page({params:Promise.resolve({locale:'en'}),searchParams:Promise.resolve({q:'sneaker design'})},{phase:'shell'});
- expect(shell.props.initialPending).toBe(true);
- expect(shell.props.inspirations).toEqual([]);
+ expect(shell.props.initialPending).not.toBe(true);
+ expect(shell.props.inspirations.length).toBeGreaterThan(0);
  await expect(Page({params:Promise.resolve({locale:'en'}),searchParams:Promise.resolve({q:'dieline to 3d box'})},{phase:'shell'})).rejects.toThrow('REDIRECT /en/tools/packaging-mockup');
 });

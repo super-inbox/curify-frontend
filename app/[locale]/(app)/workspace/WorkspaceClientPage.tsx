@@ -106,14 +106,11 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
     }
   }, [setUser]);
 
+  const workspaceUserId = user?.user_id;
   useEffect(() => {
-    if (clientMounted && user) {
-      refreshProjects();
-    }
-    // intentionally exclude user and refreshProjects — refreshProjects calls setUser,
-    // which would change user and cause an infinite re-fetch loop
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clientMounted]);
+    if (clientMounted && workspaceUserId) refreshProjects();
+    // Depend on identity, not the profile object refreshed by setUser.
+  }, [clientMounted, workspaceUserId, refreshProjects]);
 
   if (!clientMounted) {
     return (

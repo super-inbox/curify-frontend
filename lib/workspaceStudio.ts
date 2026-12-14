@@ -1,8 +1,10 @@
+import {journey, resultSearchId, searchContext} from "./journey";
 import type { SearchGenerationDirection } from "./searchGenerationPlan";
 
 import type { DesignEntry } from "./designEntry";
 import type { ProductVideoRequest } from "@/services/productVideo";
 export type StudioTask = {
+  parentProjectId?: string;
   id: string;
   kind: "template" | "freeform" | "web" | "video";
   video?: ProductVideoRequest;
@@ -21,6 +23,7 @@ export type StudioTask = {
   error?: string;
 };
 export type StudioDraft = {
+  searchId?: string;
   mode: "prepare" | "execute";
   entry?: DesignEntry;
   subject?: string;
@@ -44,12 +47,16 @@ export function taskFromDirection(d: SearchGenerationDirection): StudioTask {
 }
 export function openWorkspaceStudio(locale: string, draft: StudioDraft) {
   const id = crypto.randomUUID();
+  const searchId = draft.source === "search" ? searchContext().search_id : draft.entry ? undefined : resultSearchId();
+  draft = {...draft, searchId};
   try {
     sessionStorage.setItem(`curify-studio-handoff:${id}`, JSON.stringify(draft));
   } catch {
     window.alert("Could not preserve your settings. Please free browser storage and retry.");
     return;
   }
+  if(searchId) journey("search_handoff",{entry_source:"search", search_id:searchId,
+    search_mode:draft.source==="search"?"agentic":"regular",agent_session_id:id},{count:draft.tasks.length});
   window.location.assign(`${locale === "en" ? "" : "/" + locale}/workspace?view=studio&draft=${id}`);
 }
 

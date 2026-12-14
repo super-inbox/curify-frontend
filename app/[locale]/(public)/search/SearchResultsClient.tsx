@@ -1,6 +1,9 @@
 "use client";
 
 
+import {submitSearch,landSearch,searchEvent,rememberResult} from "@/lib/journey";
+import {useRef} from "react";
+import {consumeSearchResults} from "@/lib/searchResultsStream";
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -199,12 +202,29 @@ function SearchResultsView({
     e.preventDefault();
     const q = input.trim();
     if (!q) return;
+    submitSearch(q,"mobile");
     router.push(`/${locale}/search?q=${encodeURIComponent(q.toLowerCase())}`);
   };
 
   const totalResults =
     gridItems.length + matchedTemplates.length + galleryPrompts.length;
   const hasResults = totalResults > 0;
+  const landed = useRef("");
+  const reported = useRef(false);
+  useEffect(() => {
+    const key = JSON.stringify([query,withinSlug,locale]);
+    if (landed.current !== key) {
+      landed.current = key;
+      reported.current = false;
+      landSearch(query);
+    }
+    if (!reported.current && !initialPending && !enrichmentPending) {
+      reported.current = true;
+      if (expansionFailed) searchEvent("search_failed",{kind:"expansion"},"regular");
+      for(const [kind,count] of [["templates",matchedTemplates.length],["examples",gridItems.length],["gallery",galleryPrompts.length]] as const)
+        searchEvent("search_results_ready",{kind,count},"regular");
+    }
+  }, [query,withinSlug,locale,initialPending,enrichmentPending,expansionFailed,matchedTemplates.length,gridItems.length,galleryPrompts.length]);
   // Threshold below which a query is "thin" enough to flag for an alias
   // top-up or content review. 5 catches queries that returned 1-4 items —
   // even a 3-4-result page is often subjectively thin (no diversity,
@@ -287,9 +307,16 @@ function SearchResultsView({
   }, [query, totalResults, usedRewrites.length, withinSlug, pathsUsed, track, initialPending, enrichmentPending, expansionFailed]);
 
   return (
-    <div className="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1680px] px-4 pt-3 pb-8 sm:px-6 lg:px-8" onClickCapture={e=>{
+        const a=(e.target as Element).closest("a");
+        if(!a || a.origin!==location.origin || !/\/(nano-template|nano-banana-pro-prompts)\//.test(a.pathname)) return;
+        rememberResult(a.pathname);
+        const links=Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('a[href*="/nano-template/"],a[href*="/nano-banana-pro-prompts/"]'));
+        const rank=Array.from(new Set(links.map(link=>link.pathname))).indexOf(a.pathname)+1;
+        searchEvent("search_result_opened",{rank:rank||undefined,result_id:a.pathname.split("/").pop(),kind:a.pathname.includes("nano-template")?"template":"gallery"},"regular");
+      }}>
       {/* Mobile-only search input — desktop uses SiteTopBar's SearchBar */}
-      <form onSubmit={handleSearch} className="lg:hidden mb-8 flex gap-2">
+      <form onSubmit={handleSearch} className="lg:hidden mb-4 flex gap-2">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
           <input
@@ -321,13 +348,12 @@ function SearchResultsView({
         </div>
       )}
 
-      <p className="mb-5 text-sm text-neutral-500">
+      {!hasResults && <p className="mb-3 text-sm text-neutral-500">
         {initialPending
           ? progressText("loadingExamples")
-          : expansionFailed && !hasResults ? progressText("examplesUnavailable") : hasResults
-          ? `Results for "${query}"`
-          : `No results for "${query}"`}
-      </p>
+          : expansionFailed ? progressText("examplesUnavailable")
+          : enrichmentPending ? (locale.startsWith("zh") ? `正在为“${query}”补充匹配结果…` : `Finding more matches for "${query}"…`) : `No results for "${query}"`}
+      </p>}
 
       {hasResults && (
         <>
@@ -367,6 +393,7 @@ function SearchResultsView({
                   key={slug}
                   href={`/${locale}/search?q=${encodeURIComponent(query)}&within=${slug}`}
                   onClick={() => {
+                    submitSearch(query,"refinement");
                     // Authorize the destination page's within= beacon: a
                     // genuine human chip click stamps this fresh marker,
                     // which the results-page effect consumes. Crawlers that
@@ -461,12 +488,13 @@ function SearchResultsView({
           could I look at" fork sits as a soft footer for users who
           scrolled past everything without converting. */}
       {relatedTopics.length > 0 && (
-        <div className="mt-12 border-t border-neutral-200 pt-8">
+        <div className="mt-6 border-t border-neutral-200 pt-4">
           <TopicStrip
             items={relatedTopicStripItems}
             locale={locale}
             heading="Browse"
             trackPrefix="search-bottom-strip"
+            singleRow
           />
         </div>
       )}
@@ -478,7 +506,7 @@ function SearchResultsView({
  * starts with the shell and never remounts when Examples arrive. */
 export default function SearchResultsClient(initial: SearchResultsProps) {
   const key=JSON.stringify([initial.query,initial.locale,initial.requestedWithin,initial.requestedIntent]);
-  const [settled,setSettled]=useState<{key:string;props?:SearchResultsProps;initialPending:boolean;expanding:boolean;failed?:boolean}|null>(null);
+  const [settled,setSettled]=useState<{key:string;props?:SearchResultsProps;initialPending:boolean;expanding:boolean;failed?:boolean;stage?:'expanding'|'gallery'}|null>(null);
   const progressText=useTranslations("searchGeneration");
   useEffect(()=>{
     if(!initial.initialPending&&!initial.enrichmentPending)return;
@@ -492,7 +520,18 @@ export default function SearchResultsClient(initial: SearchResultsProps) {
       let props=initial;
       try{
         if(initial.initialPending){props=await fetchPhase('initial');if(!active)return;setSettled({key,props,initialPending:false,expanding:!!props.enrichmentPending});}
-        if(props.enrichmentPending){props=await fetchPhase('expanded');if(!active)return;}
+        if(props.enrichmentPending){
+          const response=await fetch('/api/search-results',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson'},signal:AbortSignal.any([controller.signal,AbortSignal.timeout(45_000)]),body:JSON.stringify({query:initial.query,locale:initial.locale,within:initial.requestedWithin,intent:initial.requestedIntent,phase:'expanded'})});
+          await consumeSearchResults(response,event=>{
+            if(!active)return;
+            if(event.type==='progress')setSettled({key,props,initialPending:false,expanding:true,stage:event.stage});
+            if(event.type==='results'){
+              if(event.props.query!==initial.query||event.props.locale!==initial.locale)throw Error('stale_search_response');
+              props=event.props;setSettled(current=>({key,props,initialPending:false,expanding:true,stage:current?.stage}));
+            }
+          });
+          if(!active)return;
+        }
         setSettled({key,props,initialPending:false,expanding:false});
       }catch{if(active)setSettled({key,props:props===initial&&initial.initialPending?undefined:props,initialPending:false,expanding:false,failed:true});}
     })();
@@ -502,7 +541,7 @@ export default function SearchResultsClient(initial: SearchResultsProps) {
   const loading=state?state.initialPending:!!initial.initialPending;
   const expanding=state?state.expanding:!!initial.enrichmentPending;
   return <div data-examples-state={loading?"loading":expanding?"expanding":state?.failed?"failed":"settled"}>
-    {expanding&&<p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{progressText("expandingExamples")}</p>}
+    {expanding&&<p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{initial.locale.startsWith('zh') ? (state?.stage==='gallery'?'站内检索完成 → 搜索词扩展完成 → 正在补充 Gallery':'站内检索完成 → 正在扩展相关搜索，补充更多案例') : (state?.stage==='gallery'?'Local search complete → Search expanded → Adding Gallery results':'Local search complete → Expanding related searches for more examples')}</p>}
     {state?.failed&&<p role="status" className="mx-auto max-w-[1680px] px-6 pt-4 text-sm text-neutral-500">{progressText("examplesUnavailable")}</p>}
     <SearchResultsView key={key} {...(state?.props??initial)} initialPending={loading} enrichmentPending={expanding} expansionFailed={state?.failed}/>
   </div>;
