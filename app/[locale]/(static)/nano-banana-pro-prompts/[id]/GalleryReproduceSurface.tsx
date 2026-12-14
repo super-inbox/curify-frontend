@@ -1,4 +1,5 @@
 "use client";
+import {workspaceStudioEnabled,openWorkspaceStudio} from "@/lib/workspaceStudio";
 import { PRODUCTION_TILES } from "@/lib/gallery_production_tiles";
 import { visibleDetailFormats } from "@/lib/detail-output-formats";
 import { useTracking } from "@/services/useTracking";
@@ -89,6 +90,7 @@ export default function GalleryReproduceSurface({
     referenceUrl?: string,
   ) => {
     if (isGenerating) return;
+    if(workspaceStudioEnabled){openWorkspaceStudio(locale,{title,source:`gallery:${promptId}`,tasks:[{id:crypto.randomUUID(),kind:"freeform",title:label,prompt,reference:referenceUrl,preview:sourceReferenceUrl,sourcePromptId:String(promptId),status:"ready"}]});return;}
     generate({
       prompt,
       referenceImageUrl: referenceUrl,

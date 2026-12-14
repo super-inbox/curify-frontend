@@ -1,5 +1,6 @@
 "use client";
 import SearchOwnMaterial from "./SearchOwnMaterial";
+import {workspaceStudioEnabled,openWorkspaceStudio,taskFromDirection} from "@/lib/workspaceStudio";
 import SearchMaterialBatch from "./SearchMaterialBatch";
 import {consumeReferenceResponse} from '@/lib/searchReferenceStream';
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
@@ -240,7 +241,8 @@ export default function GenerableTemplatesSection({
   const selectedCredits = selectedDirections.length * (plan?.credits_per_image ?? 0);
 
   const startGeneration = useCallback(async () => {
-    if (isRunning || isPlanning || !plan || selectedDirections.length === 0) return;
+    if (isRunning || !plan || selectedDirections.length === 0) return;
+    if(workspaceStudioEnabled){openWorkspaceStudio(locale,{title:query,source:"search",tasks:selectedDirections.map(taskFromDirection)});return;}
     if (!user) {
       pendingAfterAuth.current = true;
       track({
@@ -254,7 +256,7 @@ export default function GenerableTemplatesSection({
 
     setBatchDirections(selectedDirections.map(d=>({...d,params:{...d.params}})));
     track({contentId:`search-material-batch::open::${query}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'});
-  }, [isRunning,isPlanning,plan,selectedDirections,user,setDrawer,track,query]);
+  }, [isRunning,isPlanning,plan,selectedDirections,user,setDrawer,track,query,locale]);
 
   useEffect(() => {
     if (!user || !pendingAfterAuth.current) return;
@@ -281,10 +283,9 @@ export default function GenerableTemplatesSection({
             <h2 className="text-xl font-bold text-neutral-900">
               {copy.title(query)}
             </h2>
-            {!isPlanning && <button
+            {(!isPlanning || items.length > 0) && <button
               type="button"
               disabled={
-                isPlanning ||
                 isRunning || isConfirming ||
                 !plan ||
                 selectedDirections.length === 0
@@ -292,25 +293,23 @@ export default function GenerableTemplatesSection({
               onClick={() => void startGeneration()}
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isRunning || isPlanning ? (
+              {isRunning ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
                 <Sparkles className="h-3.5 w-3.5" />
               )}
-              {isPlanning
-                ? copy.loading
-                : isRunning
+              {isRunning
                   ? `${copy.generating} ${Math.max(1, activeIndex + 1)}/${selectedDirections.length}`
                   : plan?.status === "unavailable"
                     ? copy.unavailable
                     : `${user ? copy.generate : copy.signIn}${plan ? ` · ${selectedCredits}` : ""}`}
             </button>}
           </div>
-          {!isPlanning && <p className="mt-1 max-w-2xl text-sm text-neutral-600">
+          {(!isPlanning || items.length > 0) && <p className="mt-1 max-w-2xl text-sm text-neutral-600">
             {items.some(item => item.kind === "web_reference") ? (locale.startsWith("zh") ? "选择模板或网上参考来创作。积分随选择更新。" : "Choose templates or web references for your design. Credits update with your selection.") : copy.description}
           </p>}
         </div>
-        {!isPlanning && plan && plan.directions.length > 0 && (
+        {plan && plan.directions.length > 0 && (
           <div className="shrink-0 rounded-xl border border-purple-100 bg-white/90 px-3 py-2 text-xs text-neutral-600">
             <div>
               {plan.credits_per_image} {copy.creditsEach}

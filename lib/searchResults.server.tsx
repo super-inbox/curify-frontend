@@ -1,3 +1,4 @@
+import {makeSearchExpansionIntent, searchIntentRetrievalQueries} from "./searchExpansionIntent";
 import galleryCatalog from "@/public/data/nanobanana.json";
 import { createGallerySearchIndex, searchGalleryIndex } from "@/lib/gallerySearch";
 import {makeExampleSubjectGate,makeExampleArtifactFit} from './exampleSubjectEvidence';
@@ -437,7 +438,7 @@ const recordFields = new WeakMap<object, {blob:string; titleBlob:string; topical
 const recordSubjects = new WeakMap<object, {concrete:string; broad:string}>();
 const tokenPatterns = new Map<string, RegExp>();
 
-export async function buildSearchResults({ params, searchParams }: Props, options: { phase?: "initial" | "expanded" | "shell" } = {}) {
+export async function buildSearchResults({ params, searchParams }: Props, options: { phase?: "initial" | "expanded" | "shell"; onProgress?: (stage: "expanding" | "gallery") => void; onPartial?: (props: import("@/app/[locale]/(public)/search/SearchResultsClient").SearchResultsProps) => void } = {}) {
   // Intent narrowing: chip aggregator (commit 17b56686) sends users to
   // /search?q=<query>&within=<output-type-slug>. Reuses the full /search
   // pipeline (matcher, gallery rail, attribution, low-result tracking) and
@@ -629,9 +630,9 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // Resolve navigation first, then let the browser start all three workloads.
   // Bots retain server-rendered results; people get a visible loading shell.
   if(options.phase==='shell'&&!BOT_UA_REGEX.test((await headers()).get('user-agent')??'')){
-    return <SearchResultsClient query={query} locale={locale} initialPending
-      requestedWithin={within} requestedIntent={intent} withinSlug={effectiveWithin||undefined}
-      inspirations={[]} relatedTopics={[]} matchedTemplates={[]} galleryPrompts={[]} />;
+    // The local index has no remote dependencies. Include its results in the
+    // first response instead of paying for a separate cold API route compile.
+    options = {...options, phase:'initial'};
   }
   const {templateSearchBlob, templateTitleCategoryBlob} = await getLocalizedIndex(locale);
 
@@ -1029,6 +1030,18 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   }
 
   let baseResult = scoreQueryTokens(tokens);
+  const deterministicPaths = searchIntentRetrievalQueries(query).filter(path => path !== query);
+  const deterministicRecords = new Map(baseResult.scored.map(item => [item.rec.id, item]));
+  for (const path of deterministicPaths) {
+    const result = scoreQueryTokens(buildSearchTokens(path), false);
+    for (const item of result.scored) {
+      const prior = deterministicRecords.get(item.rec.id);
+      if (!prior || item.score > prior.score) deterministicRecords.set(item.rec.id, item);
+    }
+    for (const id of result.strictTpl) baseResult.strictTpl.add(id);
+    for (const id of result.tplByI18n) baseResult.tplByI18n.add(id);
+  }
+  baseResult.scored = [...deterministicRecords.values()];
   // Track the union of strict-template matches (any pass) and the union
   // of i18n-template matches (any pass) — drives matchedTemplates below.
   let strictTemplateMatchesUnion = new Set(baseResult.strictTpl);
@@ -1105,6 +1118,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     !isBot &&
     !isGarbage
   ) {
+    options.onProgress?.("expanding");
     const multi = await getMultiQueryPaths(query);
     // Three-view output is mandatory, not a loose style hint. Discard
     // decomposed subject-only and perspective rewrites for this audited family.
@@ -1349,8 +1363,16 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // (needed for the intent-cluster template-rail inclusion rule).
   const survivingInspTemplateIds = new Set(inspirations.map((r) => r.template_id));
 
+  const expansionFits=makeSearchExpansionIntent(query);
+  const galleryFits=makeSearchExpansionIntent(query, 'gallery');
+  const templateCapability=new Map(nanoTemplates.map(t=>[t.id,Object.values(t.locales).map(l=>l.base_prompt).join(' ')]));
   const matchedTemplates = allFeedCards
     .filter((c) => matchedTemplateIdsAll.has(c.template_id))
+    .filter(c=>expansionFits([
+      templateTitleCategoryBlob.get(c.template_id),templateCapability.get(c.template_id),
+      ...(matchedInspsByTemplate.get(c.template_id)??[]).map(r=>JSON.stringify(r.params??{})),
+    ].join(' '), templateTitleCategoryBlob.get(c.template_id)))
+    .sort((a,b)=>Number(templateIdsFromOriginal.has(b.template_id))-Number(templateIdsFromOriginal.has(a.template_id)))
     .filter((c) => !requiresConcreteSubject || survivingInspTemplateIds.has(c.template_id))
     // within filter: keep only templates whose topics carry the within slug.
     .filter((c) => !effectiveWithin || (c.topics ?? []).includes(effectiveWithin))
@@ -1386,7 +1408,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // Reuse the existing LLM rewrites/decomposition; no separate paid call.
   // Keep exact matches first, then append expanded queries and known tags.
   const galleryById = new Map(galleryPrompts.map(prompt => [prompt.id, prompt]));
-  const galleryQueries = [...new Set([query, ...galleryExpansionPaths])].slice(0, 9);
+  const galleryQueries = [...new Set([query, ...deterministicPaths, ...galleryExpansionPaths])].slice(0, 24);
   for (const expanded of galleryQueries.slice(1)) {
     for (const prompt of searchGalleryIndex(GALLERY_SEARCH_INDEX, expanded, 12)) {
       if (matchesSubject(query, JSON.stringify(prompt)) && !galleryById.has(prompt.id)) galleryById.set(prompt.id, prompt);
@@ -1396,32 +1418,24 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     const normalized = path.toLowerCase().trim();
     return [normalized, normalized.replace(/\s+/g, '-')];
   }))].filter(tag => NANO_PROMPT_TAG_SET.has(tag)).slice(0, 3);
-  if (options.phase !== "initial" && !isBot) {
-    const results = await Promise.allSettled(galleryTagCandidates.map(tag =>
-      nanoPromptsService.getNanoPromptsByTag(tag, { limit: 36 })));
-    for (const result of results) {
-      if (result.status !== 'fulfilled') continue;
-      for (const prompt of result.value) {
-        if (!(prompt.tags ?? []).includes('revealing-female') &&
-            matchesSubject(query, JSON.stringify(prompt)) && !galleryById.has(prompt.id)) {
-          galleryById.set(prompt.id, prompt);
-        }
-      }
-    }
-  }
+  const collectGallery = () => {
   // A broad output/style tag must not replace the requested subject.
   const expandedGallery = [...galleryById.values()];
   const subjectIds = gallerySubject
     ? new Set(searchGalleryIndex(createGallerySearchIndex(expandedGallery), gallerySubject, expandedGallery.length).map(p => p.id))
     : null;
-  galleryPrompts = expandedGallery.filter(p => !subjectIds || reviewedIds.has(p.id) || subjectIds.has(p.id)).slice(0, 24);
+  let result = expandedGallery.filter(p => (!subjectIds || reviewedIds.has(p.id) || subjectIds.has(p.id)) && galleryFits([p.title,p.prompt].join(" "))).slice(0, 24);
 
   // Apply the same user-selected scope to both result sources.
-  if (effectiveWithin) galleryPrompts = galleryPrompts.filter(prompt => prompt.tags.includes(effectiveWithin));
+  if (effectiveWithin) result = result.filter(prompt => prompt.tags.includes(effectiveWithin));
   if (intentSlug) {
     const allowedTopics = getIntentClusterTopicSet(intentSlug);
-    galleryPrompts = galleryPrompts.filter(prompt => prompt.tags.some(tag => allowedTopics.has(tag)));
+    result = result.filter(prompt => prompt.tags.some(tag => allowedTopics.has(tag)));
   }
+
+  return result;
+  };
+  galleryPrompts=collectGallery();
 
   // Intent chip aggregator: derive exploration chips from topic co-occurrence
   // across the Top 20 ranked inspiration results. Skipped when any active
@@ -1460,7 +1474,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
     ? getIntentClusterLabel(getIntentCluster(intentSlug)!, locale)
     : "";
 
-  return (
+  const element = (
     <SearchResultsClient
       query={query}
       locale={locale}
@@ -1479,6 +1493,23 @@ export async function buildSearchResults({ params, searchParams }: Props, option
       activeIntentLabel={activeIntentLabel || undefined}
     />
   );
+  if (options.phase !== "initial" && !isBot && galleryTagCandidates.length) {
+    options.onPartial?.({...element.props, enrichmentPending:true});
+    options.onProgress?.("gallery");
+    const results = await Promise.allSettled(galleryTagCandidates.map(tag =>
+      nanoPromptsService.getNanoPromptsByTag(tag, { limit: 36 })));
+    for (const result of results) {
+      if (result.status !== 'fulfilled') continue;
+      for (const prompt of result.value) {
+        if (!(prompt.tags ?? []).includes('revealing-female') &&
+            matchesSubject(query, JSON.stringify(prompt)) && !galleryById.has(prompt.id)) {
+          galleryById.set(prompt.id, prompt);
+        }
+      }
+    }
+  }
+  return <SearchResultsClient {...element.props} galleryPrompts={collectGallery()} />;
+
 }
 
 const GALLERY_SEARCH_INDEX = createGallerySearchIndex(galleryCatalog);
