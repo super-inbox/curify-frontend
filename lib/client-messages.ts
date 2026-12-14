@@ -92,7 +92,8 @@ function lighten(v: Msg): Msg {
 
 /**
  * Return a client-safe subset of `messages`: drops `nano`, reduces blog article
- * bodies to lightweight fields, and leaves every other namespace fully intact.
+ * bodies to lightweight fields, keeps only topic display names, and leaves
+ * every other namespace intact. Full topic prose stays in the server catalog.
  *
  * @param keep namespaces to preserve in full ("blog.<ns>" or a top-level
  *   article namespace). Defaults to every namespace a client component reads,
@@ -111,6 +112,20 @@ export function pickClientMessages<T extends Record<string, unknown>>(
     // Server-only namespaces. `nano` has 0 client references; `nanoPromptsTags`
     // (~41KB) is read only by the tag route's server page via getMessages().
     if (k === "nano" || k === "nanoPromptsTags") continue;
+
+    // Client topic consumers (SearchBar, TopicNavRow, SearchResultsClient)
+    // read displayName only. Topic metadata/body still use the original server
+    // catalog; never mutate it or ship all ~200 topic essays with every page.
+    if (k === "topics" && v && typeof v === "object" && !Array.isArray(v)) {
+      const names: Record<string, Msg> = {};
+      for (const [id, entry] of Object.entries(v)) {
+        names[id] = entry && typeof entry === "object" && !Array.isArray(entry)
+          ? ("displayName" in entry ? { displayName: entry.displayName } : {})
+          : entry;
+      }
+      out[k] = names;
+      continue;
+    }
 
     // Legacy top-level article namespaces (aiPlatform, SceneDetection, …).
     if (ARTICLES.has(k)) {

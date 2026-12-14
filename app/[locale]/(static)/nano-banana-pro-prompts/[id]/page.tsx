@@ -11,6 +11,7 @@ import PromptTagChips from "./PromptTagChips";
 import GalleryReproduceSurface from "./GalleryReproduceSurface";
 import ShareButton from "@/app/[locale]/_components/ShareButton";
 import { nanoPromptsService } from "@/services/nanoPrompts";
+import { ApiError } from "@/services/api";
 import type { NanoPrompt } from "@/types/nanoPrompts";
 import PromptCard from "../PromptCard";
 import { resolveContentLocale, makeSafeTranslator } from "@/lib/locale_utils";
@@ -28,6 +29,12 @@ const TEMPLATE_CARDS_CAP = 6;
 // keeps Vercel execution time and Azure API load down — particularly
 // useful against bot crawls.
 export const revalidate = 14400;
+
+// Generate cold IDs on demand and retain them in the Full Route Cache. A
+// revalidate export alone leaves this unenumerated segment dynamic in Next 15.
+export function generateStaticParams() {
+  return [];
+}
 
 const DEFAULT_CONTENT_LOCALE = "en";
 
@@ -50,7 +57,10 @@ async function fetchPrompt(id: string): Promise<NanoPrompt | null> {
     return await nanoPromptsService.getNanoPrompt(id);
   } catch (err) {
     console.error("Error fetching prompt:", err);
-    return null;
+    if (err instanceof ApiError && err.status === 404) return null;
+    // Failed ISR refreshes must retain the last good page, not cache a false
+    // missing record. First visits surface the upstream error rather than 404.
+    throw err;
   }
 }
 
@@ -86,7 +96,6 @@ export async function generateMetadata({
       absoluteImageUrl,
       pageUrl: buildPromptPath(locale, prompt.id),
       canonicalUrl: buildPromptPath(DEFAULT_CONTENT_LOCALE, prompt.id),
-      date: new Date().toISOString().split("T")[0],
       author: "Anonymous",
       keywords: [
         "AI prompt",
@@ -185,7 +194,6 @@ export default async function PromptDetailPage({
     name: prompt.title,
     description: prompt.description || promptText.slice(0, 200),
     image: [imageUrl],
-    datePublished: new Date().toISOString(),
     author: {
       "@type": "Person",
       name: "Anonymous",

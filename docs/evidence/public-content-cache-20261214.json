@@ -1,0 +1,482 @@
+{
+  "scope": "Local production-mode Next 15 harness importing the actual shared layout and two route modules, controlled upstream fixtures; not production deployment or paid-use validation",
+  "payload_scope": "Same source catalogs and existing pickClientMessages helper before/after, non-blog keep set, JSON UTF-8 and gzip; not whole HTML or billed ISR bytes",
+  "locales": [
+    {
+      "locale": "en",
+      "topicBefore": 193697,
+      "topicAfter": 8389,
+      "payloadBefore": 463488,
+      "payloadAfter": 278180,
+      "gzipBefore": 130959,
+      "gzipAfter": 87084
+    },
+    {
+      "locale": "zh",
+      "topicBefore": 174134,
+      "topicAfter": 8309,
+      "payloadBefore": 498330,
+      "payloadAfter": 332505,
+      "gzipBefore": 171118,
+      "gzipAfter": 124997
+    },
+    {
+      "locale": "es",
+      "topicBefore": 216431,
+      "topicAfter": 8710,
+      "payloadBefore": 532848,
+      "payloadAfter": 325127,
+      "gzipBefore": 149625,
+      "gzipAfter": 101904
+    },
+    {
+      "locale": "fr",
+      "topicBefore": 227815,
+      "topicAfter": 8854,
+      "payloadBefore": 554936,
+      "payloadAfter": 335975,
+      "gzipBefore": 154646,
+      "gzipAfter": 104313
+    },
+    {
+      "locale": "de",
+      "topicBefore": 217221,
+      "topicAfter": 8543,
+      "payloadBefore": 527678,
+      "payloadAfter": 319000,
+      "gzipBefore": 156613,
+      "gzipAfter": 105169
+    },
+    {
+      "locale": "ja",
+      "topicBefore": 266264,
+      "topicAfter": 9356,
+      "payloadBefore": 623151,
+      "payloadAfter": 366243,
+      "gzipBefore": 163725,
+      "gzipAfter": 110762
+    },
+    {
+      "locale": "ko",
+      "topicBefore": 222147,
+      "topicAfter": 8611,
+      "payloadBefore": 540108,
+      "payloadAfter": 326572,
+      "gzipBefore": 154092,
+      "gzipAfter": 105000
+    },
+    {
+      "locale": "hi",
+      "topicBefore": 439841,
+      "topicAfter": 11509,
+      "payloadBefore": 959284,
+      "payloadAfter": 530952,
+      "gzipBefore": 172848,
+      "gzipAfter": 112042
+    },
+    {
+      "locale": "tr",
+      "topicBefore": 213114,
+      "topicAfter": 8790,
+      "payloadBefore": 548138,
+      "payloadAfter": 343814,
+      "gzipBefore": 160725,
+      "gzipAfter": 112326
+    },
+    {
+      "locale": "ru",
+      "topicBefore": 346370,
+      "topicAfter": 10399,
+      "payloadBefore": 827085,
+      "payloadAfter": 491114,
+      "gzipBefore": 187414,
+      "gzipAfter": 126122
+    }
+  ],
+  "route_probe_pairs": [
+    {
+      "path": "/en/nano-banana-pro-prompts/462",
+      "status": 200,
+      "cache": "MISS",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Cache test CAR-T illustration | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/462"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "Cache test CAR-T illustration"
+      ],
+      "bytes": 346730,
+      "hash": "434925862463490ed232e96e1a49f674aeeac070486cec28d282eb3083f3b80c",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/462",
+      "status": 200,
+      "cache": "HIT",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Cache test CAR-T illustration | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/462"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "Cache test CAR-T illustration"
+      ],
+      "bytes": 346730,
+      "hash": "434925862463490ed232e96e1a49f674aeeac070486cec28d282eb3083f3b80c",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/463",
+      "status": 200,
+      "cache": "MISS",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Cache test CAR-T illustration | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/463"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "Cache test CAR-T illustration"
+      ],
+      "bytes": 346739,
+      "hash": "f5938a45a8f0f63563aab4f3589d792e4bae61e7cb7bae2d011e3d6c8aef8f8f",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/463",
+      "status": 200,
+      "cache": "HIT",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Cache test CAR-T illustration | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/463"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "Cache test CAR-T illustration"
+      ],
+      "bytes": 346739,
+      "hash": "f5938a45a8f0f63563aab4f3589d792e4bae61e7cb7bae2d011e3d6c8aef8f8f",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/fr/nano-banana-pro-prompts/462",
+      "status": 200,
+      "cache": "MISS",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Cache test CAR-T illustration | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/462"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": [
+        "Cache test CAR-T illustration"
+      ],
+      "bytes": 404899,
+      "hash": "87e8098da1030726fa873eae9a0f7232f6d9faf9d42300578070d910467b2370",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/fr/nano-banana-pro-prompts/462",
+      "status": 200,
+      "cache": "HIT",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Cache test CAR-T illustration | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/462"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": [
+        "Cache test CAR-T illustration"
+      ],
+      "bytes": 404899,
+      "hash": "87e8098da1030726fa873eae9a0f7232f6d9faf9d42300578070d910467b2370",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/tag/advanced",
+      "status": 200,
+      "cache": "MISS",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "advanced | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/tag/advanced"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "advanced"
+      ],
+      "bytes": 338258,
+      "hash": "ee5d7c19764d0eee95b40f483b4aae09bd276fda53b874d1df62f39dea9a9407",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/tag/advanced",
+      "status": 200,
+      "cache": "HIT",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "advanced | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/tag/advanced"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "advanced"
+      ],
+      "bytes": 338258,
+      "hash": "ee5d7c19764d0eee95b40f483b4aae09bd276fda53b874d1df62f39dea9a9407",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/fr/nano-banana-pro-prompts/tag/advanced",
+      "status": 200,
+      "cache": "MISS",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "advanced | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/tag/advanced"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": [
+        "advanced"
+      ],
+      "bytes": 396188,
+      "hash": "e5d22455e1fc2367bc077e7b1ba2faa9a8ee8b36f1f733896e060eabc7a48a39",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/fr/nano-banana-pro-prompts/tag/advanced",
+      "status": 200,
+      "cache": "HIT",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "advanced | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/tag/advanced"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "h1": [
+        "advanced"
+      ],
+      "bytes": 396188,
+      "hash": "e5d22455e1fc2367bc077e7b1ba2faa9a8ee8b36f1f733896e060eabc7a48a39",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/tag/learning",
+      "status": 200,
+      "cache": "MISS",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "learning | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/tag/learning"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "learning"
+      ],
+      "bytes": 338263,
+      "hash": "3db1d819be535a07f0641fc35e2ef31a4c0acd8e658e8beaa878fee8e87ff842",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/tag/learning",
+      "status": 200,
+      "cache": "HIT",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "learning | Curify Studio"
+      ],
+      "canonical": [
+        "https://www.curify-ai.com/nano-banana-pro-prompts/tag/learning"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "h1": [
+        "learning"
+      ],
+      "bytes": 338263,
+      "hash": "3db1d819be535a07f0641fc35e2ef31a4c0acd8e658e8beaa878fee8e87ff842",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/999999",
+      "status": 404,
+      "cache": "MISS",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Curify Studio",
+        "Curify Studio"
+      ],
+      "canonical": [],
+      "robots": [
+        "noindex"
+      ],
+      "h1": [],
+      "bytes": 303339,
+      "hash": "e1a6f2b0cfd4d148eecd3c07a2e70712c4e045950bc7140e2c53115c7f84dddc",
+      "error_shell": true,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/999999",
+      "status": 404,
+      "cache": "HIT",
+      "control": "s-maxage=14400, stale-while-revalidate=31521600",
+      "title": [
+        "Curify Studio",
+        "Curify Studio"
+      ],
+      "canonical": [],
+      "robots": [
+        "noindex"
+      ],
+      "h1": [],
+      "bytes": 303339,
+      "hash": "e1a6f2b0cfd4d148eecd3c07a2e70712c4e045950bc7140e2c53115c7f84dddc",
+      "error_shell": true,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/503",
+      "status": 500,
+      "cache": null,
+      "control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": [],
+      "canonical": [],
+      "robots": [],
+      "h1": [
+        "500"
+      ],
+      "bytes": 2140,
+      "hash": "2e6399bd7075d8cfba211a600465ab206361c7e8e331131dc5170348a94d3ae0",
+      "error_shell": false,
+      "has_date_published": false
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/503",
+      "status": 500,
+      "cache": null,
+      "control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": [],
+      "canonical": [],
+      "robots": [],
+      "h1": [
+        "500"
+      ],
+      "bytes": 2140,
+      "hash": "2e6399bd7075d8cfba211a600465ab206361c7e8e331131dc5170348a94d3ae0",
+      "error_shell": false,
+      "has_date_published": false
+    }
+  ],
+  "html_rsc_cookie_checks": [
+    {
+      "path": "/en/nano-banana-pro-prompts/463",
+      "mode": "anonymous",
+      "status": 200,
+      "cache": "MISS",
+      "type": "text/html; charset=utf-8",
+      "hash": "7d0fc0e399fda6d9eced130b664ff9b3752b05628bdfe71deb3e84cf3ea9b966"
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/463",
+      "mode": "cookie",
+      "status": 200,
+      "cache": "HIT",
+      "type": "text/html; charset=utf-8",
+      "hash": "7d0fc0e399fda6d9eced130b664ff9b3752b05628bdfe71deb3e84cf3ea9b966"
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/463",
+      "mode": "rsc",
+      "status": 200,
+      "cache": "HIT",
+      "type": "text/x-component",
+      "hash": "3ca4b2636a37469ee55a336b8b96838e4a9b798f77eb2c0134db54b62b201ba3"
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/tag/learning",
+      "mode": "anonymous",
+      "status": 200,
+      "cache": "MISS",
+      "type": "text/html; charset=utf-8",
+      "hash": "6e7ad82d5dccf16ff53db032f694c25e1e66ae1128eb68958befe22688eeb349"
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/tag/learning",
+      "mode": "cookie",
+      "status": 200,
+      "cache": "MISS",
+      "type": "text/html; charset=utf-8",
+      "hash": "6e7ad82d5dccf16ff53db032f694c25e1e66ae1128eb68958befe22688eeb349"
+    },
+    {
+      "path": "/en/nano-banana-pro-prompts/tag/learning",
+      "mode": "rsc",
+      "status": 200,
+      "cache": "HIT",
+      "type": "text/x-component",
+      "hash": "32b4ac26ce2b03eda6f5ecd5cdd08ae27fb027457925b0fabde587fb25626734"
+    }
+  ]
+}
