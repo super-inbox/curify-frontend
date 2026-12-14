@@ -6,15 +6,15 @@ import React from 'react';
 import { useAtomValue, useSetAtom } from "jotai";
 import { drawerAtom, userAtom } from "@/app/atoms/atoms";
 import { subscribeService } from '@/services/subscription';
-import { loadStripe } from "@stripe/stripe-js";
+import { redirectToCheckout } from "@/services/stripe";
 import { useTranslations } from 'next-intl';
-
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const mockPlan: 'FREE' | 'CREATOR' | 'PRO' | 'ENTERPRISE' | null = null;
 
 export default function PricingClient() {
   const t = useTranslations('pricing');
+  const paymentT = useTranslations('topUpModal');
+  const [checkoutError, setCheckoutError] = React.useState<string | null>(null);
   const setDrawerState = useSetAtom(drawerAtom);
   const user = useAtomValue(userAtom);
 
@@ -35,18 +35,14 @@ export default function PricingClient() {
   };
 
   const handleSubscribe = async (planName: string) => {
+    setCheckoutError(null);
     try {
       const { session_id } = await subscribeService.subscribeToPlan(planName);
   
-      const stripe = await stripePromise;
-      if (!stripe) throw new Error("Stripe failed to load");
-  
-      const { error } = await stripe.redirectToCheckout({ sessionId: session_id });
-      if (error) {
-        console.error("Stripe checkout failed:", error.message);
-      }
+      await redirectToCheckout(session_id);
     } catch (err) {
       console.error("❌ Subscription failed", err);
+      setCheckoutError(paymentT("paymentStartFailed"));
     }
   };
 
@@ -117,6 +113,12 @@ export default function PricingClient() {
         <h1 className="text-5xl font-bold text-gray-700 mb-2">{t('header.title')}</h1>
         <p className="text-xl text-gray-500">{t('header.subtitle')}</p>
       </div>
+
+      {checkoutError && (
+        <p role="alert" className="mb-6 text-center text-sm text-red-600">
+          {checkoutError}
+        </p>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
         {/* Free Plan */}
