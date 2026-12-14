@@ -413,6 +413,14 @@
         "title": "AI pet portrait generator",
         "description": "Turn a photo of your cat or dog into a studio portrait, painted keepsake or royal-style portrait. Choose a style and review your pet’s distinctive markings in the result."
       }
+    },
+    "image_to_psd": {
+      "title": "Image to Layered PSD",
+      "desc": "Turn flat illustrations into five editable raster layers: FlatColor, Shadow, Highlight, LineArt and Residue. Download a PSD, individual transparent PNG layers and a preview in one ZIP.",
+      "meta": {
+        "title": "Image to Layered PSD — Illustration Layer Export | Curify",
+        "description": "Separate flat artwork into five raster layers and download a layered PSD with PNG layers. Designed for illustrations, not photo or text reconstruction."
+      }
     }
   },
   "bilingual": {
@@ -1021,7 +1029,7 @@
     "faq": {
       "title": "Häufig gestellte Fragen",
       "q1": "Ist der ASL-Videoübersetzer heute verfügbar?",
-      "a1": "Ja. Er kostet {credits} Credits pro Minute und ist experimentell: Die Übersetzung stammt von einem allgemeinen Bildmodell, nicht von einem auf Gebärdensprache trainierten Modell, und sie ist häufig falsch – teils auf eine Weise, die flüssig und selbstsicher klingt. Behandeln Sie die Ausgabe als zu prüfenden Entwurf, nicht als fertige Übersetzung, und veröffentlichen Sie sie niemals ungeprüft als barrierefreien Untertitel.",
+      "a1": "Ja. Die Übersetzung kostet {credits} Credits pro Minute. Curify integriert Googles Neon-Modell; in internen Tests haben wir Verbesserungen beim ASL-Verständnis beobachtet. Die Funktion bleibt experimentell: Englische Texte und Untertitel sind Entwürfe, die vor der Veröffentlichung von einer ASL-kundigen Person geprüft werden müssen.",
       "q2": "Funktioniert es auch mit anderen Sprachen als ASL?",
       "a2": "Die aktuelle Demo richtet sich speziell an American Sign Language. Gebärdensprachen sind nicht gegenseitig verständlich – BSL (Britisch), Auslan (Australisch) und LSF (Französisch) haben unterschiedliche Grammatiken und Wortschätze. Wir prüfen zusätzliche Gebärdensprachen basierend auf der Nachfrage von Anmeldungen für den frühen Zugang."
     },
@@ -1034,11 +1042,11 @@
       },
       "how": {
         "title": "Wie übersetzt Curify ASL-Videos?",
-        "p1": "Die Pipeline läuft in vier Stufen. Zuerst werden in Intervallen Einzelbilder aus dem Quellvideo entnommen — das System sieht das Video nicht durchgehend, und allein diese Tatsache erklärt das meiste, was folgt.",
-        "p2": "Zweitens werden diese Einzelbilder von einem allgemeinen Vision-Language-Modell gelesen. Hier lohnt sich Genauigkeit: Es gibt keine gebärdensprachspezifische Komponente — kein Handform-Tracking, kein Bewegungsvektor-Modell, nichts, das auf ASL trainiert wurde. Das Modell beschreibt, was es auf Standbildern sieht.",
-        "p3": "Drittens wird diese Beschreibung in englische Sätze umgesetzt. Da das Modell Einzelbilder statt kontinuierlicher Bewegung liest, erfasst es nicht zuverlässig, was ASL über Bewegung und nichtmanuelle Marker transportiert: Richtung, Aspekt und die Mimik-Grammatik, die aus einer Aussage eine Frage macht. In einem Kontrolltest haben wir denselben Clip rückwärts abgespielt — das Modell hat es nicht bemerkt. Behandeln Sie die Ausgabe als groben Themenhinweis, nicht als Übersetzung.",
-        "p4": "Viertens wird der übersetzte Text wieder an das Quell-Zeitmaß angepasst – jeder englische Satz wird an die Sekunden des Videos verankert, die ihn erzeugt haben. Das gibt Ihnen Untertitel, die Sie direkt in einen Video-Editor einfügen können, plus einen SRT-Export, der sauber in YouTube geladen wird.",
-        "p5": "Die Demo auf dieser Seite ist die reale Pipeline, angewendet auf einen echten ASL-Gesprächsclip. Ihre eigenen Uploads durchlaufen dieselbe Pipeline – mit denselben Einschränkungen."
+        "p1": "Lade ein ASL-Video hoch, in dem Hände, Gesicht und Oberkörper gut sichtbar sind.",
+        "p2": "Curify integriert Googles Neon-Modell, um ASL-Videos zu interpretieren und einen englischen Entwurf zu erstellen.",
+        "p3": "In internen Tests haben wir Verbesserungen beim ASL-Verständnis beobachtet. Die Ergebnisse variieren je nach Video; flüssiges Englisch kann die Bedeutung der Gebärden dennoch auslassen oder verändern.",
+        "p4": "Prüfe den Entwurf anhand des Originalvideos, einschließlich Namen, Zahlen, Verneinungen und Timing, bevor du Text oder Untertitel verwendest.",
+        "p5": "Die Demo veranschaulicht die Nutzung; sie ist kein Genauigkeitsbenchmark und keine Garantie für andere Videos. Das Tool ersetzt keine qualifizierten Dolmetscher."
       },
       "usecases": {
         "title": "Wo die ASL-Videoübersetzung wichtig ist",
@@ -1930,6 +1938,32 @@
         "businessTitle": "Katalog- und Marktplatz-Teams",
         "businessBody": "Häufige Drops, viele SKUs, feste Aufnahme-Vorgaben. Der Engpass ist selten ein gutes Bild — es ist, dass ein Kleidungsstück über jede Aufnahme und jede Variante hinweg als dasselbe Kleidungsstück liest. Dafür ist der Commerce-Abschnitt der Liste da. Für Mengen sprich mit uns, statt Bild für Bild zu generieren."
       }
+    }
+  },
+  "imageToPsd": {
+    "title": "Image to Layered PSD",
+    "description": "Turn flat illustrations into five editable raster layers: FlatColor, Shadow, Highlight, LineArt and Residue. Download a PSD, individual transparent PNG layers and a preview in one ZIP.",
+    "metadata": {
+      "title": "Image to Layered PSD — Illustration Layer Export | Curify",
+      "description": "Separate flat artwork into five raster layers and download a layered PSD with PNG layers. Designed for illustrations, not photo or text reconstruction."
+    },
+    "why": {
+      "title": "An editable starting point for your artwork",
+      "point1": "Separate linework from the base color layer.",
+      "point2": "Keep the original dimensions and transparency.",
+      "point3": "A preview and individual layer PNGs accompany the PSD.",
+      "point4": "Texture-heavy images and poor reconstructions are rejected without a charge."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Does this recover objects, text or vectors?",
+      "a1": "No. These are five raster layers organized by visual role. Text stays pixels, and the base colors share one layer.",
+      "q2": "Can I recolor the artwork?",
+      "a2": "Yes, with manual selections within FlatColor. Hide Residue while recoloring, because it preserves original detail and may cover your edits.",
+      "q3": "What images work best?",
+      "a3": "Flat illustrations and clean line art. PNG, JPEG or WebP, up to 4 megapixels and 4096 pixels per side. Photos and detailed textures may be rejected.",
+      "q4": "When am I charged?",
+      "a4": "Only after the export succeeds. Free signup credits do not cover this tool; use purchased credits or a paid plan allowance."
     }
   }
 }

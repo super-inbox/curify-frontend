@@ -413,6 +413,14 @@
         "title": "AI pet portrait generator",
         "description": "Turn a photo of your cat or dog into a studio portrait, painted keepsake or royal-style portrait. Choose a style and review your pet’s distinctive markings in the result."
       }
+    },
+    "image_to_psd": {
+      "title": "Image to Layered PSD",
+      "desc": "Turn flat illustrations into five editable raster layers: FlatColor, Shadow, Highlight, LineArt and Residue. Download a PSD, individual transparent PNG layers and a preview in one ZIP.",
+      "meta": {
+        "title": "Image to Layered PSD — Illustration Layer Export | Curify",
+        "description": "Separate flat artwork into five raster layers and download a layered PSD with PNG layers. Designed for illustrations, not photo or text reconstruction."
+      }
     }
   },
   "bilingual": {
@@ -1021,7 +1029,7 @@
     "faq": {
       "title": "よくある質問",
       "q1": "ASLビデオ翻訳者は今日利用可能ですか？",
-      "a1": "はい、ご利用いただけます。料金は1分あたり{credits}クレジットで、実験的な機能です。翻訳は手話向けに学習したモデルではなく汎用の視覚モデルが生成しており、誤りが頻繁に含まれます。しかもその誤りが、自然で自信のある文章に見えることがあります。出力は確認が必要な下書きとして扱い、完成した翻訳とはお考えにならないでください。未確認のままアクセシビリティ用の字幕として公開することは避けてください。",
+      "a1": "はい。料金は1分あたり{credits}クレジットです。Curify は Google の Neon モデルを統合し、内部テストで ASL 理解の改善を確認しています。まだ実験的な機能です。英語の文章や字幕は草稿として扱い、公開前に ASL に堪能な人が確認してください。",
       "q2": "ASL以外の言語でも機能しますか？",
       "a2": "現在のデモは特にアメリカ手話を対象としています。手話は相互理解できないことがあり、BSL（イギリス）、Auslan（オーストラリア）、LSF（フランス）は異なる文法と語彙を持っています。早期アクセスのサインアップからの需要に基づいて、追加の手話を検討しています。"
     },
@@ -1034,11 +1042,11 @@
       },
       "how": {
         "title": "CurifyはどのようにASLビデオを翻訳しますか？",
-        "p1": "処理は 4 段階です。まず、元の動画から一定間隔で静止フレームを抽出します——動画を連続して見ているわけではなく、以降の制約のほとんどはこの一点から生じます。",
-        "p2": "次に、抽出した静止フレームを汎用の視覚言語モデルが読み取ります。ここは正確に書いておきます。手話専用の仕組みは一切ありません——手形のトラッキングも、動きベクトルのモデルも、ASL で学習した部分もありません。モデルは静止画に見えるものを説明しているだけです。",
-        "p3": "第三に、その説明を英文に組み立てます。モデルが読むのは連続した動きではなく抜き出した静止画なので、ASL が動きと非手指標識で伝える情報——方向、アスペクト、平叙文を疑問文に変える表情の文法——を確実には再現できません。対照実験として同じ映像を逆再生して入力したところ、モデルは気づきませんでした。出力は翻訳ではなく、話題のおおまかな推測として扱ってください。",
-        "p4": "第四に、翻訳されたテキストは元のタイミングに再調整されます — 各英語の文はそれを生成したビデオの秒数に固定されます。これにより、ビデオ編集者に直接ドロップできる字幕と、YouTubeにクリーンに読み込まれるSRTエクスポートが得られます。",
-        "p5": "このページのデモは、実際のパイプラインを一本の本物のASL会話動画に対して実行した結果です。お客様がアップロードする動画も同じパイプラインを通り、同じ制約を受けます。"
+        "p1": "手、顔、上半身がはっきり映っている ASL 動画をアップロードします。",
+        "p2": "Curify は Google の Neon モデルを統合し、ASL 動画の理解と英語の草稿作成を支援します。",
+        "p3": "内部テストで ASL 理解の改善を確認しています。結果は動画によって異なり、自然な英語でも手話の意味を省略したり変えたりすることがあります。",
+        "p4": "文章や字幕を使う前に、元の動画と照合し、名前、数字、否定表現、タイミングなどを確認してください。",
+        "p5": "デモは使用体験を示すもので、精度の評価や他の動画での結果を保証するものではありません。本ツールは資格を持つ通訳者の代わりにはなりません。"
       },
       "usecases": {
         "title": "ASLビデオ翻訳が重要な場所",
@@ -1930,6 +1938,32 @@
         "businessTitle": "カタログ／モール運用チーム",
         "businessBody": "投入が頻繁、SKUが多い、カット要件が固定。ボトルネックが「良い1枚」であることはまれで、実際は1着がすべてのカットとすべてのバリエーションで同じ1着として読まれるかです。リストの「コマース」節はそのためにあります。量産はご相談ください。1枚ずつ生成するより確実です。"
       }
+    }
+  },
+  "imageToPsd": {
+    "title": "Image to Layered PSD",
+    "description": "Turn flat illustrations into five editable raster layers: FlatColor, Shadow, Highlight, LineArt and Residue. Download a PSD, individual transparent PNG layers and a preview in one ZIP.",
+    "metadata": {
+      "title": "Image to Layered PSD — Illustration Layer Export | Curify",
+      "description": "Separate flat artwork into five raster layers and download a layered PSD with PNG layers. Designed for illustrations, not photo or text reconstruction."
+    },
+    "why": {
+      "title": "An editable starting point for your artwork",
+      "point1": "Separate linework from the base color layer.",
+      "point2": "Keep the original dimensions and transparency.",
+      "point3": "A preview and individual layer PNGs accompany the PSD.",
+      "point4": "Texture-heavy images and poor reconstructions are rejected without a charge."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Does this recover objects, text or vectors?",
+      "a1": "No. These are five raster layers organized by visual role. Text stays pixels, and the base colors share one layer.",
+      "q2": "Can I recolor the artwork?",
+      "a2": "Yes, with manual selections within FlatColor. Hide Residue while recoloring, because it preserves original detail and may cover your edits.",
+      "q3": "What images work best?",
+      "a3": "Flat illustrations and clean line art. PNG, JPEG or WebP, up to 4 megapixels and 4096 pixels per side. Photos and detailed textures may be rejected.",
+      "q4": "When am I charged?",
+      "a4": "Only after the export succeeds. Free signup credits do not cover this tool; use purchased credits or a paid plan allowance."
     }
   }
 }

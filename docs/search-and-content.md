@@ -1,5 +1,7 @@
 # Search + Content — Umbrella Tracker
 
+> **Audit storage (2026-12-01):** All search audit reports, ledgers, screenshots and briefs now live in [visual-search-adhoc/search-audits](https://github.com/super-inbox/visual-search-adhoc/tree/main/search-audits). Write future reviews there; keep production code/content indexes/tests in this repository.
+
 _Last updated: 2026-10-21 (registry-backed tool navigation and persisted tool-query evaluation). Owner: jay. Update after any push that touches the threads below or changes priority order._
 
 ## 2026-10-21 — tool navigation audit
@@ -860,3 +862,7 @@ Ranked by how much each unblocks downstream. Reprioritized 2026-05-19 after runn
 ---
 
 _This doc is the orchestration layer for search + content work. Update it when a thread's priority changes, when a new thread emerges, or after a push that affects multiple threads simultaneously._
+
+### User-reported bad case — 2026-11-26
+
+Pending **SEARCH-20261126-01**: [`手链 三视图` returns cities, transportation and solar-term cards](https://github.com/super-inbox/visual-search-adhoc/blob/main/search-audits/badcases/2026-11-26-bracelet-three-view.md), with 0/5 relevant visible results. Screenshot also shows 三视图 rewritten as 3D/perspective imagery. Record first; next review must investigate general subject-plus-format preservation, Chinese spacing and rewrite/retrieval behavior, then fix and add regressions. Content absence and root cause are unverified; no fix/deployment claimed.

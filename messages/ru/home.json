@@ -413,6 +413,14 @@
         "title": "AI pet portrait generator",
         "description": "Turn a photo of your cat or dog into a studio portrait, painted keepsake or royal-style portrait. Choose a style and review your pet’s distinctive markings in the result."
       }
+    },
+    "image_to_psd": {
+      "title": "Image to Layered PSD",
+      "desc": "Turn flat illustrations into five editable raster layers: FlatColor, Shadow, Highlight, LineArt and Residue. Download a PSD, individual transparent PNG layers and a preview in one ZIP.",
+      "meta": {
+        "title": "Image to Layered PSD — Illustration Layer Export | Curify",
+        "description": "Separate flat artwork into five raster layers and download a layered PSD with PNG layers. Designed for illustrations, not photo or text reconstruction."
+      }
     }
   },
   "bilingual": {
@@ -1141,7 +1149,7 @@
     "faq": {
       "title": "Часто задаваемые вопросы",
       "q1": "Доступен ли переводчик видео ASL сегодня?",
-      "a1": "Да. Это стоит {credits} кредитов в минуту, и функция экспериментальная: перевод создаёт универсальная модель компьютерного зрения, а не модель, обученная на жестовом языке, и она часто ошибается — порой так, что текст выглядит гладким и уверенным. Относитесь к результату как к черновику, который нужно проверить, а не как к готовому переводу, и никогда не публикуйте его как субтитры для доступности без проверки.",
+      "a1": "Да. Перевод стоит {credits} кредитов в минуту. Curify интегрирует модель Neon от Google; во внутренних тестах мы наблюдали улучшение понимания ASL. Функция остаётся экспериментальной: английский текст и субтитры — это черновики, которые перед публикацией должен проверить человек, свободно владеющий ASL.",
       "q2": "Работает ли он с языками, отличными от ASL?",
       "a2": "Текущая демонстрация нацелена на американский жестовый язык. Жестовые языки не взаимопонимаемы — BSL (британский), Auslan (австралийский) и LSF (французский) имеют разные грамматики и словарный запас. Мы рассматриваем дополнительные жестовые языки в зависимости от спроса на ранний доступ."
     },
@@ -1154,11 +1162,11 @@
       },
       "how": {
         "title": "Как Curify переводит видео ASL?",
-        "p1": "Конвейер состоит из четырёх этапов. Сначала из исходного видео с интервалами извлекаются кадры — система не смотрит видео непрерывно, и почти всё, что следует ниже, объясняется именно этим.",
-        "p2": "Во-вторых, эти кадры читает универсальная визуально-языковая модель. Здесь стоит быть точными: никакого специализированного компонента для жестового языка тут нет — ни отслеживания формы руки, ни модели векторов движения, ничего, обученного на ASL. Модель описывает то, что видит на статичных кадрах.",
-        "p3": "В-третьих, это описание превращается в английские предложения. Поскольку модель читает отдельные кадры, а не непрерывное движение, она ненадёжно восстанавливает то, что ASL передаёт движением и немануальными маркерами: направление, аспект и мимическую грамматику, превращающую утверждение в вопрос. В контрольном тесте мы подали тот же ролик, проигранный задом наперёд, и модель этого не заметила. Считайте вывод грубой догадкой о теме, а не переводом.",
-        "p4": "В-четвертых, переведенный текст синхронизируется с исходным временем — каждое английское предложение привязано к секундам видео, которые его создали. Это дает вам субтитры, которые можно сразу вставить в видеоредактор, плюс экспорт SRT, который легко загружается в YouTube.",
-        "p5": "Демонстрация на этой странице — это реальный конвейер, запущенный на одном настоящем разговорном ролике на ASL. Ваши загрузки проходят тот же конвейер — с теми же ограничениями."
+        "p1": "Загрузите видео на ASL, где хорошо видны руки, лицо и верхняя часть тела.",
+        "p2": "Curify интегрирует модель Neon от Google, чтобы помочь интерпретировать видео на ASL и создать английский черновик.",
+        "p3": "Во внутренних тестах мы наблюдали улучшение понимания ASL. Результаты зависят от видео, а гладкий английский текст может пропускать или менять смысл жестов.",
+        "p4": "Перед использованием текста или субтитров сравните черновик с исходным видео, проверяя имена, числа, отрицания и временную привязку.",
+        "p5": "Демонстрация показывает процесс работы, а не измерение точности или гарантию для других видео. Инструмент не заменяет квалифицированного переводчика."
       },
       "usecases": {
         "title": "Где перевод видео ASL имеет значение",
@@ -2050,6 +2058,32 @@
         "businessTitle": "Команды каталога и маркетплейса",
         "businessBody": "Частые выходы, много SKU, фиксированные требования к кадрам. Узкое место редко бывает в одном хорошем кадре — оно в том, чтобы одна вещь читалась как одна и та же вещь в каждом кадре и в каждом варианте. Для этого и существует коммерческий раздел списка. Под объём лучше поговорить с нами, чем генерировать по одному кадру."
       }
+    }
+  },
+  "imageToPsd": {
+    "title": "Image to Layered PSD",
+    "description": "Turn flat illustrations into five editable raster layers: FlatColor, Shadow, Highlight, LineArt and Residue. Download a PSD, individual transparent PNG layers and a preview in one ZIP.",
+    "metadata": {
+      "title": "Image to Layered PSD — Illustration Layer Export | Curify",
+      "description": "Separate flat artwork into five raster layers and download a layered PSD with PNG layers. Designed for illustrations, not photo or text reconstruction."
+    },
+    "why": {
+      "title": "An editable starting point for your artwork",
+      "point1": "Separate linework from the base color layer.",
+      "point2": "Keep the original dimensions and transparency.",
+      "point3": "A preview and individual layer PNGs accompany the PSD.",
+      "point4": "Texture-heavy images and poor reconstructions are rejected without a charge."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Does this recover objects, text or vectors?",
+      "a1": "No. These are five raster layers organized by visual role. Text stays pixels, and the base colors share one layer.",
+      "q2": "Can I recolor the artwork?",
+      "a2": "Yes, with manual selections within FlatColor. Hide Residue while recoloring, because it preserves original detail and may cover your edits.",
+      "q3": "What images work best?",
+      "a3": "Flat illustrations and clean line art. PNG, JPEG or WebP, up to 4 megapixels and 4096 pixels per side. Photos and detailed textures may be rejected.",
+      "q4": "When am I charged?",
+      "a4": "Only after the export succeeds. Free signup credits do not cover this tool; use purchased credits or a paid plan allowance."
     }
   }
 }

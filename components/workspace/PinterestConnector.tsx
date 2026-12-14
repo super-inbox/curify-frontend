@@ -1,0 +1,18 @@
+"use client";
+import { useState } from "react";
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+
+type Props = { onSignal: (event: string) => void };
+export default function PinterestConnector({ onSignal }: Props) {
+  const [open, setOpen] = useState(false);
+  const [demo, setDemo] = useState(false);
+  const [interest, setInterest] = useState(false);
+  return <section className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-8" aria-label="Pinterest connector">
+    <div className="flex flex-wrap items-start justify-between gap-4"><div><span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-2xl font-bold text-red-600" aria-hidden="true">P</span><h2 className="mt-4 text-xl font-semibold">Your ideas, ready for what’s next</h2><p className="mt-2 max-w-xl text-sm text-neutral-500">Bring inspiration from your Pinterest boards into your creative workspace.</p></div><span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">Connector preview</span></div>
+    <p className="my-5 text-sm text-neutral-600">Try a demo of connecting a board. This preview does not sign in to Pinterest or read, import, or publish any pins.</p>
+    <div className="flex flex-wrap gap-3"><button type="button" onClick={()=>{onSignal('connect_intent');setOpen(true)}} className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">{demo?'Preview connection':'Connect Pinterest'}</button><button type="button" disabled={interest} onClick={()=>{onSignal('interest');setInterest(true)}} className="rounded-xl border border-neutral-200 px-5 py-2.5 text-sm font-semibold hover:bg-neutral-50 disabled:text-neutral-500">{interest?'Thanks for your interest':'I’m interested'}</button></div>
+    {interest&&<p role="status" className="mt-3 text-sm text-neutral-500">Your interest helps us prioritize the Pinterest integration.</p>}
+    {demo&&<div className="mt-7 rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-4"><div className="flex flex-wrap justify-between gap-3"><h3 className="font-semibold">Demo board · Creative ideas</h3><button type="button" className="text-sm text-neutral-600 underline" onClick={()=>{setDemo(false);onSignal('demo_disconnect')}}>Disconnect demo</button></div><p className="mt-1 text-xs text-neutral-500">Sample placeholders — no Pinterest account connected.</p><div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{['Color palettes','Product inspiration','Video ideas'].map((label,i)=><div key={label} className={`flex min-h-32 items-end rounded-xl p-4 text-sm font-medium ${['bg-rose-100 text-rose-900','bg-sky-100 text-sky-900','bg-amber-100 text-amber-900'][i]}`}>{label}</div>)}</div></div>}
+    <Dialog open={open} onClose={()=>setOpen(false)} className="fixed inset-0 z-[100]"><div className="fixed inset-0 bg-black/30" aria-hidden="true"/><div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-4"><DialogPanel className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"><DialogTitle className="text-lg font-semibold">Preview a Pinterest connection</DialogTitle><p className="mt-3 text-sm text-neutral-600">The live connector is not available yet. Continue to explore a sample board. No login, account permissions or data transfer is involved.</p><div className="mt-6 flex flex-wrap justify-end gap-3"><button type="button" className="rounded-lg border px-4 py-2 text-sm" onClick={()=>setOpen(false)}>Cancel</button><button type="button" className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white" onClick={()=>{onSignal('demo_connect');setDemo(true);setOpen(false)}}>Try demo connection</button></div></DialogPanel></div></Dialog>
+  </section>;
+}

@@ -3,6 +3,10 @@
 _For stable writing patterns + the pre-publish checklist, see **`docs/blog-writing-guidelines.md`**. This doc is the running progress log + ad-hoc audits + priority queues; guidelines doc is the reference._
 
 
+## SEO week-one review - 2026-12-01 (not deployed)
+
+Packaging guide refreshed with scoped translations and factual capability boundaries; new industrial concept-review draft follows the six-step/FAQ/hero/two-CTA/related convention. ASL resources gains matching visual chrome while retaining isolated SSR. See [delivery and validation record](content-drops/seo-week1-content-2026-12-01.md). Existing packaging URL retained; unsupported timer removed from title. No production release or indexing submission claimed.
+
 _Last updated: 2026-06-11 (5-post bundled ship — 2 travel T1 + 3 flashcard triad; combined ~31,260 vol/mo addressable; commit `082b66f2`; hero CVR upgrade extended via `heroLink` field). Owner: jay. Update after every push that touches blog content, `BlogCTACard.tsx`, `GenericBlogContent.tsx`, or `content-formatters.ts`._
 
 ## Recent batch ships (2026-06-10 → 2026-06-11)
@@ -733,3 +737,7 @@ route ships without metadata or declares a mismatched slug.
 lifted on these pages this week (the canonical fold + now the title), so re-measure
 `programmatic seo tools` and `ai packaging design` on 08-17 before writing any new
 copy for them.
+
+## 2026-12-03 — ComfyUI product-video workflow draft
+
+New EN/ZH dedicated article `comfyui-image-to-video-workflow` follows the six-step tutorial structure and dedicated-route engagement parity: clickable original hero, top CTA, footer BlogCTACard, related articles, tracked editorial links and six FAQ answers. It compares a source-reviewed official graph with an existing custom ZEELUM production case; graph inspection is explicitly distinguished from runtime and output-quality tests. English metadata is 62/157 characters. Desktop/mobile checks and canonical checks passed; details and scope in `docs/content-drops/comfyui-image-to-video-2026-12-03.md`. Local draft only; no deployment or search outcome claimed.

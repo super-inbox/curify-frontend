@@ -21,7 +21,10 @@ import { resolveNanoIds, type ResolvedCard } from "./actions";
 import { isAwaitingCredits } from "@/lib/awaitingCredits";
 import { useTranslations } from "next-intl";
 
-type Tab = "generated" | "saved";
+import PinterestConnector from "@/components/workspace/PinterestConnector";
+import { useTracking } from "@/services/useTracking";
+
+type Tab = "videos" | "images" | "pinterest" | "saved";
 
 function ImageCard({ card, locale }: { card: ResolvedCard; locale: string }) {
   return (
@@ -60,7 +63,7 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
   const [, setJobType] = useAtom(jobTypeAtom);
   const [clientMounted] = useAtom(clientMountedAtom);
 
-  const [tab, setTab] = useState<Tab>("generated");
+  const [tab, setTab] = useState<Tab>("videos");
   const [projects, setProjects] = useState<Project[]>([]);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
@@ -68,6 +71,7 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
   const router = useRouter();
+  const { track } = useTracking();
   const waitingT = useTranslations("awaitingCredits");
 
   const savedIds: string[] = (user as any)?.saved_content_ids ?? [];
@@ -106,18 +110,15 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
     }
   }, [setUser]);
 
+  const workspaceUserId = user?.user_id;
   useEffect(() => {
-    if (clientMounted && user) {
-      refreshProjects();
-    }
-    // intentionally exclude user and refreshProjects — refreshProjects calls setUser,
-    // which would change user and cause an infinite re-fetch loop
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clientMounted]);
+    if (clientMounted && workspaceUserId) refreshProjects();
+    // Depend on identity, not the profile object refreshed by setUser.
+  }, [clientMounted, workspaceUserId, refreshProjects]);
 
   if (!clientMounted) {
     return (
-      <div className="max-w-7xl mx-auto px-6 pt-20 py-10">
+      <div className="max-w-7xl mx-auto px-4 pt-16 pb-10 sm:px-6 lg:pt-6">
         <div className="animate-pulse space-y-6">
           <div className="h-8 w-48 bg-gray-200 rounded" />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
@@ -137,7 +138,7 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
           <div className="text-5xl">🗂️</div>
           <h2 className="text-2xl font-bold text-neutral-900">Sign in to access your workspace</h2>
           <p className="text-neutral-500 max-w-md">
-            Your saved templates, copied prompts, and generated images — all in one place.
+            Your videos, images, saved templates, and creative inspiration — all in one place.
           </p>
           <button
             onClick={() => setDrawerState("signin")}
@@ -152,11 +153,6 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
     );
   }
 
-  const TABS: { id: Tab; label: string; count?: number }[] = [
-    { id: "generated", label: "Generated", count: projects.length || undefined },
-    { id: "saved", label: "Saved", count: savedCards.length || undefined },
-  ];
-
   // Both nano image-gen job types render as images here. Gallery-prompt remixes
   // generate via the freeform pipeline (NANO_FREEFORM_GENERATION); template
   // reproductions use NANO_TEMPLATE_GENERATION. The backend serializes
@@ -164,25 +160,52 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
   // both belong in the Images section — previously freeform gens were silently
   // dropped from the workspace.
   const IMAGE_JOB_TYPES = ["nano_template_generation", "nano_freeform_generation"];
+  const isImageProject = (p: Project) => IMAGE_JOB_TYPES.includes(String(p.job_settings.job_type)) || Boolean(p.image_path || p.preview_image_path);
+  const psdProjects = projects.filter(p => String(p.job_settings.job_type) === "image_to_psd");
   const videoProjects = projects.filter(
-    (p) => !IMAGE_JOB_TYPES.includes(p.job_settings.job_type)
+    (p) => !isImageProject(p) && String(p.job_settings.job_type) !== "image_to_psd"
   );
   const imageProjects = projects.filter(
-    (p) => IMAGE_JOB_TYPES.includes(p.job_settings.job_type)
+    (p) => isImageProject(p) && String(p.job_settings.job_type) !== "image_to_psd"
   );
 
+  const TABS: { id: Tab; label: string; count?: number }[] = [
+    { id: "videos", label: "Videos", count: videoProjects.length },
+    { id: "images", label: "Images", count: imageProjects.length + psdProjects.length },
+    { id: "pinterest", label: "Pinterest" },
+    { id: "saved", label: "Saved", count: savedCards.length },
+  ];
+
   return (
-    <div className="max-w-7xl mx-auto px-6 pt-20 py-10">
+    <div className="max-w-7xl mx-auto px-4 pt-16 pb-10 sm:px-6 lg:pt-6">
       <h2 className="text-2xl font-bold mb-6">My Workspace</h2>
 
       {/* Tabs */}
-      <div className="flex gap-1 border-b border-neutral-200 mb-6">
+      <div className="flex gap-1 overflow-x-auto border-b border-neutral-200 mb-6" role="tablist" aria-label="Workspace media">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
-            onClick={() => setTab(t.id)}
-            className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${
+            role="tab"
+            aria-selected={tab === t.id}
+            tabIndex={tab === t.id ? 0 : -1}
+            onKeyDown={event => {
+              const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+              if (!keys.includes(event.key)) return;
+              event.preventDefault();
+              const index = TABS.findIndex(item => item.id === t.id);
+              const next = event.key === "Home" ? 0 : event.key === "End" ? TABS.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + TABS.length) % TABS.length;
+              document.getElementById(`workspace-tab-${TABS[next].id}`)?.click();
+              document.getElementById(`workspace-tab-${TABS[next].id}`)?.focus();
+            }}
+            aria-controls="workspace-tab-content"
+            id={`workspace-tab-${t.id}`}
+            onClick={() => {
+              setTab(t.id);
+              setOpenMenuId(null);
+              track({contentId: `workspace:tab:${t.id}`, contentType: "menu_link", actionType: "click"});
+            }}
+            className={`shrink-0 px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${
               tab === t.id
                 ? "border-b-2 border-purple-600 text-purple-700"
                 : "text-neutral-500 hover:text-neutral-800"
@@ -198,8 +221,9 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
         ))}
       </div>
 
-      {/* Generated Tab */}
-      {tab === "generated" && (
+      <div id="workspace-tab-content" role="tabpanel" aria-labelledby={`workspace-tab-${tab}`}>
+      {tab === "pinterest" && <PinterestConnector onSignal={event => track({contentId:`workspace:pinterest:${event}`,contentType:"menu_link",actionType: event === "interest" ? "favorite" : "click"})} />}
+      {(tab === "videos" || tab === "images") && (
         <>
           {isRefreshing && (
             <div className="mb-4 inline-block bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full">
@@ -207,8 +231,20 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
             </div>
           )}
 
+          {tab === "images" && psdProjects.length > 0 && <section className="mb-8">
+            <h3 className="mb-3 text-sm font-semibold text-neutral-500">Layered PSD exports</h3>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {psdProjects.map(project => <button key={project.project_id} type="button"
+                onClick={() => router.push(`/tools/image-to-psd?project=${encodeURIComponent(project.project_id)}`)}
+                className="rounded-xl border border-neutral-200 bg-white p-4 text-left hover:shadow-md">
+                <p className="font-semibold">{project.project_name}</p>
+                <p className="mt-2 text-sm text-neutral-500">{formatStatus(project.status)}</p>
+              </button>)}
+            </div>
+          </section>}
+
           {/* Image projects */}
-          {imageProjects.length > 0 && (
+          {tab === "images" && imageProjects.length > 0 && (
             <section className="mb-8">
               <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wide mb-3">Images</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
@@ -253,7 +289,7 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
           )}
 
           {/* Video projects */}
-          {videoProjects.length > 0 && (
+          {tab === "videos" && videoProjects.length > 0 && (
             <section>
               {imageProjects.length > 0 && (
                 <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wide mb-3">Videos</h3>
@@ -325,8 +361,8 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
             </section>
           )}
 
-          {!isRefreshing && projects.length === 0 && (
-            <EmptyState icon="📂" text="No generated projects yet. Create your first to get started." />
+          {!isRefreshing && (tab === "videos" ? videoProjects.length === 0 : imageProjects.length + psdProjects.length === 0) && (
+            <EmptyState icon="📂" text={tab === "videos" ? "No video projects yet. Create your first video to get started." : "No image projects yet. Create your first image to get started."} />
           )}
         </>
       )}
@@ -346,6 +382,7 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
         </>
       )}
 
+      </div>
       <CreateNewModal />
 
       {projectToDelete && (
