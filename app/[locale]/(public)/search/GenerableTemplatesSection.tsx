@@ -1,4 +1,5 @@
 "use client";
+import {searchEvent} from "@/lib/journey";
 import SearchOwnMaterial from "./SearchOwnMaterial";
 import SearchMaterialBatch from "./SearchMaterialBatch";
 import {consumeReferenceResponse} from '@/lib/searchReferenceStream';
@@ -178,6 +179,20 @@ export default function GenerableTemplatesSection({
   const [error, setError] = useState<string | null>(null);
   const [user] = useAtom(userAtom);
   const setDrawer = useSetAtom(drawerAtom);
+  const section = useRef<HTMLElement>(null);
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (!section.current || !plan?.directions.length || viewed.current || typeof IntersectionObserver==="undefined") return;
+    const observer=new IntersectionObserver(entries=>{
+      if(!viewed.current && entries.some(e=>e.isIntersecting)){
+        viewed.current=true;
+        searchEvent("search_plan_viewed",{count:plan.directions.length});
+        observer.disconnect();
+      }
+    });
+    observer.observe(section.current);
+    return ()=>observer.disconnect();
+  },[plan]);
   const pendingAfterAuth = useRef(false);
   const isConfirming = !!batchDirections;
   const { track } = useTracking();
@@ -218,9 +233,11 @@ export default function GenerableTemplatesSection({
         templatePlan = nextPlan;
         templates = nextPlan.directions.slice(0, 4);
         const visible=publish()??[];
+        searchEvent("search_plan_ready",{kind:"template",count:templates.length});
+        searchEvent("search_selection_changed",{kind:"default",count:templates.filter(t=>!t.input_pending && visible.some(d=>d.template_id===t.template_id)).length});
         setSelectedIds(current => [...new Set([...current, ...templates.filter(t=>!t.input_pending).filter(t=>visible.some(d=>d.template_id===t.template_id)).map(d => d.template_id)])]);
       })
-      .catch(() => {if (!controller.signal.aborted) setError(copy.planningFailed);})
+      .catch(() => {if (!controller.signal.aborted) {searchEvent("search_failed",{kind:"template"});setError(copy.planningFailed);}})
       .finally(() => {if (!controller.signal.aborted) setIsPlanning(false);});
     fetch('/api/search-web-references', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/x-ndjson'},
       body:JSON.stringify({query,locale}),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(55_000)])})
@@ -228,7 +245,8 @@ export default function GenerableTemplatesSection({
         if(controller.signal.aborted||references.some(d=>d.template_id===direction.template_id))return;
         references=[...references,direction];publish();
       },controller.signal,progress=>{if(!controller.signal.aborted)setReferenceProgress(progress);} ))
-      .catch(() => {if (!controller.signal.aborted) setWebError(true);})
+      .then(()=>{if(!controller.signal.aborted) searchEvent("search_plan_ready",{kind:"web",count:references.length});})
+      .catch(() => {if (!controller.signal.aborted) {searchEvent("search_failed",{kind:"web"});setWebError(true);}})
       .finally(() => {if (!controller.signal.aborted) setIsSearchingWeb(false);});
     return () => controller.abort();
   }, [copy, locale, query, retryVersion]);
@@ -272,7 +290,7 @@ export default function GenerableTemplatesSection({
   if (!isPlanning && !isSearchingWeb && !plan?.directions.length) return null;
 
   return (
-    <section aria-label={copy.title(query)} aria-busy={isPlanning} data-reference-state={isSearchingWeb?"loading":"settled"} className="mb-10">
+    <section ref={section} aria-label={copy.title(query)} aria-busy={isPlanning} data-reference-state={isSearchingWeb?"loading":"settled"} className="mb-10">
       {batchDirections && <SearchMaterialBatch directions={batchDirections} query={query} locale={locale} onClose={()=>setBatchDirections(null)} />}
       {materialDirection && <SearchOwnMaterial key={materialDirection.template_id} direction={materialDirection} query={query} locale={locale} onClose={()=>setMaterialDirection(null)} />}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -288,7 +306,7 @@ export default function GenerableTemplatesSection({
                 !plan ||
                 selectedDirections.length === 0
               }
-              onClick={() => void startGeneration()}
+              onClick={() => {searchEvent("search_generate_clicked",{count:selectedDirections.length});void startGeneration();}}
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isRunning ? (
@@ -331,7 +349,8 @@ export default function GenerableTemplatesSection({
       ) : plan && plan.directions.length > 0 ? (
         <>
           <div className="mt-3 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
-            {items.map((item) => {
+            {items.map((item,index) => {
+              const position={rank:index+1,result_id:item.template_id};
               const titleKey = `${item.template_id}.title`;
               const displayName = item.kind === "web_reference" ? item.title : buildNanoH1(templateNames.has(titleKey) ? templateNames(titleKey) : item.title, item.title);
               const preview =
@@ -421,6 +440,7 @@ export default function GenerableTemplatesSection({
                       <input type="checkbox" checked={selectedIds.includes(item.template_id)} disabled={isRunning || isConfirming || unavailableReferenceIds.includes(item.template_id)}
                         aria-label={`${locale.startsWith("zh") ? "选择" : "Select"} ${displayName}`}
                         onChange={event => {
+                          searchEvent("search_selection_changed",{...position,kind:event.target.checked?"select":"deselect"});
                           if (event.target.checked) track({contentId:`search-result:${item.kind === 'web_reference' ? 'web' : 'template'}:select:${item.template_id}`, contentType:'nano_inspiration_reproduce_section', actionType:'click'});
                           setSelectedIds(current => event.target.checked ? [...current, item.template_id] : current.filter(id => id !== item.template_id));
                         }}
@@ -430,14 +450,14 @@ export default function GenerableTemplatesSection({
                     {item.kind !== "web_reference" && <Link
                       href={`/${locale}/nano-template/${toSlug(item.template_id)}?${new URLSearchParams(item.params).toString()}#reproduce`}
                       aria-label={`${copy.customize} ${displayName}`}
-                      onClick={()=>track({contentId:`search-result:template:open:${item.template_id}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'})}
+                      onClick={()=>{searchEvent("search_customize_opened",{...position,kind:"template"});return track({contentId:`search-result:template:open:${item.template_id}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'})}}
                       className="after:absolute after:inset-0 after:z-10 cursor-pointer inline-flex items-center gap-1 rounded-full bg-purple-600 px-2 py-1.5 text-xs font-bold text-white focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-purple-600"
                     >
                       {copy.customize}
                     </Link>}
                   </div>
                   {item.kind === "web_reference" && <div className="px-3 pb-3"><button type="button" disabled={isRunning || isConfirming || unavailableReferenceIds.includes(item.template_id)}
-                    onClick={()=>{track({contentId:`search-result:web:open:${item.template_id}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'});setMaterialDirection({...item,title:displayName});}}
+                    onClick={()=>{searchEvent("search_customize_opened",{...position,kind:"web"});track({contentId:`search-result:web:open:${item.template_id}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'});setMaterialDirection({...item,title:displayName});}}
                     className="w-full cursor-pointer rounded-xl border border-purple-200 bg-purple-50 px-3 py-2 text-sm font-semibold text-purple-700 transition hover:bg-purple-100 disabled:cursor-not-allowed disabled:opacity-50">
                     {locale.startsWith('zh') ? '用我的素材制作' : 'Make with my material'} →
                   </button></div>}

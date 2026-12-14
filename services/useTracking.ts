@@ -39,6 +39,8 @@ export type ActionType =
 export type ViewMode = "list" | "cards";
 
 export interface TrackingOptions {
+  searchId?: string;
+  eventMetadata?: Record<string,unknown>;
   contentId: string;
   contentType: ContentType;
   actionType: ActionType;
@@ -161,6 +163,8 @@ function pathWithCampaign(): string | undefined {
 
 function buildPayload(options: TrackingOptions) {
   return {
+    search_id: options.searchId,
+    event_metadata: options.eventMetadata,
     content_id: options.contentId,
     content_type: options.contentType,
     action_type: options.actionType,

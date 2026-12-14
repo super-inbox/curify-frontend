@@ -137,3 +137,14 @@ it("auto-starts only unsubmitted work in the confirmed turn",()=>{
   expect(confirmedTasks([{tasks:[task,{...task,status:"failed"}]}, {tasks:[edit,{...task,projectId:"paid"}]}])).toEqual([edit]);
   expect(confirmedTasks([{tasks:[task]},{}])).toEqual([]);
 });
+
+it("sends independent task attribution and never resubmits accepted projects", async()=>{
+  const attribution={entry_source:"search" as const,search_id:"search1",agent_session_id:"studio1",turn_id:"turn1",task_id:task.id};
+  vi.mocked(nanoGenerateService.generate).mockResolvedValue({success:true,project_id:"p1",signed_url:"image"});
+  const accepted=vi.fn();
+  await executeStudioTask(task,"en",undefined,accepted,attribution);
+  expect(nanoGenerateService.generate).toHaveBeenCalledWith(expect.objectContaining({attribution}),{locale:"en"});
+  expect(accepted).toHaveBeenCalledWith("p1");
+  await executeStudioTask({...task,projectId:"p1"},"en",undefined,accepted,attribution);
+  expect(nanoGenerateService.generate).toHaveBeenCalledTimes(1);
+});

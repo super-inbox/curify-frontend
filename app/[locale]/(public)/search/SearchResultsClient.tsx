@@ -1,6 +1,8 @@
 "use client";
 
 
+import {submitSearch,landSearch,searchEvent,rememberResult} from "@/lib/journey";
+import {useRef} from "react";
 import {consumeSearchResults} from "@/lib/searchResultsStream";
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -200,12 +202,29 @@ function SearchResultsView({
     e.preventDefault();
     const q = input.trim();
     if (!q) return;
+    submitSearch(q,"mobile");
     router.push(`/${locale}/search?q=${encodeURIComponent(q.toLowerCase())}`);
   };
 
   const totalResults =
     gridItems.length + matchedTemplates.length + galleryPrompts.length;
   const hasResults = totalResults > 0;
+  const landed = useRef("");
+  const reported = useRef(false);
+  useEffect(() => {
+    const key = JSON.stringify([query,withinSlug,locale]);
+    if (landed.current !== key) {
+      landed.current = key;
+      reported.current = false;
+      landSearch(query);
+    }
+    if (!reported.current && !initialPending && !enrichmentPending) {
+      reported.current = true;
+      if (expansionFailed) searchEvent("search_failed",{kind:"expansion"},"regular");
+      for(const [kind,count] of [["templates",matchedTemplates.length],["examples",gridItems.length],["gallery",galleryPrompts.length]] as const)
+        searchEvent("search_results_ready",{kind,count},"regular");
+    }
+  }, [query,withinSlug,locale,initialPending,enrichmentPending,expansionFailed,matchedTemplates.length,gridItems.length,galleryPrompts.length]);
   // Threshold below which a query is "thin" enough to flag for an alias
   // top-up or content review. 5 catches queries that returned 1-4 items —
   // even a 3-4-result page is often subjectively thin (no diversity,
@@ -288,7 +307,14 @@ function SearchResultsView({
   }, [query, totalResults, usedRewrites.length, withinSlug, pathsUsed, track, initialPending, enrichmentPending, expansionFailed]);
 
   return (
-    <div className="mx-auto max-w-[1680px] px-4 pt-3 pb-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1680px] px-4 pt-3 pb-8 sm:px-6 lg:px-8" onClickCapture={e=>{
+        const a=(e.target as Element).closest("a");
+        if(!a || a.origin!==location.origin || !/\/(nano-template|nano-banana-pro-prompts)\//.test(a.pathname)) return;
+        rememberResult(a.pathname);
+        const links=Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('a[href*="/nano-template/"],a[href*="/nano-banana-pro-prompts/"]'));
+        const rank=Array.from(new Set(links.map(link=>link.pathname))).indexOf(a.pathname)+1;
+        searchEvent("search_result_opened",{rank:rank||undefined,result_id:a.pathname.split("/").pop(),kind:a.pathname.includes("nano-template")?"template":"gallery"},"regular");
+      }}>
       {/* Mobile-only search input — desktop uses SiteTopBar's SearchBar */}
       <form onSubmit={handleSearch} className="lg:hidden mb-4 flex gap-2">
         <div className="relative flex-1">
@@ -367,6 +393,7 @@ function SearchResultsView({
                   key={slug}
                   href={`/${locale}/search?q=${encodeURIComponent(query)}&within=${slug}`}
                   onClick={() => {
+                    submitSearch(query,"refinement");
                     // Authorize the destination page's within= beacon: a
                     // genuine human chip click stamps this fresh marker,
                     // which the results-page effect consumes. Crawlers that

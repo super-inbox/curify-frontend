@@ -6,6 +6,7 @@ import { apiClient } from "./api";
 // Used by the gallery [id] remix surface. Backend dispatches via
 // JobType.NANO_FREEFORM_GENERATION; outputs land at images/nano_freeform/<id>.
 export interface FreeformGenerateRequest {
+  attribution?: import("@/lib/journey").Attribution;
   prompt: string;
   // GCS object path (or http URL) returned by POST /images/upload. Optional —
   // when omitted, runs as text-to-image; when present, image-to-image.
