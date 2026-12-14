@@ -15,16 +15,17 @@ type SubjectRecord={template_id?:string;params?:Record<string,unknown>;locales?:
 /** Own identity and explicit artifact evidence, applied to every retrieval path.
  * Existing multilingual/compound constraints take precedence at the call site.
  * Tags can support modifiers, never establish the depicted identity alone. */
-export function makeExampleSubjectGate(query:string): (record: SubjectRecord, title: string, identityChecked?: boolean) => boolean {
+export function makeExampleSubjectGate(query:string, allowOriginalMatch = true): (record: SubjectRecord, title: string, identityChecked?: boolean) => boolean {
  const clauses=splitSearchIntents(query);
  if(clauses.length>1){
-  const gates=clauses.map(makeExampleSubjectGate);
+  const gates=clauses.map(clause=>makeExampleSubjectGate(clause,false));
   return (record,title,identityChecked=false)=>gates.some(gate=>gate(record,title,identityChecked));
  }
  const acceptsIntent=makeSearchExpansionIntent(query,'gallery');
  const tokens=words(query).filter(t=>!stopWords.has(t));
  const styles=new Set(explicitGenerationStyles(query));
  const subjects=searchIntentSubjects(query).filter(t=>!outputWords.has(t)&&!purposeWords.has(t)&&!styles.has(t));
+ const originalSubjects=tokens.filter(t=>!outputWords.has(t)&&!purposeWords.has(t)&&!styles.has(t));
  if(!/^[\x20-\x7e]+$/.test(query)||tokens.length<2||!subjects.length)return (_record:SubjectRecord,_title:string,_identityChecked=false)=>true;
  const memos=[new WeakMap<object,boolean>(),new WeakMap<object,boolean>()];
  const has=(text:string,token:string)=>words(text).some(w=>stem(w)===stem(token));
@@ -36,7 +37,10 @@ export function makeExampleSubjectGate(query:string): (record: SubjectRecord, ti
   const own=[...Object.values(record.params??{}).filter(v=>String(v).length<=200),...Object.values(record.locales??{}).map(l=>l.title??'')].join(' ');
   const form=[templateTitle,own,...(record.search_aliases??[])].join(' ').toLowerCase();
   const modifiers=[form,...(record.tags??[])].join(' ');
-  const formatFits=acceptsIntent([form,...(record.tags??[]),prompts.get(record.template_id??'')??''].join(' '), form);
+  const originalFormatFits=(!tokens.includes('guide') || /guide|tutorial|step.by.step|how.to|instruction|tips/.test(form))
+    && (!tokens.includes('packaging') || /packag|label|box|brand.identity/.test(form))
+    && (!tokens.includes('map') || /\bmaps?\b|地图/.test(form))
+    && (!tokens.includes('infographic') || /infographic|diagram|structure|visual.guide|illustrated.guide/.test(form));
   const identity=subjects.some(t=>has(own,t)||has(templateTitle,t));
   const explicitStyles=tokens.filter(t=>styles.has(t)||aestheticStyles.has(t));
   const styleEvidence=[templateTitle,own,prompts.get(record.template_id??'')??''].join(' ');
@@ -46,7 +50,11 @@ export function makeExampleSubjectGate(query:string): (record: SubjectRecord, ti
     ? /educat|learn|teach|fact|科普|知识/i.test(purposeEvidence)
     : t==='instructional' ? /instruct|tutorial|step.by.step|教程/i.test(purposeEvidence)
     : /inform|fact|explain|介绍|知识/i.test(purposeEvidence));
-  const accepted=formatFits && styleFits && purposeFits && (identityChecked || identity);
+  const originalIdentity=originalSubjects.some(t=>has(own,t)||has(templateTitle,t));
+  const originalMatch=allowOriginalMatch && originalFormatFits && (identityChecked || (originalIdentity && originalSubjects.every(t=>has(modifiers,t))));
+  const expandedMatch=!originalMatch && (identityChecked || identity)
+    && acceptsIntent([form,...(record.tags??[]),prompts.get(record.template_id??'')??''].join(' '), form);
+  const accepted=styleFits && purposeFits && (originalMatch || expandedMatch);
   memo.set(record,accepted);return accepted;
  };
 }

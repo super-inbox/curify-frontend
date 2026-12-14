@@ -1030,13 +1030,15 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   }
 
   let baseResult = scoreQueryTokens(tokens);
+  const templateIdsFromOriginal = new Set(baseResult.tplByI18n);
+  const originalIds = new Set(baseResult.scored.map(item => item.rec.id));
   const deterministicPaths = searchIntentRetrievalQueries(query).filter(path => path !== query);
   const deterministicRecords = new Map(baseResult.scored.map(item => [item.rec.id, item]));
   for (const path of deterministicPaths) {
     const result = scoreQueryTokens(buildSearchTokens(path), false);
     for (const item of result.scored) {
       const prior = deterministicRecords.get(item.rec.id);
-      if (!prior || item.score > prior.score) deterministicRecords.set(item.rec.id, item);
+      if (!prior || (!originalIds.has(item.rec.id) && item.score > prior.score)) deterministicRecords.set(item.rec.id, item);
     }
     for (const id of result.strictTpl) baseResult.strictTpl.add(id);
     for (const id of result.tplByI18n) baseResult.tplByI18n.add(id);
@@ -1053,7 +1055,6 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // to the rail can be capped below instead of flooding it unconditionally
   // — confirmed live on V0 that this rail is otherwise uncapped (e.g.
   // "coffee cup" matched 284/335 templates, see 07_V0_TARGET_CASE_RECONFIRMATION.csv).
-  const templateIdsFromOriginal = new Set(baseResult.tplByI18n);
   const templateIdsFromExtraPaths = new Map<string, number>(); // tid -> path count
   // Initial inspirations + post-rewrite merge target. The merge uses a
   // by-id map so the highest score per record wins across passes.
@@ -1246,7 +1247,6 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // when non-empty) is enforced by selectFinalCandidates, and Direction
   // 5's Template Family Saturation is enforced by applyFamilySaturation.
   // See lib/relevanceScorer.ts and 08_RELEVANCE_SCORER_DESIGN.md.
-  const originalIds = new Set(baseResult.scored.map((s) => s.rec.id));
   // Intent-alignment re-rank: query bucket computed once; per-record delta
   // demotes cross-intent keyword matches (education/vocab/MBTI cards on a
   // design/commerce query). Flag-gated; a no-op (0) for education queries.
@@ -1368,7 +1368,9 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   const templateCapability=new Map(nanoTemplates.map(t=>[t.id,Object.values(t.locales).map(l=>l.base_prompt).join(' ')]));
   const matchedTemplates = allFeedCards
     .filter((c) => matchedTemplateIdsAll.has(c.template_id))
-    .filter(c=>expansionFits([
+    .filter(c => templateIdsFromOriginal.has(c.template_id)
+      || survivingInspTemplateIds.has(c.template_id)
+      || expansionFits([
       templateTitleCategoryBlob.get(c.template_id),templateCapability.get(c.template_id),
       ...(matchedInspsByTemplate.get(c.template_id)??[]).map(r=>JSON.stringify(r.params??{})),
     ].join(' '), templateTitleCategoryBlob.get(c.template_id)))
@@ -1407,6 +1409,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   ].slice(0, 24);
   // Reuse the existing LLM rewrites/decomposition; no separate paid call.
   // Keep exact matches first, then append expanded queries and known tags.
+  const originalGalleryIds = new Set(galleryPrompts.map(prompt => prompt.id));
   const galleryById = new Map(galleryPrompts.map(prompt => [prompt.id, prompt]));
   const galleryQueries = [...new Set([query, ...deterministicPaths, ...galleryExpansionPaths])].slice(0, 24);
   for (const expanded of galleryQueries.slice(1)) {
@@ -1424,7 +1427,7 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   const subjectIds = gallerySubject
     ? new Set(searchGalleryIndex(createGallerySearchIndex(expandedGallery), gallerySubject, expandedGallery.length).map(p => p.id))
     : null;
-  let result = expandedGallery.filter(p => (!subjectIds || reviewedIds.has(p.id) || subjectIds.has(p.id)) && galleryFits([p.title,p.prompt].join(" "))).slice(0, 24);
+  let result = expandedGallery.filter(p => (!subjectIds || reviewedIds.has(p.id) || subjectIds.has(p.id)) && (originalGalleryIds.has(p.id) || galleryFits([p.title,p.prompt].join(" ")))).slice(0, 24);
 
   // Apply the same user-selected scope to both result sources.
   if (effectiveWithin) result = result.filter(prompt => prompt.tags.includes(effectiveWithin));
