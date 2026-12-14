@@ -13,6 +13,7 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { authService } from "@/services/auth";
 import { resetAnonymousCopyCount } from "@/lib/copyGating";
+import { useAuthDrawerExposure } from "@/services/useAuthDrawerExposure";
 import { trackAuthSuccess } from "@/services/funnelEvents";
 
 const OTP_LENGTH = 6;
@@ -89,6 +90,8 @@ export default function SignDrawer() {
   const [authLoading] = useAtom(authLoadingAtom);
   const setDrawerState = useSetAtom(drawerAtom);
   const setUser = useSetAtom(userAtom);
+  const mode = state === "signin" || state === "signup" ? state : null;
+  const headerRef = useAuthDrawerExposure(mode, authLoading);
   const safeState = state || "signup";
   const { locale } = useParams();
   const t = useTranslations("signDrawer");
@@ -167,7 +170,7 @@ export default function SignDrawer() {
   };
 
   return (
-    <Drawer size="medium" open={state === "signin" || state === "signup"}>
+    <Drawer size="medium" open={mode !== null}>
       {authLoading && (
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm rounded-xl">
           <div className="relative w-12 h-12 mb-5">
@@ -188,7 +191,7 @@ export default function SignDrawer() {
       )}
 
       {/* Header */}
-      <div className="relative">
+      <div ref={headerRef} className="relative">
         {step === 2 && (
           <button onClick={resetFlow} className="absolute left-0 top-0 p-1 text-gray-500 hover:text-gray-700">
             <ChevronLeftIcon className="h-6 w-6" />
