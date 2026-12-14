@@ -25,7 +25,7 @@ function OtpBoxes({
 }: {
   value: string;
   onChange: (v: string) => void;
-  onComplete: () => void;
+  onComplete: (code: string) => void;
 }) {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -39,7 +39,7 @@ function OtpBoxes({
     const next = digits.map((d, idx) => (idx === i ? ch : d)).join("");
     onChange(next);
     if (ch && i < OTP_LENGTH - 1) focus(i + 1);
-    if (next.replace(/\s/g, "").length === OTP_LENGTH && ch) onComplete();
+    if (next.replace(/\s/g, "").length === OTP_LENGTH && ch) onComplete(next);
   };
 
   const handleKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -52,7 +52,7 @@ function OtpBoxes({
     e.preventDefault();
     onChange(pasted.padEnd(OTP_LENGTH, "").slice(0, OTP_LENGTH));
     focus(Math.min(pasted.length, OTP_LENGTH - 1));
-    if (pasted.length === OTP_LENGTH) onComplete();
+    if (pasted.length === OTP_LENGTH) onComplete(pasted);
   };
 
   useEffect(() => {
@@ -134,12 +134,12 @@ export default function SignDrawer() {
     }
   };
 
-  const handleOtpSubmit = async () => {
-    if (!otpComplete || isVerifying) return;
+  const handleOtpSubmit = async (code = otp) => {
+    if (!/^\d{6}$/.test(code) || isVerifying) return;
     setErrorMsg("");
     setIsVerifying(true);
     try {
-      const result = await authService.verifyOtp(email, otp);
+      const result = await authService.verifyOtp(email, code);
       localStorage.setItem("access_token", result.data.access_token);
       localStorage.setItem("refresh_token", result.data.refresh_token);
       setUser(result.data.user);
@@ -258,7 +258,7 @@ export default function SignDrawer() {
             {errorMsg && <p className="text-red-500 text-sm text-center">{errorMsg}</p>}
 
             <button
-              onClick={handleOtpSubmit}
+              onClick={() => handleOtpSubmit()}
               disabled={isVerifying}
               className={`
                 w-full py-3 rounded-lg text-base font-semibold transition-all duration-200

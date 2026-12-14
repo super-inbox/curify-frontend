@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAtom } from "jotai";
 import { drawerAtom } from "@/app/atoms/atoms";
 
@@ -14,7 +15,9 @@ interface Props {
 export default function Drawer(props: Props) {
   const { size = "small", direction = "right", open, children } = props;
 
-  const [state, setState] = useAtom(drawerAtom);
+  const [, setState] = useAtom(drawerAtom);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   let p = "p-9";
   if (size === "large") {
@@ -44,17 +47,19 @@ export default function Drawer(props: Props) {
     return "shadow-[0_0_1.25rem_rgba(var(--p-purple-rgb),0)]";
   }, [open]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <div
       className={`
         flex items-center justify-end
-        fixed z-20 top-0 left-0 w-full h-full
+        fixed z-[1100] top-0 left-0 w-full h-dvh isolate
         ${open ? "pointer-events-auto" : "pointer-events-none"}
       `}
     >
       <div
         className={`
-          bg-white transition-all duration-500 rounded-4xl flex flex-col items-center
+          relative bg-white transition-all duration-500 rounded-4xl flex flex-col items-center
           ${p} ${position} ${shadow}
         `}
       >
@@ -71,6 +76,7 @@ export default function Drawer(props: Props) {
         `}
         onClick={() => setState(null)}
       />
-    </div>
+    </div>,
+    document.body,
   );
 }

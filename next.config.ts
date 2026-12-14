@@ -72,6 +72,13 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async rewrites() {
+    // Local browser requests share the frontend origin; production stays direct.
+    if (process.env.NODE_ENV !== "development") return [];
+    const backend = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+    return [{ source: "/api/dev-backend/:path*", destination: `${backend}/:path*` }];
+  },
+
   async redirects() {
     const LOCALE_RE = routing.locales.join("|");
 

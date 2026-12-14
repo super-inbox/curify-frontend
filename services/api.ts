@@ -113,5 +113,7 @@ class ApiClient {
 }
 
 export const apiClient = new ApiClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000",
+  baseURL: process.env.NODE_ENV === "development" && typeof window !== "undefined"
+    ? "/api/dev-backend"
+    : process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000",
 });
