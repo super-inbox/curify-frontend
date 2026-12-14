@@ -11,6 +11,30 @@ import { userAtom } from "@/app/atoms/atoms";
 import { authService } from "@/services/auth";
 import { waitForCheckout, resumeFulfilledCheckout } from "@/services/checkoutRecovery";
 
+async function trackCreditPurchase(sessionId: string) {
+  const pageLocation = window.location.origin + window.location.pathname;
+  try {
+    // Keep the Stripe Checkout identifier out of Google Analytics. GA4 deduplicates
+    // retries and reloads using the stable transaction ID.
+    const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(sessionId));
+    const transactionId = Array.from(new Uint8Array(digest), (byte) =>
+      byte.toString(16).padStart(2, "0"),
+    ).join("");
+    const sendPurchase = () => window.gtag?.("event", "purchase", {
+      transaction_id: transactionId,
+      page_location: pageLocation,
+      items: [{ item_id: "curify_credits", item_name: "Curify credits", quantity: 1 }],
+    });
+    if (typeof window.gtag === "function") {
+      sendPurchase();
+    } else {
+      window.addEventListener("curify:ga4-ready", sendPurchase, { once: true });
+    }
+  } catch {
+    // An analytics failure must never interrupt checkout recovery.
+  }
+}
+
 export default function TopUpSuccessPage() {
   const router = useRouter();
   const zh = useLocale() === "zh";
@@ -40,6 +64,7 @@ export default function TopUpSuccessPage() {
 
       if (trackedCheckout.current !== sessionId) {
         trackedCheckout.current = sessionId;
+        void trackCreditPurchase(sessionId);
         track({ contentId: `checkout-complete:${context?.surface ?? "header"}`, contentType: "page", actionType: "click" });
       }
       // Balance is display-only; fulfillment of this checkout is the proof.

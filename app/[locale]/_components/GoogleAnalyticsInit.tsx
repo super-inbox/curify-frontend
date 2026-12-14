@@ -37,6 +37,7 @@ export default function GoogleAnalyticsInit() {
           gtag('config', '${GA_ID}', {
             send_page_view: false
           });
+          window.dispatchEvent(new Event("curify:ga4-ready"));
         `}
       </Script>
     </>
