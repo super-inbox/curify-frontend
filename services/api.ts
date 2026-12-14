@@ -1,3 +1,12 @@
+// Preserve HTTP status so renderers can distinguish a real missing record
+// from a transient outage without turning every failure into a cached 404.
+export class ApiError extends Error {
+  constructor(public readonly status: number, body: string) {
+    super(`API Error ${status}: ${body}`);
+    this.name = "ApiError";
+  }
+}
+
 interface ApiConfig {
   baseURL: string;
   timeout?: number;
@@ -92,7 +101,7 @@ class ApiClient {
             window.dispatchEvent(new CustomEvent("auth:expired"));
           }
         }
-        throw new Error(`API Error ${response.status}: ${text}`);
+        throw new ApiError(response.status, text);
       }
 
       return response.json();

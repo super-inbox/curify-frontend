@@ -43,6 +43,11 @@ const TAG_ALIASES: Record<string, string> = {
 // change and bot crawls hit these often.
 export const revalidate = 14400;
 
+// Keep the existing freshness window without prebuilding every locale/tag.
+export function generateStaticParams() {
+  return [];
+}
+
 type TagEntry = {
   title?: string;
   description?: string;
@@ -172,6 +177,9 @@ export default async function TagPage({ params }: Props) {
     });
   } catch (err) {
     console.error('Error fetching prompts for tag:', tag, err);
+    // A backend outage is not a valid empty listing: preserve the last good
+    // ISR page by failing regeneration instead of caching the fallback.
+    throw err;
   }
 
   // Reverse-map: which Tier-1 topics roll up from this gallery tag? If
