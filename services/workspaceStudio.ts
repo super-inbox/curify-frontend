@@ -12,6 +12,7 @@ export async function executeStudioTask(
   locale: string,
   subject: string | undefined,
   onAccepted: (id: string) => void,
+  attribution?: import("@/lib/journey").Attribution,
 ) {
   // A persisted accepted project is polled, never submitted a second time.
   if (task.kind === "video") {
@@ -19,7 +20,7 @@ export async function executeStudioTask(
     if (!projectId) {
       if (!task.video?.product_name.trim() || !task.video.image_urls.length)
         throw Error("Add a product name and photo.");
-      const response = await productVideoService.generateFromAgent(task.video);
+      const response = await productVideoService.generateFromAgent({...task.video,attribution});
       if (!response.success || !response.project_id)
         throw Error(response.message || "Could not start product video.");
       projectId = response.project_id;
@@ -34,7 +35,7 @@ export async function executeStudioTask(
     task.kind === "template"
       ? await nanoGenerateService.generate(
           {
-            template_id: task.templateId!,
+            attribution, template_id: task.templateId!,
             params: task.params || {},
             example_id: `${task.templateId}-studio-${task.id}`,
             ...(reference ? { reference_image_url: reference } : {}),
@@ -44,7 +45,7 @@ export async function executeStudioTask(
       : task.kind === "web"
         ? reference
           ? await generateWithOwnMaterial({
-              direction: task.direction!,
+              attribution, direction: task.direction!,
               subject: reference,
               params: {},
               brief: task.prompt || task.title,
@@ -53,9 +54,9 @@ export async function executeStudioTask(
               requiresImage: true,
               quotedCredits: IMAGE_GENERATION_CREDITS,
             })
-          : await startReferenceGeneration(task.direction!)
+          : await startReferenceGeneration(task.direction!, attribution)
         : await freeformGenerateService.generate({
-            prompt: task.prompt!,
+            attribution, prompt: task.prompt!,
             reference_image_url: reference,
             source_prompt_id: task.sourcePromptId,
           });

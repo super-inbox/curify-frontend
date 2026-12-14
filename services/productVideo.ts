@@ -4,6 +4,7 @@ import { apiClient } from "./api";
 // Structured product-video generation. Mirrors services/nanoGenerate.ts:
 // generate() returns a project_id; poll /projects/{id}/status for the mp4.
 export interface ProductVideoRequest {
+  attribution?: import("@/lib/journey").Attribution;
   image_urls: string[];
   product_name: string;
   features: string[];

@@ -1,5 +1,6 @@
 "use client";
 
+import {submitSearch} from "@/lib/journey";
 import { useAtomValue } from "jotai";
 import { userAtom } from "@/app/atoms/atoms";
 import DesignShortcuts from "./DesignShortcuts";
@@ -209,7 +210,8 @@ export default function SearchBar({ locale }: Props) {
     queryStr?: string,
   ) => {
     const q = slug || query.trim();
-    track({ contentId: label || q, contentType: "topic_capsule", actionType: "search" });
+    const searchId = submitSearch(queryStr ?? q, "suggestion");
+    track({ contentId: label || q, contentType: "topic_capsule", actionType: "search", searchId });
     setOpen(false);
     setQuery("");
     if (href) router.push(withSearchAttribution(toolDestination(href, locale), label || q));
@@ -253,7 +255,8 @@ export default function SearchBar({ locale }: Props) {
       }
     }
     if (!q) return;
-    track({ contentId: q, contentType: "topic_capsule", actionType: "search" });
+    const searchId = submitSearch(q, query.trim() ? "typed" : "placeholder");
+    track({ contentId: q, contentType: "topic_capsule", actionType: "search", searchId });
     setOpen(false);
     setQuery("");
     if (sourceVideoUrl(q)) {
