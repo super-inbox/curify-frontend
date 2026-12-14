@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAtom, useSetAtom } from "jotai";
 import { userAtom, authLoadingAtom, drawerAtom } from "@/app/atoms/atoms";
 import Icon from "../Icon";
@@ -24,6 +24,13 @@ export default function GoogleLoginButton({ variant = "home" }: GoogleLoginButto
   const setDrawerState = useSetAtom(drawerAtom);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [googleLoaded, setGoogleLoaded] = useState(false);
+  const [loginError, setLoginError] = useState("");
+  const [localDev, setLocalDev] = useState(false);
+  const pendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    setLocalDev(process.env.NODE_ENV === "development" && ["localhost", "127.0.0.1"].includes(window.location.hostname));
+    return () => { if (pendingTimer.current) clearTimeout(pendingTimer.current); };
+  }, []);
 
   // Load Google Identity Services script
   useEffect(() => {
@@ -109,7 +116,9 @@ export default function GoogleLoginButton({ variant = "home" }: GoogleLoginButto
       console.log("Google login successful");
     } catch (error) {
       console.error("Google login failed:", error);
+      setLoginError("Google sign-in failed. Please try email sign-in below.");
     } finally {
+      if (pendingTimer.current) clearTimeout(pendingTimer.current);
       setAuthLoading(false);
       setIsGoogleLoading(false);
     }
@@ -122,8 +131,16 @@ export default function GoogleLoginButton({ variant = "home" }: GoogleLoginButto
     }
 
     console.log("Starting Google login process...");
+    setLoginError("");
     setIsGoogleLoading(true);
     setAuthLoading(true);
+    // GIS origin/popup failures may never call the credential callback.
+    if (pendingTimer.current) clearTimeout(pendingTimer.current);
+    pendingTimer.current = setTimeout(() => {
+      setIsGoogleLoading(false);
+      setAuthLoading(false);
+      setLoginError("Google sign-in did not finish. You can retry or use email sign-in below.");
+    }, 20000);
 
     try {
       const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
@@ -190,6 +207,7 @@ export default function GoogleLoginButton({ variant = "home" }: GoogleLoginButto
       : "h-10 px-4 rounded-md text-sm font-normal w-full";
 
   return (
+    <>
     <button
       onClick={handleGoogleLogin}
       disabled={isGoogleLoading || !googleLoaded}
@@ -204,5 +222,8 @@ export default function GoogleLoginButton({ variant = "home" }: GoogleLoginButto
           : "Continue with Google"}
       </span>
     </button>
+    {localDev && <p className="mt-2 text-xs text-amber-800">Local development: Google requires this exact origin ({typeof window !== "undefined" ? window.location.origin : ""}) in its Authorized JavaScript origins. You can also use your account email and verification code below.</p>}
+    {loginError && <p role="alert" className="mt-2 text-xs text-red-700">{loginError}</p>}
+    </>
   );
 }
