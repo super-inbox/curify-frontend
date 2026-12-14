@@ -134,7 +134,7 @@ export default function SignDrawer() {
     }
   };
 
-  const handleOtpSubmit = async (code = otp) => {
+  const handleOtpSubmit = async (code: string = otp) => {
     if (!/^\d{6}$/.test(code) || isVerifying) return;
     setErrorMsg("");
     setIsVerifying(true);
@@ -258,7 +258,7 @@ export default function SignDrawer() {
             {errorMsg && <p className="text-red-500 text-sm text-center">{errorMsg}</p>}
 
             <button
-              onClick={() => handleOtpSubmit()}
+              onClick={() => void handleOtpSubmit()}
               disabled={isVerifying}
               className={`
                 w-full py-3 rounded-lg text-base font-semibold transition-all duration-200

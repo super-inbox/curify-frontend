@@ -11,6 +11,8 @@ _Last updated: 2026-12-03. SEO 与 Growth Monetization 分开；产品分析复�
 
 ## 当前工作流入口
 
+- **2026-12-03 产品 UX 实施记录**：[搜索模板默认全选与积分联动、ASL 默认英语及付费配音](product-ux-todos-2026-12-03.md)。分别由 Search & Content / Tools & Engineering 承接，涉及计费体验归 Growth Monetization。
+
 | # | Workstream | Canonical entry | 职责 |
 |---|---|---|---|
 | A | Search & Content | [Search & Content](search-and-content.md) | 站内检索、内容供给、意图路由及内容缺口修复 |

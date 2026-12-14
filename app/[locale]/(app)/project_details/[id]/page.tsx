@@ -5,8 +5,8 @@ import React, { useEffect, useState, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { useRouter, useParams } from "next/navigation";
 import { Tab } from "@headlessui/react";
-import { Music2 } from "lucide-react";
 import clsx from "clsx";
+import { Music2 } from "lucide-react";
 import ExportDialog from "../../../_componentForPage/ExportDialog";
 import AslUnverifiedNotice from "../../../_components/AslUnverifiedNotice";
 import AslNoResultNotice from "../../../_components/AslNoResultNotice";
@@ -173,6 +173,21 @@ export default function ProjectDetailsPage() {
         setIsLoading(true);
 
         const data = await projectService.getProject(id);
+        try {
+          const draft = JSON.parse(localStorage.getItem(`segment-draft:${id}`) || "null");
+          if (draft?.project_id === id && draft.edits) {
+            const edits: Record<number, string> = {};
+            data.segments = (data.segments || []).map(seg => {
+              const edit = draft.edits[seg.segment_id];
+              if (edit && edit.start === seg.start && edit.end === seg.end && edit.original === seg.original && edit.base === seg.translated && typeof edit.text === "string") {
+                edits[seg.segment_id] = edit.text;
+                return {...seg, translated: edit.text};
+              }
+              return seg;
+            });
+            setModifiedSegments(edits);
+          }
+        } catch { /* An unavailable browser store must not block project playback. */ }
         setProjectDetails(data);
         setExportFiles(buildExportFiles(data));
 
@@ -201,24 +216,28 @@ export default function ProjectDetailsPage() {
     loadProject();
   }, [id]);
 
-  const updateTranslation = (index: number, newText: string) => {
+  const updateTranslation = (segmentId: number, newText: string) => {
     if (!projectDetails) return;
 
-    const updatedSegments = [...projectDetails.segments];
-    updatedSegments[index].translated = newText;
-
-    setProjectDetails({
-      ...projectDetails,
-      segments: updatedSegments,
-    });
-
-    setModifiedSegments((prev) => ({ ...prev, [index]: newText }));
+    setStatusMessage("");
+    const updatedSegments = projectDetails.segments.map(seg => seg.segment_id === segmentId ? {...seg, translated: newText} : seg);
+    setProjectDetails({...projectDetails, segments: updatedSegments});
+    setModifiedSegments(prev => ({...prev, [segmentId]: newText}));
   };
 
   const handleSave = () => {
     if (!projectDetails) return;
-    localStorage.setItem("selectedProjectDetails", JSON.stringify(projectDetails));
-    setStatusMessage("Change Saved");
+    try {
+      const old = JSON.parse(localStorage.getItem(`segment-draft:${id}`) || "null");
+      const cached = JSON.parse(localStorage.getItem("selectedProjectDetails") || "null");
+      const edits = Object.fromEntries(Object.entries(modifiedSegments).map(([key,text]) => {
+        const seg = projectDetails.segments.find(s => s.segment_id === Number(key))!;
+        const base = old?.edits?.[key]?.base ?? cached?.segments?.find((s: {segment_id:number}) => s.segment_id === seg.segment_id)?.translated ?? seg.translated;
+        return [key,{text,base,start:seg.start,end:seg.end,original:seg.original}];
+      }));
+      localStorage.setItem(`segment-draft:${id}`, JSON.stringify({project_id:id, edits}));
+    } catch { setStatusMessage("Could not save on this device. Keep this page open to retain edits."); return; }
+    setStatusMessage("Draft saved on this device. Regenerate submits edits to update the video.");
   };
 
   const handleReprocess = async () => {
@@ -226,7 +245,7 @@ export default function ProjectDetailsPage() {
 
     const updatedSegments = Object.entries(modifiedSegments).map(
       ([index, translatedUpdated]) => {
-        const seg = projectDetails.segments[Number(index)];
+        const seg = projectDetails.segments.find(s => s.segment_id === Number(index))!;
 
         return {
           segment_id: seg.segment_id,
@@ -244,6 +263,7 @@ export default function ProjectDetailsPage() {
       );
       const projectId = "data" in res ? res.data.project_id : (res as any).project_id;
 
+      try { localStorage.removeItem(`segment-draft:${id}`); } catch { /* Navigation can proceed without browser storage. */ }
       setModifiedSegments({});
       setJobType("reprocessing");
       router.push(`/${locale}/magic/${projectId}/`);
@@ -255,8 +275,8 @@ export default function ProjectDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white p-6 pt-20 flex flex-col">
-        <div className="flex justify-between items-center mb-6">
+      <div className="min-h-screen bg-white p-4 pt-16 sm:p-6 lg:pt-6 flex flex-col">
+        <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
           <Link
             href="/workspace"
             className="inline-flex items-center gap-2 bg-gray-200 text-black px-4 py-2 rounded hover:bg-gray-300 transition-colors cursor-pointer"
@@ -272,8 +292,8 @@ export default function ProjectDetailsPage() {
 
   if (!projectDetails) {
     return (
-      <div className="min-h-screen bg-white p-6 pt-20 flex flex-col">
-        <div className="flex justify-between items-center mb-6">
+      <div className="min-h-screen bg-white p-4 pt-16 sm:p-6 lg:pt-6 flex flex-col">
+        <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
           <Link
             href="/workspace"
             className="inline-flex items-center gap-2 bg-gray-200 text-black px-4 py-2 rounded hover:bg-gray-300 transition-colors cursor-pointer"
@@ -293,7 +313,7 @@ export default function ProjectDetailsPage() {
     const label = isTranscript ? "Transcript" : "Summary";
 
     return (
-      <div className="min-h-screen bg-white p-6 pt-20 max-w-3xl mx-auto">
+      <div className="min-h-screen bg-white p-4 pt-16 sm:p-6 lg:pt-6 max-w-3xl mx-auto">
         <Link
           href="/workspace"
           className="inline-flex items-center gap-2 bg-gray-200 text-black px-4 py-2 rounded hover:bg-gray-300 transition-colors cursor-pointer mb-8"
@@ -350,7 +370,7 @@ export default function ProjectDetailsPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-white p-6 pt-20 flex flex-col">
+      <div className="min-h-screen bg-white p-4 pt-16 sm:p-6 lg:pt-6 flex flex-col">
         {/* Renders only for ASL jobs; a no-op for every other job type. */}
         <AslUnverifiedNotice runtimeConfig={projectDetails.runtime_config && { ...projectDetails.runtime_config, asl_delivery_status: projectDetails.asl_delivery_status }} onSeek={seekAslInterval} />
         <div className="flex justify-between items-center mb-6">
@@ -382,8 +402,8 @@ export default function ProjectDetailsPage() {
               <div className="grid grid-cols-2 gap-y-2 bg-white text-sm">
                 {projectDetails.segments
                   .sort((a, b) => a.segment_id - b.segment_id)
-                  .map((seg, i) => {
-                    const modified = modifiedSegments[i] !== undefined;
+                  .map((seg) => {
+                    const modified = modifiedSegments[seg.segment_id] !== undefined;
 
                     return (
                       <React.Fragment key={seg.line_number}>
@@ -397,7 +417,7 @@ export default function ProjectDetailsPage() {
                           )}
                           contentEditable
                           suppressContentEditableWarning
-                          onBlur={(e) => updateTranslation(i, e.currentTarget.textContent || "")}
+                          onBlur={(e) => updateTranslation(seg.segment_id, e.currentTarget.textContent || "")}
                         >
                           {seg.translated}
                         </div>
