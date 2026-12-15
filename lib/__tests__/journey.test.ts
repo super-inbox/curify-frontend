@@ -23,3 +23,13 @@ it("doesn't inherit another query or unrelated destination",()=>{
   rememberResult(location.pathname);
   expect(resultSearchId()).toBe(second);
 });
+
+it("keeps a search identity and learning-card settings through the template-to-Workspace handoff",async()=>{
+ const {openWorkspaceStudio}=await import("@/lib/workspaceStudio");
+ const id=landSearch("English Chinese weather cards");
+ rememberResult(location.pathname);
+ openWorkspaceStudio("en",{mode:"execute",source:"template:learning",title:"Weather",tasks:[{id:"task",kind:"template",title:"Weather cards",templateId:"template-vocabulary",params:{topic_name:"weather",language_pair:"en-zh"},status:"ready"}]});
+ const key=Object.keys(sessionStorage).find(k=>k.startsWith("curify-studio-handoff:"));
+ expect(key).toBeTruthy();
+ expect(JSON.parse(sessionStorage.getItem(key!)!)).toMatchObject({searchId:id,tasks:[{params:{topic_name:"weather",language_pair:"en-zh"}}]});
+});

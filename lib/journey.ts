@@ -12,7 +12,7 @@ export type Attribution = {
   parent_project_id?: string;
 };
 
-type Details = { rank?: number; result_id?:string; kind?: string; count?: number; elapsed_ms?: number; has_material?: boolean; project_id?: string };
+type Details = { reason?: string; rank?: number; result_id?:string; kind?: string; count?: number; elapsed_ms?: number; has_material?: boolean; project_id?: string };
 export function journey(event_name: string, context: Attribution, details: Details = {}) {
   try {
     trackEvent({ contentId: "journey:" + event_name, contentType: "menu_link", actionType: "view",

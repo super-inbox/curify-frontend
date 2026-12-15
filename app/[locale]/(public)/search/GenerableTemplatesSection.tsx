@@ -2,7 +2,7 @@
 import {searchEvent} from "@/lib/journey";
 import SearchOwnMaterial from "./SearchOwnMaterial";
 import SearchMaterialBatch from "./SearchMaterialBatch";
-import {consumeReferenceResponse} from '@/lib/searchReferenceStream';
+import {consumeReferenceResponse,referenceFailureReason} from '@/lib/searchReferenceStream';
 import { IMAGE_GENERATION_CREDITS } from "@/lib/pricing";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -246,7 +246,7 @@ export default function GenerableTemplatesSection({
         references=[...references,direction];publish();
       },controller.signal,progress=>{if(!controller.signal.aborted)setReferenceProgress(progress);} ))
       .then(()=>{if(!controller.signal.aborted) searchEvent("search_plan_ready",{kind:"web",count:references.length});})
-      .catch(() => {if (!controller.signal.aborted) {searchEvent("search_failed",{kind:"web"});setWebError(true);}})
+      .catch(error => {if (!controller.signal.aborted) {searchEvent("search_failed",{kind:"web",reason:referenceFailureReason(error),count:references.length});setWebError(true);}})
       .finally(() => {if (!controller.signal.aborted) setIsSearchingWeb(false);});
     return () => controller.abort();
   }, [copy, locale, query, retryVersion]);

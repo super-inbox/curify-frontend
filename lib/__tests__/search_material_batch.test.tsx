@@ -10,7 +10,7 @@ vi.mock('@/services/auth',()=>({authService:{getProfile:mock.profile}}));
 vi.mock('@/services/freeformGenerate',()=>({freeformGenerateService:{capabilities:mock.cap}}));
 vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:mock.track})}));
 vi.mock('@/app/[locale]/_components/ReferenceImageUpload',()=>({default:({onChange,onPreviewChange}:any)=><button onClick={()=>{onChange('subject-path');onPreviewChange('blob:preview')}}>Upload subject</button>}));
-import {userAtom,modalAtom,topUpContextAtom} from '@/app/atoms/atoms';
+import {userAtom,modalAtom,topUpContextAtom,drawerAtom} from '@/app/atoms/atoms';
 import Surface from '@/app/[locale]/(public)/search/SearchMaterialBatch';
 let store:ReturnType<typeof createStore>;
 const directions:any[]=[{kind:'template',template_id:'template-1',title:'Packaging',params:{product:'snacks'}},{kind:'web_reference',template_id:'web-1',title:'Web reference',params:{},prompt:'snack packaging'}];
@@ -56,4 +56,20 @@ it('keeps parameters visible before the upload and carries edits into Workspace'
  fireEvent.click(await generateButton());
  await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));
  expect(mock.handoff.mock.calls[0][1].tasks[0].params.product).toBe('coffee');
+});
+
+it('preserves an edited bilingual learning-card task across sign-in and requires explicit confirmation',async()=>{
+ store.set(userAtom,null);
+ vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({requiresImage:false,parameters:[{name:'topic_name'},{name:'language_pair'}],credits:5})})));
+ render(<Provider store={store}><Surface directions={[{kind:'template',template_id:'template-vocabulary',title:'Bilingual vocabulary cards',params:{topic_name:'weather',language_pair:'en-zh'}} as any]} query="English Chinese weather cards" locale="en" onClose={()=>{}}/></Provider>);
+ const button=await screen.findByRole('button',{name:'Generate 1 image · 5 credits'});
+ await waitFor(()=>expect((button as HTMLButtonElement).disabled).toBe(false));
+ fireEvent.change(screen.getByRole('textbox',{name:'topic_name'}),{target:{value:'weather and seasons'}});
+ fireEvent.click(button);expect(store.get(drawerAtom)).toBe('signin');expect(mock.handoff).not.toHaveBeenCalled();
+ act(()=>{store.set(userAtom,{non_expiring_credits:20} as any);store.set(drawerAtom,null)});
+ expect(screen.getByRole('textbox',{name:'topic_name'})).toHaveProperty('value','weather and seasons');
+ expect(mock.handoff).not.toHaveBeenCalled();
+ fireEvent.click(screen.getByRole('button',{name:'Generate 1 image · 5 credits'}));
+ await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));
+ expect(mock.handoff).toHaveBeenCalledWith('en',expect.objectContaining({source:'search',title:'English Chinese weather cards',tasks:[expect.objectContaining({params:{topic_name:'weather and seasons',language_pair:'en-zh'}})]}));
 });
