@@ -79,9 +79,10 @@ export function CreateNewModalV2() {
     if(isStartingRef.current)return;
     if(hoverTimer.current!==null)clearTimeout(hoverTimer.current);
     if(taskConfirmed&&task.job===job_type){setHoverTask(null);return;}
-    hoverTimer.current=setTimeout(()=>{hoverTimer.current=null;setHoverTask(task.id);},100);
+    hoverTimer.current=setTimeout(()=>{hoverTimer.current=null;if(!isStartingRef.current)setHoverTask(task.id);},100);
   }
   function chooseTask(task:typeof VIDEO_TASKS[number]){
+    if(isStartingRef.current)return;
     clearTaskPreview();setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});
   }
   useEffect(()=>{clearTaskPreview();return()=>{if(hoverTimer.current!==null)clearTimeout(hoverTimer.current);};},[modalState,job_type,user?.user_id]);
@@ -314,6 +315,7 @@ export function CreateNewModalV2() {
     if (!taskConfirmed) return;
     if ((job_type === "asl_translation" && inputSign !== "ase") || speechWithoutAudio) return;
     if (isStartingRef.current || !Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
+    clearTaskPreview();
     isStartingRef.current = true;
 
     try {

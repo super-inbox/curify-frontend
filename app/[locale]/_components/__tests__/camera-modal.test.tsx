@@ -298,3 +298,14 @@ it('restores the selected task and its configuration after previewing another ta
   expect(screen.getByRole('button',{name:'Translate ASL · 10 credits'})).toBeTruthy();expect(mocks.create).not.toHaveBeenCalled();
  }finally{vi.useRealTimers();}
 });
+it('cancels a pending hover when submission starts',()=>{
+ genericHoverSettings();fireEvent.click(screen.getByRole('radio',{name:/Translate ASL/}));
+ mocks.estimate.mockReturnValue(new Promise(()=>{}));vi.useFakeTimers();
+ try{
+  fireEvent.mouseEnter(screen.getByRole('radio',{name:/Translate & dub/}).closest('label')!);
+  fireEvent.click(screen.getByRole('button',{name:'Translate ASL · 8 credits'}));act(()=>vi.advanceTimersByTime(500));
+  expect(screen.queryByRole('region',{name:'Translate & dub preview'})).toBeNull();
+  expect(screen.getByRole('button',{name:'Starting...'}).hasAttribute('disabled')).toBe(true);
+  expect((screen.getByRole('radio',{name:/Translate ASL/}) as HTMLInputElement).checked).toBe(true);expect(mocks.create).not.toHaveBeenCalled();
+ }finally{vi.useRealTimers();}
+});
