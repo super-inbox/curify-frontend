@@ -31,6 +31,7 @@ import type { BackendJobType } from "@/types/projects";
 import { getJobUiConfig, estimateJobCost, ASL_VOICEOVER_CREDITS_PER_MINUTE } from "@/lib/create-job-ui";
 import toast from "react-hot-toast";
 import LegacyCreateNewModal from "./LegacyCreateNewModal";
+import VideoTaskConfigPreview from "../../_components/VideoTaskConfigPreview";
 import {useVideoTaskExperiment, trackVideoTaskEvent} from "@/lib/use-video-task-experiment";
 import { Hand, Captions, Languages } from "lucide-react";
 
@@ -71,6 +72,20 @@ export function CreateNewModalV2() {
   const [duration, setDuration] = useState("");
   const [durationSeconds, setDurationSeconds] = useState(0);
   const [taskConfirmed, setTaskConfirmed] = useState(true);
+  const [hoverTask,setHoverTask]=useState<string|null>(null);
+  const hoverTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  function clearTaskPreview(){if(hoverTimer.current!==null){clearTimeout(hoverTimer.current);hoverTimer.current=null;}setHoverTask(null);}
+  function previewTask(task:typeof VIDEO_TASKS[number]){
+    if(isStartingRef.current)return;
+    if(hoverTimer.current!==null)clearTimeout(hoverTimer.current);
+    if(taskConfirmed&&task.job===job_type){setHoverTask(null);return;}
+    hoverTimer.current=setTimeout(()=>{hoverTimer.current=null;setHoverTask(task.id);},100);
+  }
+  function chooseTask(task:typeof VIDEO_TASKS[number]){
+    clearTaskPreview();setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});
+  }
+  useEffect(()=>{clearTaskPreview();return()=>{if(hoverTimer.current!==null)clearTimeout(hoverTimer.current);};},[modalState,job_type,user?.user_id]);
+  const hoveredTask=VIDEO_TASKS.find(t=>t.id===hoverTask&&(!taskConfirmed||t.job!==job_type));
   const [inputSign, setInputSign] = useState("ase");
   const [hasAudio, setHasAudio] = useState(true);
   const [recordAudio, setRecordAudio] = useState(true);
@@ -586,11 +601,11 @@ export function CreateNewModalV2() {
       </Modal>
 
       <Modal title={unifiedVideo ? (zh ? "创建视频任务" : "Create video task") : title} open={modalState === "setting"} wide={unifiedVideo}>
-        <div className={unifiedVideo ? "grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-0" : "flex flex-col items-center"}>
+        <div data-testid="video-task-layout" onMouseLeave={clearTaskPreview} onBlur={e=>{if(!(e.relatedTarget instanceof Node)||!e.currentTarget.contains(e.relatedTarget))clearTaskPreview();}} className={unifiedVideo ? "grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-0" : "flex flex-col items-center"}>
           <div className="min-w-0 w-full md:pr-6">
           {unifiedVideo && <fieldset disabled={isStarting} className="mb-4 w-full">
             <legend className="mb-3 text-sm font-semibold">{zh?'任务':'Task'}</legend>
-            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=>{const TaskIcon=TASK_ICONS[task.id];return <label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-sm ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${task.job===job_type?"bg-blue-100 text-blue-700":"bg-neutral-100 text-neutral-600"}`}><TaskIcon size={20}/></span><span>{zh?task.zh:task.en}<small className="mt-1 block text-xs leading-relaxed text-neutral-600">{zh?task.descriptionZh:task.descriptionEn}</small></span></label>;})}</div>
+            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=>{const TaskIcon=TASK_ICONS[task.id];return <label key={task.id} onMouseEnter={()=>previewTask(task)} onFocus={()=>previewTask(task)} className={`group flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-sm transition-colors focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2 ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300 hover:border-blue-400 hover:bg-blue-50'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>chooseTask(task)}/><span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${taskConfirmed&&task.job===job_type?"bg-blue-100 text-blue-700":"bg-neutral-100 text-neutral-600 group-hover:bg-blue-100 group-hover:text-blue-700"}`}><TaskIcon size={20}/></span><span>{zh?task.zh:task.en}<small className="mt-1 block text-xs leading-relaxed text-neutral-600">{zh?task.descriptionZh:task.descriptionEn}</small></span></label>;})}</div>
             <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。':'Switch tasks without uploading again.'}</p>
             <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('ase');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
           </fieldset>}
@@ -613,8 +628,10 @@ export function CreateNewModalV2() {
           </div>
 
           </div>
-          <section aria-label={zh?"任务配置":"Task configuration"} className="min-w-0 w-full text-sm md:border-l md:border-neutral-200 md:pl-6 [&>div>button]:w-full [&>div>button]:justify-center [&>div>button]:px-4 [&>div>button]:py-3 [&>div>button]:text-sm [&>div>button]:font-semibold">
+          <section aria-label={zh?"任务配置":"Task configuration"} className="min-w-0 w-full text-sm md:border-l md:border-neutral-200 md:pl-6">
           {unifiedVideo && <h4 className="mb-4 text-sm font-semibold">{zh?"任务配置":"Task configuration"}</h4>}
+          {hoveredTask&&<VideoTaskConfigPreview task={hoveredTask} seconds={durationSeconds} zh={zh} onSelect={()=>chooseTask(hoveredTask)}/>}
+          <div hidden={!!hoveredTask}>
           {!taskConfirmed && <div role="status" className="flex min-h-48 items-center justify-center rounded-xl bg-neutral-50 p-6 text-sm text-neutral-600">{zh?"选择左侧任务后，在这里设置语言和输出方式。":"Choose a task on the left to configure languages and output."}</div>}
           <div style={{display:taskConfirmed?undefined:"none"}} className="flex flex-col items-center gap-4.5 w-full">
             {ui.allowRequireTranslationToggle ? (
@@ -733,7 +750,7 @@ export function CreateNewModalV2() {
             ) : null}
           </div>
 
-          <div hidden={!taskConfirmed}>
+          <div hidden={!taskConfirmed} className="[&>button]:w-full [&>button]:justify-center [&>button]:px-4 [&>button]:py-3 [&>button]:text-sm [&>button]:font-semibold">
           {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
           {unifiedVideo ? <div className="mt-5 mb-3 space-y-2 text-xs text-neutral-600" aria-live="polite">
             {durationSeconds > 0 && <p>{duration} {zh?'视频':'video'} · {cost === 0 ? (zh?'无需积分':'No credits required') : (zh?`按 ${billedMinutes} 分钟计费`:`${billedMinutes} billed minute${billedMinutes===1?'':'s'}`)}</p>}
@@ -754,6 +771,7 @@ export function CreateNewModalV2() {
               unifiedVideo ? <span>{`${submitLabel} · ${durationSeconds > 0 ? cost : "…"} ${zh?"积分":"credits"}`}</span> : ui.ctaLabel
             )}
           </BtnP>
+          </div>
           </div>
           </section>
         </div>
