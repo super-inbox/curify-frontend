@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { it,expect,vi,beforeEach } from "vitest";
 import { trackEvent } from "@/services/useTracking";
-import { submitSearch, landSearch, searchContext, searchEvent, rememberResult, resultSearchId } from "@/lib/journey";
+import { submitSearch, landSearch, searchContext, searchEvent, rememberResult, resultSearchId, directTemplateAttribution } from "@/lib/journey";
 vi.mock("@/services/useTracking",()=>({trackEvent:vi.fn(),getSessionId:()=>"session"}));
 beforeEach(()=>{sessionStorage.clear();vi.clearAllMocks()});
 it("links submission across navigation and rotates IDs even for identical queries",()=>{
@@ -32,4 +32,12 @@ it("keeps a search identity and learning-card settings through the template-to-W
  const key=Object.keys(sessionStorage).find(k=>k.startsWith("curify-studio-handoff:"));
  expect(key).toBeTruthy();
  expect(JSON.parse(sessionStorage.getItem(key!)!)).toMatchObject({searchId:id,tasks:[{params:{topic_name:"weather",language_pair:"en-zh"}}]});
+});
+
+it("attributes direct text-template submissions to the originating search",()=>{
+ const id=landSearch("English Chinese weather vocabulary cards");rememberResult(location.pathname);
+ expect(directTemplateAttribution()).toMatchObject({entry_source:"search",search_id:id,search_mode:"regular",session_id:"session"});
+ rememberResult("/unrelated");
+ expect(directTemplateAttribution()).toMatchObject({entry_source:"template"});
+ expect(directTemplateAttribution().search_id).toBeUndefined();
 });

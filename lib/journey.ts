@@ -76,3 +76,10 @@ export function resultSearchId() {
     if(link?.path===location.pathname && Date.now()-link.at<1800000) return link.id as string;
   } catch { /* Do not infer a link from session alone. */ }
 }
+
+/** Text-only template forms submit directly, without the Workspace handoff. */
+export function directTemplateAttribution(): Attribution {
+  const search_id = resultSearchId();
+  return {entry_source:search_id ? "search" : "template",session_id:sessionId(),task_id:crypto.randomUUID(),
+    ...(search_id ? {search_id,search_mode:"regular" as const} : {})};
+}

@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import {downloadGeneratedFile} from "@/lib/downloadGeneratedFile";
 import { useState } from "react";
 import { Wand2, Sparkles, Download, Bookmark, Printer } from "lucide-react";
 
 const GENERATE_CREDITS_COST = IMAGE_GENERATION_CREDITS;
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useAtom } from "jotai";
 
 import CopyPromptButton from "@/app/[locale]/_components/CopyPromptButton";
@@ -99,6 +100,7 @@ export default function UnifiedActionBar({
   const { trackAction, track } = useTracking();
   const trackSave = useSaveTracking(tracking.contentId, tracking.contentType, tracking.viewMode);
   const t = useTranslations("actionButtons");
+  const locale=useLocale();
 
   const [user] = useAtom(userAtom);
   const [, setDrawerState] = useAtom(drawerAtom);
@@ -106,6 +108,8 @@ export default function UnifiedActionBar({
   const [, setModal] = useAtom(modalAtom);
   const [, setTopUpContext] = useAtom(topUpContextAtom);
 
+  const [savingFile,setSavingFile]=useState(false);
+  const [downloadError,setDownloadError]=useState(false);
   const [generated, setGenerated] = useState(false);
   const [isBatchDownloading, setIsBatchDownloading] = useState(false);
   const [isPrintingPdf, setIsPrintingPdf] = useState(false);
@@ -346,19 +350,18 @@ export default function UnifiedActionBar({
         </button>
       )}
 
-      {visible(download) && (
-        <a
-          href={download.url}
-          download={download.filename ?? true}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackAction(tracking, "download")}
-          className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 cursor-pointer"
-        >
-          <Download className="h-4 w-4" />
-          {t("download")}
-        </a>
-      )}
+      {visible(download) && <div>
+        <button type="button" disabled={savingFile}
+          onClick={async()=>{
+            if(savingFile || !download)return;
+            setSavingFile(true);setDownloadError(false);
+            try {await downloadGeneratedFile(download.url,download.filename);trackAction(tracking,"download");}
+            catch {setDownloadError(true);} finally {setSavingFile(false);}
+          }}
+          className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 cursor-pointer disabled:opacity-50"
+        ><Download className="h-4 w-4" />{t("download")}</button>
+        {downloadError && <p role="alert" className="mt-2 text-sm text-red-700">{locale.startsWith("zh")?"下载失败，请重试。":"Download failed. Please retry."}</p>}
+      </div>}
 
       {visible(share) && (
         <ShareButton

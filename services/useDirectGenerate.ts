@@ -1,4 +1,5 @@
 "use client";
+import { directTemplateAttribution } from "@/lib/journey";
 import { trackTaskStage } from "./taskTracking";
 
 import { navigateToAwaitingCredits } from "@/lib/awaitingCredits";
@@ -207,6 +208,7 @@ export function useDirectGenerate({
       trackTaskStage("attempt");
       trackGenerationStage("request", tracking.contentId);
       const res = await nanoGenerateService.generate({
+        attribution: directTemplateAttribution(),
         template_id: templateId,
         params,
         example_id: exId,
