@@ -30,7 +30,7 @@ it('uploads the confirmed actual MIME then opens existing settings, without crea
   expect(screen.getByText('Capture true 120')).toBeTruthy(); expect(mocks.upload).not.toHaveBeenCalled();
   fireEvent.click(screen.getByText('Confirm take')); await waitFor(() => expect(store.get(modalAtom)).toBe('setting'));
   expect(mocks.upload.mock.calls[0][0].type).toBe('video/webm'); expect(mocks.create).not.toHaveBeenCalled();
-  expect(screen.getByText('16')).toBeTruthy();
+  expect(screen.getByRole('button',{name:'Translate ASL · 16 credits'})).toBeTruthy();
 });
 it('does not reopen settings after a late upload finishes on a closed modal', async () => {
   let resolve!: (v: any) => void; mocks.upload.mockReturnValue(new Promise(r => { resolve = r; }));
@@ -55,8 +55,8 @@ it('defaults to English and None, updates the quote, and submits an explicit sto
   expect(document.querySelector('details')?.open).toBe(false);
   expect(screen.getByText('01:59 video · 2 billed minutes')).toBeTruthy();
   fireEvent.click(screen.getByText('Female'));expect(screen.getByRole('button',{name:'Translate ASL · 20 credits'})).toBeTruthy();
-  fireEvent.click(screen.getByText('Male'));expect(screen.getByText('20')).toBeTruthy();
-  fireEvent.click(screen.getByText('None'));expect(screen.getByText('16')).toBeTruthy();
+  fireEvent.click(screen.getByText('Male'));expect(screen.getByRole('button',{name:'Translate ASL · 20 credits'})).toBeTruthy();
+  fireEvent.click(screen.getByText('None'));expect(screen.getByRole('button',{name:'Translate ASL · 16 credits'})).toBeTruthy();
   fireEvent.click(screen.getByText('Female'));fireEvent.click(screen.getByRole('button',{name:/^Translate ASL ·/}));
   await waitFor(()=>expect(mocks.create).toHaveBeenCalledTimes(1));
   expect(mocks.create.mock.calls[0][0].job_settings).toMatchObject({target_language:'en',asl_voiceover:'female'});
@@ -122,7 +122,7 @@ it('opens imported material in settings without a second upload or paid task, re
   const draft={owner:999,videoId:'imported',url:'https://test.invalid/v',seconds:9,task:'asl',createdAt:Date.now()};
   sessionStorage.setItem(MATERIAL_KEY,JSON.stringify(draft));
   const store=setup();await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
-  expect(screen.getByText('English')).toBeTruthy();expect(screen.getByText('8')).toBeTruthy();
+  expect(screen.getByText('English')).toBeTruthy();expect(screen.getByRole('button',{name:'Translate ASL · 8 credits'})).toBeTruthy();
   expect(mocks.upload).not.toHaveBeenCalled();expect(mocks.create).not.toHaveBeenCalled();
   expect(sessionStorage.getItem(MATERIAL_KEY)).toBeTruthy();
   cleanup();const restored=setup();await waitFor(()=>expect(restored.get(modalAtom)).toBe('setting'));
@@ -144,7 +144,7 @@ it('creates a material-origin task from home settings and navigates directly to 
   sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:999,videoId:'home-video',url:'https://test.invalid/home',seconds:9,task:'asl',createdAt:Date.now()}));
   act(()=>window.dispatchEvent(new Event('curify-material-ready')));
   await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
-  expect(mocks.create).not.toHaveBeenCalled();expect(screen.getByText('8')).toBeTruthy();
+  expect(mocks.create).not.toHaveBeenCalled();expect(screen.getByRole('button',{name:'Translate ASL · 8 credits'})).toBeTruthy();
   fireEvent.click(screen.getByRole('button',{name:/^Translate ASL ·/}));
   await waitFor(()=>expect(mocks.replace).toHaveBeenCalledWith('/magic/material-home'));
   expect(mocks.create.mock.calls[0][0]).toMatchObject({video_id:'home-video'});
@@ -158,7 +158,7 @@ it('hands a recorded sidebar video to ASL settings from the default context',asy
  fireEvent.click(screen.getByRole('button',{name:'Start video project'}));
  fireEvent.click(screen.getByText('Record video'));
  fireEvent.click(screen.getByText('Confirm take'));
- await screen.findByRole('button',{name:/^Add subtitles ·/});
+ await screen.findByText('Choose a task on the left to configure languages and output.');
  fireEvent.click(screen.getByRole('radio',{name:/Translate ASL/}));
  await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
  expect(screen.getByRole('button',{name:/^Translate ASL ·/})).toBeTruthy();
@@ -188,11 +188,11 @@ it('defaults to ASL without confirmation, rejects explicitly unknown signing, an
  expect(mocks.create.mock.calls[0][0]).toMatchObject({video_id:'asl-video',job_settings:{job_type:'asl_translation',subtitles_enabled:'target',target_language:'en'}});
 });
 
-it('generic settings default to speech subtitles; task switches preserve the video and default ASL',async()=>{
+it('generic settings have no default task or quote; task switches preserve the video and default ASL',async()=>{
  const store=setup();act(()=>store.set(modalAtom,null));
  sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:999,videoId:'shared',url:'videos/999/shared/source.mp4',seconds:19,task:null,createdAt:Date.now()}));
  act(()=>window.dispatchEvent(new Event('curify-material-ready')));
- await screen.findByRole('button',{name:/^Add subtitles ·/});expect((screen.getByRole('radio',{name:/Add subtitles/}) as HTMLInputElement).checked).toBe(true);expect(screen.getByRole('region',{name:'Task configuration'})).toBeTruthy();
+ await screen.findByText('Choose a task on the left to configure languages and output.');expect(screen.getAllByRole('radio').every(i=>!(i as HTMLInputElement).checked)).toBe(true);expect(screen.queryByRole('button',{name:/credits/})).toBeNull();expect(screen.queryByText('No credits required')).toBeNull();expect(screen.getByRole('region',{name:'Task configuration'})).toBeTruthy();
  fireEvent.click(screen.getByRole('radio',{name:/Translate ASL/}));
  fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});
  fireEvent.click(screen.getByRole('radio',{name:/Add subtitles/}));

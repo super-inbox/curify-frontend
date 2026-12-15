@@ -164,7 +164,7 @@ export default function CreateNewModal() {
     setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(materialFile.current ? URL.createObjectURL(materialFile.current) : videoPlaybackUrl(draft.url));
     materialFile.current = null;
     setUploadedFile(new File([], 'uploaded-video.mp4')); applyDuration(draft.seconds);
-    setTaskConfirmed(true);
+    setTaskConfirmed(draft.task !== null);
     setHasAudio(draft.hasAudio !== false);
     setMaterialTask(task.id); setIsUploading(false); setModalState('setting');
     trackAction({contentId:`material-video:settings:${task.id}`,contentType:'menu_link'},'click');
@@ -524,7 +524,7 @@ export default function CreateNewModal() {
                           className="h-16 w-28 shrink-0 rounded object-cover bg-gray-200"
                         />
                       ) : null}
-                      <div className="min-w-0 w-full">
+                      <div className="min-w-0 w-full md:pr-6">
                         <p className="truncate text-sm font-medium text-gray-800">
                           {youtubeMeta.title || "YouTube video"}
                         </p>
@@ -583,15 +583,15 @@ export default function CreateNewModal() {
       </Modal>
 
       <Modal title={unifiedVideo ? (zh ? "创建视频任务" : "Create video task") : title} open={modalState === "setting"} wide={unifiedVideo}>
-        <div className={unifiedVideo ? "grid grid-cols-1 gap-6 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8" : "flex flex-col items-center"}>
-          <div className="min-w-0 w-full">
+        <div className={unifiedVideo ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-0" : "flex flex-col items-center"}>
+          <div className="min-w-0 w-full md:pr-6">
           {unifiedVideo && <fieldset disabled={isStarting} className="mb-4 w-full">
             <legend className="mb-3 text-sm font-semibold">{zh?'任务':'Task'}</legend>
-            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=>{const TaskIcon=TASK_ICONS[task.id];return <label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-xs ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${task.job===job_type?"bg-blue-100 text-blue-700":"bg-neutral-100 text-neutral-600"}`}><TaskIcon size={20}/></span><span>{zh?task.zh:task.en}<small className="mt-1 block text-neutral-600">{zh?task.descriptionZh:task.descriptionEn}</small></span></label>;})}</div>
+            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=>{const TaskIcon=TASK_ICONS[task.id];return <label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-sm ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${task.job===job_type?"bg-blue-100 text-blue-700":"bg-neutral-100 text-neutral-600"}`}><TaskIcon size={20}/></span><span>{zh?task.zh:task.en}<small className="mt-1 block text-xs leading-relaxed text-neutral-600">{zh?task.descriptionZh:task.descriptionEn}</small></span></label>;})}</div>
             <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。':'Switch tasks without uploading again.'}</p>
             <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('ase');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
           </fieldset>}
-          <div className="w-full max-w-80 h-36 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
+          <div className="w-full h-40 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
             {localPreviewUrl ? (
               <video
                 src={localPreviewUrl}
@@ -610,8 +610,9 @@ export default function CreateNewModal() {
           </div>
 
           </div>
-          <section aria-label={zh?"任务配置":"Task configuration"} className="min-w-0 w-full md:border-l md:border-neutral-200 md:pl-8">
+          <section aria-label={zh?"任务配置":"Task configuration"} className="min-w-0 w-full text-sm md:border-l md:border-neutral-200 md:pl-6 [&>div>button]:w-full [&>div>button]:justify-center [&>div>button]:px-4 [&>div>button]:py-3 [&>div>button]:text-sm [&>div>button]:font-semibold">
           {unifiedVideo && <h4 className="mb-4 text-sm font-semibold">{zh?"任务配置":"Task configuration"}</h4>}
+          {!taskConfirmed && <div role="status" className="flex min-h-48 items-center justify-center rounded-xl bg-neutral-50 p-6 text-sm text-neutral-600">{zh?"选择左侧任务后，在这里设置语言和输出方式。":"Choose a task on the left to configure languages and output."}</div>}
           <div style={{display:taskConfirmed?undefined:"none"}} className="flex flex-col items-center gap-4.5 w-full">
             {ui.allowRequireTranslationToggle ? (
               <Options
@@ -729,6 +730,7 @@ export default function CreateNewModal() {
             ) : null}
           </div>
 
+          <div hidden={!taskConfirmed}>
           {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
           {unifiedVideo ? <div className="mt-5 mb-3 space-y-2 text-xs text-neutral-600" aria-live="polite">
             {durationSeconds > 0 && <p>{duration} {zh?'视频':'video'} · {cost === 0 ? (zh?'无需积分':'No credits required') : (zh?`按 ${billedMinutes} 分钟计费`:`${billedMinutes} billed minute${billedMinutes===1?'':'s'}`)}</p>}
@@ -746,9 +748,10 @@ export default function CreateNewModal() {
                 Starting...
               </span>
             ) : (
-              unifiedVideo ? <>{submitLabel} · <span>{durationSeconds > 0 ? cost : "…"}</span> {zh?"积分":"credits"}</> : ui.ctaLabel
+              unifiedVideo ? <span>{`${submitLabel} · ${durationSeconds > 0 ? cost : "…"} ${zh?"积分":"credits"}`}</span> : ui.ctaLabel
             )}
           </BtnP>
+          </div>
           </section>
         </div>
       </Modal>

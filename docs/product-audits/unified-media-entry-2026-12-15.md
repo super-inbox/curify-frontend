@@ -4,7 +4,7 @@ The homepage search `+` now opens **Add media**, with **Video / Image** input ch
 
 ## Implemented flow
 
-- A video automatically enters the common task/settings dialog once upload and duration are ready, without an intermediate Continue click. Generic entries default to speech subtitles; users can switch to ASL translation or speech translation/dubbing before submitting. SEO tool uploads retain their preset task and arrive at this same settings dialog.
+- A video automatically enters the common task/settings dialog once upload and duration are ready, without an intermediate Continue click. Generic entries leave the task unselected; users can switch to ASL translation or speech translation/dubbing before submitting. SEO tool uploads retain their preset task and arrive at this same settings dialog.
 - The task selector stays available in settings. Changing it retains the uploaded video and duration, resets task-specific language/voice choices, and recalculates the existing quote. Replace video explicitly returns to upload.
 - ASL defaults to American Sign Language without an extra confirmation (updated following user review). Other/unknown signing cannot be submitted as ASL. Output language is separate from input signing; the page locale does not confirm the signing language. ASL always submits `subtitles_enabled: target`; its bilingual/subtitle-type picker is removed.
 - Recordings include microphone audio by default, with an explicit opt-out. A recording known to lack audio cannot be submitted as a speech job; it can still be submitted as ASL using the default input language. This is recording metadata, not automatic speech or sign-language detection for arbitrary files.
@@ -13,7 +13,7 @@ The homepage search `+` now opens **Add media**, with **Video / Image** input ch
 
 ## Validation
 
-- `vitest run --config scripts/vitest.material-video.config.mts`: 49 passing tests, including new coverage for image/video draft retention, explicit image handoff, account isolation, default task selection and automatic settings handoff, default ASL selection, explicit unsupported-language gating/target subtitle payload, task switching without another upload, and silent recording guards.
+- `vitest run --config scripts/vitest.material-video.config.mts`: 49 passing tests, including new coverage for image/video draft retention, explicit image handoff, account isolation, explicit task selection and automatic settings handoff, default ASL selection, explicit unsupported-language gating/target subtitle payload, task switching without another upload, and silent recording guards.
 - `tsc --noEmit --incremental false`: passed.
 - `vitest run --config vitest.unit.config.ts lib/__tests__/pricing.test.ts`: 10 passing tests; rates and backend contracts are unchanged.
 - `npm run i18n:check`: passed (no missing or extra keys).
@@ -35,3 +35,5 @@ Desktop video settings use a wide dialog (58rem maximum width within viewport bo
 Task names are now Translate ASL, Add subtitles and Translate & dub, with distinct explanations of signing, speech-to-text and optional voiceover. Default ASL explanation is removed; one short experimental-translation notice remains. Video submission buttons show the selected task and total credits, update when voiceover/task changes, and show an ellipsis while duration is unknown. The visible quote summary shows video duration and billed minutes (or no credits required); native collapsed Pricing details contains per-minute rates, rounding and any free allowance. Actual rates, billing math and backend quote validation remain unchanged.
 
 Task cards also pair a hand, caption and language icon with explicit input-to-output descriptions; their names and descriptions remain readable without icons or color.
+
+Layout refinement: equal-width desktop columns, consistent task/config typography and a compact full-width action. Generic entries show an empty configuration state with no quote or action until the user selects a task; SEO presets remain selected. The total-price button uses one text span to preserve spaces in its flex layout.
