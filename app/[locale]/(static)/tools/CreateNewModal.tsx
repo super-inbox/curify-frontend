@@ -583,7 +583,7 @@ export default function CreateNewModal() {
       </Modal>
 
       <Modal title={unifiedVideo ? (zh ? "创建视频任务" : "Create video task") : title} open={modalState === "setting"} wide={unifiedVideo}>
-        <div className={unifiedVideo ? "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-0" : "flex flex-col items-center"}>
+        <div className={unifiedVideo ? "grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-0" : "flex flex-col items-center"}>
           <div className="min-w-0 w-full md:pr-6">
           {unifiedVideo && <fieldset disabled={isStarting} className="mb-4 w-full">
             <legend className="mb-3 text-sm font-semibold">{zh?'任务':'Task'}</legend>
@@ -591,7 +591,7 @@ export default function CreateNewModal() {
             <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。':'Switch tasks without uploading again.'}</p>
             <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('ase');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
           </fieldset>}
-          <div className="w-full h-40 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
+          <div className="w-full aspect-video bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
             {localPreviewUrl ? (
               <video
                 src={localPreviewUrl}
