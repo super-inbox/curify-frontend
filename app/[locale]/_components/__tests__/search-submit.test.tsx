@@ -17,7 +17,7 @@ it('submits typed text with Enter while the real material entry is mounted',asyn
 });
 it('submits the visible prefilled suggestion with Enter after the upload window is closed',async()=>{
  const user=userEvent.setup();render(<Provider><SearchBar locale="en"/></Provider>);
- await user.click(screen.getByLabelText('Add video material'));
+ await user.click(screen.getByLabelText('Add video or image'));
  await user.click(screen.getByText('YouTube'));
  const url=screen.getByPlaceholderText('https://www.youtube.com/watch?v=…');expect(url.closest('form')).toBeNull();
  await user.click(screen.getByLabelText('Close'));

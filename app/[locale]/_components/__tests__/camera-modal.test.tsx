@@ -27,7 +27,7 @@ function setup(job: 'asl_translation' | 'subtitle_only' | 'video_transcript' = '
 it('uploads the confirmed actual MIME then opens existing settings, without creating a paid project', async () => {
   mocks.upload.mockResolvedValue({ video_id: 'test-video', blob_url: 'https://test.invalid/video.mp4' });
   const store = setup(); fireEvent.click(screen.getByText('Record video'));
-  expect(screen.getByText('Capture false 120')).toBeTruthy(); expect(mocks.upload).not.toHaveBeenCalled();
+  expect(screen.getByText('Capture true 120')).toBeTruthy(); expect(mocks.upload).not.toHaveBeenCalled();
   fireEvent.click(screen.getByText('Confirm take')); await waitFor(() => expect(store.get(modalAtom)).toBe('setting'));
   expect(mocks.upload.mock.calls[0][0].type).toBe('video/webm'); expect(mocks.create).not.toHaveBeenCalled();
   expect(screen.getByText('16')).toBeTruthy();
@@ -55,7 +55,7 @@ it('defaults to English and None, updates the quote, and submits an explicit sto
   fireEvent.click(screen.getByText('Female'));expect(screen.getByText('20')).toBeTruthy();
   fireEvent.click(screen.getByText('Male'));expect(screen.getByText('20')).toBeTruthy();
   fireEvent.click(screen.getByText('None'));expect(screen.getByText('16')).toBeTruthy();
-  fireEvent.click(screen.getByText('Female'));fireEvent.click(screen.getByText('Translate Signing'));
+  fireEvent.click(screen.getByText('Female'));fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});fireEvent.click(screen.getByText('Translate Signing'));
   await waitFor(()=>expect(mocks.create).toHaveBeenCalledTimes(1));
   expect(mocks.create.mock.calls[0][0].job_settings).toMatchObject({target_language:'en',asl_voiceover:'female'});
   expect(mocks.estimate).toHaveBeenCalledWith(119.5,expect.objectContaining({asl_voiceover:'female'}));
@@ -64,7 +64,7 @@ it('does not submit a voiced task if the backend quote differs', async () => {
   mocks.upload.mockResolvedValue({video_id:'v',blob_url:'https://test.invalid/v.mp4'});mocks.estimate.mockResolvedValue(16);
   const store=setup();fireEvent.click(screen.getByText('Record video'));
   fireEvent.click(screen.getByText('Confirm take'));await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
-  fireEvent.click(screen.getByText('Male'));fireEvent.click(screen.getByText('Translate Signing'));
+  fireEvent.click(screen.getByText('Male'));fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});fireEvent.click(screen.getByText('Translate Signing'));
   await waitFor(()=>expect(mocks.estimate).toHaveBeenCalled());expect(mocks.create).not.toHaveBeenCalled();
 });
 
@@ -143,7 +143,7 @@ it('creates a material-origin task from home settings and navigates directly to 
   act(()=>window.dispatchEvent(new Event('curify-material-ready')));
   await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
   expect(mocks.create).not.toHaveBeenCalled();expect(screen.getByText('8')).toBeTruthy();
-  fireEvent.click(screen.getByText('Translate Signing'));
+  fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});fireEvent.click(screen.getByText('Translate Signing'));
   await waitFor(()=>expect(mocks.replace).toHaveBeenCalledWith('/magic/material-home'));
   expect(mocks.create.mock.calls[0][0]).toMatchObject({video_id:'home-video'});
   expect(mocks.upload).not.toHaveBeenCalled();
@@ -156,9 +156,10 @@ it('hands a recorded sidebar video to ASL settings from the default context',asy
  fireEvent.click(screen.getByRole('button',{name:'Start video project'}));
  fireEvent.click(screen.getByText('Record video'));
  fireEvent.click(screen.getByText('Confirm take'));
- await screen.findByText('Translate ASL signing');
- fireEvent.click(screen.getByText('Translate ASL signing'));
+ await screen.findByText('Continue to settings and quote');
  fireEvent.click(screen.getByText('Continue to settings and quote'));
+ await screen.findByText('Choose a task first');
+ fireEvent.click(screen.getByRole('radio',{name:/Translate ASL signing/}));
  await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
  expect(screen.getByText('Translate Signing')).toBeTruthy();
  expect(screen.getByText('English')).toBeTruthy();
@@ -169,4 +170,45 @@ it('allows recording with audio for transcription while keeping its task configu
  const store=setup('video_transcript'); fireEvent.click(screen.getByText('Record video'));
  expect(screen.getByText('Capture true 120')).toBeTruthy();
  expect(store.get(createJobContextAtom)?.job_type).toBe('video_transcript');
+});
+
+it('requires ASL confirmation, rejects unknown signing, and submits only target-language captions',async()=>{
+ const store=setup();const cb=mocks.fileCallbacks;
+ act(()=>cb.onPreviewReady('blob:asl',new File(['v'],'demo.mov',{type:'video/quicktime'})));
+ act(()=>cb.onUploaded('asl-video','videos/999/asl-video/source.mov'));
+ const video=document.querySelector('video')!;Object.defineProperty(video,'duration',{value:9});fireEvent.loadedMetadata(video);
+ const submit=screen.getByText('Translate Signing').closest('button')!;
+ expect(submit.disabled).toBe(true);expect(screen.queryByText('Bilingual')).toBeNull();
+ fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'unknown'}});
+ expect(screen.getByRole('alert').textContent).toContain('Only ASL');expect(submit.disabled).toBe(true);
+ fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});
+ mocks.estimate.mockResolvedValue(8);mocks.create.mockResolvedValue({project_id:'confirmed-asl'});
+ fireEvent.click(submit);await waitFor(()=>expect(mocks.create).toHaveBeenCalledTimes(1));
+ expect(mocks.create.mock.calls[0][0]).toMatchObject({video_id:'asl-video',job_settings:{job_type:'asl_translation',subtitles_enabled:'target',target_language:'en'}});
+});
+
+it('generic settings require a task; switching tasks preserves the video and clears ASL confirmation',async()=>{
+ const store=setup();act(()=>store.set(modalAtom,null));
+ sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:999,videoId:'shared',url:'videos/999/shared/source.mp4',seconds:19,task:null,createdAt:Date.now()}));
+ act(()=>window.dispatchEvent(new Event('curify-material-ready')));
+ await screen.findByText('Choose a task first');expect(screen.getAllByRole('radio').every(i=>!(i as HTMLInputElement).checked)).toBe(true);
+ fireEvent.click(screen.getByRole('radio',{name:/Translate ASL signing/}));
+ fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});
+ fireEvent.click(screen.getByRole('radio',{name:/Add speech subtitles/}));
+ expect(store.get(createJobContextAtom)?.job_type).toBe('subtitle_only');expect(screen.queryByLabelText('Input sign language')).toBeNull();
+ fireEvent.click(screen.getByRole('radio',{name:/Translate ASL signing/}));
+ expect((screen.getByLabelText('Input sign language') as HTMLSelectElement).value).toBe('');
+ expect(screen.getByText('Translate Signing').closest('button')?.disabled).toBe(true);
+ expect(screen.getByText('00:19')).toBeTruthy();expect(mocks.upload).not.toHaveBeenCalled();expect(mocks.create).not.toHaveBeenCalled();
+});
+
+it('blocks speech jobs for a recording captured without audio while allowing confirmed ASL',async()=>{
+ const store=setup();act(()=>store.set(modalAtom,null));
+ sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:999,videoId:'silent',url:'videos/999/silent/source.webm',seconds:9,task:'asl',hasAudio:false,createdAt:Date.now()}));
+ act(()=>window.dispatchEvent(new Event('curify-material-ready')));await screen.findByLabelText('Input sign language');
+ fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});
+ expect(screen.getByText('Translate Signing').closest('button')?.disabled).toBe(false);
+ fireEvent.click(screen.getByRole('radio',{name:/Add speech subtitles/}));
+ expect(screen.getByRole('alert').textContent).toContain('no audio');
+ expect(screen.getByText('Add Subtitles').closest('button')?.disabled).toBe(true);expect(mocks.create).not.toHaveBeenCalled();
 });
