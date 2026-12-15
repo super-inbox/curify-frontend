@@ -41,3 +41,12 @@ it("attributes direct text-template submissions to the originating search",()=>{
  expect(directTemplateAttribution()).toMatchObject({entry_source:"template"});
  expect(directTemplateAttribution().search_id).toBeUndefined();
 });
+
+it("retains search attribution across the English canonical redirect without crossing languages",()=>{
+ window.history.replaceState({},"","/nano-template/vocabulary");
+ const id=landSearch("bilingual weather cards");rememberResult("/en/nano-template/vocabulary");
+ expect(resultSearchId()).toBe(id);expect(directTemplateAttribution()).toMatchObject({entry_source:"search",search_id:id});
+ rememberResult("/zh/nano-template/vocabulary");expect(resultSearchId()).toBeUndefined();
+ rememberResult("/en/nano-template/another-template");expect(resultSearchId()).toBeUndefined();
+ window.history.replaceState({},"","/");
+});
