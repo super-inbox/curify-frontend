@@ -70,6 +70,9 @@ export default function CreateNewModal() {
   const [hasAudio, setHasAudio] = useState(true);
   const [recordAudio, setRecordAudio] = useState(true);
   const unifiedVideo = VIDEO_TASKS.some(t => t.job === job_type);
+  const activeVideoTask = VIDEO_TASKS.find(t => t.job === job_type);
+  const submitLabel = activeVideoTask ? (zh ? activeVideoTask.zh : activeVideoTask.en) : ui.ctaLabel;
+  const billedMinutes = Math.ceil(Math.max(0, durationSeconds - (ui.freeSecondsPerVideo ?? 0)) / 60);
   const speechWithoutAudio = unifiedVideo && job_type !== "asl_translation" && !hasAudio;
   const [aslVoiceover, setAslVoiceover] = useState<"None" | "Female" | "Male">("None");
   const aslSurcharge = job_type === "asl_translation" && aslVoiceover !== "None" ? ASL_VOICEOVER_CREDITS_PER_MINUTE : 0;
@@ -581,8 +584,8 @@ export default function CreateNewModal() {
           <div className="min-w-0 w-full">
           {unifiedVideo && <fieldset disabled={isStarting} className="mb-4 w-full">
             <legend className="mb-3 text-sm font-semibold">{zh?'任务':'Task'}</legend>
-            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=><label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-xs ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span>{zh?task.zh:task.en}<small className="mt-1 block text-neutral-600">{task.id==='asl'?(zh?'读画面中的手语':'Read signing in the video'):(zh?'识别说话的声音':'Recognize spoken audio')}</small></span></label>)}</div>
-            <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。确认设置和积分后才开始生成。':'Switch tasks without uploading again. Processing starts only after confirming settings and credits.'}</p>
+            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=><label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-xs ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span>{zh?task.zh:task.en}<small className="mt-1 block text-neutral-600">{zh?task.descriptionZh:task.descriptionEn}</small></span></label>)}</div>
+            <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。':'Switch tasks without uploading again.'}</p>
             <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('ase');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
           </fieldset>}
           <div className="w-full max-w-80 h-36 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
@@ -700,16 +703,13 @@ export default function CreateNewModal() {
               </>
             ) : null}
 
-            {job_type === "asl_translation" && <div className="w-full text-xs text-neutral-600"><p>{zh?'默认按美国手语（ASL）识别；如果不是，请修改输入手语。字幕使用所选输出语言。':'Signing defaults to American Sign Language (ASL). Change the input if needed. Captions use your selected output language.'}</p>{['other','unknown'].includes(inputSign)&&<p role="alert" className="mt-2 text-amber-800">{zh?'当前仅支持 ASL。请先确认视频的手语种类，或切换到语音任务。':'Only ASL is supported. Confirm the signing language or switch to a speech task.'}</p>}<p className="mt-2">{zh?'AI 手语翻译仍为实验性结果，请对照原视频复核。':'AI signing translations are experimental. Review captions against the source video.'}</p></div>}
+            {job_type === "asl_translation" && <div className="w-full text-xs text-neutral-600">{['other','unknown'].includes(inputSign)&&<p role="alert" className="mb-2 text-amber-800">{zh?'当前仅支持 ASL，请修改输入手语或切换任务。':'Only ASL is supported. Change the input language or task.'}</p>}<p>{zh?'实验性 AI 翻译，请对照原视频复核。':'Experimental AI translation. Review against the source video.'}</p></div>}
             {job_type === "asl_translation" && (
               <fieldset disabled={isStarting} className="w-full">
                 <Options label={zh ? "AI 配音" : "AI voiceover"} options={["None", "Female", "Male"]} value={aslVoiceover} onChange={value => {
                   setAslVoiceover(value);
                   trackAction({ contentId: `asl-video-translator::voiceover:${value.toLowerCase()}`, contentType: 'menu_link' }, 'click');
                 }} />
-                <p className="mt-2 text-sm text-gray-500">{zh
-                  ? `无配音 ${ui.ratePerMinute} 积分/分钟；女声或男声 ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} 积分/分钟。按视频时长向上取整。配音为 AI 合成。`
-                  : `None: ${ui.ratePerMinute} credits/min. Female or Male: ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} credits/min. Source video duration rounds up to whole minutes. Voice is AI-generated.`}</p>
               </fieldset>
             )}
             {ui.allowVoiceover ? (
@@ -727,11 +727,11 @@ export default function CreateNewModal() {
           </div>
 
           {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
-          <p className="flex items-center mt-6.5 mb-2">
-            {taskConfirmed ? "Credits Required:" : (zh ? "选择任务后报价" : "Quote after task selection")}
-            <span className="text-[var(--p-blue)] ml-1">{taskConfirmed ? cost : "—"}</span>
-            <span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span>
-          </p>
+          {unifiedVideo ? <div className="mt-5 mb-3 space-y-2 text-xs text-neutral-600" aria-live="polite">
+            {durationSeconds > 0 && <p>{duration} {zh?'视频':'video'} · {cost === 0 ? (zh?'无需积分':'No credits required') : (zh?`按 ${billedMinutes} 分钟计费`:`${billedMinutes} billed minute${billedMinutes===1?'':'s'}`)}</p>}
+            <details><summary className="cursor-pointer text-blue-600">{zh?'计费规则':'Pricing details'}</summary><p className="mt-2">{job_type === 'asl_translation' ? (zh?`无配音 ${ui.ratePerMinute} 积分/分钟；AI 配音 ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} 积分/分钟。`:`Captions: ${ui.ratePerMinute} credits/min. With AI voiceover: ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} credits/min.`) : (zh?`${ui.ratePerMinute} 积分/分钟。`:`${ui.ratePerMinute} credits/min.`)} {ui.freeSecondsPerVideo ? (zh?`每个视频前 ${ui.freeSecondsPerVideo/60} 分钟免费，超出部分向上取整到整分钟。`:`The first ${ui.freeSecondsPerVideo/60} minutes of each video are free; the excess rounds up to whole minutes.`) : (zh?'视频时长向上取整到整分钟。':'Video duration rounds up to whole minutes.')}</p></details>
+            <p suppressHydrationWarning>{zh?'可用积分：':'Available: '}{remainingCredits}{zh?'':' credits'}</p>
+          </div> : <p className="flex items-center mt-6.5 mb-2">Credits Required: <span className="text-[var(--p-blue)] ml-1">{cost}</span><span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span></p>}
 
           <BtnP onClick={handleStart} disabled={!taskConfirmed || isStarting || isUploading || durationSeconds <= 0 || speechWithoutAudio || (job_type === "asl_translation" && inputSign !== "ase")} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
             {isStarting ? (
@@ -743,7 +743,7 @@ export default function CreateNewModal() {
                 Starting...
               </span>
             ) : (
-              taskConfirmed ? ui.ctaLabel : (zh ? "请先选择任务" : "Choose a task first")
+              unifiedVideo ? <>{submitLabel} · <span>{durationSeconds > 0 ? cost : "…"}</span> {zh?"积分":"credits"}</> : ui.ctaLabel
             )}
           </BtnP>
           </section>
