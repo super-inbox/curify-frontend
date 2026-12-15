@@ -30,6 +30,9 @@ import type { SubtitleFormat, AudioOption } from "@/types/projects";
 import type { BackendJobType } from "@/types/projects";
 import { getJobUiConfig, estimateJobCost, ASL_VOICEOVER_CREDITS_PER_MINUTE } from "@/lib/create-job-ui";
 import toast from "react-hot-toast";
+import { Hand, Captions, Languages } from "lucide-react";
+
+const TASK_ICONS = { asl: Hand, subtitles: Captions, dubbing: Languages };
 
 export default function CreateNewModal() {
   const router = useRouter();
@@ -584,7 +587,7 @@ export default function CreateNewModal() {
           <div className="min-w-0 w-full">
           {unifiedVideo && <fieldset disabled={isStarting} className="mb-4 w-full">
             <legend className="mb-3 text-sm font-semibold">{zh?'任务':'Task'}</legend>
-            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=><label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-xs ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span>{zh?task.zh:task.en}<small className="mt-1 block text-neutral-600">{zh?task.descriptionZh:task.descriptionEn}</small></span></label>)}</div>
+            <div className="grid grid-cols-1 gap-2">{VIDEO_TASKS.map(task=>{const TaskIcon=TASK_ICONS[task.id];return <label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-xs ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${task.job===job_type?"bg-blue-100 text-blue-700":"bg-neutral-100 text-neutral-600"}`}><TaskIcon size={20}/></span><span>{zh?task.zh:task.en}<small className="mt-1 block text-neutral-600">{zh?task.descriptionZh:task.descriptionEn}</small></span></label>;})}</div>
             <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。':'Switch tasks without uploading again.'}</p>
             <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('ase');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
           </fieldset>}

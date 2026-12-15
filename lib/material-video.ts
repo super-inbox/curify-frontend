@@ -1,7 +1,7 @@
 export const VIDEO_TASKS = [
-  {id:'asl',slug:'asl-video-translator',job:'asl_translation',en:'Translate ASL',zh:'翻译 ASL',descriptionEn:'Read signing in the video',descriptionZh:'识别画面中的手语'},
-  {id:'subtitles',slug:'bilingual-subtitles',job:'subtitle_only',en:'Add subtitles',zh:'添加字幕',descriptionEn:'Turn speech into captions',descriptionZh:'把说话转成字幕'},
-  {id:'dubbing',slug:'video-dubbing',job:'full_translation',en:'Translate & dub',zh:'翻译与配音',descriptionEn:'Translate speech, with optional voiceover',descriptionZh:'翻译说话，可添加配音'},
+  {id:'asl',slug:'asl-video-translator',job:'asl_translation',en:'Translate ASL',zh:'翻译 ASL',descriptionEn:'Signing → captions',descriptionZh:'手语画面 → 字幕'},
+  {id:'subtitles',slug:'bilingual-subtitles',job:'subtitle_only',en:'Add subtitles',zh:'添加字幕',descriptionEn:'Speech → captions',descriptionZh:'说话声音 → 字幕'},
+  {id:'dubbing',slug:'video-dubbing',job:'full_translation',en:'Translate & dub',zh:'翻译与配音',descriptionEn:'Speech → translation, optional voice',descriptionZh:'说话声音 → 翻译／可选配音'},
 ] as const;
 export type VideoTask = typeof VIDEO_TASKS[number];
 export type VideoMaterial = {entry?:'material';hasAudio?:boolean;owner:string | number;videoId:string;url:string;seconds:number;task:VideoTask['id']|null;createdAt:number};

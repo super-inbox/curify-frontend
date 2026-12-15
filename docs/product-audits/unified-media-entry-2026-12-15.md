@@ -33,3 +33,5 @@ Desktop video settings use a wide dialog (58rem maximum width within viewport bo
 ## Follow-up: task copy and total-price button
 
 Task names are now Translate ASL, Add subtitles and Translate & dub, with distinct explanations of signing, speech-to-text and optional voiceover. Default ASL explanation is removed; one short experimental-translation notice remains. Video submission buttons show the selected task and total credits, update when voiceover/task changes, and show an ellipsis while duration is unknown. The visible quote summary shows video duration and billed minutes (or no credits required); native collapsed Pricing details contains per-minute rates, rounding and any free allowance. Actual rates, billing math and backend quote validation remain unchanged.
+
+Task cards also pair a hand, caption and language icon with explicit input-to-output descriptions; their names and descriptions remain readable without icons or color.
