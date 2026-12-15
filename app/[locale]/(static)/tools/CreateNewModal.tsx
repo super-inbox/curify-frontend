@@ -65,6 +65,12 @@ export default function CreateNewModal() {
   const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
   const [duration, setDuration] = useState("");
   const [durationSeconds, setDurationSeconds] = useState(0);
+  const [taskConfirmed, setTaskConfirmed] = useState(true);
+  const [inputSign, setInputSign] = useState("");
+  const [hasAudio, setHasAudio] = useState(true);
+  const [recordAudio, setRecordAudio] = useState(true);
+  const unifiedVideo = VIDEO_TASKS.some(t => t.job === job_type);
+  const speechWithoutAudio = unifiedVideo && job_type !== "asl_translation" && !hasAudio;
   const [aslVoiceover, setAslVoiceover] = useState<"None" | "Female" | "Male">("None");
   const aslSurcharge = job_type === "asl_translation" && aslVoiceover !== "None" ? ASL_VOICEOVER_CREDITS_PER_MINUTE : 0;
   const cost = estimateJobCost(durationSeconds, { ...ui, ratePerMinute: ui.ratePerMinute + aslSurcharge });
@@ -111,6 +117,7 @@ export default function CreateNewModal() {
     setVideoId(result.video_id);
     setVideoBlobUrl(result.blob_url);
     setUploadedFile(take.file);
+    setHasAudio(recordAudio);
     setLocalPreviewUrl(URL.createObjectURL(take.file));
     setIsYoutubeUpload(false);
     setIsUploading(false);
@@ -124,6 +131,7 @@ export default function CreateNewModal() {
     if (modalState === 'add' || modalState === 'setting') return;
     if (materialTask) { try { sessionStorage.removeItem(MATERIAL_KEY); } catch {} }
     setMaterialTask(null);
+    setTaskConfirmed(true);setInputSign("");setHasAudio(true);
     setLocalPreviewUrl(null);
     setUploadedFile(null);
     setVideoId(null);
@@ -143,13 +151,15 @@ export default function CreateNewModal() {
     if (!draft) return;
     const token = `${draft.videoId}:${draft.createdAt}`;
     if (importedMaterial.current === token) return;
-    const task = VIDEO_TASKS.find(t => t.id === draft.task)!;
+    const task = VIDEO_TASKS.find(t => t.id === (draft.task ?? "subtitles"))!;
     if (draft.entry !== 'material' && !window.location.pathname.endsWith(`/tools/${task.slug}`)) return;
     if (job_type !== task.job) { setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job}); return; }
     importedMaterial.current = token;
     setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(materialFile.current ? URL.createObjectURL(materialFile.current) : videoPlaybackUrl(draft.url));
     materialFile.current = null;
     setUploadedFile(new File([], 'uploaded-video.mp4')); applyDuration(draft.seconds);
+    setTaskConfirmed(draft.task !== null);
+    setHasAudio(draft.hasAudio !== false);
     setMaterialTask(task.id); setIsUploading(false); setModalState('setting');
     trackAction({contentId:`material-video:settings:${task.id}`,contentType:'menu_link'},'click');
   }, [user?.user_id, job_type, jobCtx, materialVersion]);
@@ -198,6 +208,9 @@ export default function CreateNewModal() {
     setShowMissingTargetWarning(false);
     setTransto(job_type === "asl_translation" ? "English" : "Select Language");
     setAslVoiceover("None");
+    setInputSign("");
+    setIsSourceOpen(false);
+    setIsTargetOpen(false);
     setSource("Auto Detect");
 
     setVoiceover(ui.allowVoiceover ? "Yes" : "No");
@@ -275,6 +288,8 @@ export default function CreateNewModal() {
   };
 
   const handleStart = async () => {
+    if (!taskConfirmed) return;
+    if ((job_type === "asl_translation" && inputSign !== "ase") || speechWithoutAudio) return;
     if (isStartingRef.current || !Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
     isStartingRef.current = true;
 
@@ -297,6 +312,8 @@ export default function CreateNewModal() {
       let subtitles_enabled: string = "none";
       if (!ui.allowSubtitles) {
         subtitles_enabled = "none";
+      } else if (job_type === "asl_translation") {
+        subtitles_enabled = "target";
       } else if (job_type === "full_translation") {
         subtitles_enabled = subtitle.toLowerCase();
       } else if (job_type === "subtitle_only") {
@@ -409,7 +426,8 @@ export default function CreateNewModal() {
         {!localPreviewUrl ? (
           <div className="flex flex-col items-center w-full">
             {videoSources && <VideoSourceTabs value={inputMode} onChange={selectSource} disabled={isUploading || probingYoutube} zh={zh}/>}
-            {videoSources && cameraOpen && modalState === 'add' && <CameraVideoInput zh={zh} maxSeconds={120} audio={job_type !== 'asl_translation'} onConfirm={handleCameraTake} onCancel={() => selectSource('file')} onEvent={cameraTrack} />}
+            {videoSources && cameraOpen && <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={recordAudio} disabled={isUploading} onChange={e=>setRecordAudio(e.target.checked)}/>{zh?'同时录制声音':'Record microphone audio'}</label>}
+            {videoSources && cameraOpen && modalState === 'add' && <CameraVideoInput key={String(recordAudio)} zh={zh} maxSeconds={120} audio={recordAudio} onConfirm={handleCameraTake} onCancel={() => selectSource('file')} onEvent={cameraTrack} />}
             {!cameraOpen && <>
             {ui.allowUpload && (!videoSources || inputMode === "file") ? (
               <Upload
@@ -423,6 +441,7 @@ export default function CreateNewModal() {
                   setDuration("");
                   setLocalPreviewUrl(localUrl);
                   setUploadedFile(file);
+                  setHasAudio(true);
                   setIsUploading(true);
                   setIsYoutubeUpload(false);
                 }}
@@ -557,9 +576,15 @@ export default function CreateNewModal() {
         ) : null}
       </Modal>
 
-      <Modal title={title} open={modalState === "setting"}>
+      <Modal title={unifiedVideo ? (zh ? "创建视频任务" : "Create video task") : title} open={modalState === "setting"}>
         <div className="flex flex-col items-center">
-          <div className="w-full max-w-80 h-48 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
+          {unifiedVideo && <fieldset disabled={isStarting} className="mb-4 w-full">
+            <legend className="mb-3 text-sm font-semibold">{zh?'你想用这个视频做什么？':'What would you like to do with this video?'}</legend>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">{VIDEO_TASKS.map(task=><label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-xs ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span>{zh?task.zh:task.en}<small className="mt-1 block text-neutral-600">{task.id==='asl'?(zh?'读画面中的手语':'Read signing in the video'):(zh?'识别说话的声音':'Recognize spoken audio')}</small></span></label>)}</div>
+            <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。确认设置和积分后才开始生成。':'Switch tasks without uploading again. Processing starts only after confirming settings and credits.'}</p>
+            <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
+          </fieldset>}
+          <div className="w-full max-w-80 h-36 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
             {localPreviewUrl ? (
               <video
                 src={localPreviewUrl}
@@ -577,7 +602,7 @@ export default function CreateNewModal() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-4.5 w-full">
+          <div style={{display:taskConfirmed?undefined:"none"}} className="flex flex-col items-center gap-4.5 w-full">
             {ui.allowRequireTranslationToggle ? (
               <Options
                 label="Require Translation"
@@ -590,9 +615,12 @@ export default function CreateNewModal() {
               />
             ) : null}
 
+            {speechWithoutAudio && <p role="alert" className="text-sm text-amber-800">{zh?'这段录制没有声音。请重新录制声音或更换文件；仍可选择手语任务。':'This recording has no audio. Record with audio or replace the file; signing tasks remain available.'}</p>}
             {(ui.showSourceLang || ui.showTargetLang) ? (
               <>
-                <div className="flex gap-3 w-full">
+                <div className="grid grid-cols-1 gap-3 w-full sm:grid-cols-2">
+                  {job_type === 'asl_translation' && <label className="text-xs">{zh?'输入手语（需要确认）':'Input sign language (confirm)'}<select aria-label={zh?'输入手语':'Input sign language'} className="mt-2 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm" value={inputSign} onChange={e=>setInputSign(e.target.value)}><option value="">{zh?'请选择输入手语':'Select input sign language'}</option><option value="ase">{zh?'美国手语（ASL）':'American Sign Language (ASL)'}</option><option value="other">{zh?'其他手语':'Other sign language'}</option><option value="unknown">{zh?'不确定':'Not sure'}</option></select></label>}
+
                   {ui.showSourceLang ? (
                     <div className="flex-1 relative" ref={sourceRef}>
                       <div
@@ -668,6 +696,7 @@ export default function CreateNewModal() {
               </>
             ) : null}
 
+            {job_type === "asl_translation" && <div className="w-full text-xs text-neutral-600"><p>{zh?'字幕为所选输出语言的译文。网页语言不代表输入手语种类。':'Captions use the selected output language. Page language does not identify the input sign language.'}</p>{['other','unknown'].includes(inputSign)&&<p role="alert" className="mt-2 text-amber-800">{zh?'当前仅支持 ASL。请先确认视频的手语种类，或切换到语音任务。':'Only ASL is supported. Confirm the signing language or switch to a speech task.'}</p>}<p className="mt-2">{zh?'AI 手语翻译仍为实验性结果，请对照原视频复核。':'AI signing translations are experimental. Review captions against the source video.'}</p></div>}
             {job_type === "asl_translation" && (
               <fieldset disabled={isStarting} className="w-full">
                 <Options label={zh ? "AI 配音" : "AI voiceover"} options={["None", "Female", "Male"]} value={aslVoiceover} onChange={value => {
@@ -683,7 +712,7 @@ export default function CreateNewModal() {
               <Options label="Voiceover" options={["Yes", "No"]} value={voiceover} onChange={setVoiceover} />
             ) : null}
 
-            {ui.allowSubtitles ? (
+            {ui.allowSubtitles && job_type !== "asl_translation" && (job_type !== "subtitle_only" || requireTranslation === "Yes") ? (
               <Options
                 label="Subtitles"
                 options={ui.subtitleOptions}
@@ -695,12 +724,12 @@ export default function CreateNewModal() {
 
           {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
           <p className="flex items-center mt-6.5 mb-2">
-            Credits Required:
-            <span className="text-[var(--p-blue)] ml-1">{cost}</span>
+            {taskConfirmed ? "Credits Required:" : (zh ? "选择任务后报价" : "Quote after task selection")}
+            <span className="text-[var(--p-blue)] ml-1">{taskConfirmed ? cost : "—"}</span>
             <span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span>
           </p>
 
-          <BtnP onClick={handleStart} disabled={isStarting || durationSeconds <= 0} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
+          <BtnP onClick={handleStart} disabled={!taskConfirmed || isStarting || isUploading || durationSeconds <= 0 || speechWithoutAudio || (job_type === "asl_translation" && inputSign !== "ase")} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
             {isStarting ? (
               <span className="flex items-center gap-2">
                 <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
@@ -710,7 +739,7 @@ export default function CreateNewModal() {
                 Starting...
               </span>
             ) : (
-              ui.ctaLabel
+              taskConfirmed ? ui.ctaLabel : (zh ? "请先选择任务" : "Choose a task first")
             )}
           </BtnP>
         </div>

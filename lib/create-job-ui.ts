@@ -70,14 +70,13 @@ export const JOB_UI_CONFIG: Record<BackendJobType, UiConfig> = {
     title: "Translate Sign Language Video",
     allowUpload: true,
     allowYoutube: true,
-    // Source language is fixed — the input IS sign language, so there is
-    // nothing for the user to pick. Target is the language of the captions.
+    // Input signing is confirmed separately; target is the caption language.
     showSourceLang: false,
     showTargetLang: true,
     // ASL uses its own None/Female/Male selector, not the legacy Yes/No toggle.
     allowVoiceover: false,
     allowSubtitles: true,
-    subtitleOptions: ["Target", "Bilingual"],
+    subtitleOptions: ["Target"],
     // 8/min — must stay in sync with JOB_CREDIT_COST["ASL_TRANSLATION"] in
     // curify_background. Priced on vision inference costing more per minute than
     // STT. It was zeroed on 2026-08-29 and restored on 2026-09-24.
