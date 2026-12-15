@@ -28,7 +28,7 @@ The input dropdown defaults to ASL on entry, task switches and replacement uploa
 
 ## Follow-up: two-column configuration and automatic handoff
 
-Desktop video settings use a wide dialog (58rem maximum width within viewport bounds), with vertically arranged task choices and video preview on the left, and task configuration, quote and submit on the right. Below the medium breakpoint, the same controls stack vertically. Other task dialogs retain their existing compact shell. Generic `+`, sidebar video icon and homepage video button all reuse this path. Upload completion alone does not create a project; the final submission remains explicit. The upload handoff checks ownership and valid duration; a storage error offers a retry rather than opening an invalid job.
+Desktop video settings use a wide dialog (50rem maximum width within viewport bounds), with vertically arranged task choices and video preview on the left, and task configuration, quote and submit on the right. Below the medium breakpoint, the same controls stack vertically. Other task dialogs retain their existing compact shell. Generic `+`, sidebar video icon and homepage video button all reuse this path. Upload completion alone does not create a project; the final submission remains explicit. The upload handoff checks ownership and valid duration; a storage error offers a retry rather than opening an invalid job.
 
 ## Follow-up: task copy and total-price button
 
@@ -36,4 +36,4 @@ Task names are now Translate ASL, Add subtitles and Translate & dub, with distin
 
 Task cards also pair a hand, caption and language icon with explicit input-to-output descriptions; their names and descriptions remain readable without icons or color.
 
-Layout refinement: equal-width desktop columns, consistent task/config typography and a compact full-width action. Generic entries show an empty configuration state with no quote or action until the user selects a task; SEO presets remain selected. The total-price button uses one text span to preserve spaces in its flex layout.
+Layout refinement: 40/60 desktop columns, consistent task/config typography and a compact full-width action. Generic entries show an empty configuration state with no quote or action until the user selects a task; SEO presets remain selected. The total-price button uses one text span to preserve spaces in its flex layout.
