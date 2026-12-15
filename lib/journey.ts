@@ -64,16 +64,19 @@ export function searchEvent(name:string, details:Details={}, mode:"regular"|"age
   journey(name,searchContext(mode),{...details,elapsed_ms:visit?Math.min(86400000,Math.max(0,Date.now()-visit.started)):undefined});
 }
 
+// English links can redirect from /en/... to the unprefixed canonical URL.
+const resultPath = (path:string) => path.replace(/^\/en(?=\/|$)/, "") || "/";
+
 export function rememberResult(path:string) {
   try {
-    sessionStorage.setItem(linkKey,JSON.stringify({path,id:visit?.id,at:Date.now()}));
+    sessionStorage.setItem(linkKey,JSON.stringify({path:resultPath(path),id:visit?.id,at:Date.now()}));
   } catch { /* best effort */ }
 }
 
 export function resultSearchId() {
   try {
     const link = JSON.parse(sessionStorage.getItem(linkKey) || "null");
-    if(link?.path===location.pathname && Date.now()-link.at<1800000) return link.id as string;
+    if(typeof link?.path==="string" && resultPath(link.path)===resultPath(location.pathname) && Date.now()-link.at<1800000) return link.id as string;
   } catch { /* Do not infer a link from session alone. */ }
 }
 
