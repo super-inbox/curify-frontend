@@ -22,6 +22,7 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
   const [imageMode,setImageMode]=useState(false);
   const [imageBusy,setImageBusy]=useState(false);
   const [imageUrl,setImageUrl]=useState<string|null>(null);
+  const uploadedOwner=useRef<string|number|undefined>(undefined);
   const imagePreview=useRef("");
   const videoPreview=useRef<HTMLVideoElement>(null);
   useEffect(()=>{if(imageMode)videoPreview.current?.pause();},[imageMode]);
@@ -42,13 +43,13 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
   const close=()=>{setImageMode(false);discardImage();resumeAfterLogin.current=false;epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
   useEffect(()=>{if(!open)return;const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);
   useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
-  useEffect(()=>{epoch.current++;discardImage();setUploaded(null);setBusy(false);if(!resumeAfterLogin.current){setFile(null);setPreview('');setSeconds(0);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);setError('');setImageMode(false);setOpen(false);}if(user?.user_id&&resumeAfterLogin.current){resumeAfterLogin.current=false;setOpen(true);event("auth-resumed");}},[user?.user_id]);
+  useEffect(()=>{epoch.current++;discardImage();uploadedOwner.current=undefined;setUploaded(null);setBusy(false);if(!resumeAfterLogin.current){setFile(null);setPreview('');setSeconds(0);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);setError('');setImageMode(false);setOpen(false);}if(user?.user_id&&resumeAfterLogin.current){resumeAfterLogin.current=false;setOpen(true);event("auth-resumed");}},[user?.user_id]);
   useEffect(()=>()=>{epoch.current++;imageEpoch.current++;if(imagePreview.current)URL.revokeObjectURL(imagePreview.current);},[]);
   const upload=async(candidate:File|null=file)=>{
     if(!candidate||!user?.user_id||busy)return;
     const version=++epoch.current;setBusy(true);setError('');event('upload-start');
     try{const result=await videoService.uploadVideo(candidate);if(version!==epoch.current)return;
-      if(!result?.video_id||!result.blob_url)throw Error('upload');setUploaded(result);event('upload-success');
+      if(!result?.video_id||!result.blob_url)throw Error('upload');uploadedOwner.current=user.user_id;setUploaded(result);event('upload-success');
     }catch{if(version===epoch.current){setError(zh?'上传失败，请重试。':'Upload failed. Please retry.');event('upload-error');}}
     finally{if(version===epoch.current)setBusy(false);}
   };
@@ -65,7 +66,7 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
       const result=await videoService.uploadVideo(take.file);
       if(version!==epoch.current)return;
       if(!result?.video_id||!result.blob_url)throw Error('upload');
-      setUploaded(result);setFile(take.file);setSeconds(take.durationSeconds);setPreview(URL.createObjectURL(take.file));event('upload-success');
+      uploadedOwner.current=user.user_id;setUploaded(result);setFile(take.file);setSeconds(take.durationSeconds);setPreview(URL.createObjectURL(take.file));event('upload-success');
     } catch(error) {if(version===epoch.current){event('upload-error');throw error;}}
     finally {if(version===epoch.current)setBusy(false);}
   };
@@ -84,16 +85,19 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
     const version=++epoch.current;setBusy(true);setError('');event('upload-start');
     try {const result=await videoService.uploadYoutubeVideo(url);if(version!==epoch.current)return;
       if(!result?.video_id||!result.blob_url)throw Error('upload');
-      setUploaded(result);setPreview(videoPlaybackUrl(result.blob_url)||'');setSeconds(youtubeMeta.duration_seconds);event('upload-success');
+      uploadedOwner.current=user.user_id;setUploaded(result);setPreview(videoPlaybackUrl(result.blob_url)||'');setSeconds(youtubeMeta.duration_seconds);event('upload-success');
     }catch{if(version===epoch.current){setError(zh?'导入失败，请重试或上传本地文件。':'Import failed. Retry or upload a file.');event('upload-error');}}
     finally{if(version===epoch.current)setBusy(false);}
   };
   const proceed=()=>{
-    if(!uploaded||!user?.user_id||seconds<=0)return;
+    if(!uploaded||!user?.user_id||uploadedOwner.current!==user.user_id||!Number.isFinite(seconds)||seconds<=0)return;
     try{sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:user.user_id,videoId:uploaded.video_id,url:uploaded.blob_url,seconds,task:null,hasAudio:inputMode==='camera'?recordAudio:undefined,createdAt:Date.now()}));}
     catch{setError(zh?'浏览器无法保留素材，请允许站点存储后重试。':'Browser storage is unavailable. Enable site storage and retry.');return;}
     event('handoff:settings');window.dispatchEvent(new CustomEvent("curify-material-ready",{detail:{file}}));close();
   };
+  useEffect(()=>{
+    if(open&&!imageMode&&uploaded&&seconds>0)proceed();
+  },[open,imageMode,uploaded,seconds,user?.user_id]);
   return <>
     <button type="button" aria-label={onImage?(zh?'添加视频或图片':'Add video or image'):variant==='hero'?(zh?'开始视频任务':'Start video task'):variant==='sidebar'?(zh?'开始视频项目':'Start video project'):(zh?'添加视频素材':'Add video material')} title={onImage?(zh?'添加视频或图片':'Add video or image'):(zh?'开始视频项目':'Start video project')} onClick={()=>{onOpen?.();setOpen(true);event(variant==='sidebar'?'open:sidebar':variant==='hero'?'open:hero':'open');}} className={variant==='hero'?"inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-purple-700":variant==='sidebar'?"group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-blue-600 transition-colors hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500":"absolute right-11 cursor-pointer rounded-full p-2 text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500"}>
       {variant==='hero'?<><Video size={18} aria-hidden="true"/>{zh?'开始视频任务':'Start video task'}</>:variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={3} className="absolute left-[4px] top-[8px]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
@@ -105,7 +109,7 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
           aria-pressed={imageMode===isImage}
           className="flex-1 cursor-pointer rounded-lg py-2 text-sm font-semibold text-neutral-600 aria-pressed:bg-white aria-pressed:text-blue-600 aria-pressed:shadow-sm"
           onClick={()=>setImageMode(isImage)}>
-          {isImage?(zh?'图片素材':'Image material'):(zh?'视频素材':'Video material')}
+          {isImage?(zh?'图片':'Image'):(zh?'视频':'Video')}
         </button>)}
       </div>}
       {onImage && <div style={{display:imageMode?undefined:"none"}}>
@@ -138,8 +142,8 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
       {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>{resumeAfterLogin.current=true;setOpen(false);drawer('signin');}} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
       {!uploaded&&file&&!busy&&error&&user?.user_id&&<ButtonNormal onClick={()=>void upload()} className="mt-4 w-full">{zh?'重试上传':'Retry upload'}</ButtonNormal>}
       {uploaded&&<>
-        <p className="mt-4 text-sm text-neutral-600">{zh?'视频已就绪。下一步选择任务、确认语言和积分。':'Video ready. Choose your task, languages and credits next.'}</p>
-        <ButtonNormal disabled={seconds<=0} onClick={proceed} className="mt-5 flex w-full items-center justify-center gap-2">{zh?'继续设置与报价':'Continue to settings and quote'}<ArrowRight size={16} aria-hidden="true" /></ButtonNormal>
+        <p role="status" className="mt-4 text-sm text-neutral-600">{seconds>0?(zh?'正在打开任务设置…':'Opening task settings…'):(zh?'正在读取视频时长…':'Reading video duration…')}</p>
+        {error&&<ButtonNormal disabled={seconds<=0} onClick={proceed} className="mt-5 flex w-full items-center justify-center gap-2">{zh?'重试打开设置':'Retry opening settings'}<ArrowRight size={16} aria-hidden="true" /></ButtonNormal>}
       </>}
       {error&&<p role="alert" className="mt-3 text-red-600">{error}</p>}
       </div>

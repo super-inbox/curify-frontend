@@ -156,9 +156,7 @@ it('hands a recorded sidebar video to ASL settings from the default context',asy
  fireEvent.click(screen.getByRole('button',{name:'Start video project'}));
  fireEvent.click(screen.getByText('Record video'));
  fireEvent.click(screen.getByText('Confirm take'));
- await screen.findByText('Continue to settings and quote');
- fireEvent.click(screen.getByText('Continue to settings and quote'));
- await screen.findByText('Choose a task first');
+ await screen.findByText('Add Subtitles');
  fireEvent.click(screen.getByRole('radio',{name:/Translate ASL signing/}));
  await waitFor(()=>expect(store.get(modalAtom)).toBe('setting'));
  expect(screen.getByText('Translate Signing')).toBeTruthy();
@@ -188,11 +186,11 @@ it('defaults to ASL without confirmation, rejects explicitly unknown signing, an
  expect(mocks.create.mock.calls[0][0]).toMatchObject({video_id:'asl-video',job_settings:{job_type:'asl_translation',subtitles_enabled:'target',target_language:'en'}});
 });
 
-it('generic settings require a task; switching tasks preserves the video and defaults signing to ASL',async()=>{
+it('generic settings default to speech subtitles; task switches preserve the video and default ASL',async()=>{
  const store=setup();act(()=>store.set(modalAtom,null));
  sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:999,videoId:'shared',url:'videos/999/shared/source.mp4',seconds:19,task:null,createdAt:Date.now()}));
  act(()=>window.dispatchEvent(new Event('curify-material-ready')));
- await screen.findByText('Choose a task first');expect(screen.getAllByRole('radio').every(i=>!(i as HTMLInputElement).checked)).toBe(true);
+ await screen.findByText('Add Subtitles');expect((screen.getByRole('radio',{name:/Add speech subtitles/}) as HTMLInputElement).checked).toBe(true);expect(screen.getByRole('region',{name:'Task configuration'})).toBeTruthy();
  fireEvent.click(screen.getByRole('radio',{name:/Translate ASL signing/}));
  fireEvent.change(screen.getByLabelText('Input sign language'),{target:{value:'ase'}});
  fireEvent.click(screen.getByRole('radio',{name:/Add speech subtitles/}));
