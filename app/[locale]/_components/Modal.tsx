@@ -20,10 +20,11 @@ interface Props {
   open: boolean;
   children: React.ReactNode;
   onClose?: () => void;
+  wide?: boolean;
 }
 
 export default function Modal(Props: Props) {
-  const { title, open, children, onClose } = Props;
+  const { title, open, children, onClose, wide = false } = Props;
   const close = () => onClose ? onClose() : setState(null);
 
   const [, setState] = useAtom(modalAtom);
@@ -52,7 +53,7 @@ export default function Modal(Props: Props) {
     >
       <div
         className={`
-          ${MODAL_PANEL_CLASSES} transition-all duration-100 ${opacity} ${shadow}
+          ${wide ? MODAL_PANEL_CLASSES.replace("w-[30rem]", "w-[50rem]") : MODAL_PANEL_CLASSES} transition-all duration-100 ${opacity} ${shadow}
         `}
       >
         <ModalHeader title={title} onClose={close} />

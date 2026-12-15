@@ -1,14 +1,14 @@
 export const VIDEO_TASKS = [
-  {id:'asl',slug:'asl-video-translator',job:'asl_translation',en:'Translate ASL signing',zh:'翻译 ASL 手语'},
-  {id:'subtitles',slug:'bilingual-subtitles',job:'subtitle_only',en:'Add speech subtitles',zh:'添加语音字幕'},
-  {id:'dubbing',slug:'video-dubbing',job:'full_translation',en:'Translate / dub speech',zh:'翻译／配音'},
+  {id:'asl',slug:'asl-video-translator',job:'asl_translation',en:'Translate ASL',zh:'翻译 ASL',descriptionEn:'Signing → captions',descriptionZh:'手语画面 → 字幕'},
+  {id:'subtitles',slug:'bilingual-subtitles',job:'subtitle_only',en:'Add subtitles',zh:'添加字幕',descriptionEn:'Speech → captions',descriptionZh:'说话声音 → 字幕'},
+  {id:'dubbing',slug:'video-dubbing',job:'full_translation',en:'Translate & dub',zh:'翻译与配音',descriptionEn:'Speech → translation, optional voice',descriptionZh:'说话声音 → 翻译／可选配音'},
 ] as const;
 export type VideoTask = typeof VIDEO_TASKS[number];
-export type VideoMaterial = {entry?:'material';owner:string | number;videoId:string;url:string;seconds:number;task:VideoTask['id'];createdAt:number};
+export type VideoMaterial = {entry?:'material';hasAudio?:boolean;owner:string | number;videoId:string;url:string;seconds:number;task:VideoTask['id']|null;createdAt:number};
 export const MATERIAL_KEY='curify-video-material-v1';
 export function readVideoMaterial(raw:string|null,owner:string | number,now=Date.now()):VideoMaterial|null {
   try {const d=JSON.parse(raw||'null');
-    if(!d || d.owner!==owner || !VIDEO_TASKS.some(t=>t.id===d.task) || typeof d.videoId!=='string' || !d.videoId || typeof d.url!=='string' || !isVideoStorageReference(d.url) || !Number.isFinite(d.seconds) || d.seconds<=0 || !Number.isFinite(d.createdAt) || now-d.createdAt>3600000 || d.createdAt>now) return null;
+    if(!d || (d.hasAudio!==undefined&&typeof d.hasAudio!=='boolean') || d.owner!==owner || !(d.task===null||VIDEO_TASKS.some(t=>t.id===d.task)) || typeof d.videoId!=='string' || !d.videoId || typeof d.url!=='string' || !isVideoStorageReference(d.url) || !Number.isFinite(d.seconds) || d.seconds<=0 || !Number.isFinite(d.createdAt) || now-d.createdAt>3600000 || d.createdAt>now) return null;
     return d;
   } catch{return null;}
 }
