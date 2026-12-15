@@ -66,7 +66,7 @@ export default function CreateNewModal() {
   const [duration, setDuration] = useState("");
   const [durationSeconds, setDurationSeconds] = useState(0);
   const [taskConfirmed, setTaskConfirmed] = useState(true);
-  const [inputSign, setInputSign] = useState("");
+  const [inputSign, setInputSign] = useState("ase");
   const [hasAudio, setHasAudio] = useState(true);
   const [recordAudio, setRecordAudio] = useState(true);
   const unifiedVideo = VIDEO_TASKS.some(t => t.job === job_type);
@@ -131,7 +131,7 @@ export default function CreateNewModal() {
     if (modalState === 'add' || modalState === 'setting') return;
     if (materialTask) { try { sessionStorage.removeItem(MATERIAL_KEY); } catch {} }
     setMaterialTask(null);
-    setTaskConfirmed(true);setInputSign("");setHasAudio(true);
+    setTaskConfirmed(true);setInputSign("ase");setHasAudio(true);
     setLocalPreviewUrl(null);
     setUploadedFile(null);
     setVideoId(null);
@@ -208,7 +208,7 @@ export default function CreateNewModal() {
     setShowMissingTargetWarning(false);
     setTransto(job_type === "asl_translation" ? "English" : "Select Language");
     setAslVoiceover("None");
-    setInputSign("");
+    setInputSign("ase");
     setIsSourceOpen(false);
     setIsTargetOpen(false);
     setSource("Auto Detect");
@@ -582,7 +582,7 @@ export default function CreateNewModal() {
             <legend className="mb-3 text-sm font-semibold">{zh?'你想用这个视频做什么？':'What would you like to do with this video?'}</legend>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">{VIDEO_TASKS.map(task=><label key={task.id} className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 text-xs ${taskConfirmed&&task.job===job_type?'border-blue-600 bg-blue-50 text-blue-700':'border-neutral-300'}`}><input type="radio" name="video-task" checked={taskConfirmed&&task.job===job_type} onChange={()=>{setTaskConfirmed(true);setMaterialTask(task.id);setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job});}}/><span>{zh?task.zh:task.en}<small className="mt-1 block text-neutral-600">{task.id==='asl'?(zh?'读画面中的手语':'Read signing in the video'):(zh?'识别说话的声音':'Recognize spoken audio')}</small></span></label>)}</div>
             <p className="mt-2 text-xs text-neutral-500">{zh?'切换任务无需重新上传。确认设置和积分后才开始生成。':'Switch tasks without uploading again. Processing starts only after confirming settings and credits.'}</p>
-            <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
+            <button type="button" className="mt-2 text-xs text-blue-600" onClick={()=>{setVideoId(null);setVideoBlobUrl('');setUploadedFile(null);setLocalPreviewUrl(null);setDurationSeconds(0);setHasAudio(true);setInputSign('ase');try{sessionStorage.removeItem(MATERIAL_KEY);}catch{}setModalState('add');}}>{zh?'更换视频':'Replace video'}</button>
           </fieldset>}
           <div className="w-full max-w-80 h-36 bg-[var(--c1)]/20 rounded-2xl overflow-hidden relative mt-5 mb-6">
             {localPreviewUrl ? (
@@ -619,7 +619,7 @@ export default function CreateNewModal() {
             {(ui.showSourceLang || ui.showTargetLang) ? (
               <>
                 <div className="grid grid-cols-1 gap-3 w-full sm:grid-cols-2">
-                  {job_type === 'asl_translation' && <label className="text-xs">{zh?'输入手语（需要确认）':'Input sign language (confirm)'}<select aria-label={zh?'输入手语':'Input sign language'} className="mt-2 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm" value={inputSign} onChange={e=>setInputSign(e.target.value)}><option value="">{zh?'请选择输入手语':'Select input sign language'}</option><option value="ase">{zh?'美国手语（ASL）':'American Sign Language (ASL)'}</option><option value="other">{zh?'其他手语':'Other sign language'}</option><option value="unknown">{zh?'不确定':'Not sure'}</option></select></label>}
+                  {job_type === 'asl_translation' && <label className="text-xs">{zh?'输入手语':'Input sign language'}<select aria-label={zh?'输入手语':'Input sign language'} className="mt-2 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm" value={inputSign} onChange={e=>setInputSign(e.target.value)}><option value="ase">{zh?'美国手语（ASL）':'American Sign Language (ASL)'}</option><option value="other">{zh?'其他手语':'Other sign language'}</option><option value="unknown">{zh?'不确定':'Not sure'}</option></select></label>}
 
                   {ui.showSourceLang ? (
                     <div className="flex-1 relative" ref={sourceRef}>
@@ -696,7 +696,7 @@ export default function CreateNewModal() {
               </>
             ) : null}
 
-            {job_type === "asl_translation" && <div className="w-full text-xs text-neutral-600"><p>{zh?'字幕为所选输出语言的译文。网页语言不代表输入手语种类。':'Captions use the selected output language. Page language does not identify the input sign language.'}</p>{['other','unknown'].includes(inputSign)&&<p role="alert" className="mt-2 text-amber-800">{zh?'当前仅支持 ASL。请先确认视频的手语种类，或切换到语音任务。':'Only ASL is supported. Confirm the signing language or switch to a speech task.'}</p>}<p className="mt-2">{zh?'AI 手语翻译仍为实验性结果，请对照原视频复核。':'AI signing translations are experimental. Review captions against the source video.'}</p></div>}
+            {job_type === "asl_translation" && <div className="w-full text-xs text-neutral-600"><p>{zh?'默认按美国手语（ASL）识别；如果不是，请修改输入手语。字幕使用所选输出语言。':'Signing defaults to American Sign Language (ASL). Change the input if needed. Captions use your selected output language.'}</p>{['other','unknown'].includes(inputSign)&&<p role="alert" className="mt-2 text-amber-800">{zh?'当前仅支持 ASL。请先确认视频的手语种类，或切换到语音任务。':'Only ASL is supported. Confirm the signing language or switch to a speech task.'}</p>}<p className="mt-2">{zh?'AI 手语翻译仍为实验性结果，请对照原视频复核。':'AI signing translations are experimental. Review captions against the source video.'}</p></div>}
             {job_type === "asl_translation" && (
               <fieldset disabled={isStarting} className="w-full">
                 <Options label={zh ? "AI 配音" : "AI voiceover"} options={["None", "Female", "Male"]} value={aslVoiceover} onChange={value => {
