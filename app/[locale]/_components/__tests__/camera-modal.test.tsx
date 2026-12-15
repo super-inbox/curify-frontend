@@ -249,3 +249,63 @@ it('forces user 155 into the new SEO tool flow',async()=>{
  expect((screen.getByRole('radio',{name:/Translate ASL/}) as HTMLInputElement).checked).toBe(true);
  expect((screen.getByLabelText('Input sign language') as HTMLSelectElement).value).toBe('ase');
 });
+
+function genericHoverSettings(){
+ const store=setup();act(()=>store.set(modalAtom,null));
+ sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:999,videoId:'hover',url:'videos/999/hover/source.mp4',seconds:9,task:null,createdAt:Date.now()}));
+ act(()=>window.dispatchEvent(new Event('curify-material-ready')));return store;
+}
+it('previews on hover without selecting, keeps preview across the column gap and resets on exit',()=>{
+ const store=genericHoverSettings();vi.useFakeTimers();
+ try{
+  const card=screen.getByRole('radio',{name:/Translate ASL/}).closest('label')!;
+  fireEvent.mouseEnter(card);act(()=>vi.advanceTimersByTime(100));
+  expect(screen.getByRole('region',{name:'Translate ASL preview'})).toBeTruthy();
+  expect(screen.getAllByRole('radio').every(i=>!(i as HTMLInputElement).checked)).toBe(true);
+  expect(store.get(createJobContextAtom)?.job_type).toBe('subtitle_only');
+  fireEvent.mouseLeave(card,{relatedTarget:screen.getByRole('region',{name:'Task configuration'})});
+  expect(screen.getByRole('region',{name:'Translate ASL preview'})).toBeTruthy();
+  expect(screen.queryByRole('button',{name:/^Translate ASL ·/})).toBeNull();expect(mocks.create).not.toHaveBeenCalled();
+  fireEvent.mouseLeave(screen.getByTestId('video-task-layout'));
+  expect(screen.queryByRole('region',{name:'Translate ASL preview'})).toBeNull();
+  expect(screen.getByText('Choose a task on the left to configure languages and output.')).toBeTruthy();
+ }finally{vi.useRealTimers();}
+});
+it('cancels stale hover timers on rapid switching, clicking and closing',()=>{
+ const store=genericHoverSettings();vi.useFakeTimers();
+ try{
+  const asl=screen.getByRole('radio',{name:/Translate ASL/}),dub=screen.getByRole('radio',{name:/Translate & dub/});
+  fireEvent.mouseEnter(asl.closest('label')!);act(()=>vi.advanceTimersByTime(50));
+  fireEvent.mouseEnter(dub.closest('label')!);act(()=>vi.advanceTimersByTime(100));
+  expect(screen.getByRole('region',{name:'Translate & dub preview'})).toBeTruthy();
+  expect(screen.queryByRole('region',{name:'Translate ASL preview'})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Select this task'}));
+  expect((screen.getByRole('radio',{name:/Translate & dub/}) as HTMLInputElement).checked).toBe(true);
+  expect(store.get(createJobContextAtom)?.job_type).toBe('full_translation');
+  fireEvent.mouseEnter(screen.getByRole('radio',{name:/Translate ASL/}).closest('label')!);
+  act(()=>store.set(modalAtom,null));act(()=>vi.advanceTimersByTime(500));
+  expect(screen.queryByRole('region',{name:'Translate ASL preview'})).toBeNull();expect(store.get(modalAtom)).toBeNull();expect(mocks.create).not.toHaveBeenCalled();
+ }finally{vi.useRealTimers();}
+});
+it('restores the selected task and its configuration after previewing another task',()=>{
+ genericHoverSettings();fireEvent.click(screen.getByRole('radio',{name:/Translate ASL/}));
+ fireEvent.click(screen.getByText('Female'));vi.useFakeTimers();
+ try{
+  fireEvent.mouseEnter(screen.getByRole('radio',{name:/Translate & dub/}).closest('label')!);act(()=>vi.advanceTimersByTime(100));
+  expect(screen.getByRole('region',{name:'Translate & dub preview'})).toBeTruthy();
+  fireEvent.mouseLeave(screen.getByTestId('video-task-layout'));
+  expect((screen.getByRole('radio',{name:/Translate ASL/}) as HTMLInputElement).checked).toBe(true);
+  expect(screen.getByRole('button',{name:'Translate ASL · 10 credits'})).toBeTruthy();expect(mocks.create).not.toHaveBeenCalled();
+ }finally{vi.useRealTimers();}
+});
+it('cancels a pending hover when submission starts',()=>{
+ genericHoverSettings();fireEvent.click(screen.getByRole('radio',{name:/Translate ASL/}));
+ mocks.estimate.mockReturnValue(new Promise(()=>{}));vi.useFakeTimers();
+ try{
+  fireEvent.mouseEnter(screen.getByRole('radio',{name:/Translate & dub/}).closest('label')!);
+  fireEvent.click(screen.getByRole('button',{name:'Translate ASL · 8 credits'}));act(()=>vi.advanceTimersByTime(500));
+  expect(screen.queryByRole('region',{name:'Translate & dub preview'})).toBeNull();
+  expect(screen.getByRole('button',{name:'Starting...'}).hasAttribute('disabled')).toBe(true);
+  expect((screen.getByRole('radio',{name:/Translate ASL/}) as HTMLInputElement).checked).toBe(true);expect(mocks.create).not.toHaveBeenCalled();
+ }finally{vi.useRealTimers();}
+});

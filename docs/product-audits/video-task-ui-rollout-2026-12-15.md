@@ -29,3 +29,11 @@ Compare distinct signed-in accounts/sessions reaching settings and creating jobs
 - Account assignment + pricing: **14 passed**; 20,000 ordinary accounts fall within 9–11% treatment, numeric/string IDs agree, public scope and 0% rollback verified.
 - TypeScript and locale schema checks completed before release.
 - Tests mock processing services; no paid production task is created by these checks.
+
+## Hover-preview follow-up
+
+Treatment task icons remain neutral until selection or hover. Hover/focus waits 100 ms before showing a read-only default-configuration preview; it does not change the selected task, quote settings or project context. The preview remains while crossing the gap into the configuration pane, and clears when leaving the task layout, closing, changing account/context, or explicitly selecting a task. The selected form stays mounted so its language and voice settings survive a preview. A preview has an explicit Select this task action and cannot submit a job. Pending timers are cancelled on exit/selection/unmount.
+
+Follow-up validation: 58 component/routing tests pass, including gap crossing, rapid hover changes, close during a pending timer, no implicit selection/creation and restoration of a selected voice option. The logged-in 10% allocation and forced account 155 are unchanged.
+
+A pending hover is also cancelled when submission starts, and preview/selection handlers cannot change tasks while submission is in flight.
