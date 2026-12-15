@@ -3,15 +3,17 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Provider, createStore } from 'jotai';
 import { modalAtom, createJobContextAtom, userAtom } from '@/app/atoms/atoms';
 import {MATERIAL_KEY} from '@/lib/material-video';
-import VideoMaterialEntry from '../VideoMaterialEntry';
-import CreateNewModal from '../../(static)/tools/CreateNewModal';
+import {VideoMaterialEntryV2 as VideoMaterialEntry} from '../VideoMaterialEntry';
+import RoutedCreateNewModal,{CreateNewModalV2 as CreateNewModal} from '../../(static)/tools/CreateNewModal';
+import RoutedVideoMaterialEntry from '../VideoMaterialEntry';
+import {assignVideoTask} from '@/lib/video-task-experiment';
 const mocks = vi.hoisted(() => ({ replace: vi.fn(), upload: vi.fn(), create: vi.fn(), estimate: vi.fn(), track: vi.fn(), fileCallbacks: null as any, metadata: vi.fn(), youtube: vi.fn() }));
 vi.mock('next-intl', () => ({ useLocale: () => 'en' }));
 vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: mocks.replace }) }));
 vi.mock('@/services/video', () => ({ videoService: { uploadVideo: mocks.upload, getYoutubeMetadata: mocks.metadata, uploadYoutubeVideo: mocks.youtube } }));
 vi.mock('@/services/projects', () => ({ projectService: { createProject: mocks.create, estimateFee: mocks.estimate } }));
 vi.mock('@/services/auth', () => ({ authService: {getProfile:vi.fn().mockResolvedValue({})} }));
-vi.mock('@/services/useTracking', () => ({ useTracking: () => ({ trackAction: mocks.track, track: mocks.track }) }));
+vi.mock('@/services/useTracking', () => ({ trackEvent:vi.fn(), useTracking: () => ({ trackAction: mocks.track, track: mocks.track }) }));
 vi.mock('@/services/taskTracking', () => ({ trackTaskStage: vi.fn(), rememberTaskProject: vi.fn() }));
 vi.mock('../Upload', () => ({ default: (props: any) => { mocks.fileCallbacks = props; return <div>File upload</div>; } }));
 vi.mock('../Modal', () => ({ default: ({ open, children }: any) => open ? <div>{children}</div> : null }));
@@ -212,4 +214,38 @@ it('blocks speech jobs for a recording captured without audio while allowing con
  fireEvent.click(screen.getByRole('radio',{name:/Add subtitles/}));
  expect(screen.getByRole('alert').textContent).toContain('no audio');
  expect(screen.getByRole('button',{name:/^Add subtitles ·/}).closest('button')?.disabled).toBe(true);expect(mocks.create).not.toHaveBeenCalled();
+});
+
+for(const variant of ['search','sidebar','hero'] as const) {
+ it(`forces user 155 into new configuration from ${variant}, without creating a paid job`,async()=>{
+  const store=createStore();store.set(userAtom,{user_id:155,non_expiring_credits:100} as any);
+  mocks.upload.mockResolvedValue({video_id:'forced-video',blob_url:'videos/155/forced/source.webm'});
+  render(<Provider store={store}><RoutedVideoMaterialEntry locale="en" variant={variant} onImage={()=>{}}/><RoutedCreateNewModal/></Provider>);
+  fireEvent.click(screen.getByRole('button',{name:'Add video or image'}));
+  fireEvent.click(screen.getByText('Record video'));fireEvent.click(screen.getByText('Confirm take'));
+  await screen.findByRole('region',{name:'Task configuration'});
+  expect(screen.queryByText('Continue to settings and quote')).toBeNull();
+  expect(mocks.upload).toHaveBeenCalledTimes(1);expect(mocks.create).not.toHaveBeenCalled();
+ });
+}
+it('keeps ordinary control accounts on task choice and legacy settings',async()=>{
+ const id=Array.from({length:100},(_,i)=>i+1).find(i=>assignVideoTask(i).variant==='control')!;
+ const store=createStore();store.set(userAtom,{user_id:id,non_expiring_credits:100} as any);
+ mocks.upload.mockResolvedValue({video_id:'control-video',blob_url:`videos/${id}/control/source.webm`});
+ render(<Provider store={store}><RoutedVideoMaterialEntry locale="en" variant="hero"/><RoutedCreateNewModal/></Provider>);
+ fireEvent.click(screen.getByRole('button',{name:'Start video task'}));
+ fireEvent.click(screen.getByText('Record video'));fireEvent.click(screen.getByText('Confirm take'));
+ await screen.findByText('Continue to settings and quote');
+ fireEvent.click(screen.getByRole('button',{name:'Translate ASL'}));fireEvent.click(screen.getByText('Continue to settings and quote'));
+ await screen.findByText('Translate Signing');
+ expect(screen.queryByRole('region',{name:'Task configuration'})).toBeNull();
+ expect(screen.getByText('Bilingual')).toBeTruthy();expect(mocks.create).not.toHaveBeenCalled();
+});
+it('forces user 155 into the new SEO tool flow',async()=>{
+ const store=createStore();store.set(userAtom,{user_id:155} as any);store.set(modalAtom,'setting');
+ store.set(createJobContextAtom,{toolId:'asl-video-translator',slug:'asl-video-translator',job_type:'asl_translation'});
+ render(<Provider store={store}><RoutedCreateNewModal/></Provider>);
+ expect(await screen.findByRole('region',{name:'Task configuration'})).toBeTruthy();
+ expect((screen.getByRole('radio',{name:/Translate ASL/}) as HTMLInputElement).checked).toBe(true);
+ expect((screen.getByLabelText('Input sign language') as HTMLSelectElement).value).toBe('ase');
 });

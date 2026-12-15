@@ -9,16 +9,19 @@ import VideoSourceTabs from './VideoSourceTabs';
 import CameraVideoInput from './CameraVideoInput';
 import type {CameraTake} from '@/lib/media/use-camera-recording';
 import {youtubeSource} from '@/lib/searchQuality';
-import {MATERIAL_KEY,videoPlaybackUrl} from '@/lib/material-video';
+import {MATERIAL_KEY,videoPlaybackUrl,VIDEO_TASKS,type VideoTask} from '@/lib/material-video';
 import Modal from './Modal';
 import ButtonNormal from './button/ButtonNormal';
 import { Video, Plus, ArrowRight, } from 'lucide-react';
 import {useTracking} from '@/services/useTracking';
 
-export default function VideoMaterialEntry({locale,variant='search',onImage,onOpen}:{locale:string;onImage?:(url:string,preview:string)=>void;onOpen?:()=>void;variant?:'search'|'sidebar'|'hero'}) {
+import {useVideoTaskExperiment} from '@/lib/use-video-task-experiment';
+
+export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,autoSettings=true}:{locale:string;onImage?:(url:string,preview:string)=>void;onOpen?:()=>void;autoSettings?:boolean;variant?:'search'|'sidebar'|'hero'}) {
   const zh=locale==='zh'; const user=useAtomValue(userAtom);const drawer=useSetAtom(drawerAtom);
   const {track}=useTracking();const epoch=useRef(0);const resumeAfterLogin=useRef(false);
   const [open,setOpen]=useState(false),[file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[seconds,setSeconds]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [selected,setSelected]=useState<VideoTask['id']|null>(null);
   const [imageMode,setImageMode]=useState(false);
   const [imageBusy,setImageBusy]=useState(false);
   const [imageUrl,setImageUrl]=useState<string|null>(null);
@@ -40,7 +43,7 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
   const [youtubeMeta,setYoutubeMeta]=useState<{duration_seconds:number;title?:string}|null>(null);
   const [uploaded,setUploaded]=useState<{video_id:string;blob_url:string}|null>(null);
   const event=(stage:string)=>track({contentId:`material-video:${stage}`,contentType:'menu_link',actionType:'click'});
-  const close=()=>{setImageMode(false);discardImage();resumeAfterLogin.current=false;epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
+  const close=()=>{setSelected(null);setImageMode(false);discardImage();resumeAfterLogin.current=false;epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
   useEffect(()=>{if(!open)return;const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);
   useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
   useEffect(()=>{epoch.current++;discardImage();uploadedOwner.current=undefined;setUploaded(null);setBusy(false);if(!resumeAfterLogin.current){setFile(null);setPreview('');setSeconds(0);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);setError('');setImageMode(false);setOpen(false);}if(user?.user_id&&resumeAfterLogin.current){resumeAfterLogin.current=false;setOpen(true);event("auth-resumed");}},[user?.user_id]);
@@ -90,20 +93,20 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
     finally{if(version===epoch.current)setBusy(false);}
   };
   const proceed=()=>{
-    if(!uploaded||!user?.user_id||uploadedOwner.current!==user.user_id||!Number.isFinite(seconds)||seconds<=0)return;
-    try{sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:user.user_id,videoId:uploaded.video_id,url:uploaded.blob_url,seconds,task:null,hasAudio:inputMode==='camera'?recordAudio:undefined,createdAt:Date.now()}));}
+    if((!autoSettings&&!selected)||!uploaded||!user?.user_id||uploadedOwner.current!==user.user_id||!Number.isFinite(seconds)||seconds<=0)return;
+    try{sessionStorage.setItem(MATERIAL_KEY,JSON.stringify({entry:'material',owner:user.user_id,videoId:uploaded.video_id,url:uploaded.blob_url,seconds,task:autoSettings?null:selected,hasAudio:inputMode==='camera'?recordAudio:undefined,createdAt:Date.now()}));}
     catch{setError(zh?'浏览器无法保留素材，请允许站点存储后重试。':'Browser storage is unavailable. Enable site storage and retry.');return;}
     event('handoff:settings');window.dispatchEvent(new CustomEvent("curify-material-ready",{detail:{file}}));close();
   };
   useEffect(()=>{
-    if(open&&!imageMode&&uploaded&&seconds>0)proceed();
-  },[open,imageMode,uploaded,seconds,user?.user_id]);
+    if(autoSettings&&open&&!imageMode&&uploaded&&seconds>0)proceed();
+  },[autoSettings,open,imageMode,uploaded,seconds,user?.user_id]);
   return <>
     <button type="button" aria-label={onImage?(zh?'添加视频或图片':'Add video or image'):variant==='hero'?(zh?'开始视频任务':'Start video task'):variant==='sidebar'?(zh?'开始视频项目':'Start video project'):(zh?'添加视频素材':'Add video material')} title={onImage?(zh?'添加视频或图片':'Add video or image'):(zh?'开始视频项目':'Start video project')} onClick={()=>{onOpen?.();setOpen(true);event(variant==='sidebar'?'open:sidebar':variant==='hero'?'open:hero':'open');}} className={variant==='hero'?"inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-purple-700":variant==='sidebar'?"group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-blue-600 transition-colors hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500":"absolute right-11 cursor-pointer rounded-full p-2 text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-500"}>
       {variant==='hero'?<><Video size={18} aria-hidden="true"/>{zh?'开始视频任务':'Start video task'}</>:variant==='sidebar'?<span className="relative" aria-hidden="true"><Video size={28}/><Plus size={12} strokeWidth={3} className="absolute left-[4px] top-[8px]"/></span>:<span aria-hidden className="text-xl leading-none">＋</span>}
       {variant==='sidebar'&&<span className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg bg-neutral-900 px-3 py-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{zh?'开始视频项目':'Start video project'}</span>}
     </button>
-    {open&&<Modal title={zh?'添加素材':'Add media'} open={open} onClose={close}>
+    {open&&<Modal title={zh?'添加素材':'Add media'} open={open} onClose={()=>close()}>
       {onImage && <div className="mb-4 flex gap-1 rounded-xl bg-neutral-100 p-1">
         {[false,true].map(isImage=><button key={String(isImage)} type="button" disabled={busy||imageBusy}
           aria-pressed={imageMode===isImage}
@@ -142,11 +145,17 @@ export default function VideoMaterialEntry({locale,variant='search',onImage,onOp
       {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>{resumeAfterLogin.current=true;setOpen(false);drawer('signin');}} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
       {!uploaded&&file&&!busy&&error&&user?.user_id&&<ButtonNormal onClick={()=>void upload()} className="mt-4 w-full">{zh?'重试上传':'Retry upload'}</ButtonNormal>}
       {uploaded&&<>
-        <p role="status" className="mt-4 text-sm text-neutral-600">{seconds>0?(zh?'正在打开任务设置…':'Opening task settings…'):(zh?'正在读取视频时长…':'Reading video duration…')}</p>
-        {error&&<ButtonNormal disabled={seconds<=0} onClick={proceed} className="mt-5 flex w-full items-center justify-center gap-2">{zh?'重试打开设置':'Retry opening settings'}<ArrowRight size={16} aria-hidden="true" /></ButtonNormal>}
+        <p role="status" className="mt-4 text-sm text-neutral-600">{seconds>0?(autoSettings?(zh?'正在打开任务设置…':'Opening task settings…'):(zh?'选择任务':'Choose a task')):(zh?'正在读取视频时长…':'Reading video duration…')}</p>
+        {!autoSettings&&<div className="mt-4 grid gap-2">{VIDEO_TASKS.map(t=><button type="button" key={t.id} aria-pressed={selected===t.id} onClick={()=>setSelected(t.id)} className="rounded-xl border border-neutral-300 p-3 text-left text-sm aria-pressed:border-blue-600 aria-pressed:bg-blue-50">{zh?t.zh:t.en}</button>)}</div>}
+        {(error||!autoSettings)&&<ButtonNormal disabled={seconds<=0||(!autoSettings&&!selected)} onClick={proceed} className="mt-5 flex w-full items-center justify-center gap-2">{autoSettings?(zh?'重试打开设置':'Retry opening settings'):(zh?'继续设置与报价':'Continue to settings and quote')}<ArrowRight size={16} aria-hidden="true" /></ButtonNormal>}
       </>}
       {error&&<p role="alert" className="mt-3 text-red-600">{error}</p>}
       </div>
     </Modal>}
   </>;
+}
+
+export default function VideoMaterialEntry(props: Parameters<typeof VideoMaterialEntryV2>[0]) {
+  const experiment=useVideoTaskExperiment();
+  return <VideoMaterialEntryV2 {...props} autoSettings={experiment.assignment.variant==='treatment'} onOpen={()=>{experiment.expose(props.variant==='hero'?'homepage':props.variant==='sidebar'?'sidebar':'plus');props.onOpen?.();}}/>;
 }

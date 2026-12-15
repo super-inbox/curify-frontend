@@ -2,7 +2,7 @@ import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/reac
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {Provider,createStore} from 'jotai';
 import {clientMountedAtom,userAtom} from '@/app/atoms/atoms';
-import VideoMaterialEntry from '../VideoMaterialEntry';
+import {VideoMaterialEntryV2 as VideoMaterialEntry} from '../VideoMaterialEntry';
 import {MATERIAL_KEY} from '@/lib/material-video';
 const m=vi.hoisted(()=>({upload:vi.fn(),metadata:vi.fn(),youtube:vi.fn(),push:vi.fn(),track:vi.fn()}));
 const imageUpload=vi.hoisted(()=>vi.fn());

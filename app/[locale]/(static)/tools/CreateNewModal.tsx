@@ -30,11 +30,13 @@ import type { SubtitleFormat, AudioOption } from "@/types/projects";
 import type { BackendJobType } from "@/types/projects";
 import { getJobUiConfig, estimateJobCost, ASL_VOICEOVER_CREDITS_PER_MINUTE } from "@/lib/create-job-ui";
 import toast from "react-hot-toast";
+import LegacyCreateNewModal from "./LegacyCreateNewModal";
+import {useVideoTaskExperiment, trackVideoTaskEvent} from "@/lib/use-video-task-experiment";
 import { Hand, Captions, Languages } from "lucide-react";
 
 const TASK_ICONS = { asl: Hand, subtitles: Captions, dubbing: Languages };
 
-export default function CreateNewModal() {
+export function CreateNewModalV2() {
   const router = useRouter();
   const zh = useLocale() === "zh";
   const { trackAction } = useTracking();
@@ -373,6 +375,7 @@ export default function CreateNewModal() {
       
       trackTaskStage("attempt");
       const newProject = await projectService.createProject(payload);
+      trackVideoTaskEvent("created", "treatment", {job_type});
       trackTaskStage("accepted");
       rememberTaskProject(newProject.project_id);
       if (materialTask && user?.user_id) {
@@ -757,4 +760,16 @@ export default function CreateNewModal() {
       </Modal>
     </>
   );
+}
+
+export default function CreateNewModal() {
+  const [modalState]=useAtom(modalAtom);
+  const experiment=useVideoTaskExperiment();
+  useEffect(()=>{
+    if(!experiment.ready)return;
+    if(modalState==='add')experiment.expose('tool');
+    if(modalState==='setting')trackVideoTaskEvent('settings',experiment.assignment.variant,{...experiment.assignment});
+  },[modalState,experiment.ready]);
+  if(!experiment.ready)return null;
+  return experiment.assignment.variant==='treatment'?<CreateNewModalV2/>:<LegacyCreateNewModal/>;
 }
