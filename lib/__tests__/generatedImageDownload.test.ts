@@ -16,7 +16,7 @@ it('serves only a bounded image attachment and never follows upstream redirects'
  expect(fetch).toHaveBeenCalledWith(expect.any(URL),expect.objectContaining({redirect:'error'}));
 });
 it('does not save HTML or oversized upstream responses',async()=>{
- for(const headers of [{'content-type':'text/html'},{'content-type':'image/jpeg','content-length':String(13*1024*1024)}]){
+ for(const headers of [{'content-type':'text/html'},{'content-type':'image/jpeg','content-length':String(13*1024*1024)}] as Record<string,string>[]){
   vi.stubGlobal('fetch',vi.fn(async()=>new Response('no',{headers})));
   expect((await GET(new Request('https://www.curify-ai.com/api/generated-image-download?url='+encodeURIComponent('https://storage.googleapis.com/curify-static/images/nano_insp/card.jpg')))).status).toBe(502);
  }
