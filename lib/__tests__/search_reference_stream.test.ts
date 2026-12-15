@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
 import {createProgressiveResultCache} from '../progressiveResultCache';
-import {consumeReferenceResponse} from '../searchReferenceStream';
+import {consumeReferenceResponse,referenceFailureReason} from '../searchReferenceStream';
 const direction={kind:'web_reference',template_id:'web-1',title:'人体结构',params:{},reason:'',confidence:1};
 it('fans out in-flight candidates, replays history to a late subscriber and caches final results',async()=>{
  const cache=createProgressiveResultCache<any>(10000,5);let emit!:(v:any)=>void;let finish!:(v:any[])=>void;let calls=0;
@@ -50,4 +50,20 @@ it('streams real stage counts without waiting for completion',async()=>{
  const progress={stage:'reviewing',pages:3,images:2,reviewed:1,approved:1};const seen:any[]=[];
  const response=new Response(JSON.stringify({type:'progress',progress})+'\n'+JSON.stringify({type:'done'})+'\n',{headers:{'content-type':'application/x-ndjson'}});
  await consumeReferenceResponse(response,()=>{},undefined,p=>seen.push(p));expect(seen).toEqual([progress]);
+});
+
+it('preserves bounded server failure categories after partial results without leaking messages',async()=>{
+ const seen:any[]=[];
+ for(const [reason,expected] of [['provider_quota_exhausted','provider_quota_exhausted'],['private query or credential','reference_fetch_failed']]){
+  const body=JSON.stringify({type:'reference',direction})+'\n'+JSON.stringify({type:'error',reason})+'\n';
+  try {await consumeReferenceResponse(new Response(body,{headers:{'content-type':'application/x-ndjson'}}),d=>seen.push(d));throw Error('expected failure');}
+  catch(error){expect(referenceFailureReason(error)).toBe(expected);expect(String(error)).not.toContain('private query');}
+ }
+ expect(seen).toHaveLength(2);
+});
+it('distinguishes HTTP rate limiting, client timeout and truncated streams',async()=>{
+ try {await consumeReferenceResponse(new Response('',{status:429}),()=>{});throw Error('expected failure');}
+ catch(error){expect(referenceFailureReason(error)).toBe('http_429');}
+ expect(referenceFailureReason(new DOMException('private detail','TimeoutError'))).toBe('client_timeout');
+ expect(referenceFailureReason(Error('reference_stream_truncated'))).toBe('reference_stream_truncated');
 });

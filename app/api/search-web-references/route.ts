@@ -26,7 +26,7 @@ export async function POST(request: Request) {
         send({type:'start'});
         void getSearchWebReferences(query,typeof body.locale==='string'?body.locale.slice(0,10):'en',{signal,onReference:direction=>send({type:'reference',direction}),onProgress:progress=>send({type:'progress',progress})})
           .then(()=>send({type:'done'}))
-          .catch(error=>send({type:'error',reason:searchProviderFailure(error,'reference_fetch_failed')}))
+          .catch(error=>{const reason=searchProviderFailure(error,'reference_fetch_failed');console.info('[search-web-references]',{status:'unavailable',reason});send({type:'error',reason});})
           .finally(()=>{try{controller.close();}catch{/* client left */}});
       },cancel(){detached.abort();}
     });

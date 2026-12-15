@@ -7,6 +7,7 @@ describe('provider error classification',()=>{
     [{status:429},'provider_rate_limited'],
     [{status:401},'provider_auth_failed'],
     [{name:'APIConnectionTimeoutError'},'provider_timeout'],
+    [new Error('reference_capacity'),'reference_capacity'],
     [new Error('private payload'),'retrieval_failed'],
   ])('returns a bounded reason', (error,expected)=>{
     expect(searchProviderFailure(error,'retrieval_failed')).toBe(expected);
