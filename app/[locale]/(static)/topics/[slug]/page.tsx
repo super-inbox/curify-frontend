@@ -362,7 +362,7 @@ export default async function Page({ params }: Props) {
   // its own page rather than a duplicate of the en version.
   const topicIntro = translateTopics(`topics.${slug}.intro`) || "";
 
-  const reading: IntentReading | null = slug === "mbti-enfp" && ["ru", "fr", "es"].includes(localeStr) && tTopicsRoot.has(`topics.${slug}.reading`)
+  const reading: IntentReading | null = slug === "mbti-enfp" && tTopicsRoot.has(`topics.${slug}.reading`)
     ? tTopicsRoot.raw(`topics.${slug}.reading`) as IntentReading : null;
 
   // Visual-format topics (infographic, poster, sticker, …) carry an authored

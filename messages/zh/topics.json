@@ -1335,16 +1335,52 @@
     },
     "mbti-enfp": {
       "displayName": "ENFP",
-      "title": "ENFP - 不会停止的阳光 | MBTI角色卡片",
-      "description": "极度热情和无尽好奇。探索Ghibli、Marvel、Breaking Bad等中的ENFP角色。",
-      "intro": "深入探索ENFP角色的生动世界，欣赏我们精心策划的创意AI模板画廊。因其狂热的热情和无尽的好奇心而备受赞誉，这些模板非常适合希望探索ENFP个性独特特征的创作者、教育工作者和粉丝。从引人入胜的设计到激励的提示，这个系列展示了来自吉卜力和漫威等受欢迎特许经营的多种示例。查看下面的模板和示例，激发您的想象力和创造力！",
+      "title": "ENFP 人格：含义、特点与虚构人物实例",
+      "description": "了解 ENFP 的四项偏好、优势与挑战，以及它与 INFP、ENFJ 的差异。结合人物实例理解，再制作插画角色卡。",
+      "intro": "ENFP 分别代表外向（E）、直觉（N）、情感（F）和知觉（P）偏好。这一框架关注探索可能性、与人交流、个人价值和灵活应变，并不能解释一个人的所有行为。",
       "keywords": [
         "ENFP模板",
         "创意角色卡片",
         "MBTI设计示例",
         "个性模板",
         "角色灵感"
-      ]
+      ],
+      "reading": {
+        "heading": "如何理解 ENFP 人格",
+        "intro": "ENFP 分别代表外向（E）、直觉（N）、情感（F）和知觉（P）偏好。这一框架关注探索可能性、与人交流、个人价值和灵活应变，并不能解释一个人的所有行为。",
+        "sections": [
+          {
+            "title": "优势与挑战",
+            "text": "好奇心、想象力和围绕一个想法凝聚他人，是 ENFP 的常见讨论主题。同时开展许多项目，也可能让排序和收尾变得困难。偏好新鲜事物，并不等于一定富有创造力或擅长社交。"
+          },
+          {
+            "title": "ENFP、INFP 与 ENFJ 有何不同？",
+            "text": "INFP 同样关注可能性和价值观，但更偏向内在思考。ENFJ 通常更重视达成共识后的组织安排，ENFP 则常希望保留选择空间。不能凭一次行为就确定人格类型。"
+          },
+          {
+            "title": "带着依据看虚构人物",
+            "text": "本集合包括琪琪、哈尔和蜘蛛侠。请结合具体场景比较他们的选择和关系，不要仅凭图片判断类型。生成卡片上的标签属于创作性解读，并非原作者确认的分类。"
+          },
+          {
+            "title": "把你的解读做成角色卡",
+            "text": "先选人物，记录想解释的特点，再打开下方示例、核对图中文字并修改模板。开始生成之前，可以先浏览已有示例。"
+          }
+        ],
+        "links": [
+          {
+            "label": "查看琪琪角色卡",
+            "href": "/zh/nano-template/mbti-ghibli/example/template-mbti-ghibli-kiki"
+          },
+          {
+            "label": "浏览人物实例",
+            "href": "/zh/topics/character"
+          },
+          {
+            "label": "ENFP 背景资料：Myers-Briggs（英文）",
+            "href": "https://www.themyersbriggs.com/en-US/Products-and-Services/Myers-Briggs"
+          }
+        ]
+      }
     },
     "mbti-istj": {
       "displayName": "ISTJ",

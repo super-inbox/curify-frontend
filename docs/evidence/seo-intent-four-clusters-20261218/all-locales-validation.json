@@ -1,0 +1,539 @@
+{
+  "branch": "codex/seo-intent-four-clusters-20261218",
+  "deployment_status": "remote_review_branch_not_production",
+  "locales": [
+    "en",
+    "zh",
+    "es",
+    "fr",
+    "de",
+    "ja",
+    "ko",
+    "hi",
+    "tr",
+    "ru"
+  ],
+  "focused_tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "browser": {
+    "zh_enfp_expand_collapse": "passed",
+    "ja_minato_to_itachi_same_locale": "passed",
+    "collapsed_css_line_clamp": "3",
+    "mobile_viewport_tested": false
+  },
+  "routes": [
+    {
+      "locale": "en",
+      "path": "/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "path": "/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "en",
+      "path": "/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "zh",
+      "path": "/zh/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/zh/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "zh",
+      "path": "/zh/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/zh/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "zh",
+      "path": "/zh/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/zh/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "path": "/es/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/es/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "path": "/es/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/es/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "es",
+      "path": "/es/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/es/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "fr",
+      "path": "/fr/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/fr/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "fr",
+      "path": "/fr/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "fr",
+      "path": "/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/fr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "de",
+      "path": "/de/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/de/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "de",
+      "path": "/de/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/de/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "de",
+      "path": "/de/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/de/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "path": "/ja/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ja/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "path": "/ja/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ja/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ja",
+      "path": "/ja/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ja/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ko",
+      "path": "/ko/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ko/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ko",
+      "path": "/ko/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ko/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ko",
+      "path": "/ko/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ko/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "hi",
+      "path": "/hi/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/hi/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "hi",
+      "path": "/hi/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/hi/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "hi",
+      "path": "/hi/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/hi/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "tr",
+      "path": "/tr/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/tr/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "tr",
+      "path": "/tr/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/tr/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "tr",
+      "path": "/tr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/tr/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/topics/mbti-enfp",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ru/topics/mbti-enfp",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ru/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    },
+    {
+      "locale": "ru",
+      "path": "/ru/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "status": 200,
+      "canonical": "https://www.curify-ai.com/ru/nano-template/mbti-naruto/example/template-mbti-naruto-itachi",
+      "robots": null,
+      "checks": {
+        "status_200": true,
+        "self_canonical": true,
+        "closed_details": true,
+        "four_sections": true,
+        "intro_in_ssr": true,
+        "full_text_in_ssr": true,
+        "no_error_shell": true
+      },
+      "passed": true
+    }
+  ]
+}

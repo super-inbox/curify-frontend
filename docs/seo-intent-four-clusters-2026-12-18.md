@@ -6,18 +6,18 @@ Branch: `codex/seo-intent-four-clusters-20261218`, based on frontend main `3a96b
 
 | Scope | Confirmed gap | Delivery |
 |---|---|---|
-| ENFP actual Web owners | RU606 / FR383 / ES333 impressions on the same refreshed window; existing prose was hidden gallery marketing, while competing results lead with meaning and traits | Visible localized H1/definition/strengths and difficulties, ENFP vs INFP/ENFJ, fictional-card interpretation, existing Kiki/card-collection links and per-language MBTI references. Only these three locales on mbti-enfp gain reading content; no new type URLs, FAQ markup or English-only redirect |
-| Minato / Itachi | Existing card pages answer creation rather than reading; Minato card uses INFJ, Itachi card INTJ, while published fan readings differ | Two existing EN example pages now lead with story-grounded analysis and sourced alternative readings, plus reciprocal comparison links. Original card labels remain explicit; no claim that official story evidence establishes MBTI type. Metadata now describes the actual analysis |
+| ENFP actual Web owners | RU606 / FR383 / ES333 impressions on the same refreshed window; existing prose was hidden gallery marketing, while competing results lead with meaning and traits | Visible localized H1/definition/strengths and difficulties, ENFP vs INFP/ENFJ, fictional-card interpretation, existing Kiki/card-collection links and per-language MBTI references. Initial delivery covered these three locales; the requested follow-up now covers all ten supported locales. No new type URLs, FAQ markup or English-only redirect |
+| Minato / Itachi | Existing card pages answer creation rather than reading; Minato card uses INFJ, Itachi card INTJ, while published fan readings differ | Two existing example pages now lead with story-grounded analysis and sourced alternative readings in all ten supported locales, plus same-language reciprocal comparison links. Original card labels remain explicit; no claim that official story evidence establishes MBTI type. Metadata now describes the actual analysis |
 | Outfit styles | Existing free picker is functional, but title/snippet advertised a generic lookbook; logs are too sparse to prove use | Title/description and instructions distinguish free style/palette/outfit selection from photo generation at displayed credit pricing. Actual random pick → Use this style → Outfit Styles field checked twice. Reused component, parameters and tracking keys; no second picker |
 | Moodboard | The DE owner is self-canonical but had mostly English authored copy and English field/prompt labels; broad keyword rank~32 is not a top-blue-link CTR opportunity | DE title/body/use steps/example prompts, Raumtyp/placeholder and generation prompt translated. EN copy explains actual photo→concept-board output. Both pages retain independent self canonicals; no forced DE→EN redirect. Clear output boundary: a concept image, not an editable shopping/3D canvas |
 
-Minato is one reading trial with Itachi comparison, not a new blog series. RU/FR/ES are the highest Web owners; the Japanese Image cluster remains separate and was not batch-edited.
+Minato is one reading trial with Itachi comparison, not a new blog series. RU/FR/ES are the highest Web owners; the Japanese Image cluster remains a separate measurement cohort. The follow-up adds Japanese reading content without claiming Image search adoption or gains.
 
 ## Usage check
 
 Read-only production-database aggregate for UTC 11/19 through 12/18 exclusive; known test accounts and their sessions excluded, obvious bots filtered. Three page events across three recorded sessions, one other interaction; no fashion-style:pick/use rows. Tracking stores paths, so browser origin and anonymous development/self-visits cannot be completely distinguished. These counts are event coverage, not verified independent people, complete visits, Google conversions or proof of zero actual use. Current local browser tests occurred after the query cutoff and are not in this window. No user identifiers exported. Existing pick/use keys are retained for follow-up.
 
-## Validation
+## Initial validation (20d319a4)
 
 - Eight focused tests passed: localized reading is visible server HTML; linked examples exist; unrelated locale/example scope stays empty; card labels and reciprocal links; EN/DE canonical/index contract; required room image and unchanged space_type placeholder; free-versus-credit outfit wording.
 - TypeScript `--noEmit --incremental false` exit0; `git diff --check` passed.
@@ -48,4 +48,14 @@ Expected value is strongest where the answer was absent (ENFP reading and Minato
 
 ## Reading disclosure refinement
 
-ENFP authored reading currently covers RU/FR/ES, and Minato/Itachi analysis EN only; other locales retain their original content. Reading blocks now use a native details disclosure: title and up to three intro lines visible by default, localized expand/collapse labels, full sections/source links in server HTML. Browser French expand/collapse checked. No client-only fetch or new locale coverage implied.
+At f0b61702, coverage was ENFP RU/FR/ES and Minato/Itachi EN. That coverage limit is superseded by the all-language follow-up below. The native details component is unchanged: title and up to three intro lines, localized expand/collapse labels, full sections and sources in server HTML.
+
+## All-supported-language follow-up
+
+- ENFP topic and both existing Naruto example pages now have authored explanations in EN, ZH, ES, FR, DE, JA, KO, HI, TR and RU (30 page variants). Existing RU/FR/ES ENFP prose and English Naruto analysis are retained; missing locales are translated from the same analytical scope.
+- Topic H1/description and character title/description/metaDescription match the local reading. Original illustrated labels remain Minato INFJ and Itachi INTJ; alternative fan typings remain interpretations, not official classifications.
+- Internal reading links retain the current language (English stays unprefixed). External story/fan references are preserved. New ENFP reference labels explicitly identify English source material where applicable; no invented localized source URLs.
+- Locale selection is server-side and returns no reading for unsupported locales, unrelated templates or unknown IDs. Full text remains in SSR with four sections per reading, not an English fallback or a client-only fetch. Shared disclosure CSS and template styles were not changed.
+- Validation: 20 focused tests passed; TypeScript check passed; all 30 local canonical routes returned HTTP200, self canonicals, closed details, four sections and complete intro/body in SSR, without an error shell. Evidence: `docs/evidence/seo-intent-four-clusters-20261218/all-locales-validation.json`.
+- Real browser checks: Chinese ENFP expands and collapses; Japanese Minato comparison opens Japanese Itachi, whose reading starts closed. Computed collapsed `-webkit-line-clamp` is 3. These are representative interaction checks, not 30 separate browser sessions or a mobile viewport test.
+- Review branch only. Production deployment, Google recrawl/adoption and traffic effects remain unverified; do not start or close benefit-review windows based on this push.

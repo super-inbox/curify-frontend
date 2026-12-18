@@ -170,16 +170,52 @@
     },
     "mbti-enfp": {
       "displayName": "ENFP",
-      "title": "ENFP — The Sunshine That Won't Stop | MBTI Character Cards",
-      "description": "Wildly enthusiastic and endlessly curious. Explore ENFP characters across Ghibli, Marvel, Breaking Bad, and more.",
-      "intro": "Dive into the vibrant world of ENFP characters with our curated gallery of creative AI templates. Celebrated for their wild enthusiasm and boundless curiosity, these templates are perfect for creators, educators, and fans looking to explore the unique traits of ENFP personalities. From captivating designs to inspiring prompts, this collection showcases a variety of examples across beloved franchises like Ghibli and Marvel. Check out the templates and examples below to spark your imagination and creativity!",
+      "title": "ENFP: Meaning, Traits & Fictional Character Examples",
+      "description": "Understand ENFP preferences, strengths and challenges, and differences from INFP and ENFJ. Explore character examples and create an illustrated card.",
+      "intro": "ENFP stands for Extraversion (E), Intuition (N), Feeling (F) and Perceiving (P). These preferences describe an interest in possibilities, conversation, personal values and flexibility; they do not explain every behavior of an individual.",
       "keywords": [
         "ENFP templates",
         "creative character cards",
         "MBTI design examples",
         "personality templates",
         "character inspiration"
-      ]
+      ],
+      "reading": {
+        "heading": "Understanding the ENFP personality",
+        "intro": "ENFP stands for Extraversion (E), Intuition (N), Feeling (F) and Perceiving (P). These preferences describe an interest in possibilities, conversation, personal values and flexibility; they do not explain every behavior of an individual.",
+        "sections": [
+          {
+            "title": "Strengths and challenges",
+            "text": "Curiosity, imagination and bringing people together around an idea are common ENFP themes. Starting many projects can make prioritizing and finishing harder. A preference for novelty does not guarantee creativity or social skill."
+          },
+          {
+            "title": "ENFP, INFP or ENFJ?",
+            "text": "INFP shares an interest in possibilities and values but favors inward reflection. ENFJ tends to seek agreed structure; ENFP often prefers keeping options open. One isolated behavior cannot settle a personality type."
+          },
+          {
+            "title": "Read fictional characters critically",
+            "text": "The collection includes Kiki, Howl and Spider-Man. Compare their choices and relationships in specific scenes rather than inferring a type from a picture. Labels on generated cards are creative interpretations, not classifications confirmed by the original authors."
+          },
+          {
+            "title": "Turn your interpretation into a card",
+            "text": "Choose a character and note the traits you want to explain. Open an example below, check its captions and adapt the template. You can browse examples before starting a generation."
+          }
+        ],
+        "links": [
+          {
+            "label": "View Kiki’s card",
+            "href": "/nano-template/mbti-ghibli/example/template-mbti-ghibli-kiki"
+          },
+          {
+            "label": "Explore character examples",
+            "href": "/topics/character"
+          },
+          {
+            "label": "ENFP background: Myers-Briggs (English)",
+            "href": "https://www.themyersbriggs.com/en-US/Products-and-Services/Myers-Briggs"
+          }
+        ]
+      }
     },
     "mbti-istj": {
       "displayName": "ISTJ",

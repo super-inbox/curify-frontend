@@ -1335,16 +1335,52 @@
     },
     "mbti-enfp": {
       "displayName": "ENFP",
-      "title": "ENFP — Durmaksızın Güneş Işığı | MBTI Karakter Kartları",
-      "description": "Son derece hevesli ve sonsuz meraklı. Ghibli, Marvel, Breaking Bad ve daha fazlasındaki ENFP karakterlerini keşfedin.",
-      "intro": "ENFP karakterlerinin canlı dünyasına, yaratıcı AI şablonlarımızın derlenmiş galerisi ile dalın. Vahşi coşkuları ve sınırsız merakları ile tanınan bu şablonlar, ENFP kişiliklerinin benzersiz özelliklerini keşfetmek isteyen yaratıcılar, eğitimciler ve hayranlar için mükemmeldir. Büyüleyici tasarımlardan ilham verici önerilere kadar, bu koleksiyon Ghibli ve Marvel gibi sevilen serilerdeki çeşitli örnekleri sergiliyor. Hayal gücünüzü ve yaratıcılığınızı ateşlemek için aşağıdaki şablonları ve örnekleri kontrol edin!",
+      "title": "ENFP: Anlamı, Özellikleri ve Kurgu Karakter Örnekleri",
+      "description": "ENFP tercihlerini, güçlü yanlarını, zorluklarını ve INFP ile ENFJ’den farklarını öğrenin. Karakter örneklerini inceleyip resimli bir kart oluşturun.",
+      "intro": "ENFP; dışadönüklük (E), sezgi (N), hissetme (F) ve algılama (P) tercihlerini ifade eder. Olasılıkları keşfetme, iletişim, kişisel değerler ve esneklik üzerine bir çerçevedir; bir kişinin her davranışını açıklamaz.",
       "keywords": [
         "ENFP şablonları",
         "yaratıcı karakter kartları",
         "MBTI tasarım örnekleri",
         "kişilik şablonları",
         "karakter ilhamı"
-      ]
+      ],
+      "reading": {
+        "heading": "ENFP kişiliğini anlamak",
+        "intro": "ENFP; dışadönüklük (E), sezgi (N), hissetme (F) ve algılama (P) tercihlerini ifade eder. Olasılıkları keşfetme, iletişim, kişisel değerler ve esneklik üzerine bir çerçevedir; bir kişinin her davranışını açıklamaz.",
+        "sections": [
+          {
+            "title": "Güçlü yanlar ve zorluklar",
+            "text": "Merak, hayal gücü ve insanları bir fikir etrafında toplamak yaygın ENFP temalarıdır. Birçok projeye aynı anda başlamak, önceliklendirmeyi ve işleri bitirmeyi zorlaştırabilir. Yeniliği sevmek, yaratıcılığı veya sosyal beceriyi garanti etmez."
+          },
+          {
+            "title": "ENFP, INFP veya ENFJ?",
+            "text": "INFP de olasılıklara ve değerlere önem verir ancak içsel düşünmeyi daha çok tercih eder. ENFJ genellikle üzerinde uzlaşılmış bir yapı ararken ENFP seçenekleri açık tutmayı tercih edebilir. Tek bir davranış kişilik tipini belirlemeye yetmez."
+          },
+          {
+            "title": "Kurgu karakterleri eleştirel okuyun",
+            "text": "Koleksiyonda Kiki, Howl ve Spider-Man bulunur. Bir resimden tip çıkarmak yerine belirli sahnelerdeki kararlarını ve ilişkilerini karşılaştırın. Üretilen kartlardaki etiketler yaratıcı yorumlardır; asıl yazarların onayladığı sınıflandırmalar değildir."
+          },
+          {
+            "title": "Yorumunuzu bir karta dönüştürün",
+            "text": "Bir karakter seçip açıklamak istediğiniz özellikleri not edin. Aşağıdan bir örnek açın, açıklamalarını kontrol edip şablonu uyarlayın. Üretime başlamadan önce örnekleri gezebilirsiniz."
+          }
+        ],
+        "links": [
+          {
+            "label": "Kiki’nin kartını gör",
+            "href": "/tr/nano-template/mbti-ghibli/example/template-mbti-ghibli-kiki"
+          },
+          {
+            "label": "Karakter örneklerini keşfet",
+            "href": "/tr/topics/character"
+          },
+          {
+            "label": "ENFP kaynağı: Myers-Briggs (İngilizce)",
+            "href": "https://www.themyersbriggs.com/en-US/Products-and-Services/Myers-Briggs"
+          }
+        ]
+      }
     },
     "mbti-istj": {
       "displayName": "ISTJ",

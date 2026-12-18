@@ -1335,16 +1335,52 @@
     },
     "mbti-enfp": {
       "displayName": "ENFP",
-      "title": "ENFP — Der Sonnenschein, der nicht aufhört | MBTI-Charakterkarten",
-      "description": "Wild enthusiastisch und unendlich neugierig. Erkunde ENFP-Charaktere aus Ghibli, Marvel, Breaking Bad und mehr.",
-      "intro": "Tauchen Sie ein in die lebendige Welt der ENFP-Charaktere mit unserer kuratierten Galerie kreativer KI-Schablonen. Berühmt für ihre wilde Begeisterung und grenzenlose Neugier sind diese Schablonen perfekt für Kreative, Pädagogen und Fans, die die einzigartigen Eigenschaften von ENFP-Persönlichkeiten erkunden möchten. Von fesselnden Designs bis hin zu inspirierenden Anregungen zeigt diese Sammlung eine Vielzahl von Beispielen aus beliebten Franchises wie Ghibli und Marvel. Entdecken Sie die Schablonen und Beispiele unten, um Ihre Vorstellungskraft und Kreativität zu entfachen!",
+      "title": "ENFP: Bedeutung, Eigenschaften und Figurenbeispiele",
+      "description": "ENFP verstehen: Präferenzen, Stärken, Herausforderungen und Unterschiede zu INFP und ENFJ. Figuren erkunden und eine illustrierte Karte gestalten.",
+      "intro": "ENFP steht für Extraversion (E), Intuition (N), Fühlen (F) und Wahrnehmen (P). Die Präferenzen beschreiben Interesse an Möglichkeiten, Austausch, persönlichen Werten und Flexibilität; sie erklären nicht jedes Verhalten eines Menschen.",
       "keywords": [
         "ENFP-Schablonen",
         "kreative Charakterkarten",
         "MBTI-Designbeispiele",
         "Persönlichkeitsschablonen",
         "Charakterinspiration"
-      ]
+      ],
+      "reading": {
+        "heading": "Die ENFP-Persönlichkeit verstehen",
+        "intro": "ENFP steht für Extraversion (E), Intuition (N), Fühlen (F) und Wahrnehmen (P). Die Präferenzen beschreiben Interesse an Möglichkeiten, Austausch, persönlichen Werten und Flexibilität; sie erklären nicht jedes Verhalten eines Menschen.",
+        "sections": [
+          {
+            "title": "Stärken und Herausforderungen",
+            "text": "Neugier, Fantasie und die Fähigkeit, Menschen für eine Idee zu gewinnen, sind typische ENFP-Themen. Viele gleichzeitig begonnene Projekte können Prioritäten und Abschlüsse erschweren. Eine Vorliebe für Neues garantiert weder Kreativität noch soziale Kompetenz."
+          },
+          {
+            "title": "ENFP, INFP oder ENFJ?",
+            "text": "INFP teilt das Interesse an Möglichkeiten und Werten, bevorzugt aber eher innere Reflexion. ENFJ strebt häufiger eine gemeinsam vereinbarte Struktur an; ENFP hält sich oft lieber Optionen offen. Einzelnes Verhalten reicht zur Einordnung nicht aus."
+          },
+          {
+            "title": "Fiktive Figuren kritisch lesen",
+            "text": "Die Sammlung enthält Kiki, Howl und Spider-Man. Vergleiche Entscheidungen und Beziehungen in konkreten Szenen, statt einen Typ aus einem Bild abzuleiten. Die Kürzel auf generierten Karten sind kreative Deutungen, keine von den Urhebern bestätigten Einstufungen."
+          },
+          {
+            "title": "Aus deiner Deutung eine Karte gestalten",
+            "text": "Wähle eine Figur und notiere die Eigenschaften, die du erklären möchtest. Öffne unten ein Beispiel, prüfe die Beschriftungen und passe die Vorlage an. Du kannst Beispiele ansehen, bevor du eine Generierung startest."
+          }
+        ],
+        "links": [
+          {
+            "label": "Kikis Karte ansehen",
+            "href": "/de/nano-template/mbti-ghibli/example/template-mbti-ghibli-kiki"
+          },
+          {
+            "label": "Figurenbeispiele entdecken",
+            "href": "/de/topics/character"
+          },
+          {
+            "label": "ENFP-Hintergrund: Myers-Briggs (Englisch)",
+            "href": "https://www.themyersbriggs.com/en-US/Products-and-Services/Myers-Briggs"
+          }
+        ]
+      }
     },
     "mbti-istj": {
       "displayName": "ISTJ",

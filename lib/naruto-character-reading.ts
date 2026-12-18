@@ -1,5 +1,15 @@
 import type { IntentReading } from "@/app/[locale]/_components/IntentReadingSection";
 
+import zh from "@/messages/zh/naruto-reading.json";
+import fr from "@/messages/fr/naruto-reading.json";
+import es from "@/messages/es/naruto-reading.json";
+import de from "@/messages/de/naruto-reading.json";
+import ru from "@/messages/ru/naruto-reading.json";
+import ja from "@/messages/ja/naruto-reading.json";
+import ko from "@/messages/ko/naruto-reading.json";
+import hi from "@/messages/hi/naruto-reading.json";
+import tr from "@/messages/tr/naruto-reading.json";
+
 const ROOT = "/nano-template/mbti-naruto/example/";
 const readings: Record<string, IntentReading> = {
   "template-mbti-naruto-Minato-Namikaze": {
@@ -34,6 +44,13 @@ const readings: Record<string, IntentReading> = {
   },
 };
 
+// Server-side locale lookup; never substitute English analysis for a missing locale.
+const localizedReadings: Record<string, Record<string, IntentReading>> = {
+  en: readings, zh, es, fr, de, ja, ko, hi, tr, ru,
+};
+
 export function getNarutoCharacterReading(locale: string, slug: string, id: string): IntentReading | null {
-  return locale === "en" && slug === "mbti-naruto" ? readings[id] ?? null : null;
+  if (slug !== "mbti-naruto" || !Object.hasOwn(localizedReadings, locale)) return null;
+  const localized = localizedReadings[locale];
+  return Object.hasOwn(localized, id) ? localized[id] : null;
 }
