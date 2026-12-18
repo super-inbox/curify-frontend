@@ -1,0 +1,186 @@
+{
+  "base_sha": "3a96bc325db0edfa58683f771c3b79d2225bcc6d",
+  "branch": "codex/seo-intent-four-clusters-20261218",
+  "production_deployment": "not deployed; no main merge",
+  "unit_tests": "8 passed",
+  "typescript": "tsc --noEmit --incremental false, exit 0",
+  "http": {
+    "/ru/topics/mbti-enfp": {
+      "status": 200,
+      "seconds": 47.94,
+      "title": [
+        "ENFP: тип личности, черты и примеры персонажей | Curify Studio"
+      ],
+      "h1": [
+        "ENFP: тип личности, черты и примеры персонажей"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/ru/topics/mbti-enfp\"/>"
+      ],
+      "robots": [],
+      "error_shell": false,
+      "reading_heading": [
+        "Смотреть ещё",
+        "Как понимать тип ENFP",
+        "Нужен полный набор ENFP, а не только один?",
+        "Шаблоны"
+      ],
+      "free_picker": false
+    },
+    "/fr/topics/mbti-enfp": {
+      "status": 200,
+      "seconds": 47.97,
+      "title": [
+        "ENFP : signification, traits et exemples de personnages | Curify Studio"
+      ],
+      "h1": [
+        "ENFP : signification, traits et exemples de personnages"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/fr/topics/mbti-enfp\"/>"
+      ],
+      "robots": [],
+      "error_shell": false,
+      "reading_heading": [
+        "Explorer plus",
+        "Comprendre la personnalité ENFP",
+        "Besoin de l&#x27;ensemble complet de ENFP, pas juste d&#x27;un ?",
+        "Modèles"
+      ],
+      "free_picker": false
+    },
+    "/es/topics/mbti-enfp": {
+      "status": 200,
+      "seconds": 0.86,
+      "title": [
+        "ENFP: significado, rasgos y ejemplos de personajes | Curify Studio"
+      ],
+      "h1": [
+        "ENFP: significado, rasgos y ejemplos de personajes"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/es/topics/mbti-enfp\"/>"
+      ],
+      "robots": [],
+      "error_shell": false,
+      "reading_heading": [
+        "Explorar más",
+        "Cómo interpretar la personalidad ENFP",
+        "¿Necesitas todo el conjunto de ENFP, no solo uno?",
+        "Plantillas"
+      ],
+      "free_picker": false
+    },
+    "/en/nano-template/personal-fashion-outfit-style-variations": {
+      "status": 200,
+      "seconds": 3.5,
+      "title": [
+        "Outfit Style Generator: Free Style Ideas &amp; Photo Looks | Curify Studio"
+      ],
+      "h1": [
+        "Outfit Style Generator: Free Style Ideas & Photo Looks"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/nano-template/personal-fashion-outfit-style-variations\"/>"
+      ],
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "error_shell": false,
+      "reading_heading": [
+        "Fashion genre generator",
+        "More templates for your next creation",
+        "Explore More",
+        "About this template",
+        "Need the whole Outfit Style Variations Lookbook set, not just one?",
+        "Search ideas to create"
+      ],
+      "free_picker": true
+    },
+    "/de/nano-template/interior-design-mood-board-generator": {
+      "status": 200,
+      "seconds": 3.84,
+      "title": [
+        "Moodboard erstellen: KI-Ideen für deine Einrichtung | Curify Studio"
+      ],
+      "h1": [
+        "Moodboard erstellen: KI-Ideen für deine Einrichtung"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/de/nano-template/interior-design-mood-board-generator\"/>"
+      ],
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "error_shell": false,
+      "reading_heading": [
+        "Andere Nano-Templates",
+        "Explore More",
+        "About this template",
+        "Brauchen Sie das gesamte Interior-Moodboard Set, nicht nur eines?",
+        "Browse topics"
+      ],
+      "free_picker": false
+    },
+    "/en/nano-template/interior-design-mood-board-generator": {
+      "status": 200,
+      "seconds": 13.34,
+      "title": [
+        "Mood Board Generator — Interior Design Palettes &amp; Materials | Curify Studio"
+      ],
+      "h1": [
+        "Mood Board Generator — Interior Design Palettes & Materials"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/nano-template/interior-design-mood-board-generator\"/>"
+      ],
+      "robots": [
+        "<meta name=\"robots\" content=\"index, follow\"/>"
+      ],
+      "error_shell": false,
+      "reading_heading": [
+        "More templates for your next creation",
+        "Explore More",
+        "About this template",
+        "Need the whole Interior Design Mood Board set, not just one?",
+        "Search ideas to create"
+      ],
+      "free_picker": false
+    },
+    "/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze": {
+      "status": 200,
+      "title": [
+        "Minato MBTI: INFJ vs ENFJ — Personality &amp; Story Evidence | Curify Studio"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-Minato-Namikaze\"/>"
+      ],
+      "robots": [],
+      "reading_rendered": true,
+      "error_shell": false
+    },
+    "/nano-template/mbti-naruto/example/template-mbti-naruto-itachi": {
+      "status": 200,
+      "title": [
+        "Itachi MBTI: INTJ vs INFJ — Personality &amp; Story Evidence | Curify Studio"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://www.curify-ai.com/nano-template/mbti-naruto/example/template-mbti-naruto-itachi\"/>"
+      ],
+      "robots": [],
+      "reading_rendered": true,
+      "error_shell": false
+    }
+  },
+  "browser_checks": {
+    "enfp_ru": "visible localized H1, reading content, real Kiki/source links; desktop scrollWidth1266 <= viewport1280",
+    "naruto": "Minato reading visible; actual click to Itachi rendered the INTJ vs INFJ analysis; existing illustration and parameter surface retained",
+    "style": "Minimalist then Coastal casual copied into actual Outfit Styles field through the existing Use this style button; no generation clicked",
+    "mood_de": "German H1/body, Raumtyp and translated preview prompt visible; required photo remains"
+  },
+  "limitations": [
+    "Local dev SSR and browser verification; no all-site production build or paid image generation.",
+    "Cold /en-prefixed Naruto requests hit existing dev self-proxy compilation timeouts; warm canonical unprefixed routes verified HTTP200. No middleware change made.",
+    "Google title/image adoption, production billing and conversion lift not measured for this unmerged branch."
+  ]
+}

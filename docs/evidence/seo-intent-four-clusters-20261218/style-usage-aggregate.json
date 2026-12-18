@@ -1,0 +1,27 @@
+{
+  "window_utc": [
+    "2026-11-19",
+    "2026-12-18"
+  ],
+  "production_database": true,
+  "path_only_origin_unknown": true,
+  "known_test_users_and_their_sessions_excluded": true,
+  "no_user_identifiers_exported": true,
+  "rows": [
+    {
+      "event": "other-interaction",
+      "events": 1,
+      "sessions": 1,
+      "first_event": "2026-12-04 00:17:20.36913",
+      "last_event": "2026-12-04 00:17:20.36913"
+    },
+    {
+      "event": "page-event",
+      "events": 3,
+      "sessions": 3,
+      "first_event": "2026-11-28 04:35:52.453716",
+      "last_event": "2026-12-07 01:29:16.24091"
+    }
+  ],
+  "caveat": "Logged events only; path-only telemetry does not prove production browser origin. Anonymous self-visits, prior development visits and untracked actions cannot be fully excluded. No Google attribution or conversion claim."
+}

@@ -1,0 +1,4 @@
+import { defineConfig } from "vitest/config";
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("../", import.meta.url));
+export default defineConfig({ root, resolve: { alias: { "@": root, "server-only": `${root}/lib/__tests__/_stubs/server-only.ts` } }, esbuild: { jsx: "automatic" }, test: { environment: "node", include: ["lib/__tests__/seo-intent-four-clusters.test.tsx"], testTimeout: 20000 } });

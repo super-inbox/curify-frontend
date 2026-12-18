@@ -1,3 +1,4 @@
+import IntentReadingSection, { type IntentReading } from "@/app/[locale]/_components/IntentReadingSection";
 import CharacterCollections from "@/app/[locale]/_components/CharacterCollections";
 import { CHARACTER_COLLECTION_TEMPLATE_IDS, hasCharacterCollections } from "@/lib/character_collections";
 import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
@@ -361,6 +362,9 @@ export default async function Page({ params }: Props) {
   // its own page rather than a duplicate of the en version.
   const topicIntro = translateTopics(`topics.${slug}.intro`) || "";
 
+  const reading: IntentReading | null = slug === "mbti-enfp" && ["ru", "fr", "es"].includes(localeStr) && tTopicsRoot.has(`topics.${slug}.reading`)
+    ? tTopicsRoot.raw(`topics.${slug}.reading`) as IntentReading : null;
+
   // Visual-format topics (infographic, poster, sticker, …) carry an authored
   // `format` block → a visible rich-content body (how-to + use cases + FAQ).
   // Raw read since it's structured (arrays/objects), not a plain string.
@@ -497,10 +501,10 @@ export default async function Page({ params }: Props) {
               the fused rail — matches the inspiration-hub row pattern. Broad
               topics keep the sr-only treatment (their visible content is the
               example grid + format block). */}
-          {isNicheStyleTopic || characterHub ? (
+          {isNicheStyleTopic || characterHub || reading ? (
             <div className={characterHub ? "mb-6 w-full" : "mb-6 max-w-3xl"}>
               <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
-                {topicDisplayName}
+                {reading ? topicTitle : topicDisplayName}
               </h1>
               {topicDescription ? (
                 <p className="mt-2 text-base text-neutral-700">{topicDescription}</p>
@@ -508,7 +512,7 @@ export default async function Page({ params }: Props) {
               {/* intro kept indexable but hidden — the visible lead is the
                   description above; the fuller prose lives in the FAQ block
                   at the bottom, so we don't render two near-identical paras. */}
-              {topicIntro ? (
+              {topicIntro && !reading ? (
                 <p className={characterHub ? "mt-2 text-sm leading-6 text-neutral-600" : "sr-only whitespace-pre-line"}>{topicIntro}</p>
               ) : null}
             </div>
@@ -523,7 +527,7 @@ export default async function Page({ params }: Props) {
             </>
           )}
 
-
+          {reading && <IntentReadingSection content={reading} />}
 
         </div>
       </section>

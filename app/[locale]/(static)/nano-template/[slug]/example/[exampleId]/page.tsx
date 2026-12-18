@@ -1,3 +1,5 @@
+import IntentReadingSection from "@/app/[locale]/_components/IntentReadingSection";
+import { getNarutoCharacterReading } from "@/lib/naruto-character-reading";
 import { getCharacterCollection, hasCharacterCollections } from "@/lib/character_collections";
 import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
 import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
@@ -343,6 +345,7 @@ export default async function NanoExampleDetailPage({
   // AI" suffix stripped (those read as jargon on-page); the raw `title` still
   // drives the <title> meta / OG in generateMetadata above.
   const displayTitle = buildNanoH1(title, category || slug);
+  const characterReading = getNarutoCharacterReading(rawLocale, slug, example.id);
 
   const examplePageUrl = `${SITE_URL}/${rawLocale}/nano-template/${slug}/example/${rawExampleId}`;
 
@@ -432,6 +435,7 @@ export default async function NanoExampleDetailPage({
       </div>}
 
       {/* VerticalPageSchema — Pillar 2 ontology chip strip (example-level) */}
+      {characterReading && <IntentReadingSection content={characterReading} />}
       <VerticalAttributeChips vertical={vertical} />
 
       <section aria-label="Create and explore related images">

@@ -7043,19 +7043,19 @@
         ]
       },
       "de": {
-        "base_prompt": "（Interior Design Mood Board Generator）You are a professional interior design mood board creator. Based on the user-provided {space_type} interior design photo, generate a vertical 3:4 premium interior design mood board, matching the professional, minimalist aesthetic of the reference images. Layout: 1. Top: High-resolution photorealistic interior design render of {space_type}, Curify watermark at top left. 2. Bottom: Curated material swatches, fabric samples, color palettes, finish samples that exactly match the top design, each labeled with material/color name, plus a Design Legend/Color Palette box in bottom right. Style: Clean professional interior design aesthetic, accurate material matching, clear typography, vertical 3:4 format, 4K ultra HD, direct image generation. Subject: {space_type} Interior Design Mood Board.",
+        "base_prompt": "Erstelle aus dem hochgeladenen Referenzfoto einen hochwertigen Interior-Moodboard-Entwurf für {space_type}. Ausgabe: ein vertikales Bild im Format 3:4. Oben eine fotorealistische Raumidee, darunter dazu passende Materialmuster, Stofftexturen, Oberflächen und eine Farbpalette mit gut lesbaren deutschen Beschriftungen. Verwende ein klares, minimalistisches Raster und eine kleine Curify-Markierung oben links. Möbel und Materialien sind konzeptionelle Vorschläge; erfinde keine Produktmarken, Preise oder Bestellnummern.",
         "parameters": [
           {
             "name": "space_type",
-            "label": "Space Type",
+            "label": "Raumtyp",
             "type": "text",
             "placeholder": [
-              "Bedroom",
-              "Dining Area & Bar",
-              "Home Office",
-              "Living Room",
-              "Kitchen",
-              "Bathroom"
+              "Schlafzimmer",
+              "Essbereich und Bar",
+              "Homeoffice",
+              "Wohnzimmer",
+              "Küche",
+              "Badezimmer"
             ]
           }
         ]

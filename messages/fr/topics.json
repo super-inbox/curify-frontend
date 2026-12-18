@@ -1335,16 +1335,52 @@
     },
     "mbti-enfp": {
       "displayName": "ENFP",
-      "title": "ENFP — Le Soleil Qui Ne S'arrête Pas | Cartes de personnages MBTI",
-      "description": "Extrêmement enthousiastes et infiniment curieux. Explorez des personnages ENFP dans Ghibli, Marvel, Breaking Bad, et plus.",
-      "intro": "Plongez dans le monde vibrant des personnages ENFP avec notre galerie de modèles créatifs d'IA. Célébrés pour leur enthousiasme débordant et leur curiosité sans limites, ces modèles sont parfaits pour les créateurs, les éducateurs et les fans cherchant à explorer les traits uniques des personnalités ENFP. Des designs captivants aux incitations inspirantes, cette collection présente une variété d'exemples issus de franchises appréciées comme Ghibli et Marvel. Découvrez les modèles et exemples ci-dessous pour stimuler votre imagination et votre créativité !",
+      "title": "ENFP : signification, traits et exemples de personnages",
+      "description": "Comprendre ENFP : préférences, points forts et difficultés, différences avec INFP et ENFJ. Explorez ensuite les personnages et créez une carte illustrée.",
+      "intro": "ENFP désigne les préférences Extraversion (E), Intuition (N), Sentiment (F) et Perception (P). Ce cadre associe découverte, échanges, valeurs personnelles et souplesse ; il ne décrit pas tous les comportements d’une personne.",
       "keywords": [
         "Modèles ENFP",
         "Cartes de personnage créatives",
         "Exemples de design MBTI",
         "Modèles de personnalité",
         "Inspiration de personnage"
-      ]
+      ],
+      "reading": {
+        "heading": "Comprendre la personnalité ENFP",
+        "intro": "ENFP désigne les préférences Extraversion (E), Intuition (N), Sentiment (F) et Perception (P). Ce cadre associe découverte, échanges, valeurs personnelles et souplesse ; il ne décrit pas tous les comportements d’une personne.",
+        "sections": [
+          {
+            "title": "Points forts et difficultés",
+            "text": "La curiosité, l’imagination et la capacité à entraîner les autres autour d’une idée sont des thèmes ENFP. Multiplier les projets peut aussi compliquer les priorités et leur réalisation. Une préférence pour la nouveauté ne garantit ni créativité ni talent relationnel."
+          },
+          {
+            "title": "ENFP, INFP ou ENFJ ?",
+            "text": "INFP partage l’attention aux possibilités et aux valeurs, mais privilégie davantage la réflexion intérieure. ENFJ tend à rechercher une organisation convenue ; ENFP préfère souvent garder plusieurs options ouvertes. Un comportement isolé ne suffit pas pour trancher."
+          },
+          {
+            "title": "Lire les personnages avec recul",
+            "text": "La collection comprend Kiki, Howl et Spider-Man. Comparez leurs choix et leurs relations dans des scènes précises, plutôt que de déduire un type d’une image. Les codes sur les cartes générées sont des interprétations créatives, pas des classifications confirmées par leurs auteurs."
+          },
+          {
+            "title": "Créer une carte à partir de votre lecture",
+            "text": "Choisissez un personnage et notez les traits que vous souhaitez expliquer. Ouvrez ensuite un exemple ci-dessous, vérifiez ses légendes puis adaptez le modèle. Vous pouvez parcourir les exemples avant de lancer une génération."
+          }
+        ],
+        "links": [
+          {
+            "label": "Voir la carte de Kiki",
+            "href": "/fr/nano-template/mbti-ghibli/example/template-mbti-ghibli-kiki"
+          },
+          {
+            "label": "Explorer les personnages",
+            "href": "/fr/topics/character"
+          },
+          {
+            "label": "Profil ENFP : exemple de rapport MBTI",
+            "href": "https://psychometrics.com/wp-content/uploads/2022/02/CamilleSample_MBTI-Complete-Global-Step-I-Profile_French.pdf"
+          }
+        ]
+      }
     },
     "mbti-istj": {
       "displayName": "ISTJ",

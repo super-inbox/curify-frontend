@@ -1335,16 +1335,52 @@
     },
     "mbti-enfp": {
       "displayName": "ENFP",
-      "title": "ENFP — El Sol Que No Deja de Brillar | Tarjetas de Personaje MBTI",
-      "description": "Extremadamente entusiastas y eternamente curiosos. Explora personajes ENFP en Ghibli, Marvel, Breaking Bad y más.",
-      "intro": "Sumérgete en el vibrante mundo de los personajes ENFP con nuestra galería curada de plantillas creativas de IA. Celebrados por su entusiasmo desbordante y curiosidad ilimitada, estas plantillas son perfectas para creadores, educadores y fanáticos que buscan explorar los rasgos únicos de las personalidades ENFP. Desde diseños cautivadores hasta prompts inspiradores, esta colección muestra una variedad de ejemplos de franquicias queridas como Ghibli y Marvel. Consulta las plantillas y ejemplos a continuación para encender tu imaginación y creatividad.",
+      "title": "ENFP: significado, rasgos y ejemplos de personajes",
+      "description": "Qué significa ENFP: preferencias, fortalezas y dificultades, diferencias con INFP y ENFJ. Explora personajes y crea una ficha ilustrada con tu interpretación.",
+      "intro": "ENFP reúne las preferencias de Extraversión (E), Intuición (N), Sentimiento (F) y Percepción (P). El modelo describe atención a las posibilidades, los valores y la flexibilidad; no determina cómo debe actuar cada persona.",
       "keywords": [
         "Plantillas ENFP",
         "tarjetas de personajes creativos",
         "ejemplos de diseño MBTI",
         "plantillas de personalidad",
         "inspiración de personajes"
-      ]
+      ],
+      "reading": {
+        "heading": "Cómo interpretar la personalidad ENFP",
+        "intro": "ENFP reúne las preferencias de Extraversión (E), Intuición (N), Sentimiento (F) y Percepción (P). El modelo describe atención a las posibilidades, los valores y la flexibilidad; no determina cómo debe actuar cada persona.",
+        "sections": [
+          {
+            "title": "Fortalezas y dificultades",
+            "text": "La curiosidad, conectar ideas y entusiasmar a otras personas son temas asociados a ENFP. Abrir muchos proyectos también puede dificultar priorizar y terminar tareas repetitivas. Preferir la novedad no demuestra por sí solo una habilidad creativa."
+          },
+          {
+            "title": "Diferencias con INFP y ENFJ",
+            "text": "INFP comparte el interés por posibilidades y valores, con más énfasis en la reflexión interior. ENFJ suele preferir acuerdos y una organización definida; ENFP tiende a mantener opciones abiertas. Una escena o un rasgo aislado no basta para decidir el tipo."
+          },
+          {
+            "title": "Ejemplos de personajes",
+            "text": "La galería incluye a Kiki, Howl y Spider-Man. Observa decisiones, relaciones y situaciones concretas para argumentar tu lectura. Las etiquetas de las fichas generadas son interpretaciones creativas, no tipos confirmados por los autores de esas historias."
+          },
+          {
+            "title": "De la interpretación a una ficha",
+            "text": "Elige un personaje y anota los rasgos que quieres representar. Después abre un ejemplo de la galería, revisa sus textos y adapta la plantilla. Puedes explorar los ejemplos antes de generar una imagen."
+          }
+        ],
+        "links": [
+          {
+            "label": "Ver la ficha de Kiki",
+            "href": "/es/nano-template/mbti-ghibli/example/template-mbti-ghibli-kiki"
+          },
+          {
+            "label": "Explorar personajes",
+            "href": "/es/topics/character"
+          },
+          {
+            "label": "Descripción ENFP: Myers-Briggs",
+            "href": "https://www.themyersbriggs.com/en-US/Products-and-Services/Sample-Reports/-/media/myers-briggs/files/sample-reports/languages/smpESES261145205701.pdf"
+          }
+        ]
+      }
     },
     "mbti-istj": {
       "displayName": "ISTJ",

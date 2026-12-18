@@ -3657,17 +3657,17 @@
   },
   "template-interior-design-mood-board-generator": {
     "category": "Interior Design Mood Board",
-    "description": "Mood board generator for interior design: upload a room photo and get a professional mood board with color palette, material swatches and furniture concepts.",
+    "description": "Upload a room photo to generate an interior mood board with coordinated colors, material swatches and furniture concepts. Preview ideas before using credits.",
     "title": "Mood Board Generator — Interior Design Palettes & Materials",
     "content": {
       "sections": {
-        "what": "This mood board generator creates professional interior design mood boards: it combines color palettes, material textures, furniture styles, and lighting concepts into one cohesive visual presentation for any room or design vision.",
+        "what": "Create one generated interior-design board from a room photo and a space description, with a room concept above coordinated palette and material swatches. This is a concept image, not an editable collage canvas, a measured floor plan or a list of purchasable products.",
         "who": "Ideal for interior designers, architects, home renovators, real estate stagers, students of design, and homeowners planning a room makeover who want to visualize their design direction.",
         "how": [
-          "Describe the room type and purpose: living room, bedroom, kitchen, office, etc.",
-          "Specify the design style: Scandinavian, Japandi, industrial, bohemian, mid-century modern, etc.",
-          "List preferred colors or color palette direction: warm/cool, neutral/bold, monochromatic.",
-          "Include any specific materials or textures: wood grain, marble, linen, concrete, brass."
+          "Upload a room reference photo.",
+          "Enter the room and the style, colors or materials you want in Space Type, for example: living room, Japandi, warm oak and cream linen.",
+          "Review the prompt and the displayed credit cost before generation.",
+          "Review the layout, colors and material labels; confirm dimensions and product availability separately before buying."
         ],
         "prompts": [
           "Create a Japandi-style living room mood board. Color palette: warm white, soft sage green, natural wood tones, matte black accents. Materials: oak wood, linen upholstery, ceramic pottery, woven baskets. Furniture: low-profile sofa, minimalist coffee table, floor cushions. Mood: calm, uncluttered, natural light. Professional grid layout, 4:3 format.",
@@ -4430,16 +4430,17 @@
   },
   "template-personal-fashion-outfit-style-variations": {
     "category": "Outfit Style Variations Lookbook",
-    "description": "Fashion lookbook composite — your reference photo on the left, four full-body shots on the right styled in different outfits.",
-    "title": "Personal Outfit Style Variations Generator",
+    "description": "Pick a free outfit style, color palette and clothing idea without signing in. Upload your photo to generate styled looks using the displayed credit pricing.",
+    "title": "Outfit Style Generator: Free Style Ideas & Photo Looks",
     "content": {
       "sections": {
-        "what": "This template generates a fashion lookbook-style composite. The left half shows the original reference photo of the person in a neutral pose. The right half shows four full-body shots of the same person each styled in a different outfit, labeled below with the style name. Clean white background, natural lighting, identical face/hair/body across the four variations.",
+        "what": "Choose a style, palette and clothing combination with the free style picker. To visualize a look, carry the selected style into the photo tool and upload a reference photo. Image generation uses the displayed credit pricing; picking a style does not. The generated lookbook is a visual reference, not a shopping list of real products.",
         "who": "Suitable for personal stylists, fashion bloggers, ecommerce shoppers visualizing wardrobe builds, dating-profile photographers, and creators making 'styled X different ways' Reels.",
         "how": [
-          "Provide a reference photo of the person (used as input).",
-          "Pick four outfit styles to compare (Streetwear, Old Money, Cottagecore, Y2K, Office Chic, Athleisure, etc.).",
-          "Generate a 4K lookbook composite with the reference + four labeled style variations."
+          "Pick another style until you find an aesthetic, palette and clothing combination you like.",
+          "Choose Use this style on my photo to fill the Outfit Styles field below. You can edit it or add more styles to compare.",
+          "Upload a reference photo, review the prompt and displayed credit cost, then generate.",
+          "Review face consistency, garment details and fit in the result; the image does not guarantee real-world garment fit."
         ],
         "prompts": [
           "Generate an outfit style variations lookbook with Streetwear, Old Money, Cottagecore, Y2K.",

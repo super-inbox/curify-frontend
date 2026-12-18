@@ -3657,23 +3657,23 @@
     }
   },
   "template-interior-design-mood-board-generator": {
-    "category": "Interior Design",
-    "description": "Generate professional interior design mood boards with color palettes, textures, and furniture concepts.",
-    "title": "Nano Banana Prompt: Interior Design Mood Board Generator | Curify AI",
+    "category": "Interior-Moodboard",
+    "description": "Lade ein Raumfoto hoch und erstelle ein KI-Moodboard mit Farbpalette, Materialmustern und Möbelideen. Sieh Beispiele an und prüfe die angezeigten Credits vor der Generierung.",
+    "title": "Moodboard erstellen: KI-Ideen für deine Einrichtung",
     "content": {
       "sections": {
-        "what": "This template creates professional interior design mood boards using optimized Nano Banana prompts: combining color palettes, material textures, furniture styles, and lighting concepts into cohesive visual presentations for any room or design vision.",
-        "who": "Ideal for interior designers, architects, home renovators, real estate stagers, students of design, and homeowners planning a room makeover who want to visualize their design direction.",
+        "what": "Erstelle aus einem Raumfoto und einer Beschreibung ein zusammenhängendes Interior-Moodboard: oben eine Raumidee, darunter passende Farben, Materialmuster und Oberflächen. Das Ergebnis ist ein generiertes Konzeptbild. Es ist keine frei bearbeitbare Collage, kein maßstabsgetreuer Grundriss und keine Einkaufsliste mit verfügbaren Produkten.",
+        "who": "Für Menschen, die eine Renovierung planen, sowie für Interior-Designer, Home-Stager und Studierende, die zunächst eine visuelle Richtung vergleichen möchten.",
         "how": [
-          "Describe the room type and purpose: living room, bedroom, kitchen, office, etc.",
-          "Specify the design style: Scandinavian, Japandi, industrial, bohemian, mid-century modern, etc.",
-          "List preferred colors or color palette direction: warm/cool, neutral/bold, monochromatic.",
-          "Include any specific materials or textures: wood grain, marble, linen, concrete, brass."
+          "Lade ein Referenzfoto deines Raums hoch.",
+          "Beschreibe im Feld Raumtyp den Raum, den Stil und die gewünschten Farben oder Materialien, etwa: Wohnzimmer, Japandi, helle Eiche und cremefarbenes Leinen.",
+          "Prüfe den Prompt und die angezeigten Credits, bevor du das Bild generierst.",
+          "Vergleiche Farbwirkung, Raumaufteilung und Beschriftungen. Maße, Materialeignung und Verfügbarkeit musst du vor einem Kauf separat prüfen."
         ],
         "prompts": [
-          "Create a Japandi-style living room mood board. Color palette: warm white, soft sage green, natural wood tones, matte black accents. Materials: oak wood, linen upholstery, ceramic pottery, woven baskets. Furniture: low-profile sofa, minimalist coffee table, floor cushions. Mood: calm, uncluttered, natural light. Professional grid layout, 4:3 format.",
-          "Generate a moody industrial bedroom mood board. Colors: charcoal, exposed brick red, aged brass, forest green. Elements: concrete ceiling, steel bed frame, Edison bulb lighting, vintage leather, distressed wood flooring. Atmosphere: raw, sophisticated, masculine. Collage style presentation.",
-          "Design a coastal bohemian home office mood board. Palette: ocean blue, sandy beige, terracotta, natural white. Textures: rattan furniture, macrame wall hanging, sea grass rug, linen curtains, driftwood accents. Lighting: natural and warm pendant lights. Creative and inspiring workspace aesthetic."
+          "Wohnzimmer im Japandi-Stil: warme Weißtöne, helle Eiche, Leinen und matte schwarze Akzente.",
+          "Schlafzimmer mit industriellen Akzenten: dunkles Holz, Messing, graue Textilien und warmes Licht.",
+          "Helles Homeoffice: Sandtöne, Rattan, Leinen und salbeigrüne Akzente."
         ]
       }
     }
