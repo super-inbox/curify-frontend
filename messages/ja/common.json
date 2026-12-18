@@ -38,8 +38,7 @@
   },
   "signDrawer": {
     "continueWithEmail": "メールアドレスで続ける",
-    "welcomeSignup": "Curify に参加してビデオをグローバル化しましょう",
-    "welcomeSignin": "動画のグローバル化を継続する",
+    "welcomeWithCredits": "Curify に進む。新規アカウントには無料で {credits} クレジットを付与します。",
     "signUp": "サインアップ",
     "signIn": "サインイン",
     "enterVerificationCode": "確認コードを入力してください",
@@ -86,6 +85,9 @@
     "blockedLine": "{jobLabel} には {required} クレジットが必要です（現在 {available}）。",
     "buysImages": "≈ {count} 枚",
     "unlocksCleanDownloads": "チャージすると、ダウンロードから Curify のウォーターマークが外れます。",
+    "finishASL": "{credits} クレジットを追加 · ${amount}",
+    "finishASLHint": "一回限りの支払いです。支払い完了後に ASL 翻訳が再開します。",
+    "otherTopUps": "その他のチャージ方法",
     "shortfallMinimum": "今回のチャージには {credits} クレジット以上を選択してください。"
   },
   "transactionHistory": {

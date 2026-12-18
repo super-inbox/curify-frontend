@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import {downloadGeneratedFile} from "@/lib/downloadGeneratedFile";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useAuthContinuation } from "@/services/useAuthContinuation";
 import { Wand2, Sparkles, Download, Bookmark, Printer } from "lucide-react";
 
 const GENERATE_CREDITS_COST = IMAGE_GENERATION_CREDITS;
@@ -113,6 +114,8 @@ export default function UnifiedActionBar({
   const [generated, setGenerated] = useState(false);
   const [isBatchDownloading, setIsBatchDownloading] = useState(false);
   const [isPrintingPdf, setIsPrintingPdf] = useState(false);
+  const printButton = useRef<HTMLButtonElement>(null);
+  const continueAfterSignIn = useAuthContinuation();
   // "Print PDF" is the strong action for flashcard/education packs — the same
   // pack, delivered as one print-ready PDF instead of a zip of images.
   const showPrintPdf =
@@ -121,13 +124,16 @@ export default function UnifiedActionBar({
 
   const handleSave = () => {
     if (!save || saved) return;
+    const commitSave = () => {
+      setSaved(true);
+      trackSave();
+    };
     if (!user) {
       track({ contentId: "auth-modal:save-actionbar", contentType: "topic_capsule", actionType: "click" });
-      setDrawerState("signin");
+      continueAfterSignIn("save", commitSave);
       return;
     }
-    setSaved(true);
-    trackSave();
+    commitSave();
   };
 
   const handleGenerate = async () => {
@@ -200,7 +206,8 @@ export default function UnifiedActionBar({
     if (!batchDownload || isPrintingPdf) return;
     if (!user) {
       track({ contentId: "auth-modal:print-pack-pdf", contentType: "topic_capsule", actionType: "click" });
-      setDrawerState("signin");
+      // Refocus the paid action without submitting it after sign-in.
+      continueAfterSignIn("print-pdf", () => printButton.current?.focus());
       return;
     }
     try {
@@ -300,6 +307,7 @@ export default function UnifiedActionBar({
           pack as one print-ready PDF). Leads the pack actions for those templates. */}
       {showPrintPdf && (
         <button
+          ref={printButton}
           onClick={handlePrintPdf}
           disabled={isPrintingPdf}
           type="button"

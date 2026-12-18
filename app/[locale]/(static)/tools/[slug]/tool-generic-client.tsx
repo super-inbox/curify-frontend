@@ -25,10 +25,10 @@ import { personasForTool } from "@/lib/tool-personas";
 import { useTranslations, useLocale } from "next-intl";
 import { JOB_UI_CONFIG } from "@/lib/create-job-ui";
 import { useTracking } from "@/services/useTracking";
-import { useAtomValue, useAtom, useSetAtom } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useAuthContinuation } from "@/services/useAuthContinuation";
 import {
   userAtom,
-  drawerAtom,
   modalAtom,
   createJobContextAtom,
   clientMountedAtom,
@@ -145,10 +145,10 @@ export default function ToolGenericClient({
 
   const user = useAtomValue(userAtom);
   const clientMounted = useAtomValue(clientMountedAtom);
-  const setDrawer = useSetAtom(drawerAtom);
-  const [, setModalState] = useAtom(modalAtom);
+  const continueAfterSignIn = useAuthContinuation();
+  const setModalState = useSetAtom(modalAtom);
   const setCreateJobCtx = useSetAtom(createJobContextAtom);
-  const { trackAction } = useTracking();
+  const { trackAction, track } = useTracking();
 
   const handleTryItClick = () => {
     if (tool.action?.type !== "modal") return;
@@ -161,13 +161,16 @@ export default function ToolGenericClient({
       "click",
     );
 
+    const openTool = () => {
+      setCreateJobCtx({ toolId: tool.id, slug: tool.slug, job_type: tool.job_type });
+      setModalState("add");
+    };
     if (!user) {
-      setDrawer("signin");
+      track({ contentId: `auth-modal:tool-launch:${tool.id}`, contentType: "topic_capsule", actionType: "click" });
+      continueAfterSignIn("video-tool", openTool);
       return;
     }
-
-    setCreateJobCtx({ toolId: tool.id, slug: tool.slug, job_type: tool.job_type });
-    setModalState("add");
+    openTool();
   };
 
   const demo = tool.demo;

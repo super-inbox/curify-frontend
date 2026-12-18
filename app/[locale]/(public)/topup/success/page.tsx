@@ -76,7 +76,11 @@ export default function TopUpSuccessPage() {
       try {
         const resumed = await resumeFulfilledCheckout(sessionId, checkout);
         if (cancelled) return;
-        if (resumed) { router.replace(`/magic/${encodeURIComponent(resumed)}`); return; }
+        if (resumed) {
+          track({ contentId: `checkout-project-resumed:${context?.surface ?? "header"}:${resumed}`, contentType: "page", actionType: "click" });
+          router.replace(`/magic/${encodeURIComponent(resumed)}`);
+          return;
+        }
         setPhase("done");
       } catch {
         if (cancelled) return;

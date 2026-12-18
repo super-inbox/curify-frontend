@@ -6,7 +6,8 @@ import { navigateToAwaitingCredits } from "@/lib/awaitingCredits";
 import { isAwaitingCredits, AwaitingCreditsError } from "@/lib/awaitingCredits";
 
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useAuthContinuation } from "@/services/useAuthContinuation";
 import { useAtom } from "jotai";
 import { useTranslations } from "next-intl";
 
@@ -15,7 +16,6 @@ import { nanoGenerateService } from "@/services/nanoGenerate";
 import { useTracking, type TrackingTarget } from "@/services/useTracking";
 import {
   userAtom,
-  drawerAtom,
   modalAtom,
   topUpContextAtom,
 } from "@/app/atoms/atoms";
@@ -107,7 +107,7 @@ type Options = {
 
 export function useFreeformGenerate({ tracking, onStart, onSuccess, onSettled, onInsufficientCredits }: Options) {
   const [user] = useAtom(userAtom);
-  const [, setDrawerState] = useAtom(drawerAtom);
+  const continueAfterSignIn = useAuthContinuation();
   const [, setModal] = useAtom(modalAtom);
   const [, setTopUpContext] = useAtom(topUpContextAtom);
   const { trackAction, track } = useTracking();
@@ -115,24 +115,15 @@ export function useFreeformGenerate({ tracking, onStart, onSuccess, onSettled, o
 
   const [isGenerating, setIsGenerating] = useState(false);
   const isGeneratingRef = useRef(false);
-  // Auto-resume after signin: an anonymous user's click is stashed here, the
-  // signin drawer opens, and the useEffect below re-fires it once the user
-  // transitions null → truthy. Mirrors useDirectGenerate — without it the
-  // anon user's tile/Generate click on the gallery surface was silently
-  // dropped at the drawer.
-  const pendingArgsRef = useRef<FreeformGenerateArgs | null>(null);
-
   // Returns the signed URL on success; null when blocked (auth / credits /
   // blank prompt) or on failure (the error is surfaced via alert inside).
-  const generate = async (args: FreeformGenerateArgs, resuming = false): Promise<string | null> => {
+  const generate = async (args: FreeformGenerateArgs, resuming = false, account = user): Promise<string | null> => {
     if (isGeneratingRef.current) return null;
     isGeneratingRef.current = true;
     const contentId = (args.tracking ?? tracking).contentId;
     trackGenerationStage(resuming ? "auth_resumed" : "attempt", contentId);
 
-    if (!user) {
-      // Queue the action, open signin; the post-signin effect resumes it.
-      pendingArgsRef.current = args;
+    if (!account) {
       trackGenerationStage("auth_required", contentId);
       isGeneratingRef.current = false;
       track({
@@ -140,13 +131,14 @@ export function useFreeformGenerate({ tracking, onStart, onSuccess, onSettled, o
         contentType: "topic_capsule",
         actionType: "click",
       });
-      setDrawerState("signin");
+      const original = { ...args };
+      continueAfterSignIn("gallery-generate", account => void generate(original, true, account));
       return null;
     }
 
     const credits =
-      ((user as any)?.non_expiring_credits ?? 0) +
-      ((user as any)?.expiring_credits ?? 0);
+      (account.non_expiring_credits ?? 0) +
+      (account.expiring_credits ?? 0);
     // Paywall. This used to be a bare `alert()` with no way to pay from it —
     // on the surfaces that carry almost all generation traffic, including the
     // one route our only paying customer converted through. Open the top-up
@@ -221,17 +213,6 @@ export function useFreeformGenerate({ tracking, onStart, onSuccess, onSettled, o
     }
   };
 
-  // Fire once when the user transitions null → truthy AND a generate was queued.
-  // The looked-up `generate` is fresh by virtue of being read at effect-fire
-  // time. `user` is the only intended trigger.
-  useEffect(() => {
-    if (user && pendingArgsRef.current) {
-      const args = pendingArgsRef.current;
-      pendingArgsRef.current = null;
-      generate(args, true);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
 
   return { generate: (args: FreeformGenerateArgs) => generate(args), isGenerating };
 }

@@ -33,3 +33,12 @@ it("preserves links without reliable storage and for bots", () => {
   vi.stubGlobal("navigator", { userAgent: "Googlebot" });
   expect(assignVisitor()).toBeNull();
 });
+
+it("keeps account 155 in the preview group without relabeling its anonymous browser cohort", () => {
+  vi.stubGlobal("navigator", { userAgent: "Browser" });
+  vi.stubGlobal("localStorage", { getItem: () => "known-browser" });
+  expect(assignVisitor()?.visitor).toBe("known-browser");
+  expect(assignVisitor(155)).toEqual({ arm: "B", visitor: "forced-known-browser" });
+  expect(assignVisitor("155")).toEqual(assignVisitor(155));
+  expect(assignVisitor(185)).toEqual(assignVisitor());
+});

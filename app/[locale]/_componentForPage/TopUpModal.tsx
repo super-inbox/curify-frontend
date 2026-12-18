@@ -14,7 +14,7 @@ import { redirectToCheckout } from "@/services/stripe";
 import { useTranslations, useLocale } from "next-intl";
 import { useTracking } from "@/services/useTracking";
 
-import { TOP_UP_PRESETS as PRESETS, minimumTopUp, validTopUp, suggestedTopUp, safeReturnPath } from "@/lib/topUpPolicy";
+import { TOP_UP_PRESETS as PRESETS, minimumTopUp, validTopUp, suggestedTopUp, safeReturnPath, aslTaskTopUp } from "@/lib/topUpPolicy";
 
 export default function TopUpModal() {
   const [modal, setModal] = useAtom(modalAtom);
@@ -28,6 +28,7 @@ export default function TopUpModal() {
   const t = useTranslations("topUpModal");
   const locale = useLocale();
   const { trackAction } = useTracking();
+  const lastOpenedSurface = useRef<string | null>(null);
 
   const planName = ((user as any)?.plan_name as string | undefined) ?? "FREE";
   const isFreePlan = planName.toUpperCase() === "FREE";
@@ -49,7 +50,18 @@ export default function TopUpModal() {
   }, []);
 
   const minimum = minimumTopUp(context);
-  const suggested = context ? suggestedTopUp(minimum) : null;
+  const exactASLTopUp = aslTaskTopUp(context);
+  const suggested = context && !exactASLTopUp ? suggestedTopUp(minimum) : null;
+  const surface = exactASLTopUp ? "awaiting-credits-asl" : context?.surface ?? "header";
+
+  useEffect(() => {
+    if (!isOpen) {
+      lastOpenedSurface.current = null;
+    } else if (lastOpenedSurface.current !== surface) {
+      lastOpenedSurface.current = surface;
+      trackAction({ contentType: "page", contentId: `topup-opened:${surface}` }, "view");
+    }
+  }, [isOpen, surface, trackAction]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -63,7 +75,7 @@ export default function TopUpModal() {
       setError(t("shortfallMinimum", { credits: minimum }));
       return;
     }
-    const amount = creditsToDollars(credits);
+    const amount = Number(creditsToDollars(credits).toFixed(2));
     busyRef.current = true;
 
     trackAction(
@@ -91,11 +103,12 @@ export default function TopUpModal() {
           }),
         },
       );
+      trackAction({ contentType: "page", contentId: `checkout-created:${surface}` }, "click");
       try {
         sessionStorage.removeItem("topup_return");
         const returnUrl = safeReturnPath(window.location.pathname + window.location.search);
         if (returnUrl) sessionStorage.setItem("topup_return", JSON.stringify({
-          sessionId: res.data.id, returnUrl, surface: context?.surface ?? "header",
+          sessionId: res.data.id, returnUrl, surface,
         }));
       } catch { /* Checkout works even when storage is unavailable. */ }
       await redirectToCheckout(res.data.id);
@@ -144,20 +157,35 @@ export default function TopUpModal() {
             free-plan accounts that have not purchased before — a subscriber
             already gets clean delivery, so claiming it to them would be noise.
             Mirrors delivery_policy.should_watermark_delivery. */}
-        {isFreePlan && (
+        {isFreePlan && !exactASLTopUp && (
           <p className="mb-4 text-center text-sm font-medium text-emerald-700">
             {t("unlocksCleanDownloads")}
           </p>
         )}
 
-        {context && <p className="mb-4 text-center text-sm text-amber-900">{t("shortfallMinimum", { credits: minimum })}</p>}
+        {context && !exactASLTopUp && <p className="mb-4 text-center text-sm text-amber-900">{t("shortfallMinimum", { credits: minimum })}</p>}
 
         {error && (
           <p className="text-red-500 text-center text-sm mb-4">{error}</p>
         )}
 
+        {exactASLTopUp !== null && (
+          <>
+            <button
+              type="button"
+              onClick={() => void handleTopUp(exactASLTopUp)}
+              disabled={busy}
+              className="w-full cursor-pointer rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            >
+              {t("finishASL", { credits: exactASLTopUp, amount: creditsToDollars(exactASLTopUp).toFixed(2) })}
+            </button>
+            <p className="mt-2 text-center text-sm text-gray-600">{t("finishASLHint")}</p>
+            <p className="mb-2 mt-5 text-center text-sm font-medium">{t("otherTopUps")}</p>
+          </>
+        )}
+
         <div className="grid grid-cols-2 gap-4">
-          {PRESETS.map((credits) => (
+          {PRESETS.filter(credits => exactASLTopUp === null || credits > exactASLTopUp).map((credits) => (
             <button
               key={credits}
               onClick={() => handleTopUp(credits)}
@@ -174,9 +202,11 @@ export default function TopUpModal() {
               </span>
               {/* What the money buys, derived rather than written in prose so it
                   cannot drift from the charge. */}
-              <span className="mt-0.5 text-[11px] opacity-70">
-                {t("buysImages", { count: imagesFor(credits) })}
-              </span>
+              {!exactASLTopUp && (
+                <span className="mt-0.5 text-[11px] opacity-70">
+                  {t("buysImages", { count: imagesFor(credits) })}
+                </span>
+              )}
             </button>
           ))}
         </div>

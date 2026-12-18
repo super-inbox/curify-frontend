@@ -7,6 +7,23 @@ const h = vi.hoisted(() => ({
   freeform: vi.fn(), status: vi.fn(), request: vi.fn(), poll: vi.fn(), duplicate: vi.fn(), first: vi.fn(), awaiting: vi.fn(),
 }));
 vi.mock('jotai', () => ({ useAtom: (atom: string) => atom === 'user' ? [h.user, vi.fn()] : [null, atom === 'drawer' ? h.drawer : atom === 'modal' ? h.modal : h.topup] }));
+vi.mock('@/services/useAuthContinuation', async () => {
+  const { useEffect, useRef } = await import('react');
+  return { useAuthContinuation: () => {
+    const pending = useRef<((user: NonNullable<typeof h.user>) => void) | null>(null);
+    useEffect(() => {
+      const run = pending.current;
+      if (h.user && run) {
+        pending.current = null;
+        run(h.user);
+      }
+    }, [h.user]);
+    return (reason: string, callback: (user: NonNullable<typeof h.user>) => void) => {
+      pending.current = callback;
+      h.drawer("signin");
+    };
+  } };
+});
 vi.mock('@/app/atoms/atoms', () => ({ userAtom:'user',drawerAtom:'drawer',modalAtom:'modal',topUpContextAtom:'topup' }));
 vi.mock('next-intl', () => ({useTranslations: () => (key:string) => key}));
 vi.mock('@/services/useTracking', () => ({trackEvent:h.event,useTracking:()=>({track:h.event,trackAction:h.action})}));

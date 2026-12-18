@@ -13,7 +13,8 @@ import { useTranslations } from "next-intl";
 import { authService } from "@/services/auth";
 import { resetAnonymousCopyCount } from "@/lib/copyGating";
 import { useAuthDrawerExposure } from "@/services/useAuthDrawerExposure";
-import { trackAuthSuccess } from "@/services/funnelEvents";
+import { trackAuthStart, trackAuthSuccess } from "@/services/funnelEvents";
+import { PLAN_CREDITS } from "@/lib/pricing";
 
 const OTP_LENGTH = 6;
 
@@ -109,6 +110,7 @@ export default function SignDrawer() {
 
   const handleEmailSubmit = async () => {
     if (!emailValid || isSending) return;
+    trackAuthStart("email_otp");
     setErrorMsg("");
     setIsSending(true);
     try {
@@ -198,7 +200,7 @@ export default function SignDrawer() {
 
       {step === 1 ? (
         <>
-          <p className="mt-3 mb-8 w-full text-center text-lg font-medium">{mode === "signin" ? t("welcomeSignin") : t("welcomeSignup")}</p>
+          <p className="mt-3 mb-8 w-full text-center text-lg font-medium">{t("welcomeWithCredits", { credits: PLAN_CREDITS.FREE })}</p>
 
           <div className="flex flex-col gap-4 items-center w-full max-w-sm mx-auto px-2">
             <div className="w-full">

@@ -38,8 +38,7 @@
   },
   "signDrawer": {
     "continueWithEmail": "Продолжить с электронной почтой",
-    "welcomeSignup": "Присоединяйтесь к Curify, чтобы глобализировать свои видео",
-    "welcomeSignin": "Продолжайте глобализацию своих видео",
+    "welcomeWithCredits": "Продолжите в Curify. Новые аккаунты получают {credits} бесплатных кредитов.",
     "signUp": "Зарегистрироваться",
     "signIn": "Войти",
     "enterVerificationCode": "Введите код подтверждения",
@@ -86,6 +85,9 @@
     "blockedLine": "{jobLabel} стоит {required} кредитов, у вас {available}.",
     "buysImages": "≈ {count} изображений",
     "unlocksCleanDownloads": "Любое пополнение также убирает водяной знак Curify из ваших загрузок.",
+    "finishASL": "Добавить {credits} кредитов · ${amount}",
+    "finishASLHint": "Разовая оплата. Перевод с ASL продолжится после оплаты.",
+    "otherTopUps": "Другие варианты пополнения",
     "shortfallMinimum": "Выберите не менее {credits} кредитов для этого пополнения."
   },
   "transactionHistory": {

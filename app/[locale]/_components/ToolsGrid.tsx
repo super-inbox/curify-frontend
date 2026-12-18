@@ -64,6 +64,8 @@ type Props = {
   gridClassName?: string;
 };
 
+import { useAuthContinuation } from "@/services/useAuthContinuation";
+
 const DEFAULT_GRID =
   "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4";
 
@@ -72,6 +74,7 @@ export default function ToolsGrid({ tools, gridClassName, copyOverrides }: Props
   const [, setCreateJobCtx] = useAtom(createJobContextAtom);
   const [user] = useAtom(userAtom);
   const [, setDrawerState] = useAtom(drawerAtom);
+  const continueAfterSignIn = useAuthContinuation();
   // This grid can hydrate after the surrounding app has already mounted.
   const [clientMounted, setClientMounted] = useState(false);
   useEffect(() => setClientMounted(true), []);
@@ -92,13 +95,16 @@ export default function ToolsGrid({ tools, gridClassName, copyOverrides }: Props
 
   const openToolModal = (tool: ToolDef) => {
     trackToolClick(tool.id);
+    const openTool = () => {
+      setCreateJobCtx({ toolId: tool.id, slug: tool.slug, job_type: tool.job_type });
+      setModalState("add");
+    };
     if (!user) {
       track({ contentId: `auth-modal:tool-launch:${tool.id}`, contentType: "topic_capsule", actionType: "click" });
-      setDrawerState("signin");
+      continueAfterSignIn("video-tool", openTool);
       return;
     }
-    setCreateJobCtx({ toolId: tool.id, slug: tool.slug, job_type: tool.job_type });
-    setModalState("add");
+    openTool();
   };
 
   /** Coming-soon card click = "I want this", gated on login.

@@ -38,8 +38,7 @@
   },
   "signDrawer": {
     "continueWithEmail": "ईमेल से जारी रखें",
-    "welcomeSignup": "अपने वीडियो को वैश्विक बनाने के लिए क्यूरीफाई से जुड़ें",
-    "welcomeSignin": "अपने वीडियो का वैश्वीकरण जारी रखें",
+    "welcomeWithCredits": "Curify पर जारी रखें। नए खातों को {credits} मुफ़्त क्रेडिट मिलते हैं।",
     "signUp": "साइन अप करें",
     "signIn": "दाखिल करना",
     "enterVerificationCode": "सत्यापन कोड दर्ज करें",
@@ -86,6 +85,9 @@
     "blockedLine": "{jobLabel} के लिए {required} क्रेडिट चाहिए — आपके पास {available} हैं।",
     "buysImages": "≈ {count} इमेज",
     "unlocksCleanDownloads": "कोई भी टॉप-अप आपके डाउनलोड से Curify वॉटरमार्क भी हटा देता है।",
+    "finishASL": "{credits} क्रेडिट जोड़ें · ${amount}",
+    "finishASLHint": "एक बार का भुगतान। भुगतान के बाद आपका ASL अनुवाद फिर शुरू होगा।",
+    "otherTopUps": "रिचार्ज के अन्य विकल्प",
     "shortfallMinimum": "इस टॉप-अप के लिए कम से कम {credits} क्रेडिट चुनें।"
   },
   "transactionHistory": {

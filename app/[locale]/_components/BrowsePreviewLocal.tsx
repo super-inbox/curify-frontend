@@ -12,7 +12,7 @@ import { useAtomValue } from 'jotai';
 import { usePathname } from "next/navigation";
 import { assignVisitor, experiment, exposureKey } from "@/lib/browseExperiment";
 import { useTracking } from "@/services/useTracking";
-import { drawerAtom, modalAtom } from '@/app/atoms/atoms';
+import { drawerAtom, modalAtom, userAtom } from '@/app/atoms/atoms';
 
 type Preview = {
   title: string;
@@ -70,11 +70,12 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
   const drawer = useAtomValue(drawerAtom);
   const modal = useAtomValue(modalAtom);
   const path = usePathname();
+  const userId = useAtomValue(userAtom)?.user_id;
   const {track, trackOnUnload} = useTracking();
   useEffect(() => {
     setSelection(null);
     setChoices([]);
-    const assignment = assignVisitor();
+    const assignment = assignVisitor(userId);
     if (!assignment || typeof IntersectionObserver === 'undefined') return;
     const {visitor,arm} = assignment;
     const record = (stage: string, kind: string) => {
@@ -139,7 +140,7 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
       mutations.disconnect();
       document.removeEventListener('click', click, true);
     };
-  }, [path,track,trackOnUnload]);
+  }, [path,userId,track,trackOnUnload]);
 
   if (!selection) return null;
 

@@ -8,7 +8,7 @@ import { authService } from "@/services/auth";
 import { trackAuthSuccess } from "@/services/funnelEvents";
 
 vi.mock("@/services/auth", () => ({ authService: { sendOtp: vi.fn(), verifyOtp: vi.fn() } }));
-vi.mock("@/services/funnelEvents", () => ({ trackAuthSuccess: vi.fn() }));
+vi.mock("@/services/funnelEvents", () => ({ trackAuthSuccess: vi.fn(), trackAuthStart: vi.fn() }));
 vi.mock("@/lib/copyGating", () => ({ resetAnonymousCopyCount: vi.fn() }));
 vi.mock("@/app/[locale]/_components/button/GoogleLoginButton", () => ({ default: () => null }));
 vi.mock("next/navigation", () => ({ useParams: () => ({ locale: "en" }) }));

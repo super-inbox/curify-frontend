@@ -2,7 +2,7 @@ import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/reac
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {Provider,createStore} from 'jotai';
 import {clientMountedAtom,userAtom} from '@/app/atoms/atoms';
-import {VideoMaterialEntryV2 as VideoMaterialEntry} from '../VideoMaterialEntry';
+import UnifiedVideoMaterialEntry, {VideoMaterialEntryV2 as VideoMaterialEntry} from '../VideoMaterialEntry';
 import {MATERIAL_KEY} from '@/lib/material-video';
 const m=vi.hoisted(()=>({upload:vi.fn(),metadata:vi.fn(),youtube:vi.fn(),push:vi.fn(),track:vi.fn()}));
 const imageUpload=vi.hoisted(()=>vi.fn());
@@ -10,7 +10,7 @@ vi.mock('@/services/image',()=>({imageService:{uploadImage:imageUpload}}));
 vi.mock('next/navigation',()=>({useRouter:()=>({push:m.push})}));
 vi.mock('@/services/video',()=>({videoService:{uploadVideo:m.upload,getYoutubeMetadata:m.metadata,uploadYoutubeVideo:m.youtube}}));
 vi.mock('../CameraVideoInput',()=>({default:({onConfirm,audio,maxSeconds}:any)=><button type="button" onClick={()=>onConfirm({file:new File(['v'],'record.webm',{type:'video/webm'}),durationSeconds:119})}>Confirm camera {String(audio)} {maxSeconds}</button>}));
-vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:m.track})}));
+vi.mock('@/services/useTracking',()=>({useTracking:()=>({track:m.track}),trackEvent:m.track}));
 beforeEach(()=>{vi.clearAllMocks();sessionStorage.clear();localStorage.clear();URL.createObjectURL=vi.fn(()=> 'blob:video');URL.revokeObjectURL=vi.fn();HTMLDialogElement.prototype.showModal=function(){this.open=true;};HTMLDialogElement.prototype.close=function(){this.open=false;};});
 afterEach(cleanup);
 function setup(select=true){const store=createStore();store.set(userAtom,{user_id:7} as any);const r=render(<Provider store={store}><VideoMaterialEntry locale="en"/></Provider>);fireEvent.click(screen.getByLabelText('Add video material'));if(!select)return r;fireEvent.change(document.querySelector('input[type=file]')!,{target:{files:[new File(['v'],'video.mp4',{type:'video/mp4'})]}});const video=document.querySelector('video')!;Object.defineProperty(video,'duration',{value:9});fireEvent.loadedMetadata(video);return r;}
@@ -134,4 +134,22 @@ it('discards both drafts and ignores an image response when the account changes'
  expect(screen.queryByRole('dialog')).toBeNull();expect(attach).not.toHaveBeenCalled();
  fireEvent.click(screen.getByLabelText('Add video or image'));fireEvent.click(screen.getByText('Image'));
  expect(screen.queryByText('Add to search bar →')).toBeNull();
+});
+
+it('records sidebar camera upload stages with the assigned arm', async () => {
+  const store = createStore();
+  store.set(userAtom, { user_id: '155', email: 'test@example.invalid' });
+  m.upload.mockResolvedValue({ video_id: 'camera-video', blob_url: 'https://test.invalid/camera' });
+  render(<Provider store={store}><UnifiedVideoMaterialEntry locale="en" variant="sidebar" /></Provider>);
+  fireEvent.click(screen.getByRole('button', { name: 'Start video project' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Record video' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm camera true 120' }));
+  await waitFor(() => expect(sessionStorage.getItem(MATERIAL_KEY)).not.toBeNull());
+  const ids = m.track.mock.calls.map(([event]) => event.contentId);
+  expect(ids).toEqual(expect.arrayContaining([
+    'video-task-ui-v1:exposure:treatment:sidebar:75',
+    'video-task-ui-v1:material:treatment:sidebar:camera:upload-start',
+    'video-task-ui-v1:material:treatment:sidebar:camera:upload-success',
+    'video-task-ui-v1:material:treatment:sidebar:camera:handoff:settings',
+  ]));
 });

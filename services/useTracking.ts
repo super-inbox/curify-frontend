@@ -102,7 +102,7 @@ export function getSessionId(): string {
   return sessionId;
 }
 
-function getUserId(): number | null {
+export function getUserId(): number | null {
   if (typeof window === "undefined") return null;
   try {
     const stored = localStorage.getItem("curifyUser");
