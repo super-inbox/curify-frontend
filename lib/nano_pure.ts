@@ -172,6 +172,7 @@ export type NanoTemplateStripCard = {
   sample_parameters?: never;
   description?: never;
   example_ids?: never;
+  first_example_id?: string;
 };
 
 /** Project a full feed card down to what a strip actually renders. */
@@ -184,6 +185,7 @@ export function toTemplateStripCard(c: NanoInspirationCardType): NanoTemplateStr
     // The strip renders index 0 only (see TemplateStrip `thumbnail`).
     image_urls: c.image_urls?.slice(0, 1) ?? [],
     preview_image_urls: c.preview_image_urls?.slice(0, 1) ?? [],
+    first_example_id: c.example_ids?.[0],
   };
 }
 

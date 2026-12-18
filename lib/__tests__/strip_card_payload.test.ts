@@ -14,6 +14,7 @@ import nanoTemplates from "@/public/data/nano_templates.json";
 // outranked the actual HSK template for "hsk reading".
 const ALLOWED = [
   "category",
+  "first_example_id",
   "id",
   "image_urls",
   "preview_image_urls",
