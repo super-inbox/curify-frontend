@@ -34,6 +34,15 @@ export default function VoiceCloningContent({ slug, t, locale }: VoiceCloningCon
         />
       </section>
 
+      {locale === "en" && slug === "what-is-voice-cloning" && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold">How can a model speak new words in a familiar voice?</h2>
+          <p>The reference recording supplies a voice example. The script supplies the words you want to hear. During generation, the model uses both to predict a sequence of speech sounds. This distinction matters in dubbing. A model can pronounce every word correctly and still stress the wrong one. Try reading “I ordered the blue box” twice, first correcting the colour and then correcting who placed the order. The words and speaker stay the same. The emphasis changes the meaning.</p>
+          <p>Recent research studies these abilities separately. The Qwen3-TTS team reports cloning from a three-second reference in its experimental setup. An August 2026 report on Confucius4-TTS describes cross-language synthesis without a transcript of the reference recording. A November study of expressive speech examines whether training can improve emotion and nonverbal delivery. Each study evaluates its own system and conditions. For a dubbing review, use a consenting speaker, listen for identity and emphasis separately, and check the generated transcript against the approved script. A similarity score alone cannot tell you whether the speaker meant to correct “blue” or “I.”</p>
+          <p>Research papers: <a href="https://arxiv.org/abs/2601.15621">Qwen3-TTS</a>, <a href="https://arxiv.org/abs/2608.11650">Confucius4-TTS</a> and <a href="https://arxiv.org/abs/2611.19787">expressive zero-shot TTS</a>.</p>
+        </section>
+      )}
+
       <section>
         <h2 className="text-2xl font-bold mb-4">{t("toolsTitle")}</h2>
         <div 
