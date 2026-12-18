@@ -392,7 +392,7 @@ export function CreateNewModalV2() {
       
       trackTaskStage("attempt");
       const newProject = await projectService.createProject(payload);
-      trackVideoTaskEvent("created", "treatment", {job_type});
+      trackVideoTaskEvent("created", "treatment", newProject.project_id);
       trackTaskStage("accepted");
       rememberTaskProject(newProject.project_id);
       if (materialTask && user?.user_id) {
@@ -788,7 +788,9 @@ export default function CreateNewModal() {
   useEffect(()=>{
     if(!experiment.ready)return;
     if(modalState==='add')experiment.expose('tool');
-    if(modalState==='setting')trackVideoTaskEvent('settings',experiment.assignment.variant,{...experiment.assignment});
+    if (modalState === 'setting' && experiment.assignment.eligible) {
+      trackVideoTaskEvent('settings', experiment.assignment.variant);
+    }
   },[modalState,experiment.ready]);
   if(!experiment.ready)return null;
   return experiment.assignment.variant==='treatment'?<CreateNewModalV2/>:<LegacyCreateNewModal/>;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { apiClient } from "@/services/api";
 import { API_BASE } from "@/lib/constants";
+import { isFirstPreviewShareVisit, readPreviewShareVisit } from "@/lib/browsePreviewShare";
 
 export type ContentType =
   | "inspiration"
@@ -101,7 +102,7 @@ export function getSessionId(): string {
   return sessionId;
 }
 
-function getUserId(): number | null {
+export function getUserId(): number | null {
   if (typeof window === "undefined") return null;
   try {
     const stored = localStorage.getItem("curifyUser");
@@ -442,6 +443,14 @@ export function useSessionStartTracker() {
     if (typeof window === "undefined") return;
     if (BOT_UA_RE_TRACK.test(navigator.userAgent || "")) return;
     captureFirstTouch();
+    const shareId = readPreviewShareVisit(window.location.pathname, window.location.search);
+    if (shareId && isFirstPreviewShareVisit(shareId)) {
+      track({
+        contentId: `browse-preview-share:landed:${shareId}`,
+        contentType: "page",
+        actionType: "view",
+      });
+    }
     if (sessionStorage.getItem(SESSION_VIEW_FLAG)) return;
     sessionStorage.setItem(SESSION_VIEW_FLAG, "1");
     track({

@@ -14,12 +14,12 @@ it("keeps a browser in the same group across sessions", () => {
   expect(items.get(visitorKey)).toBe(first?.visitor);
   expect(assignVisitor()).toEqual(first);
 });
-it("splits independent visitors approximately evenly", () => {
-  const count = Array.from({ length: 10000 }, (_, i) =>
-    variant("visitor-" + i.toString(16) + "-test"),
-  ).filter((a) => a === "B").length;
-  expect(count).toBeGreaterThan(4700);
-  expect(count).toBeLessThan(5300);
+it("expands treatment to approximately 75% without moving prior treatment visitors to control", () => {
+  const visitors = Array.from({ length: 10000 }, (_, i) => "visitor-" + i.toString(16) + "-test");
+  const treatment = visitors.filter((visitor) => variant(visitor) === "B");
+  expect(treatment.length).toBeGreaterThan(7200);
+  expect(treatment.length).toBeLessThan(7800);
+  expect(visitors.filter((visitor) => variant(visitor, 50) === "B").every((visitor) => variant(visitor) === "B")).toBe(true);
 });
 it("preserves links without reliable storage and for bots", () => {
   vi.stubGlobal("localStorage", {
@@ -32,4 +32,13 @@ it("preserves links without reliable storage and for bots", () => {
   vi.stubGlobal("localStorage", { getItem: () => "known" });
   vi.stubGlobal("navigator", { userAgent: "Googlebot" });
   expect(assignVisitor()).toBeNull();
+});
+
+it("keeps account 155 in the preview group without relabeling its anonymous browser cohort", () => {
+  vi.stubGlobal("navigator", { userAgent: "Browser" });
+  vi.stubGlobal("localStorage", { getItem: () => "known-browser" });
+  expect(assignVisitor()?.visitor).toBe("known-browser");
+  expect(assignVisitor(155)).toEqual({ arm: "B", visitor: "forced-known-browser" });
+  expect(assignVisitor("155")).toEqual(assignVisitor(155));
+  expect(assignVisitor(185)).toEqual(assignVisitor());
 });

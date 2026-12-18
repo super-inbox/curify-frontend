@@ -15,9 +15,9 @@ import ButtonNormal from './button/ButtonNormal';
 import { Video, Plus, ArrowRight, } from 'lucide-react';
 import {useTracking} from '@/services/useTracking';
 
-import {useVideoTaskExperiment} from '@/lib/use-video-task-experiment';
+import {trackVideoTaskEvent, useVideoTaskExperiment} from '@/lib/use-video-task-experiment';
 
-export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,autoSettings=true}:{locale:string;onImage?:(url:string,preview:string)=>void;onOpen?:()=>void;autoSettings?:boolean;variant?:'search'|'sidebar'|'hero'}) {
+export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,onStage,onAuthResumed,autoSettings=true}:{locale:string;onImage?:(url:string,preview:string)=>void;onOpen?:()=>void;onStage?:(stage:string,source:string)=>void;onAuthResumed?:()=>void;autoSettings?:boolean;variant?:'search'|'sidebar'|'hero'}) {
   const zh=locale==='zh'; const user=useAtomValue(userAtom);const drawer=useSetAtom(drawerAtom);
   const {track}=useTracking();const epoch=useRef(0);const resumeAfterLogin=useRef(false);
   const [open,setOpen]=useState(false),[file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[seconds,setSeconds]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState('');
@@ -42,11 +42,20 @@ export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,aut
   const [youtubeUrl,setYoutubeUrl]=useState('');
   const [youtubeMeta,setYoutubeMeta]=useState<{duration_seconds:number;title?:string}|null>(null);
   const [uploaded,setUploaded]=useState<{video_id:string;blob_url:string}|null>(null);
-  const event=(stage:string)=>track({contentId:`material-video:${stage}`,contentType:'menu_link',actionType:'click'});
+  const event = (stage: string, source = inputMode) => {
+    track({ contentId: `material-video:${stage}`, contentType: 'menu_link', actionType: 'click' });
+    onStage?.(stage, source);
+  };
+  const requestSignIn = (kind: 'image' | 'video') => {
+    event(`auth-required:${kind}`);
+    resumeAfterLogin.current = true;
+    setOpen(false);
+    drawer('signin');
+  };
   const close=()=>{setSelected(null);setImageMode(false);discardImage();resumeAfterLogin.current=false;epoch.current++;setOpen(false);setBusy(false);setFile(null);setPreview('');setUploaded(null);setSeconds(0);setError('');setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);};
   useEffect(()=>{if(!open)return;const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);},[open]);
   useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
-  useEffect(()=>{epoch.current++;discardImage();uploadedOwner.current=undefined;setUploaded(null);setBusy(false);if(!resumeAfterLogin.current){setFile(null);setPreview('');setSeconds(0);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);setError('');setImageMode(false);setOpen(false);}if(user?.user_id&&resumeAfterLogin.current){resumeAfterLogin.current=false;setOpen(true);event("auth-resumed");}},[user?.user_id]);
+  useEffect(()=>{epoch.current++;discardImage();uploadedOwner.current=undefined;setUploaded(null);setBusy(false);if(!resumeAfterLogin.current){setFile(null);setPreview('');setSeconds(0);setInputMode('file');setYoutubeUrl('');setYoutubeMeta(null);setError('');setImageMode(false);setOpen(false);}if(user?.user_id&&resumeAfterLogin.current){resumeAfterLogin.current=false;setOpen(true);onAuthResumed?.();event("auth-resumed");}},[user?.user_id]);
   useEffect(()=>()=>{epoch.current++;imageEpoch.current++;if(imagePreview.current)URL.revokeObjectURL(imagePreview.current);},[]);
   const upload=async(candidate:File|null=file)=>{
     if(!candidate||!user?.user_id||busy)return;
@@ -59,7 +68,7 @@ export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,aut
   useEffect(()=>{if(open&&file&&user?.user_id&&!uploaded&&!busy&&!error)void upload(file);},[open,user?.user_id]);
   const changeMode=(mode:'file'|'camera'|'youtube')=>{
     epoch.current++;setBusy(false);setError('');setInputMode(mode);setUploaded(null);setFile(null);setPreview('');setSeconds(0);setYoutubeMeta(null);
-    event(`source:${mode}`);
+    event(`source:${mode}`, mode);
   };
   const selectFile=(next:File)=>{epoch.current++;setSeconds(0);setUploaded(null);setError('');setFile(next);setPreview(URL.createObjectURL(next));event('file-selected');if(user?.user_id)void upload(next);};
   const useRecording=async(take:CameraTake)=>{
@@ -120,7 +129,7 @@ export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,aut
         {user?.user_id ? <ReferenceImageUpload key={imageVersion} hideLabel variant="compact" onPreviewChange={url=>{if(imageVersion!==imageEpoch.current)return;if(imagePreview.current)URL.revokeObjectURL(imagePreview.current);imagePreview.current=url||""}}
           onUploadingChange={busy=>{if(imageVersion===imageEpoch.current)setImageBusy(busy)}} onChange={url=>{
             if(imageVersion===imageEpoch.current)setImageUrl(url);
-          }}/> : <ButtonNormal onClick={()=>{resumeAfterLogin.current=true;setOpen(false);drawer('signin');}} className="w-full">{zh?'登录后上传图片':'Sign in to upload an image'}</ButtonNormal>}
+          }}/> : <ButtonNormal onClick={()=>requestSignIn('image')} className="w-full">{zh?'登录后上传图片':'Sign in to upload an image'}</ButtonNormal>}
         {imageUrl&&<ButtonNormal disabled={imageBusy} className="mt-4 w-full" onClick={()=>{onImage(imageUrl,imagePreview.current);imagePreview.current='';close();}}>{zh?'添加到搜索栏 →':'Add to search bar →'}</ButtonNormal>}
       </div>}
       <div style={{display:imageMode?"none":undefined}} className="w-full min-w-0">
@@ -142,7 +151,7 @@ export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,aut
       </>}
       {preview&&<video ref={videoPreview} className="w-full h-48 object-contain rounded-2xl bg-black mb-6" src={preview} controls preload="metadata" onLoadedMetadata={e=>{const n=e.currentTarget.duration;if(Number.isFinite(n)&&n>0)setSeconds(n);}} onError={()=>setError(zh?'无法预览或读取时长，请尝试 MP4 视频。':'Cannot read this video. Try an MP4 file.')} />}
       {busy&&<p role="status" className="my-4 text-sm">{zh?'正在上传视频…':'Uploading video…'}</p>}
-      {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>{resumeAfterLogin.current=true;setOpen(false);drawer('signin');}} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
+      {!uploaded&&!user?.user_id&&<ButtonNormal onClick={()=>requestSignIn('video')} className="mt-4 w-full">{zh?'登录后继续':'Sign in to continue'}</ButtonNormal>}
       {!uploaded&&file&&!busy&&error&&user?.user_id&&<ButtonNormal onClick={()=>void upload()} className="mt-4 w-full">{zh?'重试上传':'Retry upload'}</ButtonNormal>}
       {uploaded&&<>
         <p role="status" className="mt-4 text-sm text-neutral-600">{seconds>0?(autoSettings?(zh?'正在打开任务设置…':'Opening task settings…'):(zh?'选择任务':'Choose a task')):(zh?'正在读取视频时长…':'Reading video duration…')}</p>
@@ -156,6 +165,28 @@ export function VideoMaterialEntryV2({locale,variant='search',onImage,onOpen,aut
 }
 
 export default function VideoMaterialEntry(props: Parameters<typeof VideoMaterialEntryV2>[0]) {
-  const experiment=useVideoTaskExperiment();
-  return <VideoMaterialEntryV2 {...props} autoSettings={experiment.assignment.variant==='treatment'} onOpen={()=>{experiment.expose(props.variant==='hero'?'homepage':props.variant==='sidebar'?'sidebar':'plus');props.onOpen?.();}}/>;
+  const experiment = useVideoTaskExperiment();
+  const { track } = useTracking();
+  const surface = props.variant === 'hero' ? 'homepage' : props.variant === 'sidebar' ? 'sidebar' : 'plus';
+  const { assignment } = experiment;
+  return (
+    <VideoMaterialEntryV2
+      {...props}
+      autoSettings={assignment.variant === 'treatment'}
+      onOpen={() => {
+        experiment.expose(surface);
+        props.onOpen?.();
+      }}
+      onAuthResumed={() => experiment.expose(surface)}
+      onStage={(stage, source) => {
+        if (!/^(open(?::(?:hero|sidebar))?|auth-required:(?:image|video)|auth-resumed|file-selected|source:(?:file|camera|youtube)|upload-(?:start|success|error)|handoff:settings)$/.test(stage)) return;
+        const detail = `${surface}:${source}:${stage}`;
+        if (assignment.eligible) {
+          trackVideoTaskEvent('material', assignment.variant, detail);
+        } else {
+          track({ contentId: `video-entry:anonymous:${detail}`, contentType: 'menu_link', actionType: 'click' });
+        }
+      }}
+    />
+  );
 }

@@ -9,7 +9,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { buildNanoH1 } from "@/lib/templateDisplayName";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom } from "jotai";
+import { useAuthContinuation } from "@/services/useAuthContinuation";
 import {
   AlertCircle,
   CheckCircle2,
@@ -20,7 +21,6 @@ import {
 } from "lucide-react";
 
 import {
-  drawerAtom,
   userAtom,
 } from "@/app/atoms/atoms";
 import { getSearchGenerationPlan } from "@/lib/searchPlanClient";
@@ -178,7 +178,7 @@ export default function GenerableTemplatesSection({
   const isRunning = items.some(item=>item.status === "generating");
   const [error, setError] = useState<string | null>(null);
   const [user] = useAtom(userAtom);
-  const setDrawer = useSetAtom(drawerAtom);
+  const continueAfterSignIn = useAuthContinuation();
   const section = useRef<HTMLElement>(null);
   const viewed = useRef(false);
   useEffect(() => {
@@ -193,7 +193,6 @@ export default function GenerableTemplatesSection({
     observer.observe(section.current);
     return ()=>observer.disconnect();
   },[plan]);
-  const pendingAfterAuth = useRef(false);
   const isConfirming = !!batchDirections;
   const { track } = useTracking();
 
@@ -259,26 +258,22 @@ export default function GenerableTemplatesSection({
 
   const startGeneration = useCallback(async () => {
     if (isRunning || !plan || selectedDirections.length === 0) return;
+    const directions = selectedDirections.map(direction => ({ ...direction, params: { ...direction.params } }));
+    const openBatch = () => {
+      setBatchDirections(directions);
+      track({ contentId: `search-material-batch::open::${query}`, contentType: 'nano_inspiration_reproduce_section', actionType: 'click' });
+    };
     if (!user) {
-      pendingAfterAuth.current = true;
       track({
         contentId: `auth-modal:search-generate:${query}`,
         contentType: "nano_inspiration_reproduce_section",
         actionType: "click",
       });
-      setDrawer("signin");
+      continueAfterSignIn("search-batch", openBatch);
       return;
     }
-
-    setBatchDirections(selectedDirections.map(d=>({...d,params:{...d.params}})));
-    track({contentId:`search-material-batch::open::${query}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'});
-  }, [isRunning,isPlanning,plan,selectedDirections,user,setDrawer,track,query,locale]);
-
-  useEffect(() => {
-    if (!user || !pendingAfterAuth.current) return;
-    pendingAfterAuth.current = false;
-    void startGeneration();
-  }, [startGeneration, user]);
+    openBatch();
+  }, [isRunning, plan, selectedDirections, user, continueAfterSignIn, track, query]);
 
   const completedCount = items.filter(
     (item) => item.status === "completed",

@@ -6,6 +6,7 @@ import {render, screen, fireEvent, waitFor, cleanup, act} from '@testing-library
 const mock = vi.hoisted(()=>({plan:vi.fn(),batch:vi.fn(),profile:vi.fn(),set:vi.fn(),track:vi.fn(),user:{non_expiring_credits:100}}));
 vi.mock('@/lib/searchPlanClient',()=>({getSearchGenerationPlan:mock.plan}));
 vi.mock('next-intl',()=>({useTranslations:()=>Object.assign((key:string)=>key,{has:()=>false})}));
+vi.mock('@/services/useAuthContinuation',()=>({useAuthContinuation:()=>vi.fn()}));
 vi.mock('jotai',()=>({useAtom:()=>[mock.user,mock.set],useSetAtom:()=>mock.set}));
 vi.mock('@/app/atoms/atoms',()=>({drawerAtom:0,userAtom:1,modalAtom:2,topUpContextAtom:3}));
 vi.mock('@/app/[locale]/_components/CdnImage',()=>({toCdnUrl:(x:string)=>x}));

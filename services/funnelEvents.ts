@@ -17,6 +17,10 @@ import { trackEvent } from "@/services/useTracking";
 
 export type AuthMethod = "email_otp" | "google";
 
+export function trackAuthStart(method: AuthMethod) {
+  trackEvent({ contentId: `auth:started:${method}`, contentType: "menu_link", actionType: "click" });
+}
+
 const SIGNUP_FIRED_PREFIX = "_curify_signup_fired:";
 const FIRST_GEN_PREFIX = "_curify_first_gen:";
 

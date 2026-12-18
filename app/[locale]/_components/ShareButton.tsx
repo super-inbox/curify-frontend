@@ -17,6 +17,9 @@ type ShareButtonProps = {
    * like grid cards.
    */
   compact?: boolean;
+  /** Keep compact controls inside a parent modal's focus scope. */
+  inlinePanel?: boolean;
+  ariaLabel?: string;
   /**
    * Icon-only rendering — hides the "Share" / "Shared" / "Copied!" text
    * label so the button is just the icon. Used on the dense example
@@ -111,6 +114,8 @@ export default function ShareButton({
   className = "",
   onShared,
   compact = false,
+  inlinePanel = false,
+  ariaLabel = "Share",
   iconOnly = false,
   onOpenChange,
 }: ShareButtonProps) {
@@ -151,7 +156,7 @@ export default function ShareButton({
   // Compact mode only: compute the panel's viewport-anchored position
   // from the main button. Refresh on scroll/resize so it stays glued.
   useEffect(() => {
-    if (!compact || !isOpen) {
+    if (!compact || inlinePanel || !isOpen) {
       setPanelAnchor(null);
       return;
     }
@@ -171,7 +176,7 @@ export default function ShareButton({
       window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
-  }, [compact, isOpen]);
+  }, [compact, inlinePanel, isOpen]);
 
   const resetStatusLater = () => {
     window.setTimeout(() => setStatus("idle"), 2500);
@@ -193,7 +198,8 @@ export default function ShareButton({
         onShared?.();
         setStatus("shared");
         resetStatusLater();
-      } catch {
+      } catch (error) {
+        if (typeof error === "object" && error !== null && "name" in error && error.name === "AbortError") return;
         try { await copyLink(); } catch { /* ignore */ }
       }
       return;
@@ -214,6 +220,46 @@ export default function ShareButton({
 
   const label =
     status === "shared" ? "Shared" : status === "copied" ? "Copied!" : "Share";
+
+  const compactPanel = compact && isOpen && (inlinePanel || panelAnchor) ? (
+    <div
+      ref={panelRef}
+      role={inlinePanel ? "group" : "dialog"}
+      aria-label={ariaLabel}
+      style={inlinePanel || !panelAnchor ? undefined : {
+        position: "fixed",
+        top: panelAnchor.top,
+        right: panelAnchor.right,
+        zIndex: 1000,
+      }}
+      className={`${inlinePanel ? "absolute right-0 top-full z-30 mt-1 " : ""}flex items-center gap-1.5 rounded-full bg-white p-1.5 shadow-lg ring-1 ring-neutral-200`}
+    >
+      {PLATFORMS.map((platform) => (
+        <button
+          key={platform.id}
+          type="button"
+          aria-label={`Share on ${platform.label}`}
+          onClick={() => handleSocialClick(platform)}
+          style={{ backgroundColor: platform.bg }}
+          className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full text-white shadow hover:brightness-110 active:scale-95"
+        >
+          <platform.Icon />
+        </button>
+      ))}
+      <button
+        type="button"
+        aria-label="Copy link"
+        onClick={handleCopyClick}
+        className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full bg-neutral-700 text-white shadow hover:brightness-110 active:scale-95"
+      >
+        {status === "copied" ? (
+          <Check className="h-4 w-4" />
+        ) : (
+          <Link2 className="h-4 w-4" />
+        )}
+      </button>
+    </div>
+  ) : null;
 
   return (
     <div
@@ -250,7 +296,7 @@ export default function ShareButton({
                 isOpen ? "border-neutral-400 bg-neutral-50" : ""
               }`
         }
-        aria-label="Share"
+        aria-label={ariaLabel}
         aria-expanded={isOpen}
       >
         {iconOnly && (status === "shared" || status === "copied") ? (
@@ -264,51 +310,7 @@ export default function ShareButton({
         {iconOnly ? null : label}
       </button>
 
-      {/* Compact mode: floating panel rendered via portal so it escapes
-          the parent card's stacking context and isn't painted under
-          sibling cards from the next grid row. */}
-      {compact && isOpen && panelAnchor && typeof document !== "undefined"
-        ? createPortal(
-            <div
-              ref={panelRef}
-              role="dialog"
-              aria-label="Share"
-              style={{
-                position: "fixed",
-                top: panelAnchor.top,
-                right: panelAnchor.right,
-                zIndex: 1000,
-              }}
-              className="flex items-center gap-1.5 rounded-full bg-white p-1.5 shadow-lg ring-1 ring-neutral-200"
-            >
-              {PLATFORMS.map((platform) => (
-                <button
-                  key={platform.id}
-                  type="button"
-                  aria-label={`Share on ${platform.label}`}
-                  onClick={() => handleSocialClick(platform)}
-                  style={{ backgroundColor: platform.bg }}
-                  className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full text-white shadow hover:brightness-110 active:scale-95"
-                >
-                  <platform.Icon />
-                </button>
-              ))}
-              <button
-                type="button"
-                aria-label="Copy link"
-                onClick={handleCopyClick}
-                className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full bg-neutral-700 text-white shadow hover:brightness-110 active:scale-95"
-              >
-                {status === "copied" ? (
-                  <Check className="h-4 w-4" />
-                ) : (
-                  <Link2 className="h-4 w-4" />
-                )}
-              </button>
-            </div>,
-            document.body
-          )
-        : null}
+      {compactPanel && (inlinePanel ? compactPanel : createPortal(compactPanel, document.body))}
 
       {/* Default mode: social platform buttons burst out to the right */}
       {!compact && PLATFORMS.map((platform, index) => {

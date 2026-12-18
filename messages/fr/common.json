@@ -38,8 +38,7 @@
   },
   "signDrawer": {
     "continueWithEmail": "Continuer avec une adresse e-mail",
-    "welcomeSignup": "Rejoignez Curify pour globaliser vos vidéos",
-    "welcomeSignin": "Continuez à mondialiser vos vidéos",
+    "welcomeWithCredits": "Continuer vers Curify. Les nouveaux comptes reçoivent {credits} crédits gratuits.",
     "signUp": "S'inscrire",
     "signIn": "Se connecter",
     "enterVerificationCode": "Entrez le code de vérification",
@@ -86,6 +85,9 @@
     "blockedLine": "{jobLabel} coûte {required} crédits, vous en avez {available}.",
     "buysImages": "≈ {count} images",
     "unlocksCleanDownloads": "Toute recharge supprime aussi le filigrane Curify de vos téléchargements.",
+    "finishASL": "Ajouter {credits} crédits · ${amount}",
+    "finishASLHint": "Paiement unique. Votre traduction en ASL reprend après le paiement.",
+    "otherTopUps": "Autres options de recharge",
     "shortfallMinimum": "Choisissez au moins {credits} crédits pour couvrir ce rechargement."
   },
   "transactionHistory": {

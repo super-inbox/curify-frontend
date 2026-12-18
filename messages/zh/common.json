@@ -38,8 +38,7 @@
   },
   "signDrawer": {
     "continueWithEmail": "使用邮箱继续",
-    "welcomeSignup": "加入 Curify，让你的视频走向全球",
-    "welcomeSignin": "继续全球化你的视频内容",
+    "welcomeWithCredits": "继续使用 Curify，新账号获赠 {credits} 积分。",
     "signUp": "注册",
     "signIn": "登录",
     "enterVerificationCode": "请输入验证码",
@@ -86,6 +85,9 @@
     "blockedLine": "{jobLabel} 需要 {required} 积分，你目前有 {available} 积分。",
     "buysImages": "≈ {count} 张图",
     "unlocksCleanDownloads": "任意充值后，下载的文件不再带 Curify 水印。",
+    "finishASL": "补充 {credits} 积分 · ${amount}",
+    "finishASLHint": "一次性付款，到账后继续当前 ASL 翻译。",
+    "otherTopUps": "其他充值选项",
     "shortfallMinimum": "请至少充值 {credits} 积分，以满足本次所需额度。"
   },
   "transactionHistory": {

@@ -6,7 +6,7 @@ import { userAtom, authLoadingAtom, drawerAtom } from "@/app/atoms/atoms";
 import Icon from "../Icon";
 import { authService } from "@/services/auth";
 import { jwtDecode } from "jwt-decode";
-import { trackAuthSuccess } from "@/services/funnelEvents";
+import { trackAuthStart, trackAuthSuccess } from "@/services/funnelEvents";
 
 declare global {
   interface Window {
@@ -154,6 +154,7 @@ export default function GoogleLoginButton({ variant = "home" }: GoogleLoginButto
         context: "signin",
       });
 
+      trackAuthStart("google");
       const tempButtonContainer = document.createElement("div");
       tempButtonContainer.style.cssText =
         "position:absolute;top:-9999px;left:-9999px";

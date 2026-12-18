@@ -114,6 +114,7 @@ export const modalAtom = atom<ModalType>(null);
 export type TopUpContext = {
   projectId?: string;
   resumeAfterPayment?: boolean;
+  jobType?: string;
   shortfall?: number;
   /** Credits the blocked action needed. */
   required: number;

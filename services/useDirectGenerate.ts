@@ -5,7 +5,8 @@ import { trackTaskStage } from "./taskTracking";
 import { navigateToAwaitingCredits } from "@/lib/awaitingCredits";
 
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useAuthContinuation } from "@/services/useAuthContinuation";
 import { useAtom } from "jotai";
 import { useTranslations } from "next-intl";
 
@@ -23,7 +24,6 @@ import {
 import { useTracking, type TrackingTarget } from "@/services/useTracking";
 import {
   userAtom,
-  drawerAtom,
   modalAtom,
   topUpContextAtom,
 } from "@/app/atoms/atoms";
@@ -86,7 +86,7 @@ export function useDirectGenerate({
   onConfirmed,
 }: Options) {
   const [user] = useAtom(userAtom);
-  const [, setDrawerState] = useAtom(drawerAtom);
+  const continueAfterSignIn = useAuthContinuation();
   const [, setModal] = useAtom(modalAtom);
   const [, setTopUpContext] = useAtom(topUpContextAtom);
   const { trackAction, track } = useTracking();
@@ -103,30 +103,11 @@ export function useDirectGenerate({
   // misses the just-generated example and the second click goes through.
   const lastGeneratedExIdRef = useRef<string | null>(null);
 
-  // Auto-resume after signin. When an anonymous user clicks Generate,
-  // we set pendingGenerateRef + open the signin drawer. When the user
-  // finishes signing in (userAtom transitions null → truthy), the
-  // useEffect below fires generate() automatically — so the user does
-  // not have to click Generate a second time after the drawer closes.
-  //
-  // Audit 2026-06-04 (engagement funnel deep-dive): blog-landing
-  // conversion was 1.5% vs template-direct 14.6%. Root cause was
-  // useDirectGenerate's hard bail at !user, which sent anonymous
-  // blog-referred traffic into the signin drawer and never resumed —
-  // the user had to remember to click Generate again post-signin
-  // (most did not). This closes the cliff.
-  const pendingGenerateRef = useRef(false);
-
-  const generate = async (resuming = false) => {
+  const generate = async (resuming = false, account = user) => {
     if (isGeneratingRef.current) return;
     isGeneratingRef.current = true;
     trackGenerationStage(resuming ? "auth_resumed" : "attempt", tracking.contentId);
-    if (!user) {
-      // Anonymous → queue the action, open signin drawer, release the
-      // re-entry guard so the post-signin auto-resume can call generate
-      // again cleanly. Without releasing the ref, the post-signin call
-      // would silently no-op at the top of this function.
-      pendingGenerateRef.current = true;
+    if (!account) {
       trackGenerationStage("auth_required", tracking.contentId);
       isGeneratingRef.current = false;
       // auth-modal tracking — mirrors services/useRequireAuth.ts. Funnel
@@ -134,13 +115,13 @@ export function useDirectGenerate({
       // path (the Generate flow) bypassed useRequireAuth. Reason
       // 'generate-attempt' so we can split friction by verb.
       track({ contentId: "auth-modal:generate-attempt", contentType: "topic_capsule", actionType: "click" });
-      setDrawerState("signin");
+      continueAfterSignIn("template-generate", account => void generate(true, account));
       return;
     }
 
     const credits =
-      ((user as any)?.non_expiring_credits ?? 0) +
-      ((user as any)?.expiring_credits ?? 0);
+      (account.non_expiring_credits ?? 0) +
+      (account.expiring_credits ?? 0);
       // Paywall. This used to be a bare `alert()` with no way to pay from it —
       // on the surfaces that carry almost all generation traffic, including the
       // one route our only paying customer converted through. Open the top-up
@@ -258,22 +239,6 @@ export function useDirectGenerate({
 
   const clearWarning = () => setDuplicateWarning(null);
 
-  // Auto-resume after signin. Fires once when the user transitions from
-  // null → truthy AND a generate was queued. The closure here captures
-  // the latest `generate` on each re-render (which is itself the latest
-  // closure over user/params/etc.), so the resumed call sees the freshly-
-  // authenticated user and current form params.
-  useEffect(() => {
-    if (user && pendingGenerateRef.current) {
-      pendingGenerateRef.current = false;
-      generate(true);
-    }
-    // generate is intentionally omitted from deps — it changes on every
-    // render via closure capture, and we only want to fire when `user`
-    // transitions. The function we call is fresh by virtue of being
-    // looked up at fire-time inside the effect body.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
 
   return { generate: () => generate(), dismissAndGenerate, isGenerating, duplicateWarning, clearWarning };
 }

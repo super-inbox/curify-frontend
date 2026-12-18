@@ -8,6 +8,19 @@ export function minimumTopUp(context: { required: number; available: number; sho
   return Math.max(MIN_TOP_UP_CREDITS, Number.isFinite(shortfall) ? Math.ceil(shortfall) : MIN_TOP_UP_CREDITS);
 }
 
+export function aslTaskTopUp(context: {
+  projectId?: string;
+  resumeAfterPayment?: boolean;
+  jobType?: string;
+  required: number;
+  available: number;
+  shortfall?: number;
+} | null): number | null {
+  if (!context?.projectId || !context.resumeAfterPayment || context.jobType !== "asl_translation") return null;
+  const shortfall = context.shortfall ?? context.required - context.available;
+  return Number.isFinite(shortfall) && shortfall > 0 ? minimumTopUp(context) : null;
+}
+
 export function validTopUp(credits: number, minimum: number): boolean {
   return Number.isSafeInteger(credits) && credits >= minimum;
 }

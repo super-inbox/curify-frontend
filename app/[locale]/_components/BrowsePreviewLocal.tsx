@@ -6,13 +6,54 @@ import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
 import { X } from 'lucide-react';
 import CdnImage from './CdnImage';
 import BrowsePreviewForm from './BrowsePreviewForm';
+import ShareButton from './ShareButton';
+import { createPreviewShare, rememberPreviewShare } from '@/lib/browsePreviewShare';
 import { useAtomValue } from 'jotai';
 import { usePathname } from "next/navigation";
 import { assignVisitor, experiment, exposureKey } from "@/lib/browseExperiment";
 import { useTracking } from "@/services/useTracking";
-import { drawerAtom, modalAtom } from '@/app/atoms/atoms';
+import { drawerAtom, modalAtom, userAtom } from '@/app/atoms/atoms';
 
-type Preview = { title: string; image: string; createHref: string; detailHref: string; kind: string };
+type Preview = {
+  title: string;
+  image: string;
+  createHref: string;
+  detailHref: string;
+  shareHref?: string | null;
+  kind: string;
+};
+
+function PreviewShare({ item, zh }: { item: Preview; zh: boolean }) {
+  const { trackOnUnload } = useTracking();
+  const [share] = useState(() => {
+    const href = item.shareHref === undefined ? item.detailHref : item.shareHref;
+    return href && typeof crypto.randomUUID === 'function'
+      ? createPreviewShare(href, crypto.randomUUID())
+      : null;
+  });
+
+  if (!share) return null;
+
+  return (
+    <ShareButton
+      compact
+      inlinePanel
+      iconOnly
+      ariaLabel={zh ? '分享这张图' : 'Share this image'}
+      className="lg:hidden [&>button:first-child]:min-h-11 [&>button:first-child]:min-w-11 [&>button:first-child]:justify-center"
+      url={share.url}
+      title={item.title}
+      onShared={() => {
+        rememberPreviewShare(share.id);
+        trackOnUnload({
+          contentId: `browse-preview-share:sent:${share.id}`,
+          actionType: 'share',
+          contentType: 'menu_link',
+        });
+      }}
+    />
+  );
+}
 const readPreview = (node: Element): Preview | null => {
   try {
     const value = JSON.parse(node.getAttribute('data-browse-preview') || 'null');
@@ -29,11 +70,12 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
   const drawer = useAtomValue(drawerAtom);
   const modal = useAtomValue(modalAtom);
   const path = usePathname();
+  const userId = useAtomValue(userAtom)?.user_id;
   const {track, trackOnUnload} = useTracking();
   useEffect(() => {
     setSelection(null);
     setChoices([]);
-    const assignment = assignVisitor();
+    const assignment = assignVisitor(userId);
     if (!assignment || typeof IntersectionObserver === 'undefined') return;
     const {visitor,arm} = assignment;
     const record = (stage: string, kind: string) => {
@@ -98,7 +140,7 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
       mutations.disconnect();
       document.removeEventListener('click', click, true);
     };
-  }, [path,track,trackOnUnload]);
+  }, [path,userId,track,trackOnUnload]);
 
   if (!selection) return null;
 
@@ -107,10 +149,13 @@ export default function BrowsePreviewLocal({ locale }: { locale: string }) {
     <div className="fixed inset-0 flex items-center justify-center p-0 sm:p-5">
       <DialogPanel className="relative flex max-h-dvh w-full max-w-[1040px] flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[92dvh] sm:rounded-3xl lg:flex-row lg:overflow-hidden">
         {selection && <>
-          <button autoFocus disabled={busy} aria-label={zh ? '关闭预览' : 'Close preview'} onClick={() => setSelection(null)} className="absolute right-3 top-3 z-10 rounded-full border border-neutral-200 bg-white p-2 text-neutral-700 shadow-sm hover:bg-neutral-100 cursor-pointer"><X size={22} /></button>
+          <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+            <PreviewShare key={selection.shareHref === null ? "unshareable" : selection.shareHref ?? selection.detailHref} item={selection} zh={zh} />
+            <button autoFocus disabled={busy} aria-label={zh ? '关闭预览' : 'Close preview'} onClick={() => setSelection(null)} className="rounded-full border border-neutral-200 bg-white p-2 text-neutral-700 shadow-sm hover:bg-neutral-100 cursor-pointer"><X size={22} /></button>
+          </div>
           <section className="min-w-0 flex-1 p-5 sm:p-8 lg:overflow-y-auto">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-purple-700">{zh ? '预览' : 'Preview'}</p>
-            <DialogTitle className="pr-10 text-xl font-semibold leading-snug text-neutral-900 sm:text-2xl">{selection.title}</DialogTitle>
+            <DialogTitle className="pr-24 lg:pr-10 text-xl font-semibold leading-snug text-neutral-900 sm:text-2xl">{selection.title}</DialogTitle>
             <div className="relative mt-5 h-[42dvh] min-h-56 overflow-hidden rounded-2xl bg-neutral-50 lg:h-[53dvh]">
               <CdnImage src={selection.image} alt={selection.title} fill sizes="(min-width:1024px) 800px, 100vw" className="object-contain" />
             </div>

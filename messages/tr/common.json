@@ -38,8 +38,7 @@
   },
   "signDrawer": {
     "continueWithEmail": "E-posta ile devam et",
-    "welcomeSignup": "Videolarınızı Küreselleştirmek için Curify'a Katılın",
-    "welcomeSignin": "Videolarınızı Küreselleştirmeye Devam Edin",
+    "welcomeWithCredits": "Curify ile devam edin. Yeni hesaplara {credits} ücretsiz kredi verilir.",
     "signUp": "Üye olmak",
     "signIn": "Oturum aç",
     "enterVerificationCode": "Doğrulama kodunu girin",
@@ -86,6 +85,9 @@
     "blockedLine": "{jobLabel} {required} kredi tutuyor, sizde {available} var.",
     "buysImages": "≈ {count} görsel",
     "unlocksCleanDownloads": "Herhangi bir yükleme, indirmelerinizden Curify filigranını da kaldırır.",
+    "finishASL": "{credits} kredi ekle · ${amount}",
+    "finishASLHint": "Tek seferlik ödeme. Ödemeden sonra ASL çeviriniz devam eder.",
+    "otherTopUps": "Diğer yükleme seçenekleri",
     "shortfallMinimum": "Bu yükleme için en az {credits} kredi seçin."
   },
   "transactionHistory": {

@@ -58,6 +58,7 @@ function TemplateStripCard({ card, trackPrefix = "template-strip", visual = fals
   );
   const { trackAction, track } = useTracking();
   const href = makeNanoTemplateUrl(card.template_id, pageLocale);
+  const shareHref = card.first_example_id ? `${href}/example/${encodeURIComponent(card.first_example_id)}` : null;
   // Prefer the preview list, fall back to full. Either way only one
   // thumbnail needed for the strip — pick index 0.
   const thumbnail =
@@ -88,7 +89,7 @@ function TemplateStripCard({ card, trackPrefix = "template-strip", visual = fals
   return (
     <Link
       href={href}
-      data-browse-preview={thumbnail ? JSON.stringify({title:card.category || card.id,image:thumbnail,createHref:`${href}#reproduce`,detailHref:href,kind:"template"}) : undefined}
+      data-browse-preview={thumbnail ? JSON.stringify({title:card.category || card.id,image:thumbnail,createHref:`${href}#reproduce`,detailHref:href,shareHref,kind:"template"}) : undefined}
       ref={(node) => { viewRef.current = visual ? node : null; }}
       onClick={trackCardClick}
       className={visual

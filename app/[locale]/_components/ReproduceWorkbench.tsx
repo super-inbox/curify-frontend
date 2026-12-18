@@ -1,4 +1,5 @@
 "use client";
+import { useAuthContinuation } from "@/services/useAuthContinuation";
 import inputStyles from "./WorkbenchInputs.module.css";
 import { visibleDetailFormats } from "@/lib/detail-output-formats";
 import {useTemplateParameterForm} from "@/lib/useTemplateParameterForm";
@@ -159,6 +160,7 @@ export default function ReproduceWorkbench({
   const editedTargets = useRef(new Set<string>());
   const [clientMounted] = useAtom(clientMountedAtom);
   const [, setDrawer] = useAtom(drawerAtom);
+  const continueAfterSignIn = useAuthContinuation();
   const [, setModal] = useAtom(modalAtom);
 
   // Seed empty params from their placeholder/default so a required field is
@@ -455,6 +457,12 @@ export default function ReproduceWorkbench({
   // Generate the SELECTED output format: the default (null) is the base template
   // generation (the plain image); any other selection runs that format's transform
   // on the current source/hero.
+  const openImageSetup = () => {
+    openWorkspaceStudio(locale, { mode: "prepare", title: templateId, source: trackingContentId, tasks: [{
+      id: crypto.randomUUID(), kind: "template", title: templateId, templateId, params: { ...form }, requiresImage: true, status: "ready",
+    }] });
+  };
+
   const handlePrimaryGenerate = () => {
     // Anonymous visitors must be able to sign in before uploading required assets.
     if (!user) {
@@ -463,14 +471,15 @@ export default function ReproduceWorkbench({
         return;
       }
       track({ contentId: `auth-modal:generate:${templateId}`, contentType: tracking.contentType, actionType: "click" });
-      setDrawer("signin");
+      continueAfterSignIn("image-setup", () => {
+        if (needsImage && !selectedWf && !isUploadingImage) openImageSetup();
+        else generateRef.current?.focus();
+      });
       return;
     }
     if (anyGenerating || isUploadingImage) return;
     if (needsImage) {
-      openWorkspaceStudio(locale,{mode:"prepare",title:templateId,source:trackingContentId,tasks:[{
-        id:crypto.randomUUID(),kind:"template",title:templateId,templateId,params:{...form},requiresImage:true,status:"ready"
-      }]});
+      openImageSetup();
       return;
     }
     if (selectedWf) {

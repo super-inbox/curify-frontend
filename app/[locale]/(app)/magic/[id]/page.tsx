@@ -174,7 +174,7 @@ export default function Magic() {
         <button disabled={retrying} className="px-5 py-2.5 rounded-full bg-blue-600 text-white disabled:opacity-60" onClick={async () => {
           if (shortfall !== 0) {
             setTopUpContext({
-              projectId, resumeAfterPayment: true,
+              projectId, resumeAfterPayment: true, jobType: waiting.job_type ?? undefined,
               required: waiting.required_credits ?? 0, available: waiting.available_credits ?? 0,
               shortfall: shortfall ?? undefined,
               jobLabel: waitingT("jobLabel"), surface: "awaiting-credits",

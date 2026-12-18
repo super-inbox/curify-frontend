@@ -164,6 +164,11 @@ export function NanoInspirationCard({
     return `/${pageLocale}/nano-template/${toSlug(card.template_id)}/example/${encodeURIComponent(firstExampleId)}`;
   }, [card.template_id, firstExampleId, pageLocale]);
 
+  const currentExampleId = card.example_ids?.[currentImageIndex] ?? (currentImageIndex === 0 ? firstExampleId : undefined);
+  const currentShareHref = card.template_id && currentExampleId
+    ? `/${pageLocale}/nano-template/${toSlug(card.template_id)}/example/${encodeURIComponent(currentExampleId)}`
+    : null;
+
   const handleCardClick = () => {
     trackCardClick();
 
@@ -199,7 +204,7 @@ export function NanoInspirationCard({
 
   return (
     <div
-      data-browse-preview={displaySrc ? JSON.stringify({title:card.category,image:displaySrc,createHref:remixHref,detailHref:desktopExampleHref || canonicalUrl,kind:"template"}) : undefined}
+      data-browse-preview={displaySrc ? JSON.stringify({title:card.category,image:displaySrc,createHref:remixHref,detailHref:desktopExampleHref || canonicalUrl,shareHref:currentShareHref,kind:"template"}) : undefined}
       onClick={handleCardClick}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 via-pink-50 to-purple-50 p-3 shadow-md transition-all duration-300 cursor-pointer hover:border-purple-300 hover:shadow-2xl"
     >

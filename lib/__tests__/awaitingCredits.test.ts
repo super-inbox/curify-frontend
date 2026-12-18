@@ -1,4 +1,4 @@
-import { TOP_UP_PRESETS, minimumTopUp, validTopUp, suggestedTopUp, safeReturnPath, checkoutReturnContext } from "@/lib/topUpPolicy";
+import { aslTaskTopUp, TOP_UP_PRESETS, minimumTopUp, validTopUp, suggestedTopUp, safeReturnPath, checkoutReturnContext } from "@/lib/topUpPolicy";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { isAwaitingCredits, creditShortfall } from "@/lib/awaitingCredits";
@@ -91,6 +91,15 @@ describe("checkout recovery contract", () => {
 });
 
 describe("shortfall packs and safe checkout returns", () => {
+  it("quotes just the server shortfall for a saved ASL project, subject to the minimum", () => {
+    const context = { projectId: "saved", resumeAfterPayment: true, jobType: "asl_translation", required: 32, available: 25 };
+    expect(aslTaskTopUp(context)).toBe(7);
+    expect(aslTaskTopUp({ ...context, shortfall: 2 })).toBe(5);
+    expect(aslTaskTopUp({ ...context, shortfall: 9.25 })).toBe(10);
+    expect(aslTaskTopUp({ ...context, shortfall: 0 })).toBeNull();
+    expect(aslTaskTopUp({ ...context, jobType: "subtitle_only" })).toBeNull();
+    expect(aslTaskTopUp({ ...context, projectId: undefined })).toBeNull();
+  });
   it("disables undersized packs and suggests a custom amount beyond the largest pack", () => {
     const min = minimumTopUp({ required: 900, available: 100, shortfall: 750.5 });
     expect(min).toBe(751);

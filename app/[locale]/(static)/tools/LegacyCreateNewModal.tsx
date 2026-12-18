@@ -351,7 +351,7 @@ export default function CreateNewModal() {
       
       trackTaskStage("attempt");
       const newProject = await projectService.createProject(payload);
-      trackVideoTaskEvent("created", "control", {job_type});
+      trackVideoTaskEvent("created", "control", newProject.project_id);
       trackTaskStage("accepted");
       rememberTaskProject(newProject.project_id);
       if (materialTask && user?.user_id) {
