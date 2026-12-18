@@ -12,6 +12,16 @@ import templates from "@/public/data/nano_templates.json";
 import inspirations from "@/public/data/nano_inspiration.json";
 
 describe("Scoped reading and existing generation contracts", () => {
+  it("defaults to a native closed disclosure while retaining full text and sources in HTML", () => {
+    const html = renderToStaticMarkup(<IntentReadingSection content={fr.topics["mbti-enfp"].reading} locale="fr" />);
+    expect(html).toContain("<details");
+    expect(html).not.toMatch(/<details[^>]*\bopen(?:[= >])/);
+    expect(html).toContain("line-clamp-3");
+    expect(html).toContain("Lire la suite");
+    expect(html).toContain("Réduire");
+    expect(html).toContain(fr.topics["mbti-enfp"].reading.sections[0].text);
+    expect(html).toContain(fr.topics["mbti-enfp"].reading.links[0].href);
+  });
   it.each([ru, fr, es])("renders the localized answer and real example links as visible server HTML", messages => {
     const copy = messages.topics["mbti-enfp"];
     const html = renderToStaticMarkup(<IntentReadingSection content={copy.reading} />);

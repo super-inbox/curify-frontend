@@ -44,3 +44,8 @@ Search-tool competitor samples, not verified Google country-specific ordinal ran
 3. Observe complete14 days after matching adoption (28 if sparse): qualified nonbrand query clicks and cluster-wide totals, picker use and attributable generation when available. Reading clicks alone are not purchases; voice/ASL and unrelated template changes must not be attributed here.
 
 Expected value is strongest where the answer was absent (ENFP reading and Minato/Itachi). Outfit is primarily honest snippet/entry alignment; moodboard fixes locale consistency and promise accuracy with a slower ranking constraint. No fixed CTR, traffic, revenue or Authority Score uplift promised.
+
+
+## Reading disclosure refinement
+
+ENFP authored reading currently covers RU/FR/ES, and Minato/Itachi analysis EN only; other locales retain their original content. Reading blocks now use a native details disclosure: title and up to three intro lines visible by default, localized expand/collapse labels, full sections/source links in server HTML. Browser French expand/collapse checked. No client-only fetch or new locale coverage implied.

@@ -527,7 +527,7 @@ export default async function Page({ params }: Props) {
             </>
           )}
 
-          {reading && <IntentReadingSection content={reading} />}
+          {reading && <IntentReadingSection content={reading} locale={localeStr} />}
 
         </div>
       </section>

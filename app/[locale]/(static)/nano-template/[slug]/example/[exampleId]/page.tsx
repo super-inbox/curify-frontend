@@ -435,7 +435,7 @@ export default async function NanoExampleDetailPage({
       </div>}
 
       {/* VerticalPageSchema — Pillar 2 ontology chip strip (example-level) */}
-      {characterReading && <IntentReadingSection content={characterReading} />}
+      {characterReading && <IntentReadingSection content={characterReading} locale={rawLocale} />}
       <VerticalAttributeChips vertical={vertical} />
 
       <section aria-label="Create and explore related images">
