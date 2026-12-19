@@ -27,6 +27,7 @@ export default function Magic() {
   const { trackAction } = useTracking();
   const trackedWaiting = useRef<string | null>(null);
   const [waiting, setWaiting] = useState<ProjectStatusUpdate | null>(null);
+  const paymentButton = useRef<HTMLButtonElement>(null);
   const [pollVersion, setPollVersion] = useState(0);
   const [, setTopUpContext] = useAtom(topUpContextAtom);
   const projectId = id as string;
@@ -37,6 +38,31 @@ export default function Magic() {
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState(false);
   const [, setModal] = useAtom(modalAtom);
+
+  // A polling response can arrive in a hidden tab or below the fold.
+  useEffect(() => {
+    const button = paymentButton.current;
+    if (!button || !waiting || trackedWaiting.current === projectId) return;
+    const visible = () => {
+      const box = button.getBoundingClientRect();
+      if (document.visibilityState !== "visible" || trackedWaiting.current === projectId ||
+          !box.height || box.bottom <= 0 || box.top >= window.innerHeight) return;
+      trackedWaiting.current = projectId;
+      trackAction({ contentType: "topic_capsule", contentId: `paywall:awaiting-credits:${waiting.job_type ?? "project"}` }, "click");
+      if (waiting.job_type === "asl_translation" && creditShortfall(waiting) !== 0) {
+        trackAction({ contentType: "page", contentId: `asl-payment:visible:${projectId}` }, "view");
+      }
+    };
+    const observer = typeof IntersectionObserver === "undefined" ? null :
+      new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) visible(); });
+    observer?.observe(button);
+    if (!observer) visible();
+    document.addEventListener("visibilitychange", visible);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", visible);
+    };
+  }, [projectId, waiting, trackAction]);
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isRedirectingRef = useRef(false);
@@ -78,10 +104,6 @@ export default function Magic() {
 
         setStatus(projectStatus);
         if (isAwaitingCredits(statusRes)) {
-          if (trackedWaiting.current !== projectId) {
-            trackedWaiting.current = projectId;
-            trackAction({ contentType: "topic_capsule", contentId: `paywall:awaiting-credits:${statusRes.job_type ?? "project"}` }, "click");
-          }
           setWaiting(statusRes);
           setFailure(null);
           timeoutRef.current = setTimeout(pollStatus, 20000);
@@ -171,8 +193,11 @@ export default function Magic() {
         {waiting.required_credits != null && <p>{waitingT("required", { credits: waiting.required_credits, price: creditsToDollars(waiting.required_credits).toFixed(2) })}</p>}
         {waiting.available_credits != null && <p>{waitingT("available", { credits: waiting.available_credits })}</p>}
         {shortfall != null && <p>{waitingT("shortfall", { credits: shortfall, price: creditsToDollars(shortfall).toFixed(2) })}</p>}
-        <button disabled={retrying} className="px-5 py-2.5 rounded-full bg-blue-600 text-white disabled:opacity-60" onClick={async () => {
+        <button ref={paymentButton} disabled={retrying} className="px-5 py-2.5 rounded-full bg-blue-600 text-white disabled:opacity-60" onClick={async () => {
           if (shortfall !== 0) {
+            if (waiting.job_type === "asl_translation") {
+              trackAction({ contentType: "page", contentId: `asl-payment:click:${projectId}` }, "click");
+            }
             setTopUpContext({
               projectId, resumeAfterPayment: true, jobType: waiting.job_type ?? undefined,
               required: waiting.required_credits ?? 0, available: waiting.available_credits ?? 0,
