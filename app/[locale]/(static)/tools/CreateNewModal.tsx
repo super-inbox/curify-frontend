@@ -20,6 +20,7 @@ import { useLocale } from "next-intl";
 import { useTracking } from "@/services/useTracking";
 import { useEffect, useRef, useState } from "react";
 import Options from "../../_components/Options";
+import { AslCreditQuote } from "./AslCreditQuote";
 import BtnP from "../../_components/button/ButtonPrimary";
 import { useRouter } from "@/i18n/navigation";
 import { projectService } from "@/services/projects";
@@ -552,6 +553,9 @@ export function CreateNewModalV2() {
                       </div>
                     </div>
 
+                    {job_type === "asl_translation" && user ? (
+                      <AslCreditQuote required={cost} available={remainingCredits} zh={zh} />
+                    ) : <>
                     <p className="flex items-center mt-3 text-sm">
                       Credits Required:
                       <span className="text-[var(--p-blue)] ml-1 font-medium">{cost}</span>
@@ -564,6 +568,7 @@ export function CreateNewModalV2() {
                         Not enough credits for this video.
                       </p>
                     ) : null}
+                    </>}
 
                     <button
                       type="button"
@@ -754,11 +759,14 @@ export function CreateNewModalV2() {
 
           <div hidden={!taskConfirmed} className="[&>button]:w-full [&>button]:justify-center [&>button]:px-4 [&>button]:py-3 [&>button]:text-sm [&>button]:font-semibold">
           {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
+          {job_type === "asl_translation" && durationSeconds > 0 && user && (
+            <AslCreditQuote required={cost} available={remainingCredits} zh={zh} />
+          )}
           {unifiedVideo ? <div className="mt-5 mb-3 space-y-2 text-xs text-neutral-600" aria-live="polite">
             {durationSeconds > 0 && <p>{duration} {zh?'视频':'video'} · {cost === 0 ? (zh?'无需积分':'No credits required') : (zh?`按 ${billedMinutes} 分钟计费`:`${billedMinutes} billed minute${billedMinutes===1?'':'s'}`)}</p>}
             <details><summary className="cursor-pointer text-blue-600">{zh?'计费规则':'Pricing details'}</summary><p className="mt-2">{job_type === 'asl_translation' ? (zh?`无配音 ${ui.ratePerMinute} 积分/分钟；AI 配音 ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} 积分/分钟。`:`Captions: ${ui.ratePerMinute} credits/min. With AI voiceover: ${ui.ratePerMinute + ASL_VOICEOVER_CREDITS_PER_MINUTE} credits/min.`) : (zh?`${ui.ratePerMinute} 积分/分钟。`:`${ui.ratePerMinute} credits/min.`)} {ui.freeSecondsPerVideo ? (zh?`每个视频前 ${ui.freeSecondsPerVideo/60} 分钟免费，超出部分向上取整到整分钟。`:`The first ${ui.freeSecondsPerVideo/60} minutes of each video are free; the excess rounds up to whole minutes.`) : (zh?'视频时长向上取整到整分钟。':'Video duration rounds up to whole minutes.')}</p></details>
-            <p suppressHydrationWarning>{zh?'可用积分：':'Available: '}{remainingCredits}{zh?'':' credits'}</p>
-          </div> : <p className="flex items-center mt-6.5 mb-2">Credits Required: <span className="text-[var(--p-blue)] ml-1">{cost}</span><span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span></p>}
+            {job_type !== 'asl_translation' && <p suppressHydrationWarning>{zh?'可用积分：':'Available: '}{remainingCredits}{zh?'':' credits'}</p>}
+          </div> : job_type === "asl_translation" ? null : <p className="flex items-center mt-6.5 mb-2">Credits Required: <span className="text-[var(--p-blue)] ml-1">{cost}</span><span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span></p>}
 
           <BtnP onClick={handleStart} disabled={!taskConfirmed || isStarting || isUploading || durationSeconds <= 0 || speechWithoutAudio || (job_type === "asl_translation" && inputSign !== "ase")} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
             {isStarting ? (
@@ -770,7 +778,9 @@ export function CreateNewModalV2() {
                 Starting...
               </span>
             ) : (
-              unifiedVideo ? <span>{`${submitLabel} · ${durationSeconds > 0 ? cost : "…"} ${zh?"积分":"credits"}`}</span> : ui.ctaLabel
+              job_type === "asl_translation" && user && cost > remainingCredits
+                ? (zh ? "保存项目并确认补款" : "Save & review top-up")
+                : unifiedVideo ? <span>{`${submitLabel} · ${durationSeconds > 0 ? cost : "…"} ${zh?"积分":"credits"}`}</span> : ui.ctaLabel
             )}
           </BtnP>
           </div>

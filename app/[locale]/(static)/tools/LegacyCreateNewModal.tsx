@@ -20,6 +20,7 @@ import { useLocale } from "next-intl";
 import { useTracking } from "@/services/useTracking";
 import { useEffect, useRef, useState } from "react";
 import Options from "../../_components/Options";
+import { AslCreditQuote } from "./AslCreditQuote";
 import BtnP from "../../_components/button/ButtonPrimary";
 import { useRouter } from "@/i18n/navigation";
 import { projectService } from "@/services/projects";
@@ -509,6 +510,9 @@ export default function CreateNewModal() {
                       </div>
                     </div>
 
+                    {job_type === "asl_translation" && user ? (
+                      <AslCreditQuote required={cost} available={remainingCredits} zh={zh} />
+                    ) : <>
                     <p className="flex items-center mt-3 text-sm">
                       Credits Required:
                       <span className="text-[var(--p-blue)] ml-1 font-medium">{cost}</span>
@@ -521,6 +525,7 @@ export default function CreateNewModal() {
                         Not enough credits for this video.
                       </p>
                     ) : null}
+                    </>}
 
                     <button
                       type="button"
@@ -696,11 +701,14 @@ export default function CreateNewModal() {
           </div>
 
           {durationSeconds <= 0 && <p role="status" className="mt-4 text-sm text-gray-600">{zh ? "正在读取视频时长，确认积分后即可提交。若一直未读出，请重新上传。" : "Reading media duration before quoting. If it does not load, please upload again."}</p>}
-          <p className="flex items-center mt-6.5 mb-2">
+          {job_type === "asl_translation" && durationSeconds > 0 && user && (
+            <AslCreditQuote required={cost} available={remainingCredits} zh={zh} />
+          )}
+          {job_type !== "asl_translation" && <p className="flex items-center mt-6.5 mb-2">
             Credits Required:
             <span className="text-[var(--p-blue)] ml-1">{cost}</span>
             <span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span>
-          </p>
+          </p>}
 
           <BtnP onClick={handleStart} disabled={isStarting || durationSeconds <= 0} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
             {isStarting ? (
@@ -712,7 +720,9 @@ export default function CreateNewModal() {
                 Starting...
               </span>
             ) : (
-              ui.ctaLabel
+              job_type === "asl_translation" && user && cost > remainingCredits
+                ? (zh ? "保存项目并确认补款" : "Save & review top-up")
+                : ui.ctaLabel
             )}
           </BtnP>
         </div>
