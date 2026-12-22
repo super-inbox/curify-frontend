@@ -15,7 +15,12 @@ function projectKey(projectId: string) {
 }
 export function rememberTaskProject(projectId: string) {
   const task=taskForLocation(window.location.pathname, window.location.search); const key=projectKey(projectId);
-  if(task && key) sessionStorage.setItem(key,JSON.stringify({id:task.id,example:task.example,stages:[]}));
+  if (!task || !key) return;
+  try {
+    sessionStorage.setItem(key, JSON.stringify({ id: task.id, example: task.example, stages: [] }));
+  } catch {
+    // Storage restrictions must not block navigation to an accepted project.
+  }
 }
 export function trackTaskProject(projectId: string, stage: 'success' | 'error' | 'download') {
   const key=projectKey(projectId);if(!key)return;

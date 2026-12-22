@@ -1,5 +1,6 @@
 // CreateNewModal.tsx
 "use client";
+import { submissionFailure } from "@/lib/video-submission";
 import { trackTaskStage, rememberTaskProject } from "@/services/taskTracking";
 
 import { MATERIAL_KEY, readVideoMaterial, videoPlaybackUrl, VIDEO_TASKS } from "@/lib/material-video";
@@ -8,7 +9,6 @@ import { useAtom } from "jotai";
 import {
   modalAtom,
   userAtom,
-  drawerAtom,
   createJobContextAtom,
 } from "@/app/atoms/atoms";
 import Modal from "../../_components/Modal";
@@ -25,7 +25,6 @@ import BtnP from "../../_components/button/ButtonPrimary";
 import { useRouter } from "@/i18n/navigation";
 import { projectService } from "@/services/projects";
 import { videoService } from "@/services/video";
-import { authService } from "@/services/auth";
 import { getLangCode, languages } from "@/lib/language_utils";
 import type { SubtitleFormat, AudioOption } from "@/types/projects";
 import type { BackendJobType } from "@/types/projects";
@@ -47,7 +46,6 @@ export function CreateNewModalV2() {
   const cameraEpoch = useRef(0);
   const [modalState, setModalState] = useAtom(modalAtom);
   const [user] = useAtom(userAtom);
-  const [, setDrawerState] = useAtom(drawerAtom);
 
   const [jobCtx, setJobCtx] = useAtom(createJobContextAtom);
   const importedMaterial = useRef<string | null>(null);
@@ -102,6 +100,8 @@ export function CreateNewModalV2() {
   const [isUploading, setIsUploading] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
   const isStartingRef = useRef(false);
+  const [startError, setStartError] = useState<string | null>(null);
+  useEffect(() => setStartError(null), [videoId, job_type]);
 
   const [source, setSource] = useState("Auto Detect");
   const [transto, setTransto] = useState("Select Language");
@@ -318,6 +318,8 @@ export function CreateNewModalV2() {
     if (isStartingRef.current || !Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
     clearTaskPreview();
     isStartingRef.current = true;
+    let submitted = false;
+    let acceptedId: string | undefined;
 
     try {
       if (job_type === "youtube_subtitles") {
@@ -331,6 +333,7 @@ export function CreateNewModalV2() {
         return;
       }
 
+      setStartError(null);
       setIsStarting(true);
 
       const isRemoveSubtitle = subtitle === "Source" && job_type === "subtitle_only";
@@ -387,12 +390,12 @@ export function CreateNewModalV2() {
         }
       }
 
-      // print payload
-      console.log("createProject payload:", payload);
-      console.log("createProject payload JSON:", JSON.stringify(payload, null, 2));
-      
       trackTaskStage("attempt");
+      trackVideoTaskEvent("attempt", "treatment", job_type);
+      submitted = true;
       const newProject = await projectService.createProject(payload);
+      acceptedId = newProject.project_id;
+      if (!acceptedId) throw new Error("Missing project ID");
       trackVideoTaskEvent("created", "treatment", newProject.project_id);
       trackTaskStage("accepted");
       rememberTaskProject(newProject.project_id);
@@ -403,33 +406,18 @@ export function CreateNewModalV2() {
         setMaterialTask(null);
       }
 
-      // Thin auth probe before navigating to /magic/<id>. The page is
-      // server-gated by the middleware (middleware.ts:45-65) reading
-      // NextAuth session cookies, while createProject above used the
-      // localStorage Bearer token — the two auth surfaces can expire
-      // independently. When only the cookie is stale the API call
-      // succeeds (backend queues the job ✓) but the next navigation
-      // silently 302s the user back to the locale home. Hit getProfile
-      // first; if 401, services/api.ts:86-94 clears localStorage and
-      // dispatches `auth:expired`, and we surface the failure here so
-      // the user gets an explicit "session expired" toast instead of
-      // an unexplained bounce to home.
-      try {
-        await authService.getProfile();
-      } catch {
-        setModalState(null);
-        toast.error(
-          "Your job was submitted, but your session has expired. Please sign in again to track progress."
-        );
-        setDrawerState("signin");
-        return;
-      }
-
       setModalState(null);
       router.replace(`/magic/${newProject.project_id}`);
     } catch (error) {
+      if (acceptedId) {
+        // A client-side failure after acceptance must never prompt resubmission.
+        window.location.replace(`/magic/${encodeURIComponent(acceptedId)}`);
+        return;
+      }
+      const failure = submissionFailure(error, submitted, zh);
+      setStartError(failure.message);
       trackTaskStage("error");
-      alert("Failed to create project.");
+      trackVideoTaskEvent("error", "treatment", `${job_type}:${failure.reason}`);
       console.error(error);
     } finally {
       setIsStarting(false);
@@ -768,6 +756,7 @@ export function CreateNewModalV2() {
             {job_type !== 'asl_translation' && <p suppressHydrationWarning>{zh?'可用积分：':'Available: '}{remainingCredits}{zh?'':' credits'}</p>}
           </div> : job_type === "asl_translation" ? null : <p className="flex items-center mt-6.5 mb-2">Credits Required: <span className="text-[var(--p-blue)] ml-1">{cost}</span><span className="ml-3 text-sm text-gray-500" suppressHydrationWarning>(Available: {remainingCredits})</span></p>}
 
+          {startError && <p role="alert" className="mb-2 text-sm text-red-700">{startError}</p>}
           <BtnP onClick={handleStart} disabled={!taskConfirmed || isStarting || isUploading || durationSeconds <= 0 || speechWithoutAudio || (job_type === "asl_translation" && inputSign !== "ase")} className={isStarting ? "cursor-not-allowed opacity-70" : ""}>
             {isStarting ? (
               <span className="flex items-center gap-2">
@@ -777,7 +766,7 @@ export function CreateNewModalV2() {
                 </svg>
                 Starting...
               </span>
-            ) : (
+            ) : startError ? (zh ? "重试" : "Retry") : (
               job_type === "asl_translation" && user && cost > remainingCredits
                 ? (zh ? "保存项目并确认补款" : "Save & review top-up")
                 : unifiedVideo ? <span>{`${submitLabel} · ${durationSeconds > 0 ? cost : "…"} ${zh?"积分":"credits"}`}</span> : ui.ctaLabel
