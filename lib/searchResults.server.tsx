@@ -1,3 +1,4 @@
+import {isLearningArtifactQuery} from './learningSearchIntent';
 import {makeSearchExpansionIntent, searchIntentRetrievalQueries} from "./searchExpansionIntent";
 import galleryCatalog from "@/public/data/nanobanana.json";
 import { createGallerySearchIndex, searchGalleryIndex } from "@/lib/gallerySearch";
@@ -1277,10 +1278,12 @@ export async function buildSearchResults({ params, searchParams }: Props, option
   // Strong own artifact evidence precedes tag-only neighboring tasks, while
   // retaining prior relevance ordering within each tier and all selected IDs.
   finalSelected.sort((a,b)=>artifactFit(recById.get(b.id)!,templateTitleCategoryBlob.get(b.templateId)??"")-artifactFit(recById.get(a.id)!,templateTitleCategoryBlob.get(a.templateId)??""));
+  const enforceLearningArtifact = isLearningArtifactQuery(query);
   let inspirations = finalSelected
     .slice(0, TOTAL_CANDIDATE_POOL_CAP)
     .map((c) => recById.get(c.id))
-    .filter((r): r is InspRecord => !!r);
+    .filter((r): r is InspRecord => !!r)
+    .filter(r => !enforceLearningArtifact || acceptsExampleSubject(r, templateTitleCategoryBlob.get(r.template_id) ?? '', hasSubjectConstraint));
 
   // Intent narrow (?within=<output-type-slug>): keep only inspirations
   // whose parent template OR own topics+tags carry the slug. Matches the

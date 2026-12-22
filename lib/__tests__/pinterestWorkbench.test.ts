@@ -2,12 +2,14 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-const h=vi.hoisted(()=>({event:vi.fn(),action:vi.fn(),generate:vi.fn(),clipboard:vi.fn()}));
+const h=vi.hoisted(()=>({event:vi.fn(),action:vi.fn(),generate:vi.fn(),clipboard:vi.fn(),openStudio:vi.fn(),options:null as any}));
 vi.mock('next-intl',()=>({useTranslations:()=> (key:string)=>key}));
 vi.mock('next/link',()=>({default:({children,...props}:any)=>React.createElement('a',props,children)}));
 vi.mock('jotai',async(importOriginal)=>({...await importOriginal<typeof import('jotai')>(),useAtom:()=>[null,vi.fn()]}));
 vi.mock('@/services/useTracking',()=>({trackEvent:h.event,useTracking:()=>({track:h.event,trackAction:h.action})}));
-vi.mock('@/services/useDirectGenerate',()=>({useDirectGenerate:()=>({generate:h.generate,clearWarning:vi.fn(),dismissAndGenerate:vi.fn(),isGenerating:false,duplicateWarning:null})}));
+vi.mock('@/services/useDirectGenerate',()=>({useDirectGenerate:(options:any)=>{h.options=options;return {generate:h.generate,clearWarning:vi.fn(),dismissAndGenerate:vi.fn(),isGenerating:false,duplicateWarning:null}}}));
+vi.mock('@/lib/workspaceStudio',()=>({openWorkspaceStudio:h.openStudio}));
+vi.mock('@/app/[locale]/_components/ReferenceImageUpload',()=>({default:({value,onChange}:any)=>React.createElement('input',{'aria-label':'Uploaded reference',value:value||'',onChange:(e:any)=>onChange(e.target.value||null)})}));
 vi.mock('@/services/useFreeformGenerate',()=>({useFreeformGenerate:()=>({generate:vi.fn(),isGenerating:false})}));
 vi.mock('@/lib/template_workflows',()=>({getTemplateWorkflows:()=>[],videoShowWorkflow:()=>({key:'video'}),packPdfWorkflow:()=>({key:'pack-pdf'})}));
 vi.mock('@/lib/template_packs',()=>({getPackTiers:()=>[]}));
@@ -35,5 +37,33 @@ describe('mobile workbench entry',()=>{
   fireEvent.click(screen.getByRole('button',{name:'copyPrompt'}));
   await waitFor(()=>expect(h.action).toHaveBeenCalledWith(expect.anything(),'copy'));
   expect(h.generate).not.toHaveBeenCalled();expect(h.action).not.toHaveBeenCalledWith(expect.anything(),'generate');
+ });
+});
+
+describe('explicit example reference handoff',()=>{
+ const source='https://cdn.curify-ai.com/images/nano_insp/rose.jpg';
+ const photoProps={...props,optionalImageUpload:true,col1:{...props.col1,sourceReferenceUrl:source}};
+ it('keeps browsing free of generation and only passes a reference after selection',()=>{
+  render(React.createElement(ReproduceWorkbench,photoProps));
+  expect(h.options.referenceImageUrl).toBeUndefined();
+  fireEvent.click(screen.getByRole('checkbox',{name:'Use this example as a visual reference'}));
+  fireEvent.change(screen.getByDisplayValue('cat'),{target:{value:'blue rose nails'}});
+  expect(h.generate).not.toHaveBeenCalled();expect(h.options.referenceImageUrl).toBe(source);
+  h.options.onConfirmed();
+  expect(h.openStudio).toHaveBeenCalledWith('en',expect.objectContaining({tasks:[expect.objectContaining({reference:source,params:{subject:'blue rose nails'}})]}));
+  expect(JSON.stringify(h.event.mock.calls)).not.toContain(source);
+ });
+ it('can clear the source or replace it with an upload',()=>{
+  render(React.createElement(ReproduceWorkbench,photoProps));
+  const checkbox=screen.getByRole('checkbox',{name:'Use this example as a visual reference'});
+  fireEvent.click(checkbox);fireEvent.click(checkbox);expect(h.options.referenceImageUrl).toBeUndefined();
+  fireEvent.click(checkbox);fireEvent.change(screen.getByLabelText('Uploaded reference'),{target:{value:'https://example.test/upload.png'}});
+  expect((checkbox as HTMLInputElement).checked).toBe(false);expect(h.options.referenceImageUrl).toBe('https://example.test/upload.png');
+ });
+ it('does not advertise reference support on text-only tutorials or foreign sources',()=>{
+  const {rerender}=render(React.createElement(ReproduceWorkbench,{...photoProps,optionalImageUpload:false}));
+  expect(screen.queryByRole('checkbox')).toBeNull();
+  rerender(React.createElement(ReproduceWorkbench,{...photoProps,col1:{...photoProps.col1,sourceReferenceUrl:'https://example.test/rose.jpg'}}));
+  expect(screen.queryByRole('checkbox')).toBeNull();
  });
 });

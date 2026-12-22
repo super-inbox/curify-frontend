@@ -1,3 +1,4 @@
+import {learningExampleGate,isLearningArtifactQuery} from './learningSearchIntent';
 import {makeSearchExpansionIntent, searchIntentSubjects, splitSearchIntents} from './searchExpansionIntent';
 import taxonomy from './taxonomy.json';
 import templates from '@/public/data/nano_templates.json';
@@ -16,6 +17,7 @@ type SubjectRecord={template_id?:string;params?:Record<string,unknown>;locales?:
  * Existing multilingual/compound constraints take precedence at the call site.
  * Tags can support modifiers, never establish the depicted identity alone. */
 export function makeExampleSubjectGate(query:string, allowOriginalMatch = true): (record: SubjectRecord, title: string, identityChecked?: boolean) => boolean {
+ const learningGate=learningExampleGate(query);
  const clauses=splitSearchIntents(query);
  if(clauses.length>1){
   const gates=clauses.map(clause=>makeExampleSubjectGate(clause,false));
@@ -26,7 +28,7 @@ export function makeExampleSubjectGate(query:string, allowOriginalMatch = true):
  const styles=new Set(explicitGenerationStyles(query));
  const subjects=searchIntentSubjects(query).filter(t=>!outputWords.has(t)&&!purposeWords.has(t)&&!styles.has(t));
  const originalSubjects=tokens.filter(t=>!outputWords.has(t)&&!purposeWords.has(t)&&!styles.has(t));
- if(!/^[\x20-\x7e]+$/.test(query)||tokens.length<2||!subjects.length)return (_record:SubjectRecord,_title:string,_identityChecked=false)=>true;
+ if(!/^[\x20-\x7e]+$/.test(query)||tokens.length<2||!subjects.length)return (record:SubjectRecord,title:string,_identityChecked=false)=>learningGate([...Object.values(record.params??{}),...Object.values(record.locales??{}).map(l=>l.title??'')].join(' '),title);
  const memos=[new WeakMap<object,boolean>(),new WeakMap<object,boolean>()];
  const has=(text:string,token:string)=>words(text).some(w=>stem(w)===stem(token));
  return (record:SubjectRecord,templateTitle:string,identityChecked=false)=>{
@@ -35,6 +37,7 @@ export function makeExampleSubjectGate(query:string, allowOriginalMatch = true):
   // Long rendering briefs mention incidental entities (e.g. human hands in
   // ASL prompts); they are not a compact subject label.
   const own=[...Object.values(record.params??{}).filter(v=>String(v).length<=200),...Object.values(record.locales??{}).map(l=>l.title??'')].join(' ');
+  if(!learningGate(own,templateTitle)){memo.set(record,false);return false;}
   const form=[templateTitle,own,...(record.search_aliases??[])].join(' ').toLowerCase();
   const modifiers=[form,...(record.tags??[])].join(' ');
   const originalFormatFits=(!tokens.includes('guide') || /guide|tutorial|step.by.step|how.to|instruction|tips/.test(form))
@@ -54,7 +57,8 @@ export function makeExampleSubjectGate(query:string, allowOriginalMatch = true):
   const originalMatch=allowOriginalMatch && originalFormatFits && (identityChecked || (originalIdentity && originalSubjects.every(t=>has(modifiers,t))));
   const expandedMatch=!originalMatch && (identityChecked || identity)
     && acceptsIntent([form,...(record.tags??[]),prompts.get(record.template_id??'')??''].join(' '), form);
-  const accepted=styleFits && purposeFits && (originalMatch || expandedMatch);
+  const isLearning=isLearningArtifactQuery(query);
+  const accepted=styleFits && purposeFits && ((isLearning && originalFormatFits) || originalMatch || expandedMatch);
   memo.set(record,accepted);return accepted;
  };
 }
