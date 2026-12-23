@@ -137597,7 +137597,10 @@
     },
     "locales": {
       "en": {
-        "title": "en-zh"
+        "title": "Christmas Vocabulary in Chinese – 8 Words with Pinyin"
+      },
+      "zh": {
+        "title": "圣诞节中英词汇卡：8 个常用词和拼音"
       }
     },
     "topics": [
@@ -137630,7 +137633,11 @@
       "双语",
       "双语对照",
       "汉英",
-      "英汉"
+      "英汉",
+      "Christmas vocabulary in Chinese",
+      "Mandarin Christmas words with pinyin",
+      "Christmas vocabulary poster",
+      "圣诞节中英词汇卡"
     ],
     "tags": [
       "christmas",
@@ -247826,5 +247833,91 @@
     ],
     "allow_i18n": true,
     "updated_at": "2026-12-02T00:00:00Z"
+  },
+  {
+    "id": "template-beauty-step-by-step-guide-christmas-tree-nails",
+    "template_id": "template-beauty-step-by-step-guide",
+    "asset": {
+      "image_url": "/images/nano_insp/template-beauty-step-by-step-guide-christmas-tree-nails.jpg",
+      "preview_image_url": "/images/nano_insp_preview/template-beauty-step-by-step-guide-christmas-tree-nails-prev.jpg"
+    },
+    "params": {
+      "tutorial_theme": "Easy Christmas tree nail art for beginners on short nails with a green zigzag, gold topper and red baubles"
+    },
+    "locales": {
+      "en": {
+        "title": "Christmas Tree Nails for Short Nails – Step by Step"
+      },
+      "zh": {
+        "title": "短甲圣诞树美甲九步教程"
+      }
+    },
+    "topics": [
+      "beauty",
+      "fashion",
+      "guides",
+      "infographic",
+      "step-by-step-tutorial"
+    ],
+    "tags": [
+      "nail-art",
+      "manicure",
+      "step-by-step-tutorial",
+      "christmas",
+      "green",
+      "gold"
+    ],
+    "search_aliases": [
+      "Christmas nails",
+      "easy Christmas nail art for beginners",
+      "Christmas tree nails step by step",
+      "圣诞树美甲",
+      "short nail art tutorial",
+      "美甲教程"
+    ],
+    "created_at": "2026-12-23T04:25:51.047Z"
+  },
+  {
+    "id": "template-beauty-step-by-step-guide-snowflake-nails",
+    "template_id": "template-beauty-step-by-step-guide",
+    "asset": {
+      "image_url": "/images/nano_insp/template-beauty-step-by-step-guide-snowflake-nails.jpg",
+      "preview_image_url": "/images/nano_insp_preview/template-beauty-step-by-step-guide-snowflake-nails-prev.jpg"
+    },
+    "params": {
+      "tutorial_theme": "White six-arm snowflake nail art on short blue winter nails"
+    },
+    "locales": {
+      "en": {
+        "title": "Snowflake Nail Art Step by Step – Blue Winter Nails"
+      },
+      "zh": {
+        "title": "蓝底白色雪花美甲九步教程"
+      }
+    },
+    "topics": [
+      "beauty",
+      "fashion",
+      "guides",
+      "infographic",
+      "step-by-step-tutorial"
+    ],
+    "tags": [
+      "nail-art",
+      "manicure",
+      "step-by-step-tutorial",
+      "snowflake",
+      "winter",
+      "blue"
+    ],
+    "search_aliases": [
+      "snowflake nails",
+      "winter nails",
+      "snowflake nail art step by step",
+      "雪花美甲",
+      "short nail art tutorial",
+      "美甲教程"
+    ],
+    "created_at": "2026-12-23T04:25:51.063Z"
   }
 ]

@@ -1,3 +1,7 @@
+import { selectTemplatePreview } from "@/lib/searchTemplatePreview";
+import { getWinterGuide } from "@/lib/winterGuides";
+import { getExampleSeoPolicy } from "@/lib/example_seo_policy";
+
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { routing } from "@/i18n/routing";
@@ -128,4 +132,43 @@ describe("Complete supported-locale reading coverage", () => {
       expect(getNarutoCharacterReading(locale, "mbti-naruto", "toString")).toBeNull();
     }
   });
+});
+
+describe("Winter example content", () => {
+  const ids = ["template-vocabulary-christmas-en-zh", "template-beauty-step-by-step-guide-christmas-tree-nails", "template-beauty-step-by-step-guide-snowflake-nails"];
+  it.each(ids)("keeps the exact asset, localized heading and editable inputs for %s", id => {
+    const rows = inspirations.filter(row => row.id === id);
+    expect(rows).toHaveLength(1);
+    const row = rows[0];
+    const template = templates.find(t => t.id === row.template_id)!;
+    expect(row.asset.image_url).toBe("/images/nano_insp/" + id + ".jpg");
+    expect(row.asset.preview_image_url).toBe("/images/nano_insp_preview/" + id + "-prev.jpg");
+    const slug = row.template_id.replace(/^template-/, "");
+    const policy = getExampleSeoPolicy({ locale: "en", slug, exampleId: id, topics: template.topics ?? [], templateLocales: ["en"], allowI18n: false });
+    expect(policy.noindex).toBe(false);
+    expect(policy.canonical).toContain("/example/" + id);
+    for (const locale of ["en","zh"] as const) {
+      const guide = getWinterGuide(locale, id)!;
+      expect(guide.title).toBe(row.locales?.[locale]?.title);
+      const html = renderToStaticMarkup(<IntentReadingSection content={guide.reading} locale={locale}/>);
+      if (id === ids[0]) {
+        expect(row.params).toEqual({ topic_name: "Christmas", language_pair: "en-zh" });
+        expect(html).toContain("topic_name=Winter#reproduce");
+        for (const word of ["圣诞老人","圣诞树","驯鹿","礼物","雪人","花环","长筒袜","雪花"]) expect(html).toContain(word);
+      } else {
+        expect(row.params?.tutorial_theme).toMatch(/nail art/i);
+        expect(html).toContain(id === ids[1] ? ids[2] : ids[1]);
+      }
+    }
+    expect(getWinterGuide("fr",id)).toBeNull();
+  });
+  it.each([
+    ["Easy Christmas Nail Art for Beginners", ids[1]],
+    ["Christmas Tree Nail Art for Short Nails", ids[1]],
+    ["Snowflake Nail Art", ids[2]],
+  ])("selects a real tutorial for %s", (tutorial_theme, expected) => {
+    const preview = selectTemplatePreview("template-beauty-step-by-step-guide", { tutorial_theme });
+    expect(preview.preview_example_id).toBe(expected);
+  });
+  it("leaves other cards alone", () => expect(getWinterGuide("en", "template-vocabulary-weather")).toBeNull());
 });
