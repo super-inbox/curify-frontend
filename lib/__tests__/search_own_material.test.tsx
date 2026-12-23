@@ -21,9 +21,9 @@ beforeEach(()=>{URL.revokeObjectURL=vi.fn();vi.clearAllMocks();store=createStore
 afterEach(cleanup);
 function mount(){return render(<Provider store={store}><Surface direction={direction} query="my shoe ad" locale="en" onClose={()=>{}}/></Provider>);}
 async function review(){await screen.findByText('What would you like to make?');fireEvent.click(screen.getByText('Upload subject'));await screen.findByText('1 image · 5 credits');}
-it('requires a subject then shows a single explicit quote; rapid double click creates only one project',async()=>{
+it('allows a subject and shows a single explicit quote; rapid double click creates only one project',async()=>{
  mount();await screen.findByText('What would you like to make?');
- expect((screen.getByRole('button',{name:'Generate · 5 credits'}) as HTMLButtonElement).disabled).toBe(true);
+
  await review();expect(screen.getByText('1 image · 5 credits')).toBeTruthy();
  const button=screen.getByRole('button',{name:'Generate · 5 credits'});fireEvent.click(button);fireEvent.click(button);
  await screen.findByAltText('Your generated result');expect(mock.generate).toHaveBeenCalledTimes(1);
@@ -57,4 +57,16 @@ it('generates a parameter-only template directly with an inline quote, without a
   await screen.findByAltText('Your generated result');
   expect(mock.generate).toHaveBeenCalledWith(expect.objectContaining({subject:undefined,params:{character:'Jensen Huang'}}));
  } finally {vi.unstubAllGlobals();}
+});
+
+it('allows one reference without a subject and sends the edited brief and style choices',async()=>{
+ render(<Provider store={store}><Surface direction={direction} query="clint eastwood" locale="en" onClose={()=>{}}/></Provider>);
+ const button=await screen.findByRole('button',{name:'Generate · 5 credits'});
+ expect((button as HTMLButtonElement).disabled).toBe(false);
+ fireEvent.change(screen.getByRole('textbox'),{target:{value:'Clint Eastwood film poster'}});
+ fireEvent.click(screen.getByLabelText('lighting'));
+ fireEvent.click(button);
+ await screen.findByAltText('Your generated result');
+ expect(mock.generate).toHaveBeenCalledTimes(1);
+ expect(mock.generate).toHaveBeenCalledWith(expect.objectContaining({requiresImage:false,subject:undefined,brief:'Clint Eastwood film poster',styleParts:['composition'],quotedCredits:5}));
 });

@@ -167,3 +167,21 @@ it('does not preselect or charge pending-upload directions',async()=>{
  expect(screen.getByText(/Total: 0/)).toBeTruthy();
  fireEvent.click(box);expect(screen.getByText(/Total: 5/)).toBeTruthy();
 });
+
+it('quotes the selected Eastwood template and web reference separately from the single-card action',async()=>{
+  mock.plan.mockResolvedValue({...plan,directions:[{...directions[0],params:{celebrity_name:'Clint Eastwood'}}]});
+  const web={kind:'web_reference',template_id:'web-eastwood',title:'Eastwood photo book',params:{},source_url:'https://example.com',reference_image_url:'/api/search-reference-image?token=test'};
+  vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({directions:[web]})})));
+  render(<Section query="clint eastwood" locale="en"/>);
+  const box=await screen.findByRole('checkbox',{name:'Select Eastwood photo book'});
+  expect(screen.getByRole('button',{name:/Use this reference only · 5 credits/})).toBeTruthy();
+  fireEvent.click(box);
+  expect(screen.getByRole('button',{name:/Generate yourself · 2 images · 10 credits/})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Review selected · 2 images · 10 credits'}));
+  expect(screen.getByRole('dialog').textContent).toContain('template-0,web-eastwood');
+  expect(mock.batch).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText('Close batch'));
+  fireEvent.click(box);
+  expect(screen.queryByRole('button',{name:/Review selected/})).toBeNull();
+  expect(screen.getByRole('button',{name:/Generate yourself · 1 image · 5 credits/})).toBeTruthy();
+});
