@@ -91,6 +91,7 @@ import ProductVideoGenerate from "@/app/[locale]/_components/ProductVideoGenerat
 import CostumeTryonGenerate from "@/app/[locale]/_components/CostumeTryonGenerate";
 import PhotoRetouchGenerate from "@/app/[locale]/_components/PhotoRetouchGenerate";
 import ImpromptuSpeechPractice from "@/app/[locale]/_components/ImpromptuSpeechPractice";
+import PersonalDesignSystemClient from "@/app/[locale]/(public)/personal-design-system/PersonalDesignSystemClient";
 import BrandDirectionExplorerClient from "@/app/[locale]/(public)/brand-direction-explorer/BrandDirectionExplorerClient";
 
 // Map the existing "deep.usecases.X" subsection keys to the persona slugs
@@ -312,6 +313,8 @@ export default function ToolGenericClient({
           // chosen visual. Moved here from the standalone
           // /brand-direction-explorer route on 2026-08-12 (301 in next.config).
           <BrandDirectionExplorerClient locale={locale} />
+        ) : tool.action?.type === "personal_design_system" ? (
+          <PersonalDesignSystemClient locale={locale} />
         ) : tool.action?.type === "image_to_psd" ? (
           <ImageToPsdForm />
         ) : tool.action?.type === "sticker_export" ? (
