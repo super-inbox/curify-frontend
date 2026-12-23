@@ -61,14 +61,14 @@ export type EnterpriseCopy = {
 
 const EN: EnterpriseCopy = {
   meta: {
-    title: "Contract Review and Tender Analysis",
+    title: "Custom AI Workflows for Business",
     description:
-      "Find tender requirements, check contract terms against internal policies and trace each finding to the original page. Deploy on your own infrastructure.",
+      "We build custom AI workflows for document processing, knowledge management, compliance review and more, integrated with the systems your team already uses.",
   },
   eyebrow: "AI Workflows",
-  h1: "Find key clauses in contracts and tenders",
+  h1: "AI for the way your business works",
   problem:
-    "Which documents do we need to submit? Does this payment clause match our policy? Your team can check the answer against the exact page in the contract, tender or internal handbook.",
+    "We build custom AI workflows for document processing, knowledge management, compliance review and more, integrated with the systems your team already uses.",
   positioning:
     "We can set this up on your servers using your existing access permissions.",
   ctaPrimary: "Scope a 2-week POC",
@@ -156,14 +156,14 @@ const EN: EnterpriseCopy = {
 
 const ZH: EnterpriseCopy = {
   meta: {
-    title: "合同审查与招标文件解读",
+    title: "企业 AI 工作流定制",
     description:
-      "查找投标要求，对照内部制度审核合同条款，每项结果都能回到原文页码核对。支持在企业内部署。",
+      "我们为文档处理、知识管理、合规审查等业务定制 AI 工作流，并将它们接入团队正在使用的系统。",
   },
   eyebrow: "AI 工作流",
-  h1: "快速查找合同和招标文件中的关键条款",
+  h1: "让 AI 适应你的业务流程",
   problem:
-    "投标要交哪些材料？这份合同的付款条件符合公司规定吗？团队可以直接查看答案对应的原文页码，逐项核对招标文件、合同和内部制度。",
+    "我们为文档处理、知识管理、合规审查等业务定制 AI 工作流，并将它们接入团队正在使用的系统。",
   positioning:
     "支持部署在企业自己的服务器上，沿用现有访问权限。",
   ctaPrimary: "聊一个 2 周 POC",
