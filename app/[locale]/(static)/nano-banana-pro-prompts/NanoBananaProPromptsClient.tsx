@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import PromptCard from "./PromptCard";
 import { nanoPromptsService } from "@/services/nanoPrompts";
-import type { NanoPromptBase } from "@/types/nanoPrompts";
+import type { PromptCardData } from "@/lib/prompt-card";
 import CategoriesSection from "@/app/[locale]/_components/NanoBananaPromptsTags";
 import PopularTagRows from "./PopularTagRows";
 
@@ -22,13 +22,13 @@ interface TagCategory {
 }
 
 interface Props {
-  initialData: NanoPromptBase[] | null;
+  initialData: PromptCardData[] | null;
   error: string | null;
   staticCategories: TagCategory[];
-  popularTagRows: { tag: string; prompts: NanoPromptBase[] }[];
+  popularTagRows: { tag: string; prompts: PromptCardData[] }[];
 }
 
-function dedupeById(prompts: NanoPromptBase[]): NanoPromptBase[] {
+function dedupeById(prompts: PromptCardData[]): PromptCardData[] {
   const seen = new Set<string | number>();
   return prompts.filter((p) => {
     if (seen.has(p.id)) return false;
@@ -45,7 +45,7 @@ export default function NanoBananaProPromptsClient({
 }: Props) {
   const t = useTranslations("nanoGallery");
 
-  const [allPrompts, setAllPrompts] = useState<NanoPromptBase[]>(
+  const [allPrompts, setAllPrompts] = useState<PromptCardData[]>(
     dedupeById(initialData || [])
   );
   const [isLoading, setIsLoading] = useState(!initialData);

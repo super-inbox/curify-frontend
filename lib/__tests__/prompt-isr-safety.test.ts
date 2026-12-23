@@ -29,11 +29,11 @@ beforeEach(() => { vi.stubGlobal('React', React); vi.clearAllMocks(); errorLog =
 afterEach(() => { errorLog.mockRestore(); vi.unstubAllGlobals(); });
 
 describe('prompt ISR safety', () => {
-  it('enables on-demand generation with the existing freshness window', () => {
+  it('enables on-demand generation with the seven-day freshness window', () => {
     expect(promptParams()).toEqual([]);
     expect(tagParams()).toEqual([]);
-    expect(promptTTL).toBe(14400);
-    expect(tagTTL).toBe(14400);
+    expect(promptTTL).toBe(604800);
+    expect(tagTTL).toBe(604800);
   });
 
   it.each([new ApiError(503, 'Unavailable'), new TypeError('fetch failed')])('does not turn an upstream failure into a cached missing record: %s', async error => {
@@ -46,6 +46,14 @@ describe('prompt ISR safety', () => {
     mock.detail.mockRejectedValue(new ApiError(404, 'Missing prompt'));
     expect(await generateMetadata({params:params()})).toMatchObject({robots:{index:false,follow:false}});
     await expect(PromptPage({params:params()})).rejects.toThrow('NOT_FOUND');
+  });
+
+  it('keeps tag fetch freshness aligned and emits crawlable title and schema', async () => {
+    mock.list.mockResolvedValue([]);
+    const html = renderToStaticMarkup(await TagPage({params:tagParamsValue()}));
+    expect(mock.list).toHaveBeenCalledWith('advanced', expect.objectContaining({revalidate: tagTTL}));
+    expect(html).toMatch(/<h1[^>]*>advanced<\/h1>/);
+    expect(html).toContain('CollectionPage');
   });
 
   it('does not cache an empty tag page on a backend outage', async () => {

@@ -11,7 +11,7 @@ import {
 //   - per-id detail: practically immutable (text + image authored once),
 //     revalidate every 30 days as a safety net. Use revalidateTag from
 //     the admin approve/edit flow for on-demand busting.
-//   - most-popular and per-tag lists: refreshes when new prompts are
+//   - most-popular and default per-tag lists: refreshes when new prompts are
 //     approved; 24 hours is the right ceiling for that drift, plus the
 //     'nano_prompts' tag for explicit invalidation.
 const REVALIDATE_DETAIL_SEC = 60 * 60 * 24 * 30;  // 30 days
@@ -49,14 +49,15 @@ export const nanoPromptsService = {
 
   async getNanoPromptsByTag(
     tag: string,
-    options?: { limit?: number }
+    options?: { limit?: number; revalidate?: number }
   ): Promise<NanoPromptBase[]> {
     const qs = options?.limit ? `?limit=${options.limit}` : "";
     const response = await apiClient.request<NanoPromptListResponse>(
       `/nano_prompts/tag/${encodeURIComponent(tag)}${qs}`,
       {
         next: {
-          revalidate: REVALIDATE_LIST_SEC,
+          // A shorter fetch TTL caps ISR for the entire tag page.
+          revalidate: options?.revalidate ?? REVALIDATE_LIST_SEC,
           tags: ["nano_prompts", `nano_prompts:tag:${tag}`],
         },
       }

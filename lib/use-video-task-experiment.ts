@@ -6,7 +6,7 @@ import { userAtom } from "@/app/atoms/atoms";
 import { trackEvent } from "@/services/useTracking";
 import { assignVideoTask, VIDEO_TASK_EXPERIMENT, type VideoTaskArm } from "./video-task-experiment";
 
-type VideoTaskStage = "exposure" | "settings" | "created" | "material";
+type VideoTaskStage = "exposure" | "settings" | "attempt" | "error" | "created" | "material";
 
 export function trackVideoTaskEvent(stage: VideoTaskStage, variant: VideoTaskArm, detail?: string) {
   const prefix = `${VIDEO_TASK_EXPERIMENT}:${stage}:${variant}`;
@@ -14,7 +14,7 @@ export function trackVideoTaskEvent(stage: VideoTaskStage, variant: VideoTaskArm
   trackEvent({
     contentId: detail ? `${prefix}:${detail}` : prefix,
     contentType: "menu_link",
-    actionType: stage === "created" ? "generate" : stage === "material" ? "click" : "view",
+    actionType: stage === "created" ? "generate" : stage === "material" || stage === "attempt" ? "click" : "view",
   });
 }
 
