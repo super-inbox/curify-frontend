@@ -82,6 +82,10 @@ function validateBody(body: unknown): { error: string } | { input: PersonalDesig
   };
 }
 
+// Bound anonymous model requests per warm instance. Only retain short-lived counters.
+const usage = new Map<string, number>();
+let resetAt = 0;
+
 export async function POST(req: Request) {
   let body: unknown;
   try {
@@ -105,6 +109,20 @@ export async function POST(req: Request) {
     );
   }
 
+  const now = Date.now();
+  if (now >= resetAt) {
+    usage.clear();
+    resetAt = now + 60_000;
+  }
+  const client = req.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() || "anonymous";
+  const count = usage.get(client) ?? 0;
+  if (count >= 5 || (count === 0 && usage.size >= 100)) {
+    return NextResponse.json(
+      { success: false, error: "Please wait a minute before trying again." },
+      { status: 429, headers: { "Retry-After": String(Math.ceil((resetAt - now) / 1000)) } },
+    );
+  }
+  usage.set(client, count + 1);
   const result = await generatePersonalDesignSystem(input);
 
   if (result.success) {

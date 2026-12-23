@@ -7,7 +7,7 @@ import VisualSearchQueryCardsSection from "./VisualSearchQueryCardsSection";
 interface GenericBlogContentProps {
   hasKey: (key: string) => boolean;
   safeT: (key: string, defaultValue?: string) => string;
-  richT: (
+  richT?: (
     key: string,
     tags: Record<string, (chunks: ReactNode) => ReactNode>
   ) => ReactNode;
@@ -71,7 +71,7 @@ export default function GenericBlogContent({
       {reviewedDesignGuide ? <div className="text-lg font-semibold text-blue-600 mb-4" dangerouslySetInnerHTML={{ __html: formatContent(safeT("intro")) }} /> : (
         <p className="text-lg font-semibold text-blue-600 mb-4">
           {hasKey("intro")
-            ? richT("intro", {
+            ? richT?.("intro", {
                 emphasis: (chunks) => (
                   <strong className="font-extrabold text-blue-800">{chunks}</strong>
                 ),

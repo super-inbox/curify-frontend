@@ -93,7 +93,7 @@ function getClient(): OpenAI | null {
     return null;
   }
   try {
-    _client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS });
+    _client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS, maxRetries: 0 });
   } catch {
     _client = null;
   }
