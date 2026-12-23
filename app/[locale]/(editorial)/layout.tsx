@@ -1,4 +1,5 @@
 import "../../globals.css";
+import { services } from "@/lib/business-services";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -49,7 +50,8 @@ export default async function EditorialLayout({ children, params }: {
     <footer className="flex flex-wrap gap-x-6 gap-y-3 px-6 py-6 text-sm text-gray-500 sm:px-16 lg:ml-[70px]">
       <a href="/privacy">Privacy</a><a href="/agreement">Terms</a>
       <a href="/about">About</a><a href="/pricing">Pricing</a>
-      <a href="/business">Business</a><a href="/contact">Contact</a>
+      {services.map(service => <a key={service.id} href={service.href}>{service.en}</a>)}
+      <a href="/contact">Contact</a>
       <a href="mailto:team@curify-ai.com">team@curify-ai.com</a>
     </footer>
     {/* A plain optional script cannot reject the React component tree. */}

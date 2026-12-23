@@ -46,7 +46,7 @@ export const businessCopy = {
       ['How do pricing and revenue sharing work?', 'Quotes depend on the asset types, volume, complexity and turnaround. Channel revenue sharing is agreed individually; there is no fixed commission promised on this page.'],
       ['What should we provide?', 'Share your brief and source assets you are authorized to use. For personal films, include the story and suitable photos; for batch work, include references and delivery specifications.'],
     ],
-    enterprise: 'Need document intelligence, RAG or enterprise AI implementation?', enterpriseCta: 'Explore Enterprise AI',
+    enterprise: 'Need document intelligence, RAG or enterprise AI implementation?', enterpriseCta: 'Explore AI Workflows',
   },
   zh: {
     title: '把你的想法，做成看得见的作品。',
@@ -92,6 +92,6 @@ export const businessCopy = {
       ['如何报价和分成？', '报价取决于素材类型、数量、制作复杂度及交付周期。渠道分成按合作情况单独商议，本页不承诺固定比例。'],
       ['需要提供哪些素材？', '请提供需求说明及有权使用的素材。个人微电影需要故事与合适的照片，批量项目建议附上参考风格及交付规格。'],
     ],
-    enterprise: '需要文档智能、知识库 RAG 或企业 AI 落地服务？', enterpriseCta: '了解企业 AI',
+    enterprise: '需要文档智能、知识库 RAG 或企业 AI 落地服务？', enterpriseCta: '了解企业 AI 工作流',
   },
 };

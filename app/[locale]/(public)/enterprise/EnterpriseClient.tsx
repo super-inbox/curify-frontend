@@ -5,7 +5,7 @@ import { useLocale } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Link as IntlLink } from "@/i18n/navigation";
 import { useTracking, useViewTracking } from "@/services/useTracking";
-import EnterpriseNavigation from "./EnterpriseNavigation";
+import BusinessNavigation from "@/app/[locale]/_components/BusinessNavigation";
 import { ENTERPRISE_COPY, enterpriseLang } from "./copy";
 
 // Bilingual (en / zh) — all copy lives in ./copy.ts, including the two
@@ -32,8 +32,8 @@ export default function EnterpriseClient() {
   // "read the page" and "asked for a call" are separable.
   const trackCta = useCallback(
     (id: string) =>
-      trackAction({ contentId: `enterprise::${id}`, contentType: "page" }, "click"),
-    [trackAction]
+      trackAction({ contentId: `business:${lang}:workflow:${id}`, contentType: "page" }, "click"),
+    [lang, trackAction]
   );
 
   // Every /contact link on this page carries its own attribution. Before this,
@@ -47,12 +47,12 @@ export default function EnterpriseClient() {
   // four asks it was in the reader's own language (copy.ts is en/zh).
   const contactHref = (id: string, subject: string) => ({
     pathname: "/contact" as const,
-    query: { subject, source: `enterprise:${id}` },
+    query: { subject, source: `business:${lang}:workflow:${id}` },
   });
 
   return (
     <main className="mx-auto max-w-[1160px] px-5 pb-16 sm:px-10">
-      <EnterpriseNavigation />
+      <BusinessNavigation />
       {/* Hero */}
       <section ref={heroRef as React.RefObject<HTMLElement>} className="mb-16">
         <p className="mb-3 text-xs font-bold uppercase tracking-wider text-purple-600">
@@ -88,7 +88,7 @@ export default function EnterpriseClient() {
       <aside className="mb-12 rounded-2xl border border-purple-100 bg-purple-50 p-5 text-sm text-neutral-700">
         {lang === "zh" ? "需要 AI 图片、视频制作或渠道合作？" : "Looking for AI images, video production or channel partnerships?"}{" "}
         <IntlLink href="/business" onClick={() => trackCta("business")} className="font-semibold text-purple-700 hover:underline">
-          {lang === "zh" ? "了解企业内容制作合作 →" : "Explore business partnerships →"}
+          {lang === "zh" ? "查看视觉内容制作 →" : "Explore Visual Production →"}
         </IntlLink>
       </aside>
 

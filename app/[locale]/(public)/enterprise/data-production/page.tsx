@@ -5,14 +5,14 @@ import InlineContactCapture from "@/app/[locale]/_components/InlineContactCaptur
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { SITE_URL } from "@/lib/constants";
-import EnterpriseNavigation from "../EnterpriseNavigation";
+import BusinessNavigation from "@/app/[locale]/_components/BusinessNavigation";
 import { enterpriseLang } from "../copy";
 
 type Props = { params: Promise<{ locale: string }> };
 const route = "/enterprise/data-production";
 const titles = {
-  zh: "大模型训练与评测数据生产案例",
-  en: "Training and evaluation data for AI models",
+  zh: "AI 训练与评测数据",
+  en: "AI Training & Evaluation Data",
 };
 const summary = {
   zh: "我们为模型团队制作配对图像、视频与三维场景、专家评测题和 Agent 轨迹。通过五组案例，了解每项任务交付什么、如何验收。",
@@ -71,32 +71,35 @@ export default async function DataProduction({ params }: Props) {
     [
       "visual",
       t("图像与视频", "Image & video"),
-      t("一张客房照片，哪些地方变了？", "What changed in this hotel room?"),
+      t(
+        "图像精修与视频编辑训练数据",
+        "Training Data for Image Retouching and Video Editing",
+      ),
     ],
     [
       "motion",
       t("三维白模", "3D reconstruction"),
-      t("两人的手臂真的碰到了吗？", "Did the two forearms touch?"),
+      t("视频与三维白模配对数据", "Paired Video and 3D Scene Datasets"),
     ],
     [
       "expert",
       t("专家任务", "Expert tasks"),
-      t(
-        "答对 43 例，能承诺 85% 的准确率吗？",
-        "Do 43 correct answers justify an 85% guarantee?",
-      ),
+      t("专家评测题与评分标准定制", "Custom Expert Tasks and Scoring Rubrics"),
     ],
     [
       "science",
-      t("制药评测", "AI for science"),
-      t("为什么拿到 9 分仍没通过？", "Why did a score of 9 out of 10 fail?"),
+      t("制药评测", "Pharma evaluation"),
+      t(
+        "制药领域模型评测与证据复核",
+        "Model Evaluation and Evidence Review for Pharma",
+      ),
     ],
     [
       "agents",
       t("Agent 轨迹", "Agent traces"),
       t(
-        "从报价到推荐案例，需求有没有丢失？",
-        "Did the agent keep track of the brief?",
+        "Agent 工具调用与多轮对话轨迹",
+        "Agent Traces for Tool Use and Multi-Turn Dialogue",
       ),
     ],
   ];
@@ -316,13 +319,13 @@ export default async function DataProduction({ params }: Props) {
       lang={lang}
       className="mx-auto max-w-[1160px] px-5 pb-10 text-neutral-900 sm:px-10"
     >
-      <EnterpriseNavigation />
-      <header className="mb-10 grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]">
-        <div>
+      <BusinessNavigation />
+      <header className="mb-10 grid items-center gap-8 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+        <div className="@container min-w-0">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-purple-700">
-            {t("Curify AI / 数据生产", "Curify AI / Data production")}
+            {t("Curify AI / 数据生产", "Curify AI / Training data")}
           </p>
-          <h1 className="text-balance text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="text-[clamp(2rem,7.1cqi,3rem)] font-extrabold leading-tight tracking-tight">
             {titles[lang]}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-neutral-600">
@@ -393,7 +396,7 @@ export default async function DataProduction({ params }: Props) {
               <p className="text-sm font-semibold text-purple-700">
                 0{i + 1} / {label}
               </p>
-              <h2 className="mb-5 mt-2 text-balance text-2xl font-bold sm:text-3xl">
+              <h2 className="mb-5 mt-2 text-2xl font-bold sm:text-3xl">
                 {title}
               </h2>
               <div className="space-y-5 leading-7 text-neutral-700">
@@ -425,9 +428,9 @@ export default async function DataProduction({ params }: Props) {
               messages={{ contact: messages.contact }}
             >
               <InlineContactCapture
-                source={`enterprise:data-production:${lang}`}
+                source={`business:${lang}:data-production:pilot`}
                 subject={titles[lang]}
-                trackingId={`enterprise:data-production:${lang}:pilot`}
+                trackingId={`business:${lang}:data-production:pilot`}
                 cta={contact}
                 note={t(
                   "任务类型、预期规模、验收要求（选填）",
