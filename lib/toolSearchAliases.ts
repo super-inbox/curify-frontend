@@ -14,6 +14,7 @@ export const TOOL_SEARCH_ALIASES: Record<string, string[]> = {
   'product-photo-retouching-service': ['product photo retouching service', 'bulk product retouching', '产品照片精修服务'],
   'real-estate-photo-editing': ['real estate photo editing', 'edit real estate photos', '房产照片精修'],
   'chinese-costume-tryon': ['chinese costume try on', 'chinese costume tryon', 'hanfu virtual try on', '汉服虚拟试穿'],
+  'personal-design-system': ['personal design system generator', 'generate my personal design system', '个人设计系统生成器'],
   'brand-direction-explorer': ['brand direction explorer', 'explore brand directions', '品牌视觉方向探索'],
   'ai-wedding-photo-generator': ['ai wedding photo generator', 'generate wedding portraits'],
   'ai-pet-portrait-generator': ['ai pet portrait generator', 'generate pet portraits'],

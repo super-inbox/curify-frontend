@@ -92,6 +92,7 @@ import CostumeTryonGenerate from "@/app/[locale]/_components/CostumeTryonGenerat
 import PhotoRetouchGenerate from "@/app/[locale]/_components/PhotoRetouchGenerate";
 import ImpromptuSpeechPractice from "@/app/[locale]/_components/ImpromptuSpeechPractice";
 import PersonalDesignSystemClient from "@/app/[locale]/(public)/personal-design-system/PersonalDesignSystemClient";
+import { Suspense } from "react";
 import BrandDirectionExplorerClient from "@/app/[locale]/(public)/brand-direction-explorer/BrandDirectionExplorerClient";
 
 // Map the existing "deep.usecases.X" subsection keys to the persona slugs
@@ -312,7 +313,7 @@ export default function ToolGenericClient({
           // One-line brief → three preset creative directions → generate the
           // chosen visual. Moved here from the standalone
           // /brand-direction-explorer route on 2026-08-12 (301 in next.config).
-          <BrandDirectionExplorerClient locale={locale} />
+          <Suspense fallback={<div className="min-h-72" aria-busy="true" />}><BrandDirectionExplorerClient locale={locale} /></Suspense>
         ) : tool.action?.type === "personal_design_system" ? (
           <PersonalDesignSystemClient locale={locale} />
         ) : tool.action?.type === "image_to_psd" ? (
