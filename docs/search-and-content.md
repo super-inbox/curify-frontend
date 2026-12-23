@@ -945,3 +945,9 @@ completed core analysis remains November 7; this is not a completed weekly analy
 
 ## 2026-12-10 Search interaction analytics
 Template and Web reference active interactions are tracked separately; automatic selection is not a click. Generate opens are separate from Chip Clicks. Pending deployment. [Audit and metric definitions](https://github.com/super-inbox/visual-search-adhoc/blob/codex/search-gap-weekly-20261210/search-audits/2026-12-10/search-interaction-metrics.md).
+
+### 2026-12-23 · Christmas and winter examples
+
+[Opportunity analysis](https://github.com/super-inbox/visual-search-adhoc/tree/codex/content-demand-loop-20261222/search-audits/2026-12-23/christmas) · [Pinterest review](https://github.com/super-inbox/curify-gtm/tree/codex/christmas-p0-20261223/data/pinterest/approved-2026-12-23)
+
+English and Chinese vocabulary copy, picture quiz and Winter handoff on the existing Christmas poster. Two new nine-step beauty examples use tutorial_theme. CDN originals and previews verified. The existing vocabulary Pin is live. Both tutorial production routes returned 404 before release. Check the new examples and production Agent previews after deployment. No change to experiment assignment or paid generation.

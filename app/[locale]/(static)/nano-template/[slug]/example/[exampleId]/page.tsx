@@ -1,3 +1,4 @@
+import { getWinterGuide } from "@/lib/winterGuides";
 import IntentReadingSection from "@/app/[locale]/_components/IntentReadingSection";
 import { getNarutoCharacterReading } from "@/lib/naruto-character-reading";
 import { getCharacterCollection, hasCharacterCollections } from "@/lib/character_collections";
@@ -106,7 +107,8 @@ async function getPageData(localeStr: string, slug: string, rawExampleId: string
   // noindex), so non-allow_i18n examples on non-en/zh stay noindex'd
   // — they just look better to the visitors who do reach them.
   const allowI18n = !!example.allow_i18n;
-  const exampleI18n = await getExampleI18n(example.id, ctx.contentLocale);
+  const winterGuide = getWinterGuide(localeStr, example.id);
+  const exampleI18n = winterGuide ?? await getExampleI18n(example.id, ctx.contentLocale);
   const title = exampleI18n?.title || fallbackCopy.title;
   const bodyDescription = exampleI18n?.description || null;
   const metaDescription = exampleI18n?.metaDescription || null;
@@ -168,6 +170,7 @@ async function getPageData(localeStr: string, slug: string, rawExampleId: string
 
   return {
     ...ctx,
+    winterGuide,
     imageId,
     example,
     title,
@@ -279,10 +282,10 @@ export async function generateMetadata({
   // Nail discovery examples describe the visible design; keep their existing
   // noindex/canonical-to-parent policy, without generator boilerplate in captions.
   const isNailDiscovery = slug === "fashion-nail-art-design" && ["en", "zh"].includes(rawLocale);
-  const pageTitle = isNailDiscovery ? title : isMbtiTemplate
+  const pageTitle = pageData.winterGuide || isNailDiscovery ? title : isMbtiTemplate
     ? (titleHasMbti ? title : `${mbtiTitle} — Nano Banana Character Card`)
     : `${title} — Nano Banana Prompt Generator`;
-  const ogTitleStr = isNailDiscovery ? title : isMbtiTemplate
+  const ogTitleStr = pageData.winterGuide || isNailDiscovery ? title : isMbtiTemplate
     ? `${mbtiTitle} | Nano Banana`
     : `${title} | Nano Banana`;
 
@@ -501,6 +504,11 @@ export default async function NanoExampleDetailPage({
           }
         />
       </section>
+      {pageData.winterGuide && (
+        <div className="mt-6">
+          <IntentReadingSection content={pageData.winterGuide.reading} locale={rawLocale} />
+        </div>
+      )}
       {/* Prev / next within the template's examples — kept for crawl +
           navigation now that the hero's overlay arrows are gone. */}
       {prevNext && (
