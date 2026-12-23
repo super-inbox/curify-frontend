@@ -324,6 +324,7 @@ export async function GET() {
     // truthful here — no example page is unaffected.
     const lastmod = latestLastmod(
       PAYLOAD_TRIM_LASTMOD,
+      pickLastmod(ex),
       templateId.includes("mbti")
         ? MBTI_RECRAWL_LASTMOD
         : EXAMPLE_I18N_IDS.has(exampleId)
