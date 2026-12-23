@@ -656,6 +656,24 @@
       "locale": "en",
       "expected": null,
       "kind": "content"
+    },
+    {
+      "query": "personal design system generator",
+      "locale": "en",
+      "expected": "/en/tools/personal-design-system",
+      "kind": "task"
+    },
+    {
+      "query": "个人设计系统生成器",
+      "locale": "zh",
+      "expected": "/zh/tools/personal-design-system",
+      "kind": "task"
+    },
+    {
+      "query": "winter nail art",
+      "locale": "en",
+      "expected": null,
+      "kind": "content"
     }
   ]
 }

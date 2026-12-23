@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import BlogInlineClickTracker from "./BlogInlineClickTracker";
 import BlogCodeBlockCopyTracker from "./BlogCodeBlockCopyTracker";
 import CdnImage from "@/app/[locale]/_components/CdnImage";
@@ -6,6 +7,10 @@ import VisualSearchQueryCardsSection from "./VisualSearchQueryCardsSection";
 interface GenericBlogContentProps {
   hasKey: (key: string) => boolean;
   safeT: (key: string, defaultValue?: string) => string;
+  richT?: (
+    key: string,
+    tags: Record<string, (chunks: ReactNode) => ReactNode>
+  ) => ReactNode;
   formatContent: (content: string) => string;
   getVideoDubbingUrl: (locale: string) => string;
   locale: string;
@@ -16,6 +21,7 @@ interface GenericBlogContentProps {
 export default function GenericBlogContent({
   hasKey,
   safeT,
+  richT,
   formatContent,
   getVideoDubbingUrl,
   locale,
@@ -62,7 +68,17 @@ export default function GenericBlogContent({
         </section>
       )}
 
-      {reviewedDesignGuide ? <div className="text-lg font-semibold text-blue-600 mb-4" dangerouslySetInnerHTML={{ __html: formatContent(safeT("intro")) }} /> : <p className="text-lg font-semibold text-blue-600 mb-4">{hasKey("intro") ? safeT("intro") : "Introduction"}</p>}
+      {reviewedDesignGuide ? <div className="text-lg font-semibold text-blue-600 mb-4" dangerouslySetInnerHTML={{ __html: formatContent(safeT("intro")) }} /> : (
+        <p className="text-lg font-semibold text-blue-600 mb-4">
+          {hasKey("intro")
+            ? richT?.("intro", {
+                emphasis: (chunks) => (
+                  <strong className="font-extrabold text-blue-800">{chunks}</strong>
+                ),
+              }) ?? safeT("intro")
+            : "Introduction"}
+        </p>
+      )}
       
       {reviewedDesignGuide && <a data-blog-cta="hero" href={locale === "en" ? designTarget : `/${locale}${designTarget}`} className="inline-flex rounded-lg bg-blue-600 px-5 py-3 font-semibold !text-white !no-underline">{safeT("ctaText")} <span aria-hidden="true"> →</span></a>}
 

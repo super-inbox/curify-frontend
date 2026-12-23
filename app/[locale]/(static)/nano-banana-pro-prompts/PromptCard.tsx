@@ -4,7 +4,7 @@ import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import CdnImage from '@/app/[locale]/_components/CdnImage';
 import GalleryCardActions from '@/app/[locale]/_components/GalleryCardActions';
-import type { NanoPromptBase } from '@/types/nanoPrompts';
+import type { PromptCardData } from "@/lib/prompt-card";
 import { useClickTracking } from '@/services/useTracking';
 const PLACEHOLDER_IMAGE =
   'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1064&auto=format&fit=crop';
@@ -24,7 +24,7 @@ const normalizeCdnImageUrl = (imageUrl: string | null | undefined): string => {
 };
 
 
-export default function PromptCard({prompt,trackingId,imageAspect="portrait"}:{prompt:NanoPromptBase;trackingId?:string;imageAspect?:"square"|"portrait"}) {
+export default function PromptCard({prompt,trackingId,imageAspect="portrait"}:{prompt:PromptCardData;trackingId?:string;imageAspect?:"square"|"portrait"}) {
   const locale=useLocale();
   const [hasImgError,setHasImgError]=useState(false);
   const normalizedUrl=normalizeCdnImageUrl(prompt.imageURL);

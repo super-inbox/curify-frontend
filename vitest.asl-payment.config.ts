@@ -16,6 +16,7 @@ export default defineConfig({
     name: 'unit',
     environment: 'jsdom',
     include: [
+      'lib/__tests__/video-submission.test.tsx',
       'lib/__tests__/asl-payment.test.tsx',
       'lib/__tests__/topup-asl.test.tsx',
       'lib/__tests__/checkout-success.test.tsx',

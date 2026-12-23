@@ -1,3 +1,4 @@
+import { toPromptCard } from "@/lib/prompt-card";
 import detailGrid from "@/app/[locale]/_components/DetailBrowseGrid.module.css";
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import Link from "next/link";
@@ -24,14 +25,9 @@ import { resolveTopicPath } from "@/lib/topic_path_overrides";
 
 const TEMPLATE_CARDS_CAP = 6;
 
-// Cache the prompt detail page for 4 hours with ISR. Prompts rarely
-// change and the page does a backend fetch per render, so caching
-// keeps Vercel execution time and Azure API load down — particularly
-// useful against bot crawls.
-export const revalidate = 14400;
+// On-demand ISR. Keep this literal statically analyzable by Next.
+export const revalidate = 604800;
 
-// Generate cold IDs on demand and retain them in the Full Route Cache. A
-// revalidate export alone leaves this unenumerated segment dynamic in Next 15.
 export function generateStaticParams() {
   return [];
 }
@@ -259,7 +255,7 @@ export default async function PromptDetailPage({
           title={prompt.title}
         />
             </div>
-            {related.map(p => <PromptCard key={p.id} prompt={p} />)}
+            {related.map(p => <PromptCard key={p.id} prompt={toPromptCard(p)} />)}
           </div>
         </section>
         {/* Prev / next within the related set — kept for crawl + navigation

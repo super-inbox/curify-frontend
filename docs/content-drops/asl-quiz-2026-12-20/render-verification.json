@@ -1,0 +1,19 @@
+{
+  "typescript": "tsc --noEmit --incremental false: passed",
+  "local_render": [
+    {
+      "locale": "en",
+      "http_status": 200,
+      "cards": 45,
+      "noindex": true,
+      "all_quiz_ids_present": true
+    },
+    {
+      "locale": "zh",
+      "http_status": 200,
+      "cards": 45,
+      "noindex": true,
+      "all_quiz_ids_present": true
+    }
+  ]
+}

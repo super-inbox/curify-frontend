@@ -1,3 +1,4 @@
+import { toPromptCard } from "@/lib/prompt-card";
 import IntentReadingSection, { type IntentReading } from "@/app/[locale]/_components/IntentReadingSection";
 import CharacterCollections from "@/app/[locale]/_components/CharacterCollections";
 import { CHARACTER_COLLECTION_TEMPLATE_IDS, hasCharacterCollections } from "@/lib/character_collections";
@@ -601,7 +602,7 @@ export default async function Page({ params }: Props) {
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {galleryPrompts.map((prompt, i) => (
-              <PromptCard key={`${prompt.id}-${i}`} prompt={prompt} />
+              <PromptCard key={`${prompt.id}-${i}`} prompt={toPromptCard(prompt)} />
             ))}
           </div>
         </section>

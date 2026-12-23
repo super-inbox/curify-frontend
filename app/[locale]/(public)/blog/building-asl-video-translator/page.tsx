@@ -6,7 +6,7 @@ import { getCanonicalUrl, getLanguagesMap } from "@/lib/canonical";
 
 const slug = "building-asl-video-translator";
 const title = "Building an ASL Video Translator: Experiments, Failures and Evaluation";
-const description = "What Curify learned from building an ASL-to-English pipeline: caption leakage, frame inspection, controlled experiments and the gap between research scores and usable translation.";
+const description = "How a pose-based ASL draft changed Neon’s translations on 58 clips, where it introduced errors, and what retrying an empty subtitle actually recovered.";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -21,18 +21,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default function AslEngineeringArticle() {
   return (
     <><BlogInlineClickTracker blogSlug="building-asl-video-translator"><article lang="en" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-10 text-neutral-800 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:my-4 [&_p]:leading-8 [&_a]:text-indigo-700 [&_a]:underline [&_li]:my-2">
-      <p className="text-sm font-medium uppercase tracking-wide">Curify engineering · October 13, 2026 · Updated December 9, 2026 · Research snapshot: December 4</p>
+      <p className="text-sm font-medium uppercase tracking-wide">Curify engineering · October 13, 2026 · Updated December 20, 2026</p>
       <h1 className="text-3xl font-bold leading-tight md:text-5xl">{title}</h1>
-      <p><a href="#neon-fleurs-271">Latest: Gemini 4 Neon on 271 FLEURS-ASL clips →</a></p>
+      <p><a href="#specialist-draft">Can a specialist draft help Neon read the video? →</a></p>
       <RecentBlogHero slug="building-asl-video-translator" locale={"en"} />
-      <p>By the Curify engineering team. October lessons are retained below; the December 4 update adds a paired Neon evaluation on 271 FLEURS-ASL clips.</p>
-      <p>Building an ASL video translator taught us how easily plausible English can look like a successful translation. A fluent sentence, a tidy subtitle file and a repeatable response are all useful engineering properties. None establishes that the system understood the signing.</p>
-      <p>This is a record of what we tested and what changed our decisions. The experimental <a href="/tools/asl-video-translator">ASL video-to-English tool</a> and the research models discussed below are separate. Our October results do not establish a production accuracy improvement or a validated replacement model.</p>
+      <p>In one clip, Neon recognized the chemicals but placed them in pet products. A specialist sign-language model got the chemical names wrong but picked up a crucial detail: the samples were urine. When Neon watched the clip with that draft in view, it kept the chemical names and recovered where they had been detected.</p>
       <aside className="my-6 rounded-xl border border-amber-300 bg-amber-50 p-5">
         <strong>Scope of the evidence</strong>
         <p>These are internally recorded experiments, not an independently replicated benchmark report. We publish aggregate findings and methods here, without private user videos, transcripts or inspection-sheet frames. Research metrics are not percentages of translation accuracy.</p>
       </aside>
 
+      <h2 id="specialist-draft">What changes when Neon gets a specialist’s first draft?</h2>
+      <p>Uni-Sign U2 reads a sequence of poses and produces an English sentence. We gave Neon that whole sentence alongside the original video. To check whether the draft added anything beyond a second look, we compared it with a fresh Neon-only attempt on the same 58 development clips from 42 article sources.</p>
+      <p>The assisted translations gained <strong>7.25 points on BLEURT-20 ×100</strong>, a measure of agreement with the English reference. The 95% interval, grouping clips by source, was +4.09 to +10.40. Reviewing the English outputs exposed a cost the average hides: 15 clips showed a clear local improvement, five a definite regression and nine a mixture. In one clip, a draft about an amount of money led Neon to confidently state a monthly payment. The reference described a television appearance.</p>
+      <p>On December 20 we tested whether just the specialist’s selected terms would suffice. On the first 22 completed clips, Neon alone scored 38.50, the full draft scored 41.89 and terms alone scored 35.95. A quota limit interrupted the run. We are keeping the full sentence as the research baseline while we test which details survive on independent clips. These comparisons use English references and still need review against the signing.</p>
       <NeonEvaluation />
 
       <h2 id="caption-leakage">1. Check whether the model is reading the answer</h2>
@@ -90,7 +92,8 @@ export default function AslEngineeringArticle() {
       <p>Our historical 128-clip production-shaped evaluation also used a different model from the deployed recognizer because of evaluation-account access. It must not be presented as a measurement of the exact live configuration. Keeping that distinction visible is part of the evaluation, not a footnote to remove from a chart.</p>
 
       <h2 id="current-product">What this means for the current tool</h2>
-      <p>The October experiments did not establish a production replacement. The December reports now record limited-account Neon testing, while user-level semantic quality and actual subtitle alignment remain unaccepted. This is not a general rollout or evidence that a stronger benchmark score transfers to uploaded videos.</p>
+      <p>The production worker splits an upload into time windows, filters empty segments and stitches retained subtitles back together. When a first pass returns empty, retrying the original frames can recover a draft. We also tested a shorter prompt and, on eligible clips, a tighter crop. Cropping can remove a second signer, so the worker checks the scene before choosing that path.</p>
+      <p>On December 18 we replayed 19 previously failed videos through the production worker with a controlled empty first response. A plain retry yielded subtitles for five videos. The adaptive policy yielded subtitles for four, all of which also produced subtitles on the plain retry. Only two videos received both the crop and the shorter prompt. We kept the original framing as the default. This test measured subtitle recovery on difficult uploads; judging the recovered meaning takes a separate review.</p>
       <p>If you need to <a href="/tools/asl-video-translator">translate an ASL video into an English draft</a>, check the current tool’s price and limitations before uploading. Review the result against the signing with a fluent ASL reviewer. Successful export of text or subtitles is not proof that the translation is correct.</p>
       <p>For the practical steps, read our <a href="/blog/asl-video-translator">ASL video translation guide</a>. For engineering work, the next useful experiment is one that can distinguish competing explanations—not another polished demo.</p>
 
@@ -98,7 +101,7 @@ export default function AslEngineeringArticle() {
 
       <h2 id="evaluation-faq">ASL model evaluation FAQ</h2>
       <dl className="space-y-5">{[
-        ["Did Neon complete all 523 clips?", "No. It completed 271; the remaining 252 were not attempted. All five compared groups use the same completed 271 IDs."],
+        ["How many clips were in the December 4 comparison?", "That run completed 271 clips and left 252 unattempted. All five compared groups use the same completed 271 IDs."],
         ["Does BLEURT 36.56 mean 36.56% accuracy?", "No. This is a scaled automatic text metric. It is not a percentage of videos correctly translated."],
         ["Did Neon beat Uni-Sign on short videos?", "Not in the at-most-ten-second subgroup. Uni-Sign U0 and U2 scored higher there; duration is a descriptive split, not a validated routing rule."],
         ["Does this isolate a pure model improvement?", "No. Native video, pose or sampled frames, output limits and preprocessing differ. We compared complete recipes."],

@@ -156,3 +156,26 @@ export function pickClientMessages<T extends Record<string, unknown>>(
  * layout using it stays statically renderable.
  */
 export const NON_BLOG_CLIENT_NAMESPACES: string[] = GLOBAL_CLIENT_ARTICLE_NAMESPACES;
+
+// Static routes cannot inspect headers to decide which catalog to serialize.
+// The shell and card grids share these keys. Child layouts supply the rest
+// for tool pages and related reading, without changing server translations.
+const STATIC_SHARED = new Set([
+  "export", "delete", "userMenu", "ctaButtons", "emailDrawer", "signDrawer",
+  "paymentProcessingModal", "topUpModal", "transactionHistory", "userDropdown",
+  "header", "footer", "actionButtons", "dialogCloseButton", "galleryModal",
+  "videoPlayer", "entryBar", "interconnection", "contentCreationSidebar", "magic",
+  "bulkCallout", "jobWarnings", "topUpSuccess", "topUpCancel", "awaitingCredits",
+  "searchGeneration", "home", "contact", "topics", "topicPage", "nanoGallery",
+  "nanoTemplate", "pricing",
+]);
+
+export function staticMessages<T extends Record<string, unknown>>(
+  messages: T, scope: "shared" | "tools" | "topics" = "shared"
+) {
+  const catalog = pickClientMessages(messages, NON_BLOG_CLIENT_NAMESPACES);
+  return Object.fromEntries(Object.entries(catalog).filter(([key]) => {
+    if (scope === "topics") return key === "blog";
+    return STATIC_SHARED.has(key) === (scope === "shared");
+  })) as Partial<T>;
+}

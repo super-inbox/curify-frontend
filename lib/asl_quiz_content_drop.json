@@ -1,0 +1,1866 @@
+{
+  "id": "asl-quiz-20261220",
+  "source_roadmap_date": "2026-12-19",
+  "review_status": "pending_asl_review",
+  "artwork_language": "en",
+  "publication": {
+    "public_catalog": false,
+    "search": false,
+    "generation": false,
+    "pinterest": false
+  },
+  "source_notes": [
+    "45 existing illustrated drafts, not expert-reviewed sign demonstrations.",
+    "LOVE and COW are historical samples and are not part of these 45.",
+    "Abandoned layout-review.png is not imported.",
+    "water-preview.png is a separate earlier visual reference, not an additional approved example.",
+    "Editorial answer intent is preserved; importing is not linguistic validation."
+  ],
+  "templates": [
+    {
+      "id": "template-asl-quiz-word",
+      "series": "A",
+      "name": "Single-word quiz",
+      "size": [
+        1080,
+        1350
+      ],
+      "background": "#FFD348",
+      "review_status": "pending_asl_review",
+      "allow_generation": false,
+      "fields": [
+        "approved_signer_art",
+        "target_word",
+        "distractor_1",
+        "distractor_2",
+        "answer_position",
+        "context_sentence"
+      ],
+      "layout_instruction": "Reuse the supplied, fluent-signer-reviewed artwork and this layout. Do not invent or alter fingers, handshape, contact points or movement. Keep the answer below the fold in the caption.",
+      "review_checklist": [
+        "handshape",
+        "palm orientation",
+        "location/contact point",
+        "movement/repetition",
+        "facial expression",
+        "regional variants",
+        "static-image suitability"
+      ]
+    },
+    {
+      "id": "template-asl-quiz-motion",
+      "series": "B",
+      "name": "Movement-arrow quiz",
+      "size": [
+        1080,
+        1350
+      ],
+      "background": "#68E3BB",
+      "review_status": "pending_asl_review",
+      "allow_generation": false,
+      "fields": [
+        "approved_motion_art",
+        "start_position",
+        "end_position",
+        "direction",
+        "meaning_a",
+        "meaning_b",
+        "answer_position",
+        "context_sentence"
+      ],
+      "layout_instruction": "Reuse the supplied, fluent-signer-reviewed artwork and this layout. Do not invent or alter fingers, handshape, contact points or movement. Keep the answer below the fold in the caption.",
+      "review_checklist": [
+        "handshape",
+        "palm orientation",
+        "location/contact point",
+        "movement/repetition",
+        "facial expression",
+        "regional variants",
+        "static-image suitability"
+      ]
+    },
+    {
+      "id": "template-asl-quiz-contrast",
+      "series": "C",
+      "name": "A/B contrast quiz",
+      "size": [
+        1080,
+        1350
+      ],
+      "background": "#FF927B",
+      "review_status": "pending_asl_review",
+      "allow_generation": false,
+      "fields": [
+        "approved_comparison_art_a",
+        "approved_comparison_art_b",
+        "target_word",
+        "contrast_word",
+        "observation_point",
+        "answer_position"
+      ],
+      "layout_instruction": "Reuse the supplied, fluent-signer-reviewed artwork and this layout. Do not invent or alter fingers, handshape, contact points or movement. Keep the answer below the fold in the caption.",
+      "review_checklist": [
+        "handshape",
+        "palm orientation",
+        "location/contact point",
+        "movement/repetition",
+        "facial expression",
+        "regional variants",
+        "static-image suitability"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "template-asl-quiz-word-a01",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A01",
+      "series": "A",
+      "title": "Water",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Milk"
+        },
+        {
+          "label": "B",
+          "text": "Water"
+        },
+        {
+          "label": "C",
+          "text": "Coffee"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Water"
+      },
+      "context_sentence": "Can I have water?",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: B — Water. “Can I have water?”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify W handshape and chin contact."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A01.jpg",
+        "sha256": "1397c5ce0a647172ad529dd537d9d2a5e7693fc7bad5feb471ceb06989ffb7a4",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "01",
+        "source_file": "quiz/A/A01.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a02",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A02",
+      "series": "A",
+      "title": "Bird",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Cat"
+        },
+        {
+          "label": "B",
+          "text": "Dog"
+        },
+        {
+          "label": "C",
+          "text": "Bird"
+        }
+      ],
+      "intended_answer": {
+        "label": "C",
+        "target": "Bird"
+      },
+      "context_sentence": "Look at that bird!",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: C — Bird. “Look at that bird!”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A02.jpg",
+        "sha256": "17fe7cbf5940f25458d4de07675a762bbef7b6a3ec637dcc0936fa7409eabe45",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "02",
+        "source_file": "quiz/A/A02.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a03",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A03",
+      "series": "A",
+      "title": "Tree",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Tree"
+        },
+        {
+          "label": "B",
+          "text": "Flower"
+        },
+        {
+          "label": "C",
+          "text": "Grass"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Tree"
+      },
+      "context_sentence": "Under the tree",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: A — Tree. “Under the tree”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A03.jpg",
+        "sha256": "f69e80acb51c54888534500b56b934d89be55abd117561ed9c8a805a37db78e3",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "03",
+        "source_file": "quiz/A/A03.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a04",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A04",
+      "series": "A",
+      "title": "Airplane",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Car"
+        },
+        {
+          "label": "B",
+          "text": "Airplane"
+        },
+        {
+          "label": "C",
+          "text": "Bus"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Airplane"
+      },
+      "context_sentence": "My flight is late.",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: B — Airplane. “My flight is late.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify airplane handshape."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A04.jpg",
+        "sha256": "5b54e61cb8a6deb22a63cc893e60e6d6382c5c92d377e99001ce69ba9a5748d5",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "04",
+        "source_file": "quiz/A/A04.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a05",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A05",
+      "series": "A",
+      "title": "Milk",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Juice"
+        },
+        {
+          "label": "B",
+          "text": "Tea"
+        },
+        {
+          "label": "C",
+          "text": "Milk"
+        }
+      ],
+      "intended_answer": {
+        "label": "C",
+        "target": "Milk"
+      },
+      "context_sentence": "More milk?",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: C — Milk. “More milk?”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A05.jpg",
+        "sha256": "4dee9cae8e726849c3e001e6683417cfc842913505d25ba1e425f71fd24a81ae",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "05",
+        "source_file": "quiz/A/A05.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a06",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A06",
+      "series": "A",
+      "title": "Fish",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Fish"
+        },
+        {
+          "label": "B",
+          "text": "Bird"
+        },
+        {
+          "label": "C",
+          "text": "Frog"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Fish"
+      },
+      "context_sentence": "I see a fish.",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: A — Fish. “I see a fish.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A06.jpg",
+        "sha256": "30b9e20a975875b25bd5d0bb04a087e6acbf4de3e4f19f4b92133477c319afb1",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "06",
+        "source_file": "quiz/A/A06.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a07",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A07",
+      "series": "A",
+      "title": "Butterfly",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Bee"
+        },
+        {
+          "label": "B",
+          "text": "Butterfly"
+        },
+        {
+          "label": "C",
+          "text": "Ladybug"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Butterfly"
+      },
+      "context_sentence": "A blue butterfly",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: B — Butterfly. “A blue butterfly”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A07.jpg",
+        "sha256": "a10bf13dcd53842662221e6515c591a6579e5f63777c4a93705ef668447e5a1f",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "07",
+        "source_file": "quiz/A/A07.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a08",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A08",
+      "series": "A",
+      "title": "Book",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Pen"
+        },
+        {
+          "label": "B",
+          "text": "Paper"
+        },
+        {
+          "label": "C",
+          "text": "Book"
+        }
+      ],
+      "intended_answer": {
+        "label": "C",
+        "target": "Book"
+      },
+      "context_sentence": "My favorite book",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: C — Book. “My favorite book”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A08.jpg",
+        "sha256": "b17632413237a5cdec5a348a9d4246c0e1fc96367f48b5d447adc93dddfb4d7c",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "08",
+        "source_file": "quiz/A/A08.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a09",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A09",
+      "series": "A",
+      "title": "School",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "School"
+        },
+        {
+          "label": "B",
+          "text": "House"
+        },
+        {
+          "label": "C",
+          "text": "Library"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "School"
+      },
+      "context_sentence": "After school",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: A — School. “After school”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify both palm orientations."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A09.jpg",
+        "sha256": "c6d84c8d7ebe3ca9ec4fd0109ef4000ed2686cd6b7ce0baf3e20afae028a8a79",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "09",
+        "source_file": "quiz/A/A09.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a10",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A10",
+      "series": "A",
+      "title": "Family",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Team"
+        },
+        {
+          "label": "B",
+          "text": "Family"
+        },
+        {
+          "label": "C",
+          "text": "Friends"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Family"
+      },
+      "context_sentence": "Meet my family.",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: B — Family. “Meet my family.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A10.jpg",
+        "sha256": "665bf508ee003af217cb90a41e091d38ff265083dd61c343ca884dc0f433a713",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "10",
+        "source_file": "quiz/A/A10.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a11",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A11",
+      "series": "A",
+      "title": "Coffee",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Tea"
+        },
+        {
+          "label": "B",
+          "text": "Juice"
+        },
+        {
+          "label": "C",
+          "text": "Coffee"
+        }
+      ],
+      "intended_answer": {
+        "label": "C",
+        "target": "Coffee"
+      },
+      "context_sentence": "Coffee break",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: C — Coffee. “Coffee break”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A11.jpg",
+        "sha256": "2daf5ba2f2ab05eb1c00e42f655cff2f337c4133f25b8f4478ded0356c82fbf9",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "11",
+        "source_file": "quiz/A/A11.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a12",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A12",
+      "series": "A",
+      "title": "Elephant",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Elephant"
+        },
+        {
+          "label": "B",
+          "text": "Lion"
+        },
+        {
+          "label": "C",
+          "text": "Tiger"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Elephant"
+      },
+      "context_sentence": "At the zoo",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: A — Elephant. “At the zoo”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A12.jpg",
+        "sha256": "abbb55d3e909d63de7164bc3350e8415094931eb9b6c41fced463fe1ebcb702f",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "12",
+        "source_file": "quiz/A/A12.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a13",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A13",
+      "series": "A",
+      "title": "Heart",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Mind"
+        },
+        {
+          "label": "B",
+          "text": "Heart"
+        },
+        {
+          "label": "C",
+          "text": "Hand"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Heart"
+      },
+      "context_sentence": "My heart",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: B — Heart. “My heart”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify the chest handshape."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A13.jpg",
+        "sha256": "c5814e02f32989d754bb38e115331be43b7d865d47465e3fc3341b69f924dcc9",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "13",
+        "source_file": "quiz/A/A13.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a14",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A14",
+      "series": "A",
+      "title": "Phone",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Music"
+        },
+        {
+          "label": "B",
+          "text": "Radio"
+        },
+        {
+          "label": "C",
+          "text": "Phone"
+        }
+      ],
+      "intended_answer": {
+        "label": "C",
+        "target": "Phone"
+      },
+      "context_sentence": "Call me.",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: C — Phone. “Call me.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A14.jpg",
+        "sha256": "221b6c175b038f9175f6325f3fb77172ddc210969003b470664ea391b9589af1",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "14",
+        "source_file": "quiz/A/A14.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-word-a15",
+      "template_id": "template-asl-quiz-word",
+      "quiz_id": "A15",
+      "series": "A",
+      "title": "Sleep",
+      "prompt_title": "Guess the ASL sign!",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Sleep"
+        },
+        {
+          "label": "B",
+          "text": "Wake"
+        },
+        {
+          "label": "C",
+          "text": "Read"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Sleep"
+      },
+      "context_sentence": "Time for bed",
+      "observation_point": null,
+      "caption_draft": "Guess the ASL sign! Pick A, B or C.\n\nAnswer: A — Sleep. “Time for bed”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/A15.jpg",
+        "sha256": "3b6cf2d2962f456af2148b352b636d71c431377adc41606050a9d739597d74ac",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "15",
+        "source_file": "quiz/A/A15.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b01",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B01",
+      "series": "B",
+      "title": "Thank you",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Thank you"
+        },
+        {
+          "label": "B",
+          "text": "Sorry"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Thank you"
+      },
+      "context_sentence": "Thanks for helping.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Thank you. “Thanks for helping.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify movement away from the chin."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B01.jpg",
+        "sha256": "64cd7a985dc1eb27b6f15219f2bc686cf99919de12a2ed820244b68b47f3e198",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "01",
+        "source_file": "quiz/B/B01.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b02",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B02",
+      "series": "B",
+      "title": "Book",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Pen"
+        },
+        {
+          "label": "B",
+          "text": "Book"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Book"
+      },
+      "context_sentence": "Open your book.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: B — Book. “Open your book.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B02.jpg",
+        "sha256": "4c4b91a37967deab00bf4a28671c79034a87ae1f14eaaddda85e1a825a793b00",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "02",
+        "source_file": "quiz/B/B02.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b03",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B03",
+      "series": "B",
+      "title": "Door",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Door"
+        },
+        {
+          "label": "B",
+          "text": "Window"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Door"
+      },
+      "context_sentence": "Open the door.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Door. “Open the door.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B03.jpg",
+        "sha256": "32e43173c55dcbbf5dbc56c608ac7a0d8a9d9ade8561e885768348e2809fe178",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "03",
+        "source_file": "quiz/B/B03.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b04",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B04",
+      "series": "B",
+      "title": "Rain",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Snow"
+        },
+        {
+          "label": "B",
+          "text": "Rain"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Rain"
+      },
+      "context_sentence": "It’s raining.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: B — Rain. “It’s raining.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B04.jpg",
+        "sha256": "c4dc4c995fdb7a3df7667939d18463222f2f177515b0c8022a1e6a1ad562f7af",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "04",
+        "source_file": "quiz/B/B04.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b05",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B05",
+      "series": "B",
+      "title": "Coffee",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Coffee"
+        },
+        {
+          "label": "B",
+          "text": "Tea"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Coffee"
+      },
+      "context_sentence": "Let’s get coffee.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Coffee. “Let’s get coffee.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B05.jpg",
+        "sha256": "d7324ac797eb350d01c65f6fc0bfee524d1400df5b18f39d850d2453626e6756",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "05",
+        "source_file": "quiz/B/B05.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b06",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B06",
+      "series": "B",
+      "title": "Walk",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Jump"
+        },
+        {
+          "label": "B",
+          "text": "Walk"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Walk"
+      },
+      "context_sentence": "Let’s walk home.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: B — Walk. “Let’s walk home.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B06.jpg",
+        "sha256": "07e70130a6c16b44a7551e5f5152f5c7a5fd7d2b6ae4e2e136789742b4151bbf",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "06",
+        "source_file": "quiz/B/B06.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b07",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B07",
+      "series": "B",
+      "title": "Cold",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Cold"
+        },
+        {
+          "label": "B",
+          "text": "Warm"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Cold"
+      },
+      "context_sentence": "I’m freezing.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Cold. “I’m freezing.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B07.jpg",
+        "sha256": "0c53cad67cfba89bc65084e0d2562924f2796727ba10cd5de68ac079fe898989",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "07",
+        "source_file": "quiz/B/B07.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b08",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B08",
+      "series": "B",
+      "title": "Hot",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Cold"
+        },
+        {
+          "label": "B",
+          "text": "Hot"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Hot"
+      },
+      "context_sentence": "That soup is hot!",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: B — Hot. “That soup is hot!”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B08.jpg",
+        "sha256": "6df0da71365cb6a1cf5dc83393f757af81a39c6ea1bbc29f81fd595a0bb4754f",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "08",
+        "source_file": "quiz/B/B08.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b09",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B09",
+      "series": "B",
+      "title": "Big",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Big"
+        },
+        {
+          "label": "B",
+          "text": "Small"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Big"
+      },
+      "context_sentence": "A big box",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Big. “A big box”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B09.jpg",
+        "sha256": "45374df5b2b4a1f136c0a3522d97a3db24822b68485d0a5d13663509a802f7ed",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "09",
+        "source_file": "quiz/B/B09.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b10",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B10",
+      "series": "B",
+      "title": "Small",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Big"
+        },
+        {
+          "label": "B",
+          "text": "Small"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Small"
+      },
+      "context_sentence": "A small cup",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: B — Small. “A small cup”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B10.jpg",
+        "sha256": "b2758aba743f7be84b0a7b9ee57d3b29c208edaddb692adc6288f590aaa2f181",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "10",
+        "source_file": "quiz/B/B10.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b11",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B11",
+      "series": "B",
+      "title": "Tomorrow",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Tomorrow"
+        },
+        {
+          "label": "B",
+          "text": "Yesterday"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Tomorrow"
+      },
+      "context_sentence": "See you tomorrow.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Tomorrow. “See you tomorrow.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B11.jpg",
+        "sha256": "577a54adf93526f1b83d2dd8f47ba5b980af205c4ced23e6c5fc6449e44b2b2d",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "11",
+        "source_file": "quiz/B/B11.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b12",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B12",
+      "series": "B",
+      "title": "Morning",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Night"
+        },
+        {
+          "label": "B",
+          "text": "Morning"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Morning"
+      },
+      "context_sentence": "Good morning!",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: B — Morning. “Good morning!”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B12.jpg",
+        "sha256": "bf9bc7f11b2972bc1bac840bac998e33ead65a04f42c55f5ec100b882e9e5f4b",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "12",
+        "source_file": "quiz/B/B12.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b13",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B13",
+      "series": "B",
+      "title": "Help",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Help"
+        },
+        {
+          "label": "B",
+          "text": "Wait"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Help"
+      },
+      "context_sentence": "Can you help me?",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Help. “Can you help me?”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B13.jpg",
+        "sha256": "edcf508481a4f079ae017819950873cc0c04c09b63d97ec1d4224698f9f9010e",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "13",
+        "source_file": "quiz/B/B13.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b14",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B14",
+      "series": "B",
+      "title": "Stop",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Start"
+        },
+        {
+          "label": "B",
+          "text": "Stop"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Stop"
+      },
+      "context_sentence": "Stop here.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: B — Stop. “Stop here.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B14.jpg",
+        "sha256": "6ae7a8b9669c5e6ec999e83f898ea259bf1554aadfdfc043eca249714a91c5cb",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "14",
+        "source_file": "quiz/B/B14.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-motion-b15",
+      "template_id": "template-asl-quiz-motion",
+      "quiz_id": "B15",
+      "series": "B",
+      "title": "Come",
+      "prompt_title": "What does it mean?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Come"
+        },
+        {
+          "label": "B",
+          "text": "Leave"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Come"
+      },
+      "context_sentence": "Come here.",
+      "observation_point": null,
+      "caption_draft": "What does it mean? Pick A or B.\n\nAnswer: A — Come. “Come here.”\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/B15.jpg",
+        "sha256": "e2b07258900a2adcb88451fe9b83482ca891a02e667f542b4b39fc884f2e7f46",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "15",
+        "source_file": "quiz/B/B15.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c01",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C01",
+      "series": "C",
+      "title": "Mom / Dad",
+      "prompt_title": "Which one is MOM?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Dad"
+        },
+        {
+          "label": "B",
+          "text": "Mom"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Mom"
+      },
+      "context_sentence": null,
+      "observation_point": "位置",
+      "caption_draft": "Which one is MOM? Pick A or B.\n\nAnswer: B — Mom. The other option is Dad.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C01.jpg",
+        "sha256": "4a976221662a1010712b5cd91d2693879720443c21a705381d6005a7d9a6df7a",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "01",
+        "source_file": "quiz/C/C01.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c02",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C02",
+      "series": "C",
+      "title": "Apple / Onion",
+      "prompt_title": "Which one is APPLE?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Apple"
+        },
+        {
+          "label": "B",
+          "text": "Onion"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Apple"
+      },
+      "context_sentence": null,
+      "observation_point": "位置",
+      "caption_draft": "Which one is APPLE? Pick A or B.\n\nAnswer: A — Apple. The other option is Onion.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify finger-joint contact and motion."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C02.jpg",
+        "sha256": "f722cee65ffd81510d4dd17422addc936c58637dca02738ffd13e83ce86d67ee",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "02",
+        "source_file": "quiz/C/C02.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c03",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C03",
+      "series": "C",
+      "title": "Summer / Ugly",
+      "prompt_title": "Which one is SUMMER?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Ugly"
+        },
+        {
+          "label": "B",
+          "text": "Summer"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Summer"
+      },
+      "context_sentence": null,
+      "observation_point": "位置",
+      "caption_draft": "Which one is SUMMER? Pick A or B.\n\nAnswer: B — Summer. The other option is Ugly.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify finger-joint contact and motion."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C03.jpg",
+        "sha256": "bfb7a2f412725e6e625a0079728d3da315b8cac0a58bf6141b556f30d8349c6f",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "03",
+        "source_file": "quiz/C/C03.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c04",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C04",
+      "series": "C",
+      "title": "Girl / Boy",
+      "prompt_title": "Which one is GIRL?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Girl"
+        },
+        {
+          "label": "B",
+          "text": "Boy"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Girl"
+      },
+      "context_sentence": null,
+      "observation_point": "位置",
+      "caption_draft": "Which one is GIRL? Pick A or B.\n\nAnswer: A — Girl. The other option is Boy.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C04.jpg",
+        "sha256": "d95e726b7a568b49439722e50599c0e170afd5e789bf3ed75b2270895240d4c8",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "04",
+        "source_file": "quiz/C/C04.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c05",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C05",
+      "series": "C",
+      "title": "Water / Food",
+      "prompt_title": "Which one is WATER?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Food"
+        },
+        {
+          "label": "B",
+          "text": "Water"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Water"
+      },
+      "context_sentence": null,
+      "observation_point": "手型",
+      "caption_draft": "Which one is WATER? Pick A or B.\n\nAnswer: B — Water. The other option is Food.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify W handshape."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C05.jpg",
+        "sha256": "4d177a8146a84cc6cd14fd9a7da8f413a60e7df41fb8f0e4deef18e5e2e751c3",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "05",
+        "source_file": "quiz/C/C05.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c06",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C06",
+      "series": "C",
+      "title": "Red / Sweet",
+      "prompt_title": "Which one is RED?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Red"
+        },
+        {
+          "label": "B",
+          "text": "Sweet"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Red"
+      },
+      "context_sentence": null,
+      "observation_point": "手型",
+      "caption_draft": "Which one is RED? Pick A or B.\n\nAnswer: A — Red. The other option is Sweet.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C06.jpg",
+        "sha256": "bb4abe11962dc26acddb96eca5d01732e981286e8b68c38304e023700fe36575",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "06",
+        "source_file": "quiz/C/C06.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c07",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C07",
+      "series": "C",
+      "title": "Mother / Grandmother",
+      "prompt_title": "Which one is MOTHER?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Grandmother"
+        },
+        {
+          "label": "B",
+          "text": "Mother"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Mother"
+      },
+      "context_sentence": null,
+      "observation_point": "运动终点",
+      "caption_draft": "Which one is MOTHER? Pick A or B.\n\nAnswer: B — Mother. The other option is Grandmother.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C07.jpg",
+        "sha256": "4ccaa5e80942efe10c67c960a1b9f967af0d5a50e83f748ef0d5e67f0851e7bf",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "07",
+        "source_file": "quiz/C/C07.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c08",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C08",
+      "series": "C",
+      "title": "Father / Grandfather",
+      "prompt_title": "Which one is FATHER?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Father"
+        },
+        {
+          "label": "B",
+          "text": "Grandfather"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Father"
+      },
+      "context_sentence": null,
+      "observation_point": "运动终点",
+      "caption_draft": "Which one is FATHER? Pick A or B.\n\nAnswer: A — Father. The other option is Grandfather.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C08.jpg",
+        "sha256": "d3b791ff874489831e43d4cc82faebff852165ca32372fc8e3296072470b7342",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "08",
+        "source_file": "quiz/C/C08.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c09",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C09",
+      "series": "C",
+      "title": "Chair / Sit",
+      "prompt_title": "Which one is CHAIR?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Sit"
+        },
+        {
+          "label": "B",
+          "text": "Chair"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Chair"
+      },
+      "context_sentence": null,
+      "observation_point": "重复次数",
+      "caption_draft": "Which one is CHAIR? Pick A or B.\n\nAnswer: B — Chair. The other option is Sit.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify repetition count; a still may be insufficient."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C09.jpg",
+        "sha256": "08b322eda6b881fbf0d24ed5e06dbd08cde9fc67d117e0d21ff9edde6b8b4d78",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "09",
+        "source_file": "quiz/C/C09.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c10",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C10",
+      "series": "C",
+      "title": "Train / Chair",
+      "prompt_title": "Which one is TRAIN?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Train"
+        },
+        {
+          "label": "B",
+          "text": "Chair"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Train"
+      },
+      "context_sentence": null,
+      "observation_point": "掌向",
+      "caption_draft": "Which one is TRAIN? Pick A or B.\n\nAnswer: A — Train. The other option is Chair.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify hand contact and palm orientation."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C10.jpg",
+        "sha256": "b04b812f80411ecaaba7f7ed317cbebd97c994473112cd87f6388b090cd5d79c",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "10",
+        "source_file": "quiz/C/C10.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c11",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C11",
+      "series": "C",
+      "title": "Blue / Green",
+      "prompt_title": "Which one is BLUE?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Green"
+        },
+        {
+          "label": "B",
+          "text": "Blue"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Blue"
+      },
+      "context_sentence": null,
+      "observation_point": "手型",
+      "caption_draft": "Which one is BLUE? Pick A or B.\n\nAnswer: B — Blue. The other option is Green.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C11.jpg",
+        "sha256": "e47eb3a85ac2cb4af306d87b999ebbfe32d13134120e0784085356c862c912c2",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "11",
+        "source_file": "quiz/C/C11.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c12",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C12",
+      "series": "C",
+      "title": "Purple / Blue",
+      "prompt_title": "Which one is PURPLE?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Purple"
+        },
+        {
+          "label": "B",
+          "text": "Blue"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Purple"
+      },
+      "context_sentence": null,
+      "observation_point": "手型",
+      "caption_draft": "Which one is PURPLE? Pick A or B.\n\nAnswer: A — Purple. The other option is Blue.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify P handshape."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C12.jpg",
+        "sha256": "11655b45f82683e8f0803b4bb48601848a3362f6e8721fa6211c43d2a68753c4",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "12",
+        "source_file": "quiz/C/C12.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c13",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C13",
+      "series": "C",
+      "title": "Milk / Water",
+      "prompt_title": "Which one is MILK?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Water"
+        },
+        {
+          "label": "B",
+          "text": "Milk"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Milk"
+      },
+      "context_sentence": null,
+      "observation_point": "手型",
+      "caption_draft": "Which one is MILK? Pick A or B.\n\nAnswer: B — Milk. The other option is Water.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Verify W handshape."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C13.jpg",
+        "sha256": "6bcba7cc8617c766ae4200abe13ef13a048bbd6b74f521e37341072983480b9a",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "13",
+        "source_file": "quiz/C/C13.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c14",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C14",
+      "series": "C",
+      "title": "Tree / Forest",
+      "prompt_title": "Which one is TREE?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Tree"
+        },
+        {
+          "label": "B",
+          "text": "Forest"
+        }
+      ],
+      "intended_answer": {
+        "label": "A",
+        "target": "Tree"
+      },
+      "context_sentence": null,
+      "observation_point": "数量",
+      "caption_draft": "Which one is TREE? Pick A or B.\n\nAnswer: A — Tree. The other option is Forest.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C14.jpg",
+        "sha256": "25fdfb6e9915f8588b5fc91ad6b27750599ab859d607a1743727682a4644eae3",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "14",
+        "source_file": "quiz/C/C14.jpg"
+      }
+    },
+    {
+      "id": "template-asl-quiz-contrast-c15",
+      "template_id": "template-asl-quiz-contrast",
+      "quiz_id": "C15",
+      "series": "C",
+      "title": "Teacher / Teach",
+      "prompt_title": "Which one is TEACHER?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "Teach"
+        },
+        {
+          "label": "B",
+          "text": "Teacher"
+        }
+      ],
+      "intended_answer": {
+        "label": "B",
+        "target": "Teacher"
+      },
+      "context_sentence": null,
+      "observation_point": "结尾",
+      "caption_draft": "Which one is TEACHER? Pick A or B.\n\nAnswer: B — Teacher. The other option is Teach.\n\nTry Curify’s ASL Video Translator → https://www.curify-ai.com/tools/asl-video-translator",
+      "review_status": "pending_asl_review",
+      "review_notes": [
+        "Draft only shows the ending; teacher requires the complete sequence."
+      ],
+      "asset": {
+        "image_url": "/images/asl-quiz/20261220/C15.jpg",
+        "sha256": "f5246617ac49977455b348e196b8c804a0e8b35f8509ffcac30a6ab6604f5d71",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "roadmap_row": "15",
+        "source_file": "quiz/C/C15.jpg"
+      }
+    }
+  ]
+}
