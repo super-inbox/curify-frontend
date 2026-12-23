@@ -1,5 +1,14 @@
 # Search + Content — Umbrella Tracker
 
+## 2026-12-22 — Unified demand and delivery P0s
+
+[Unified opportunity table and evidence](https://github.com/super-inbox/visual-search-adhoc/blob/codex/content-demand-loop-20261222/search-audits/2026-12-22/review.md): latest final GSC through December20, complete Shanghai search days December15–21, 372 official Pin reads (READY through December19; seven December20 Pins still PROCESSING), and four-week site attribution. Distinguish missing supply from failed retrieval and handoff.
+
+Three changes on `codex/content-demand-loop-20261222`: explicit vocabulary-card/HSK artifact and subject constraints at recall and final merge; exactly three bilingual sample language-pair corrections; optional explicit selection of an owned example as the reference passed with parameters into Workspace. Browsing never selects or generates automatically; text-only tutorials do not advertise image support.
+
+280 focused tests and TypeScript passed. Production baseline is 7fbff69b; these fixes are not deployed. No new images or Pins. Browser unavailable in this scheduled run: 34 public contexts enumerated (28 zero-card-click), but rendered thumbnail/planner/benchmark and real post-fix delivery QA remain pending. This is not a completed full visual weekly review or a conversion-lift claim. Existing production code contains the 75% browse phase; do not pool it with the older 50/50 snapshot or change allocation here.
+
+
 ## Progressive reviewed reference delivery
 
 [Six-query streaming regression](https://github.com/super-inbox/visual-search-adhoc/blob/509b88a/search-audits/daily_reports/2026-12-05/reference-streaming/README.md): external references now appear after individual approval and preview preparation, without waiting for the full search. Append-only reference order, selected-card pinning, five-card cap, partial-error preservation and shared in-flight/cache replay are tested. Local food packaging first card appeared 3.42 s before completion; lifestyle gained 1.66 s; four single-reference queries showed no material gain. 294 focused tests and TypeScript passed. Not deployed; confirm production proxy flushing after deployment.

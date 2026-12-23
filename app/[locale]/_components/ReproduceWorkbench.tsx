@@ -1,4 +1,6 @@
 "use client";
+
+import {ownedExampleReference} from '@/lib/ownedExampleReference';
 import { useAuthContinuation } from "@/services/useAuthContinuation";
 import inputStyles from "./WorkbenchInputs.module.css";
 import { visibleDetailFormats } from "@/lib/detail-output-formats";
@@ -206,6 +208,8 @@ export default function ReproduceWorkbench({
   // already-rendered intro video in column 3 (free, no generation).
   const [shownVideoUrl, setShownVideoUrl] = useState<string | null>(null);
   const [referenceImageUrl, setReferenceImageUrl] = useState<string | null>(null);
+  const selectableExampleReference = col1.mode === "source" && optionalImageUpload
+    ? ownedExampleReference(col1.sourceReferenceUrl) : null;
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   // (e) A result the user clicked to "move to column 1": it becomes the visible
   // source AND the base every design-work tile builds from. Cleared when a fresh
@@ -909,9 +913,22 @@ export default function ReproduceWorkbench({
               </div>
             )}
 
+            {selectableExampleReference && (
+              <label className="flex items-start gap-2 rounded-xl border border-purple-200 bg-purple-50 px-3 py-3 text-sm text-neutral-800">
+                <input type="checkbox" className="mt-1" checked={referenceImageUrl === selectableExampleReference}
+                  onChange={event => {
+                    clearWarning();
+                    setReferenceImageUrl(event.target.checked ? selectableExampleReference : null);
+                    track({contentId:`example-reference:${event.target.checked ? "select" : "clear"}:${trackingContentId}`.slice(0,255),contentType:tracking.contentType,actionType:"click"});
+                  }} />
+                <span>{isZh ? "用这张示例图作为视觉参考" : "Use this example as a visual reference"}</span>
+              </label>
+            )}
+
             {/* image2image upload lives in column 2 only in "source" mode. */}
             {uploadInCol2 && (
               <ReferenceImageUpload
+                value={referenceImageUrl}
                 required={requiresImageUpload}
                 label="Your image"
                 hint={optionalImageUpload ? (isZh ? "可添加参考图片，也可以直接按以上设置生成。" : "Add a reference image, or generate directly using the settings above.") : "Upload the photo to transform — the template is applied to it."}

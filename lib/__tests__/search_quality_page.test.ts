@@ -284,3 +284,19 @@ it('returns local examples in the first response while preserving tool routing',
  expect(shell.props.inspirations.length).toBeGreaterThan(0);
  await expect(Page({params:Promise.resolve({locale:'en'}),searchParams:Promise.resolve({q:'dieline to 3d box'})},{phase:'shell'})).rejects.toThrow('REDIRECT /en/tools/packaging-mockup');
 });
+
+it('retrieves owned learning artifacts while keeping subject and HSK level',async()=>{
+ const observed:any[]=[];
+ for(const query of ['kids english animals vocabulary cards','reading leasons hsk','hsk graded reading poster','reading leasons hsk 9']){
+  const r=await page(query);const items=r.props.inspirations;
+  observed.push({query,ids:items.slice(0,10).map((x:any)=>x.id),count:items.length});
+  console.log('CONTENT_DEMAND_CASE '+JSON.stringify({query,ids:items.slice(0,10).map((x:any)=>[x.id,x.template_id]),count:items.length}));
+  if(query==='reading leasons hsk 9')expect(items).toHaveLength(0);
+  else {
+   expect(items.length,query).toBeGreaterThan(0);
+   if(query.includes('hsk'))expect(items.every((x:any)=>x.template_id==='template-hsk-bilingual-reading-text-lesson-poster')).toBe(true);
+   else expect(items.every((x:any)=>!/mbti|species/.test(x.template_id))).toBe(true);
+  }
+ }
+ console.log('CONTENT_DEMAND_AFTER '+JSON.stringify(observed));
+});

@@ -1,3 +1,4 @@
+import {learningRetrievalQuery} from './learningSearchIntent';
 /** Narrow, evidenced intent constraints from the October 2026 search review.
  * Apply to every retrieval path using the original query, never its rewrite.
  */
@@ -42,7 +43,7 @@ export function productThreeViewGroups(query: string): string[][] {
 export function retrievalQuery(query: string): string {
   const key = query.toLowerCase().trim().replace(/\s+/g, ' ');
   const threeView = productThreeViewGroups(key);
-  return aliases[key] ?? (threeView.length ? `${threeView[0][0]} orthographic three view` : query);
+  return learningRetrievalQuery(aliases[key] ?? (threeView.length ? `${threeView[0][0]} orthographic three view` : query));
 }
 export function subjectGroups(query: string): string[][] {
   const q = query.toLowerCase();
