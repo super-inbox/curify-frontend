@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Link as IntlLink } from "@/i18n/navigation";
 import { useTracking, useViewTracking } from "@/services/useTracking";
+import EnterpriseNavigation from "./EnterpriseNavigation";
 import { ENTERPRISE_COPY, enterpriseLang } from "./copy";
 
 // Bilingual (en / zh) — all copy lives in ./copy.ts, including the two
@@ -50,7 +51,8 @@ export default function EnterpriseClient() {
   });
 
   return (
-    <main className="mx-auto max-w-[1100px] px-6 py-16 sm:px-10">
+    <main className="mx-auto max-w-[1160px] px-5 pb-16 sm:px-10">
+      <EnterpriseNavigation />
       {/* Hero */}
       <section ref={heroRef as React.RefObject<HTMLElement>} className="mb-16">
         <p className="mb-3 text-xs font-bold uppercase tracking-wider text-purple-600">
