@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import InlineContactCapture from "@/app/[locale]/_components/InlineContactCapture";
+import BusinessBrief from "@/app/[locale]/_components/BusinessBrief";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { SITE_URL } from "@/lib/constants";
@@ -410,43 +410,31 @@ export default async function DataProduction({ params }: Props) {
               </div>
             </section>
           ))}
-          <footer
-            id="pilot"
-            className="scroll-mt-28 rounded-2xl bg-purple-50 p-6 sm:p-8"
-          >
-            <h2 className="text-2xl font-bold">
-              {t("先用一个任务验证交付质量", "Start with one task")}
-            </h2>
-            <p className="my-4 leading-7">
-              {t(
-                "告诉我们模型要学会什么，以及什么样的结果可以通过验收。比如，用一段 10 秒的授权视频，检查角色被遮挡后再次出现的时机。双方确认素材权限、文件格式和评分标准后，再安排试做。",
-                "Tell us what your model should learn and how you will judge the result. For example, a 10-second clip can test when a character reappears after an occlusion. We agree on footage rights, file formats and scoring criteria before a pilot.",
-              )}
-            </p>
-            <NextIntlClientProvider
-              locale={lang}
-              messages={{ contact: messages.contact }}
-            >
-              <InlineContactCapture
-                source={`business:${lang}:data-production:pilot`}
-                subject={titles[lang]}
-                trackingId={`business:${lang}:data-production:pilot`}
-                cta={contact}
-                note={t(
-                  "任务类型、预期规模、验收要求（选填）",
-                  "Task, expected volume and acceptance criteria (optional)",
-                )}
-              />
-            </NextIntlClientProvider>
-            <a
-              className="mt-4 inline-block text-sm text-purple-800 underline"
-              href="mailto:team@curify-ai.com"
-            >
-              team@curify-ai.com
-            </a>
-          </footer>
         </div>
       </div>
+      <NextIntlClientProvider
+        locale={lang}
+        messages={{ contact: messages.contact }}
+      >
+        <BusinessBrief
+          id="pilot"
+          title={t(
+            "说说你需要什么训练或评测数据",
+            "Tell us what data you need",
+          )}
+          intro={t(
+            "留下邮箱，说明任务类型、样本数量和验收标准。例如，先用 10 秒授权视频试做三维重建，逐帧核对人物遮挡。试做前双方确认素材权限与交付格式。",
+            "Leave your email and describe the task, sample volume and acceptance criteria. A pilot could use ten seconds of authorized video to test occlusion in a 3D reconstruction. We confirm usage rights and file formats before work begins.",
+          )}
+          source={`business:${lang}:data-production:pilot`}
+          subject={titles[lang]}
+          cta={contact}
+          note={t(
+            "任务类型、预期规模、验收要求（选填）",
+            "Task, expected volume and acceptance criteria (optional)",
+          )}
+        />
+      </NextIntlClientProvider>
     </main>
   );
 }

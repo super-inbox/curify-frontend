@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { categories, works, type Work } from './portfolio-data';
@@ -19,7 +20,7 @@ export default function Portfolio({ lang }: { lang: BusinessLang }) {
   }});
   return <>
     <section id="examples" aria-labelledby="examples-title" className="mt-12 scroll-mt-24">
-      <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold tracking-[0.2em] text-purple-700">CURIFY / SELECTED WORK</p><h2 id="examples-title" className="mt-3 text-3xl font-semibold sm:text-4xl">{zh ? '先看作品，再聊你的项目' : 'Find the work you want to make'}</h2></div><a href="#case-notes" className="text-sm font-semibold text-purple-700 underline underline-offset-4">{zh ? '看看作品怎么做出来' : 'Explore the production process'} ↓</a></div>
+      <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold tracking-[0.2em] text-purple-700">CURIFY / SELECTED WORK</p><h2 id="examples-title" className="mt-3 text-3xl font-semibold sm:text-4xl">{zh ? '先看作品，再聊你的项目' : 'Find the work you want to make'}</h2></div><a href="#case-notes" className="text-sm font-semibold text-purple-700 underline underline-offset-4">{zh ? '制作博客与 HSK 系列' : 'Production blog & HSK series'} ↓</a></div>
       <p className="mt-4 max-w-3xl leading-7 text-neutral-600">{zh ? '从商品广告、摄影修图到品牌视觉与知识内容。每件作品说明制作状态；试片与原创演示不代表已验收的客户交付。' : 'Product ads, photo editing, brand visuals and learning content. Each work identifies its production status; trials and original demos are not claims of approved client delivery.'}</p>
       <div role="group" aria-label={zh ? '按交付成果筛选作品' : 'Filter works by outcome'} className="mt-7 flex flex-wrap gap-2">
         {[{id:'all',zh:'全部作品',en:'All work'},...categories].map(c => <button key={c.id} type="button" aria-pressed={category===c.id} onClick={() => {setCategory(c.id); trackAction({contentId:`business:${lang}:filter:${c.id}`,contentType:'menu_link'},'click');}} className={`rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600 ${category===c.id ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-200 bg-white text-neutral-700 hover:border-purple-400'}`}>{c[lang]}</button>)}
@@ -35,7 +36,7 @@ export default function Portfolio({ lang }: { lang: BusinessLang }) {
               {!work.video && <a href={work.id==='shoe-series'&&zh ? '/service-examples/womens-shoe-restoration-zh.jpg' : work.image} target="_blank" rel="noreferrer" className="mt-3 block text-sm text-purple-700 underline">{zh ? '查看完整图片 ↗' : 'View the full image ↗'}</a>}
               {work.images && <div className="mt-4 grid grid-cols-3 gap-2">{work.images.map((image,i)=><a key={image} href={image} target="_blank" rel="noreferrer" aria-label={`${work.title[lang]} ${i+1}`}><img src={image} alt={`${work.title[lang]} ${i+1}`} width={300} height={400} loading="lazy" className="h-auto w-full rounded"/></a>)}</div>}
               <p className="mt-3 text-sm leading-6 text-neutral-600">{zh ? '带上你的素材、用途、数量和截止时间，我们一起确定样片与交付范围。' : 'Share your source assets, intended use, quantity and deadline so we can agree a sample and delivery scope.'}</p>
-              {work.steps && <a href={`#case-${work.id}`} className="mt-3 block text-sm text-purple-700 underline">{zh ? '需求、制作过程与结果' : 'Brief, process and result'} →</a>}
+              {work.steps && <a href={`#case-${work.id}`} className="mt-3 block text-sm text-purple-700 underline">{zh ? '查看案例卡片' : 'View case card'} →</a>}
               {work.href && <a data-business-event={`work:${work.id}:related`} href={local(work.href)} className="mt-3 block text-sm text-purple-700 underline">{work.href.startsWith('/blog') ? (zh?'阅读完整案例':'Read the full case') : work.href.startsWith('/nano-template') ? (zh?'查看完整系列':'Explore the series') : (zh?'查看相关服务':'Explore the service')} →</a>}
               {work.tool && <a data-business-event={`work:${work.id}:tool`} href={local(work.tool)} className="mt-3 block text-sm text-purple-700 underline">{zh?'用包装工具自己试做':'Try the packaging tool yourself'} →</a>}
             </details>
@@ -44,8 +45,35 @@ export default function Portfolio({ lang }: { lang: BusinessLang }) {
         </article>)}
       </div>
     </section>
-    <section id="case-notes" className="mt-20 scroll-mt-24" aria-labelledby="case-notes-title"><h2 id="case-notes-title" className="text-3xl font-semibold">{zh?'从输入到结果，看看制作过程':'A closer look at the production process'}</h2><p className="mt-3 text-neutral-600">{zh?'批量商品图、项目试片与原创教育系列：各有不同的验收重点，制作完成与客户签收分别说明。':'Batch product images, project trials and an original educational series, with production results distinguished from customer sign-off.'}</p>
-      <div className="mt-8 grid gap-6 lg:grid-cols-3">{works.filter(w=>w.steps).map(work=><article id={`case-${work.id}`} key={work.id} className="scroll-mt-24 rounded-2xl bg-purple-50 p-6"><p className="text-xs font-semibold text-purple-700">{labels[work.kind]}</p><h3 className="mt-2 text-xl font-semibold">{work.title[lang]}</h3><dl className="mt-5 space-y-4">{work.steps![lang].map((text,i)=><div key={i}><dt className="text-xs font-bold tracking-wide text-purple-800">{(zh?['需求','输入素材','制作过程','当前结果']:['BRIEF','INPUT','PROCESS','RESULT'])[i]}</dt><dd className="mt-1 text-sm leading-6 text-neutral-700">{text}</dd></div>)}</dl><a href={local(work.href!)} className="mt-5 inline-block text-sm font-semibold text-purple-800 underline">{zh?'查看案例与素材':'Explore the case and materials'} →</a><Link locale={lang} href={inquiry(work)} data-business-event={`case:${work.id}:enquiry`} className="mt-4 block text-sm font-semibold text-purple-800 underline">{zh?'聊聊类似项目':'Discuss a similar project'} →</Link></article>)}</div>
+    <section id="case-notes" className="mt-20 scroll-mt-32" aria-labelledby="case-notes-title">
+      <h2 id="case-notes-title" className="text-3xl font-semibold">
+        {zh ? '制作博客与 HSK 系列' : 'Production blog & HSK series'}
+      </h2>
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {works.map(work => {
+          if (!work.href || (!work.href.startsWith('/blog/') && work.id !== 'hsk-series')) return null;
+          const series = work.id === 'hsk-series';
+          return (
+            <Link key={work.id} id={`case-${work.id}`} href={work.href}
+              data-business-event={`case:${work.id}:read`}
+              className="group flex scroll-mt-32 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-purple-300 hover:shadow-md">
+              <div className="relative aspect-[16/10] bg-neutral-100">
+                <Image unoptimized fill src={work.image} alt="" className={series ? 'object-contain' : 'object-cover'} />
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <span className="text-xs font-semibold text-purple-700">
+                  {series ? (zh ? 'HSK 系列' : 'HSK series') : (zh ? '博客' : 'Blog')}
+                </span>
+                <h3 className="mt-2 text-lg font-semibold leading-snug">{work.title[lang]}</h3>
+                <p className="mb-4 mt-2 text-sm leading-6 text-neutral-600">{work.description[lang]}</p>
+                <span className="mt-auto text-sm font-semibold text-purple-800 group-hover:underline">
+                  {series ? (zh ? '查看阅读系列' : 'Explore the series') : (zh ? '阅读全文' : 'Read article')} →
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
     </section>
   </>;
 }

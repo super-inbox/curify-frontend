@@ -61,16 +61,16 @@ export type EnterpriseCopy = {
 
 const EN: EnterpriseCopy = {
   meta: {
-    title: "Enterprise AI Document Intelligence",
+    title: "Contract Review and Tender Analysis",
     description:
-      "Production-grade, source-traceable AI over your own documents, on your own infrastructure. Tender and contract interpretation, private RAG knowledge management, and compliance review — delivered as a 2–4 week paid POC or as your white-label AI delivery partner.",
+      "Find tender requirements, check contract terms against internal policies and trace each finding to the original page. Deploy on your own infrastructure.",
   },
-  eyebrow: "Enterprise AI implementation",
-  h1: "Production-grade AI over your own documents, on your own infrastructure.",
+  eyebrow: "AI Workflows",
+  h1: "Find key clauses in contracts and tenders",
   problem:
-    "Enterprises don’t fail at AI because the model is weak. They fail at production — turning probabilistic output into reliable, source-traceable, secure results at scale. Demos are easy; permissions, evaluation, audit logs and “never fabricate” are hard.",
+    "Which documents do we need to submit? Does this payment clause match our policy? Your team can check the answer against the exact page in the contract, tender or internal handbook.",
   positioning:
-    "We build the deterministic layer enterprises need above foundation models — not a prompt wrapper.",
+    "We can set this up on your servers using your existing access permissions.",
   ctaPrimary: "Scope a 2-week POC",
   ctaSecondary: "I’m an SI / consultancy looking for a delivery partner →",
   pillarsTitle: "What we deliver",
@@ -136,7 +136,7 @@ const EN: EnterpriseCopy = {
   pocTitle: "A 2–4 week paid POC on one real workflow",
   pocBody:
     "We take one of your actual documents or workflows, run it end to end, and measure against the commitments above. Standardised scope — not open-ended custom development. Production rollout follows the POC, or it doesn’t.",
-  pocCta: "Book a 30-minute discovery call",
+  pocCta: "Discuss a pilot",
   forSi: "For systems integrators & consultancies",
   siTitle: "White-label AI delivery partner",
   siBody:
@@ -149,24 +149,23 @@ const EN: EnterpriseCopy = {
     ["An audit or financial data-extraction platform", "structured extraction plus audit trail — capability 01"],
     ["Tender and contract interpretation", "checklist extraction and risk review — capabilities 01 + 03"],
   ],
-  closeTitle: "Bring us one document you dread.",
-  closeBody:
-    "The fastest way to find out whether this works on your data is to run it on your data. Two weeks, fixed scope, measured against the numbers above.",
+  closeTitle: "Tell us which workflow you want to improve",
+  closeBody: "Leave your email and describe a document task, deployment constraint or integration project. We can discuss a two-week pilot or a delivery partnership.",
   closeCta: "Start a conversation",
 };
 
 const ZH: EnterpriseCopy = {
   meta: {
-    title: "企业级 AI 文档智能",
+    title: "合同审查与招标文件解读",
     description:
-      "在你自己的服务器上，跑得住的 AI：招投标解读、合同审查、私有化知识库，每一条结论都可溯源到原文页码。2–4 周付费 POC 起步，也可作为集成商的白标交付伙伴。",
+      "查找投标要求，对照内部制度审核合同条款，每项结果都能回到原文页码核对。支持在企业内部署。",
   },
-  eyebrow: "企业 AI 落地",
-  h1: "在你自己的服务器上，跑得住的 AI。",
+  eyebrow: "AI 工作流",
+  h1: "快速查找合同和招标文件中的关键条款",
   problem:
-    "企业做 AI 失败，通常不是因为模型不够强，而是卡在「上生产」这一步——如何把概率性的输出，变成可靠、可溯源、可管控的结果，并且规模化跑起来。Demo 很容易；权限、评测、审计留痕、以及「绝不编造」很难。",
+    "投标要交哪些材料？这份合同的付款条件符合公司规定吗？团队可以直接查看答案对应的原文页码，逐项核对招标文件、合同和内部制度。",
   positioning:
-    "我们做的是基础模型之上、企业真正需要的那层确定性系统——不是一个 prompt 外壳。",
+    "支持部署在企业自己的服务器上，沿用现有访问权限。",
   ctaPrimary: "聊一个 2 周 POC",
   ctaSecondary: "我是集成商 / 咨询公司，在找交付伙伴 →",
   pillarsTitle: "我们交付什么",
@@ -231,7 +230,7 @@ const ZH: EnterpriseCopy = {
   pocTitle: "2–4 周付费 POC，只做一条真实业务流",
   pocBody:
     "拿你手上一份真实的文档或一条真实的流程，端到端跑通，并对照上面的指标实测。范围标准化——不是没有边界的定制开发。跑通了再谈推广，跑不通就不谈。",
-  pocCta: "预约 30 分钟沟通",
+  pocCta: "沟通试点需求",
   forSi: "面向系统集成商与咨询公司",
   siTitle: "白标 AI 交付伙伴",
   siBody:
@@ -244,9 +243,8 @@ const ZH: EnterpriseCopy = {
     ["审计或财务数据抽取平台", "结构化抽取 + 审计留痕 — 能力 01"],
     ["招投标与合同解读", "清单抽取 + 风险审查 — 能力 01 + 03"],
   ],
-  closeTitle: "拿一份你最头疼的文档过来。",
-  closeBody:
-    "判断这套东西在你的数据上到底行不行，最快的办法是直接在你的数据上跑一遍。两周，范围固定，对照上面的指标验收。",
+  closeTitle: "说说你希望改进的工作流程",
+  closeBody: "留下邮箱，简述文档处理任务、部署限制或系统集成需求。我们可以一起确定两周试点的范围，或讨论渠道合作。",
   closeCta: "开始沟通",
 };
 

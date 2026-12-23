@@ -7,7 +7,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
-import InlineContactCapture from '@/app/[locale]/_components/InlineContactCapture';
+import BusinessBrief from "@/app/[locale]/_components/BusinessBrief";
 import BusinessTracking from './BusinessTracking';
 import { businessCopy, businessLang } from './copy';
 
@@ -44,12 +44,6 @@ export default async function BusinessPage({ params }: Props) {
       '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, url: `${pageUrl(lang)}#${id}` },
     })) },
   };
-  const capture = (position: string, withNote = false) => (
-    <NextIntlClientProvider locale={lang} messages={{ contact: messages.contact }}>
-      <InlineContactCapture source={`business:${lang}:${position}`} subject={c.title} cta={c.cta}
-        trackingId={`business:${lang}:${position}`} note={withNote ? c.note : undefined} className="mt-6 max-w-xl" />
-    </NextIntlClientProvider>
-  );
   return (
     <BusinessTracking lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
@@ -84,11 +78,10 @@ export default async function BusinessPage({ params }: Props) {
           <li key={title} className="border-t-2 border-purple-200 pt-5"><p className="text-sm font-semibold text-purple-700">0{index + 1}</p><h3 className="mt-2 text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-7 text-neutral-600">{description}</p></li>
         ))}</ol>
       </section>
-      <section id="partnership" className="mt-20 scroll-mt-28 rounded-3xl bg-purple-50 p-6 sm:p-10">
-        <h2 className="text-3xl font-bold tracking-tight">{c.contactTitle}</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-neutral-600">{c.contactIntro}</p>
-        {capture('brief', true)}
-      </section>
+      <NextIntlClientProvider locale={lang} messages={{ contact: messages.contact }}>
+        <BusinessBrief id="partnership" title={c.contactTitle} intro={c.contactIntro}
+          source={`business:${lang}:brief`} subject={c.title} cta={c.cta} note={c.note} showCallLink />
+      </NextIntlClientProvider>
       <section className="mt-16" aria-labelledby="faq-title">
         <h2 id="faq-title" className="text-2xl font-bold">{c.faqTitle}</h2>
         <div className="mt-5 divide-y divide-neutral-200">{c.faqs.map(([question, answer]) => (
