@@ -59,7 +59,7 @@ export default function SearchMaterialBatch({directions,query,locale,onClose}:{d
  }
  return <Modal title={zh?'制作已选效果':'Create selected designs'} open={!drawer&&!modal} onClose={()=>{if(!busy)onClose()}}>
   <div className="space-y-4">
-   <p className="text-sm text-neutral-600">{zh?`已选择 ${directions.length} 个效果。上传一次素材，可用于本批所有效果。`:directions.length===1?"Customize your design.":`${directions.length} designs selected. Upload once for all designs.`}</p>
+   <p className="text-sm text-neutral-600">{zh?`已选 ${directions.length} 项，每项单独生成 1 张。`:directions.length===1?"Customize your design.":`${directions.length} designs selected. Each creates a separate image.`}</p>
    <fieldset disabled={busy} className="space-y-3 disabled:opacity-70">
     {directions.map((d,i)=><section key={d.template_id} className="space-y-2">
       {configs[i]?.parameters.map(p=><label key={p.name} className="block text-sm font-semibold">{p.label??p.name}<input className="mt-1 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 font-normal" value={params[i][p.name]??''} onChange={e=>setParams(current=>current.map((v,n)=>n===i?{...v,[p.name]:e.target.value}:v))}/></label>)}
@@ -70,8 +70,8 @@ export default function SearchMaterialBatch({directions,query,locale,onClose}:{d
    </fieldset>
 
    {error&&<p role="alert" className="text-sm text-red-700">{error}{!ready&&<button onClick={()=>setVersion(v=>v+1)} className="ml-2 cursor-pointer underline">{zh?'重试':'Retry'}</button>}</p>}
-   {ready?<p className="text-sm font-semibold text-purple-700">{zh?`本次待提交：${credits} 积分 · 可用 ${balance}`:`New submissions: ${credits} credits · Available ${balance}`}</p>:<p>{zh?'正在读取制作选项…':'Loading production options…'}</p>}
-   {!!directions.length&&<button disabled={!valid||busy} onClick={generate} className="w-full cursor-pointer rounded-xl bg-[var(--p-blue)] px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy?(zh?'正在制作…':'Creating…'):(zh?`生成 ${directions.length} 张 · ${credits} 积分`:`Generate ${directions.length} ${directions.length===1?"image":"images"} · ${credits} credits`)}</button>}
+   {ready?<p className="text-sm font-semibold text-purple-700">{zh?`合计 ${directions.length} 张 · ${credits} 积分 · 可用 ${balance}`:`Total: ${directions.length} ${directions.length===1?"image":"images"} · ${credits} credits · Available ${balance}`}</p>:<p>{zh?'正在读取制作选项…':'Loading production options…'}</p>}
+   {ready&&!!directions.length&&<button disabled={!valid||busy} onClick={generate} className="w-full cursor-pointer rounded-xl bg-[var(--p-blue)] px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy?(zh?'正在制作…':'Creating…'):(zh?`生成 ${directions.length} 张 · ${credits} 积分`:`Generate ${directions.length} ${directions.length===1?"image":"images"} · ${credits} credits`)}</button>}
 
   </div>
  </Modal>

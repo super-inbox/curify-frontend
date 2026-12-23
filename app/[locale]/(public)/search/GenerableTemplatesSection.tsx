@@ -256,6 +256,10 @@ export default function GenerableTemplatesSection({
   );
   const selectedCredits = selectedDirections.length * (plan?.credits_per_image ?? 0);
 
+  const zh = locale.startsWith("zh");
+  const selectionQuote = zh
+    ? `${selectedDirections.length} 张 · ${selectedCredits} 积分`
+    : `${selectedDirections.length} ${selectedDirections.length === 1 ? "image" : "images"} · ${selectedCredits} credits`;
   const startGeneration = useCallback(async () => {
     if (isRunning || !plan || selectedDirections.length === 0) return;
     const directions = selectedDirections.map(direction => ({ ...direction, params: { ...direction.params } }));
@@ -313,11 +317,11 @@ export default function GenerableTemplatesSection({
                   ? `${copy.generating} ${Math.max(1, activeIndex + 1)}/${selectedDirections.length}`
                   : plan?.status === "unavailable"
                     ? copy.unavailable
-                    : `${user ? copy.generate : copy.signIn}${plan ? ` · ${selectedCredits}` : ""}`}
+                    : `${user ? copy.generate : copy.signIn}${plan ? ` · ${selectionQuote}` : ""}`}
             </button>}
           </div>
           {(!isPlanning || items.length > 0) && <p className="mt-1 max-w-2xl text-sm text-neutral-600">
-            {items.some(item => item.kind === "web_reference") ? (locale.startsWith("zh") ? "选择模板或网上参考来创作。积分随选择更新。" : "Choose templates or web references for your design. Credits update with your selection.") : copy.description}
+            {items.some(item => item.kind === "web_reference") ? (locale.startsWith("zh") ? "每个勾选项单独生成一张图，按张计费。" : "Each selected template or web reference creates a separate image.") : copy.description}
           </p>}
         </div>
         {plan && plan.directions.length > 0 && (
@@ -345,6 +349,7 @@ export default function GenerableTemplatesSection({
         <>
           <div className="mt-3 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
             {items.map((item,index) => {
+              const showBatch = selectedDirections.length > 1 && selectedIds.includes(item.template_id);
               const position={rank:index+1,result_id:item.template_id};
               const titleKey = `${item.template_id}.title`;
               const displayName = item.kind === "web_reference" ? item.title : buildNanoH1(templateNames.has(titleKey) ? templateNames(titleKey) : item.title, item.title);
@@ -451,10 +456,20 @@ export default function GenerableTemplatesSection({
                       {copy.customize}
                     </Link>}
                   </div>
-                  {item.kind === "web_reference" && <div className="px-3 pb-3"><button type="button" disabled={isRunning || isConfirming || unavailableReferenceIds.includes(item.template_id)}
+                  {item.kind === "web_reference" && <div className="space-y-1 px-3 pb-3">
+                    {showBatch && <button type="button"
+                      disabled={isRunning || isConfirming}
+                      className="w-full cursor-pointer rounded-xl bg-purple-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                      onClick={() => {
+                        searchEvent("search_generate_clicked", {count:selectedDirections.length});
+                        void startGeneration();
+                      }}>
+                      {zh ? "查看已选" : "Review selected"} · {selectionQuote}
+                    </button>}
+                    <button type="button" disabled={isRunning || isConfirming || unavailableReferenceIds.includes(item.template_id)}
                     onClick={()=>{searchEvent("search_customize_opened",{...position,kind:"web"});track({contentId:`search-result:web:open:${item.template_id}`,contentType:'nano_inspiration_reproduce_section',actionType:'click'});setMaterialDirection({...item,title:displayName});}}
                     className="w-full cursor-pointer rounded-xl border border-purple-200 bg-purple-50 px-3 py-2 text-sm font-semibold text-purple-700 transition hover:bg-purple-100 disabled:cursor-not-allowed disabled:opacity-50">
-                    {locale.startsWith('zh') ? '用我的素材制作' : 'Make with my material'} →
+                    {zh ? "仅用此参考图" : "Use this reference only"} · {plan.credits_per_image} {zh ? "积分" : "credits"} →
                   </button></div>}
                   {unavailableReferenceIds.includes(item.template_id) && <p className="px-3 pb-2 text-xs text-neutral-500">{locale.startsWith('zh') ? '参考图暂不可用，请刷新搜索后重试。' : 'Reference unavailable. Refresh search to retry.'}</p>}
                   {item.error && <p className="px-3 pb-2 text-xs text-red-600" role="status">{item.error}</p>}

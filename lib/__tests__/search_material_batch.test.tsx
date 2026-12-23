@@ -19,7 +19,10 @@ afterEach(()=>{cleanup();vi.unstubAllGlobals()});
 function mount(){render(<Provider store={store}><Surface directions={directions} query="snack package" locale="en" onClose={()=>{}}/></Provider>)}
 async function generateButton(){const button=await screen.findByRole('button',{name:'Generate 2 images · 10 credits'});await waitFor(()=>expect((button as HTMLButtonElement).disabled).toBe(false));return button;}
 it('allows a mixed batch without upload and submits only once on double click',async()=>{
- mount();const button=await generateButton();fireEvent.click(button);fireEvent.click(button);
+ mount();const button=await generateButton();
+ expect(screen.getByText(/Total: 2 images · 10 credits/)).toBeTruthy();
+ expect(screen.getByText(/Each creates a separate image/)).toBeTruthy();
+ fireEvent.click(button);fireEvent.click(button);
  await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));
  expect(mock.handoff).toHaveBeenCalledWith('en',expect.objectContaining({mode:'execute',subject:undefined,tasks:[
    expect.objectContaining({kind:'template',params:{product:'snacks'}}),

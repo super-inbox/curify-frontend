@@ -30,3 +30,14 @@ describe('search material request contract',()=>{
   expect(mock.generate).not.toHaveBeenCalled();
  });
 });
+
+it('uses the imported reference alone when no personal subject was provided',async()=>{
+ mock.capabilities.mockResolvedValue({subject_and_style:false,credits_per_image:5});
+ await generateWithOwnMaterial({...input,subject:undefined,requiresImage:false,brief:'Clint Eastwood',styleParts:['palette']});
+ const request=mock.generate.mock.calls[0][0];
+ expect(request.reference_image_url).toBe('images/uploads/1/style.jpg');
+ expect(request).not.toHaveProperty('style_reference_image_url');
+ expect(request.prompt).toContain('Clint Eastwood');
+ expect(request.prompt).toContain('palette');
+ expect(mock.generate).toHaveBeenCalledTimes(1);
+});

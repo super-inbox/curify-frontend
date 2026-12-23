@@ -17,7 +17,7 @@ import {useTracking} from '@/services/useTracking';
 import {navigateToAwaitingCredits} from '@/lib/awaitingCredits';
 
 type Parameter = {name:string;label?:string;type?:string;options?:unknown};
-type Config = {requiresImage:boolean;parameters:Parameter[];credits:number};
+type Config = {supportsSubject?:boolean;requiresImage:boolean;parameters:Parameter[];credits:number};
 const field = 'w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500';
 const button = 'w-full cursor-pointer rounded-xl bg-[var(--p-blue)] px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50';
 
@@ -56,8 +56,8 @@ export default function SearchOwnMaterial({direction,query,locale,onClose}: {
     let alive=true;
     setConfigError(false);
     const request = web ? freeformGenerateService.capabilities().then(c => {
-      if (!c.subject_and_style || !(c.credits_per_image > 0)) throw new Error('Unavailable');
-      return {requiresImage:true,parameters:[],credits:c.credits_per_image};
+      if (!(c.credits_per_image > 0)) throw new Error('Unavailable');
+      return {requiresImage:false,supportsSubject:c.subject_and_style,parameters:[],credits:c.credits_per_image};
     }) : fetch(`/api/search-material-config?id=${encodeURIComponent(direction.template_id)}&locale=${encodeURIComponent(locale)}`)
       .then(async r => {if (!r.ok) throw new Error('Unavailable');return r.json() as Promise<Config>;});
     request.then(c => {if (alive) setConfig(c);}).catch(() => {if(alive) setConfigError(true);});
@@ -103,7 +103,7 @@ export default function SearchOwnMaterial({direction,query,locale,onClose}: {
       setError(e instanceof Error ? e.message : (zh?'生成失败。':'Generation failed.'));event('failure');
     } finally {lock.current=false;setBusy(false);}
   }
-  return <Modal title={zh?'用我的素材制作':'Make it with my material'} open={!drawer && !globalModal} onClose={onClose}>
+  return <Modal title={web ? (zh ? '仅用此参考图生成 1 张' : 'Create 1 image with this reference only') : (zh?'用我的素材制作':'Make it with my material')} open={!drawer && !globalModal} onClose={onClose}>
     <div className="space-y-4 pb-1">
       <div className="flex items-center gap-3 rounded-xl bg-purple-50 p-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -117,10 +117,10 @@ export default function SearchOwnMaterial({direction,query,locale,onClose}: {
       {configError ? <p role="alert" className="text-sm text-red-700">{zh?'制作服务暂不可用，设置已保留。':'Production service unavailable. Your settings are preserved.'} <button className="cursor-pointer underline" onClick={()=>setConfigVersion(v=>v+1)}>{zh?'重试':'Retry'}</button></p> : !config && <p className="text-sm text-neutral-500">{zh?'正在读取制作选项…':'Loading production options…'}</p>}
       <fieldset hidden={!!result} disabled={busy || !!project} className="space-y-4 disabled:opacity-70">
         <h4 className="text-sm font-semibold">{zh?'2 · 我的素材与设置':'2 · My material & settings'}</h4>
-        <div><ReferenceImageUpload value={subjectPreview} onPreviewChange={setSubjectPreview} label={zh?'主体图片（保留产品或人物）':'Subject image — your product or person'} optionalLabel={zh?"（选填）":"(optional)"} required={config?.requiresImage ?? web} variant="compact"
+        {(!web || config?.supportsSubject) && <div><ReferenceImageUpload value={subjectPreview} onPreviewChange={setSubjectPreview} label={zh?'主体图片（保留产品或人物）':'Subject image — your product or person'} optionalLabel={zh?"（选填）":"(optional)"} required={config?.requiresImage ?? false} variant="compact"
           onChange={value=>{setSubject(value);if(value)event('subject_uploaded');}} onUploadingChange={setUploading}
-          hint={config?.requiresImage || web ? (zh?'请上传主体图片，参考效果提供风格。':'Upload your subject; the reference provides the style.') : (zh?'上传可选：不上传时按下方参数生成；上传后将使用你的图片作为主体。':'Optional: generate from the parameters below, or upload an image to use as the subject.')}
-          signInLabel={zh?'登录后上传图片':'Sign in to upload an image'} /></div>
+          hint={web ? (zh?'不上传时按文字描述和参考图生成。上传后，以你的图片为主体。':'Use your description and the reference, or upload your own subject.') : config?.requiresImage ? (zh?'此模板需要主体图片。':'This template requires a subject image.') : (zh?'上传可选：不上传时按下方参数生成；上传后将使用你的图片作为主体。':'Optional: generate from the parameters below, or upload an image to use as the subject.')}
+          signInLabel={zh?'登录后上传图片':'Sign in to upload an image'} /></div>}
         {web ? <>
           <label className="block text-sm">{zh?'想制作什么？':'What would you like to make?'}<textarea maxLength={1500} rows={3} value={brief} onChange={e=>setBrief(e.target.value)} className={`${field} mt-2`} /></label>
           <fieldset><legend className="mb-2 text-sm">{zh?'从参考图借鉴':'Borrow from the reference'}</legend><div className="flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export default function SearchOwnMaterial({direction,query,locale,onClose}: {
           {user && <p className="text-xs text-neutral-500">{zh?'可用积分：':'Available: '}{balance}</p>}
         </div>}
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-        <button className={button} disabled={busy || !valid} onClick={generate}>{busy?<span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />{zh?'正在制作…':'Creating…'}</span>: project ? (zh?'查看生成进度（不重复扣费）':'Check progress — no new charge') : !user ? `${zh?'登录后生成':'Sign in to generate'}${config ? ` · ${config.credits} ${zh?'积分':'credits'}` : ''}` : `${zh?'生成':'Generate'} · ${config?.credits} ${zh?'积分':'credits'}`}</button>
+        <button className={button} disabled={busy || !valid} onClick={generate}>{busy?<span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" />{zh?'正在制作…':'Creating…'}</span>: project ? (zh?'查看生成进度（不重复扣费）':'Check progress — no new charge') : !user ? `${zh?'登录后生成':'Sign in to generate'}${config ? ` · ${config.credits} ${zh?'积分':'credits'}` : ''}` : config ? `${zh?'生成':'Generate'} · ${config.credits} ${zh?'积分':'credits'}` : (zh?'生成':'Generate')}</button>
         {project && <a className="block text-center text-sm text-purple-700 underline" href={`/${locale}/workspace`}>{zh?'任务已保存，可在工作区查看':'Project saved — view in Workspace'}</a>}
       </div>}
       {result && <div className="space-y-3">
