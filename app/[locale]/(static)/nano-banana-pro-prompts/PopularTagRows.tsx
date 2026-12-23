@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 import PromptCard from "./PromptCard";
 import { useClickTracking } from "@/services/useTracking";
-import type { NanoPromptBase } from "@/types/nanoPrompts";
+import type { PromptCardData } from "@/lib/prompt-card";
 
-type Row = { tag: string; prompts: NanoPromptBase[] };
+type Row = { tag: string; prompts: PromptCardData[] };
 
 function RowHeader({ tag, locale }: { tag: string; locale: string }) {
   const handleClick = useClickTracking(

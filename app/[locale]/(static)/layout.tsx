@@ -1,6 +1,6 @@
 import { hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import { pickClientMessages, NON_BLOG_CLIENT_NAMESPACES } from "@/lib/client-messages";
+import { staticMessages } from "@/lib/client-messages";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
@@ -62,10 +62,7 @@ export default async function StaticLocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
-  // No route in this group renders a blog article body, so the client payload
-  // carries zero article bodies — the same result the `(public)` layout gets
-  // from `blogArticleNamespacesForPath()` on a non-blog path, without the header.
-  const clientMessages = pickClientMessages(messages, NON_BLOG_CLIENT_NAMESPACES);
+  const clientMessages = staticMessages(messages);
 
   return (
     <SiteShell locale={locale} clientMessages={clientMessages}>

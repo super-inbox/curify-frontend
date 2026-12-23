@@ -1,3 +1,4 @@
+import { toPromptCard } from "@/lib/prompt-card";
 import { toTemplateStripCard } from "@/lib/nano_pure";
 import { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -39,11 +40,9 @@ const TAG_ALIASES: Record<string, string> = {
   "fashion design": "fashion",
 };
 
-// Cache tag listing pages for 4 hours with ISR — listings rarely
-// change and bot crawls hit these often.
-export const revalidate = 14400;
+// On-demand ISR. Keep this literal statically analyzable by Next.
+export const revalidate = 604800;
 
-// Keep the existing freshness window without prebuilding every locale/tag.
 export function generateStaticParams() {
   return [];
 }
@@ -174,6 +173,7 @@ export default async function TagPage({ params }: Props) {
   try {
     prompts = await nanoPromptsService.getNanoPromptsByTag(tag, {
       limit: PROMPTS_VISIBLE_CAP,
+      revalidate,
     });
   } catch (err) {
     console.error('Error fetching prompts for tag:', tag, err);
@@ -266,7 +266,7 @@ export default async function TagPage({ params }: Props) {
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {prompts.map((prompt, i) => (
-                <PromptCard key={`${prompt.id}-${i}`} prompt={prompt} />
+                <PromptCard key={`${prompt.id}-${i}`} prompt={toPromptCard(prompt)} />
               ))}
             </div>
           )}

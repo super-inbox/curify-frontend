@@ -1,3 +1,4 @@
+import { toPromptCard } from "@/lib/prompt-card";
 import type { Metadata } from 'next';
 
 import NanoBananaProPromptsClient from './NanoBananaProPromptsClient';
@@ -123,7 +124,7 @@ export default async function NanoBananaProPromptsPage({
         const prompts = await nanoPromptsService.getNanoPromptsByTag(tag, {
           limit: POPULAR_TAG_ROW_LIMIT,
         });
-        return { tag, prompts };
+        return { tag, prompts: prompts.map(toPromptCard) };
       } catch (err) {
         console.error(`Error loading popular-tag row for ${tag}:`, err);
         return { tag, prompts: [] as NanoPromptBase[] };
@@ -166,7 +167,7 @@ export default async function NanoBananaProPromptsPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <NanoBananaProPromptsClient
-        initialData={initialData}
+        initialData={initialData?.map(toPromptCard) ?? null}
         error={error}
         staticCategories={nanoMetadata.metadata.tags.map((t) => ({
           category: t.tag,

@@ -150,7 +150,7 @@ function GalleryPromptTile({
   prompt: TopRemixPrompt;
   locale: string;
 }) {
-  return <PromptCard imageAspect="square" trackingId={`home-rail:${prompt.id}`} prompt={{id:Number(prompt.id),title:prompt.title,imageURL:prompt.image_url,prompt:'',description:'',tags:[]}}/>;
+  return <PromptCard imageAspect="square" trackingId={`home-rail:${prompt.id}`} prompt={{id:Number(prompt.id),title:prompt.title,imageURL:prompt.image_url,tags:[]}}/>;
 }
 
 // Search-query tile on the home fused row — adopts the WC slot's
