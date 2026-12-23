@@ -11,8 +11,7 @@
 //
 // BILINGUAL: en + zh (see ./copy.ts). Other locales render the English copy.
 //
-// The main sitemap lists the English canonical. Both authored languages
-// are advertised as alternates.
+// Only the English and Chinese editions are advertised in the sitemap.
 
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
@@ -47,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         en: `${SITE_URL}/enterprise`,
         zh: `${SITE_URL}/zh/enterprise`,
+        "x-default": `${SITE_URL}/enterprise`,
       },
     },
     openGraph: {

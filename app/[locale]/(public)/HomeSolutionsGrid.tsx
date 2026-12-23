@@ -2,6 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { services, type Service } from "@/lib/business-services";
+import { ArrowUpRight } from "lucide-react";
 import { useClickTracking } from "@/services/useTracking";
 
 /**
@@ -67,10 +69,22 @@ function SolutionCard({ s }: { s: Solution }) {
   );
 }
 
+function ServiceCard({ service }: { service: Service }) {
+  const lang = useLocale() === "zh" ? "zh" : "en";
+  const trackClick = useClickTracking(`home-solution:${service.id}`, "menu_link", "cards");
+  return (
+    <Link href={service.href} onClick={trackClick}
+      className="group rounded-xl border border-white/20 p-4 text-white transition hover:bg-white/10 focus-visible:outline-white">
+      <span className="flex items-center justify-between gap-2 font-semibold">
+        {service[lang]} <ArrowUpRight aria-hidden="true" size={18} className="shrink-0" />
+      </span>
+      <span className="mt-2 block text-sm leading-6 text-purple-100">{service.description[lang]}</span>
+    </Link>
+  );
+}
+
 export default function HomeSolutionsGrid() {
   const locale = useLocale();
-  const trackBusiness = useClickTracking("home-solution:business", "menu_link", "cards");
-  const t = useTranslations("home.solutions");
   return (
     /* The section sits in its own tinted, bordered band. White cards on the
        page's near-white #FDFDFD background with a hairline border barely read
@@ -92,11 +106,14 @@ export default function HomeSolutionsGrid() {
           <SolutionCard key={s.key} s={s} />
         ))}
       </div>
-      <Link href="/business" onClick={trackBusiness} className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-purple-900 px-6 py-5 text-white transition hover:bg-purple-800">
-        <span><span className="block font-bold">{locale === "zh" ? "企业与渠道合作" : "For Business"}</span>
-        <span className="mt-1 block text-sm text-purple-100">{locale === "zh" ? "批量内容制作 · 白标交付 · 渠道合作" : "Batch content production · White-label delivery · Channel partnerships"}</span></span>
-        <span className="text-sm font-semibold">{locale === "zh" ? "了解合作方式 →" : "Explore partnerships →"}</span>
-      </Link>
+      <section aria-labelledby="business-services" className="mt-6 rounded-2xl bg-purple-950 p-5 sm:p-6">
+        <h3 id="business-services" className="mb-4 text-xl font-bold text-white">
+          {locale === "zh" ? "企业服务" : "For Business"}
+        </h3>
+        <div className="grid gap-3 md:grid-cols-3">
+          {services.map(service => <ServiceCard key={service.id} service={service} />)}
+        </div>
+      </section>
     </section>
   );
 }

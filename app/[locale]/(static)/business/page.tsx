@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import BusinessNavigation from "@/app/[locale]/_components/BusinessNavigation";
 import Portfolio from './Portfolio';
 import HomeCreationTasks from '../../(public)/HomeCreationTasks';
 import { NextIntlClientProvider } from 'next-intl';
@@ -6,7 +7,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
-import InlineContactCapture from '@/app/[locale]/_components/InlineContactCapture';
+import BusinessBrief from "@/app/[locale]/_components/BusinessBrief";
 import BusinessTracking from './BusinessTracking';
 import { businessCopy, businessLang } from './copy';
 
@@ -43,25 +44,17 @@ export default async function BusinessPage({ params }: Props) {
       '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, url: `${pageUrl(lang)}#${id}` },
     })) },
   };
-  const capture = (position: string, withNote = false) => (
-    <NextIntlClientProvider locale={lang} messages={{ contact: messages.contact }}>
-      <InlineContactCapture source={`business:${lang}:${position}`} subject={c.title} cta={c.cta}
-        trackingId={`business:${lang}:${position}`} note={withNote ? c.note : undefined} className="mt-6 max-w-xl" />
-    </NextIntlClientProvider>
-  );
   return (
     <BusinessTracking lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-      <div className="mx-auto max-w-[1088px]">
+      <BusinessNavigation />
       <header className="max-w-4xl border-b border-neutral-200 pb-10">
         <p className="text-xs font-bold tracking-[0.2em] text-purple-700">{c.eyebrow}</p>
         <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{c.title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-neutral-600">{c.intro}</p>
         <div className="mt-6 flex flex-wrap gap-4"><a href="#partnership" data-business-event="brief-link" className="rounded-full bg-purple-700 px-6 py-3 font-semibold text-white">{c.cta} →</a><a data-business-event="examples" href="#examples" className="rounded-full border border-neutral-300 px-6 py-3 font-semibold">{c.examplesCta} ↓</a></div>
       </header>
-      </div>
       <HomeCreationTasks surface="business" />
-      <div className="mx-auto max-w-[1088px]">
       <Portfolio lang={lang} />
 
       <section className="mt-20" aria-labelledby="sectors-title">
@@ -85,11 +78,10 @@ export default async function BusinessPage({ params }: Props) {
           <li key={title} className="border-t-2 border-purple-200 pt-5"><p className="text-sm font-semibold text-purple-700">0{index + 1}</p><h3 className="mt-2 text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-7 text-neutral-600">{description}</p></li>
         ))}</ol>
       </section>
-      <section id="partnership" className="mt-20 scroll-mt-28 rounded-3xl bg-purple-50 p-6 sm:p-10">
-        <h2 className="text-3xl font-bold tracking-tight">{c.contactTitle}</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-neutral-600">{c.contactIntro}</p>
-        {capture('brief', true)}
-      </section>
+      <NextIntlClientProvider locale={lang} messages={{ contact: messages.contact }}>
+        <BusinessBrief id="partnership" title={c.contactTitle} intro={c.contactIntro}
+          source={`business:${lang}:brief`} subject={c.title} cta={c.cta} note={c.note} showCallLink />
+      </NextIntlClientProvider>
       <section className="mt-16" aria-labelledby="faq-title">
         <h2 id="faq-title" className="text-2xl font-bold">{c.faqTitle}</h2>
         <div className="mt-5 divide-y divide-neutral-200">{c.faqs.map(([question, answer]) => (
@@ -97,7 +89,6 @@ export default async function BusinessPage({ params }: Props) {
         ))}</div>
       </section>
       <aside className="mt-12 border-t border-neutral-200 pt-8 text-sm text-neutral-600">{c.enterprise} <Link data-business-event="enterprise" locale={lang} href="/enterprise" className="font-semibold text-purple-700 hover:underline">{c.enterpriseCta} →</Link></aside>
-      </div>
     </BusinessTracking>
   );
 }

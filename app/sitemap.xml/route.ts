@@ -357,13 +357,6 @@ export async function GET() {
     availableLocales: ["en"],
   });
 
-  // List the English enterprise canonical once; both authored languages are alternates.
-  urls += generateUrlEntry("en", "/enterprise", {
-    lastmod: "2026-10-22T00:00:00.000Z",
-    changefreq: "monthly",
-    availableLocales: ["en", "zh"],
-  });
-
   // Only the two translated business pages belong in the sitemap.
   // Other locales render English and canonicalize to the English URL.
   ["en", "zh"].forEach((locale) => {
@@ -374,6 +367,18 @@ export async function GET() {
       availableLocales: ["en", "zh"],
     });
   });
+
+  // Enterprise shares the bilingual fallback policy with Business.
+  for (const route of ["/enterprise", "/enterprise/data-production"]) {
+    for (const locale of ["en", "zh"]) {
+      urls += generateUrlEntry(locale, route, {
+        lastmod: "2026-12-23T19:58:00.000Z",
+        changefreq: "monthly",
+        priority: "0.8",
+        availableLocales: ["en", "zh"],
+      });
+    }
+  }
 
   // Dedicated video routes have authored EN/ZH pages outside TOOL_REGISTRY.
   Object.values(CREATIVE_VIDEO_PAGES).forEach(({ route }) => {

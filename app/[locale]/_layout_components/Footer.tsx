@@ -2,18 +2,19 @@
 
 import { DiscordLogo, XLogo } from "@phosphor-icons/react";
 import { Link } from "@/i18n/navigation";
-import { useClickTracking } from "@/services/useTracking";
+import { useTracking } from "@/services/useTracking";
+import { services } from "@/lib/business-services";
 import { useLocale, useTranslations } from "next-intl";
 
 export default function Footer() {
   const t = useTranslations("footer");
   const locale = useLocale();
-  const trackBusiness = useClickTracking("footer:business", "menu_link");
+  const { trackAction } = useTracking();
 
   return (
-    <footer className="flex flex-col sm:flex-row items-center justify-between px-6 sm:px-16 py-6 w-full text-sm text-gray-500">
+    <footer className="flex flex-col xl:flex-row gap-4 items-center justify-between px-6 sm:px-8 py-6 w-full text-sm text-gray-500">
       {/* Left: Social Media Icons and Copyright */}
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-4 sm:mb-0">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
         <p>{t("copyright")}</p>
         <div className="flex space-x-2">
           <Link href="https://discord.com" target="_blank" rel="noopener noreferrer">
@@ -26,7 +27,7 @@ export default function Footer() {
       </div>
 
       {/* Center: Privacy, Terms, About, Contact */}
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-4 sm:mb-0">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
         <Link href="/privacy" className="hover:underline">
           {t("privacyPolicy")}
         </Link>
@@ -43,17 +44,15 @@ export default function Footer() {
           {t("pricing")}
         </Link>
         <span className="text-gray-400">|</span>
-        {/* Enterprise AI line (2026-08-12). /enterprise is bilingual (en + zh
-            only — see its copy.ts), so the label follows the same rule rather
-            than going through the 10-locale `footer` namespace: a localized
-            label in ja/ko/tr would promise copy that doesn't exist. */}
-        <Link href="/business" onClick={trackBusiness} className="hover:underline">
-          {locale === "zh" ? "企业与渠道合作" : "For Business"}
-        </Link>
-        <span className="text-gray-400">|</span>
-        <Link href="/enterprise" className="hover:underline">
-          {locale === "zh" ? "企业 AI" : "Enterprise AI"}
-        </Link>
+        <nav aria-label={locale === "zh" ? "企业服务链接" : "Business services"}
+          className="flex flex-wrap justify-center gap-x-3 gap-y-2 font-medium">
+          {services.map(service => (
+            <Link key={service.id} href={service.href} className="hover:underline"
+              onClick={() => trackAction({ contentId: `footer:${service.id}`, contentType: "menu_link" }, "click")}>
+              {service[locale === "zh" ? "zh" : "en"]}
+            </Link>
+          ))}
+        </nav>
         <span className="text-gray-400">|</span>
         <Link href="/contact" className="hover:underline">
           {t("contactUs")}
