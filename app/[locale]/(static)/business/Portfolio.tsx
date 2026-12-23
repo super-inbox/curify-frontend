@@ -20,7 +20,7 @@ export default function Portfolio({ lang }: { lang: BusinessLang }) {
   }});
   return <>
     <section id="examples" aria-labelledby="examples-title" className="mt-12 scroll-mt-24">
-      <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold tracking-[0.2em] text-purple-700">CURIFY / SELECTED WORK</p><h2 id="examples-title" className="mt-3 text-3xl font-semibold sm:text-4xl">{zh ? '先看作品，再聊你的项目' : 'Find the work you want to make'}</h2></div><a href="#case-notes" className="text-sm font-semibold text-purple-700 underline underline-offset-4">{zh ? '制作博客与 HSK 系列' : 'Production blog & HSK series'} ↓</a></div>
+      <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold tracking-[0.2em] text-purple-700">CURIFY / SELECTED WORK</p><h2 id="examples-title" className="mt-3 text-3xl font-semibold sm:text-4xl">{zh ? '作品精选' : 'Selected work'}</h2></div><a href="#case-notes" className="text-sm font-semibold text-purple-700 underline underline-offset-4">{zh ? '制作案例与经验分享' : 'Case studies and production insights'} ↓</a></div>
       <p className="mt-4 max-w-3xl leading-7 text-neutral-600">{zh ? '从商品广告、摄影修图到品牌视觉与知识内容。每件作品说明制作状态；试片与原创演示不代表已验收的客户交付。' : 'Product ads, photo editing, brand visuals and learning content. Each work identifies its production status; trials and original demos are not claims of approved client delivery.'}</p>
       <div role="group" aria-label={zh ? '按交付成果筛选作品' : 'Filter works by outcome'} className="mt-7 flex flex-wrap gap-2">
         {[{id:'all',zh:'全部作品',en:'All work'},...categories].map(c => <button key={c.id} type="button" aria-pressed={category===c.id} onClick={() => {setCategory(c.id); trackAction({contentId:`business:${lang}:filter:${c.id}`,contentType:'menu_link'},'click');}} className={`rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600 ${category===c.id ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-200 bg-white text-neutral-700 hover:border-purple-400'}`}>{c[lang]}</button>)}
@@ -47,7 +47,7 @@ export default function Portfolio({ lang }: { lang: BusinessLang }) {
     </section>
     <section id="case-notes" className="mt-20 scroll-mt-32" aria-labelledby="case-notes-title">
       <h2 id="case-notes-title" className="text-3xl font-semibold">
-        {zh ? '制作博客与 HSK 系列' : 'Production blog & HSK series'}
+        {zh ? '制作案例与经验分享' : 'Case studies and production insights'}
       </h2>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {works.map(work => {

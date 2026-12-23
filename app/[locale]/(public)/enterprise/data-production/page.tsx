@@ -11,12 +11,12 @@ import { enterpriseLang } from "../copy";
 type Props = { params: Promise<{ locale: string }> };
 const route = "/enterprise/data-production";
 const titles = {
-  zh: "AI 训练与评测数据",
-  en: "AI Training & Evaluation Data",
+  zh: "面向 AI 模型的定制训练与评测数据",
+  en: "Custom Training and Evaluation Data for AI Models",
 };
 const summary = {
-  zh: "我们为模型团队制作配对图像、视频与三维场景、专家评测题和 Agent 轨迹。通过五组案例，了解每项任务交付什么、如何验收。",
-  en: "We build paired images, video-to-3D datasets, expert evaluations and agent traces for AI teams. See what reviewers check and what each delivery includes.",
+  zh: "我们为 AI 研发团队定制图像与视频配对数据、三维重建数据、专家评测任务和智能体操作轨迹。双方先用样本确认质量标准，再按约定规格批量生产。",
+  en: "We create paired images and videos, 3D reconstructions, expert evaluation tasks and agent trajectories for AI teams. You review a sample batch with us before we produce the full dataset to your specifications.",
 };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = enterpriseLang((await params).locale);
@@ -71,48 +71,119 @@ export default async function DataProduction({ params }: Props) {
     [
       "visual",
       t("图像与视频", "Image & video"),
-      t(
-        "图像精修与视频编辑训练数据",
-        "Training Data for Image Retouching and Video Editing",
-      ),
+      t("图像与视频编辑数据集", "Image and Video Editing Datasets"),
     ],
     [
       "motion",
       t("三维白模", "3D reconstruction"),
-      t("视频与三维白模配对数据", "Paired Video and 3D Scene Datasets"),
+      t("视频与三维重建配对数据集", "Video-to-3D Reconstruction Datasets"),
     ],
     [
       "expert",
       t("专家任务", "Expert tasks"),
-      t("专家评测题与评分标准定制", "Custom Expert Tasks and Scoring Rubrics"),
+      t(
+        "专家评测任务与评分标准",
+        "Expert-Designed Evaluation Tasks and Rubrics",
+      ),
     ],
     [
       "science",
       t("制药评测", "Pharma evaluation"),
       t(
-        "制药领域模型评测与证据复核",
-        "Model Evaluation and Evidence Review for Pharma",
+        "制药与科学推理评测",
+        "Pharmaceutical and Scientific Reasoning Evaluation",
       ),
     ],
     [
       "agents",
-      t("Agent 轨迹", "Agent traces"),
+      t("智能体轨迹", "Agent traces"),
+      t("智能体操作轨迹与工具调用数据", "Agent Trajectories and Tool-Use Data"),
+    ],
+  ];
+  const contact = t("咨询数据样本", "Request a sample dataset");
+  const messages = await getMessages({ locale: lang });
+  const uses = [
+    t(
+      "用编辑前后的图像与视频训练模型按指令修改画面，并检验模型能否保留未指定修改的细节。",
+      "Train editing models to follow instructions and check whether they preserve details outside the requested edit.",
+    ),
+    t(
+      "我们把视频中的人物、物体和运镜重建为可编辑的三维场景。配对数据可用于训练和评测模型的空间理解、动作识别与视频生成能力。",
+      "We reconstruct people, objects and camera movements as editable 3D scenes paired with reference videos. Teams can use these pairs to study spatial reasoning, human motion and video generation.",
+    ),
+    t(
+      "用专家设计的任务和分项评分标准，比较模型在投资分析、预算编制等任务中如何处理假设、计算和证据。",
+      "Compare how models handle assumptions, calculations and evidence in investment analysis and budgeting with expert-designed tasks and scoring rubrics.",
+    ),
+    t(
+      "评测模型能否从科研文献中找到依据、复核计算，并说明结论成立的条件。",
+      "Test whether a model can find evidence in a paper, verify calculations and explain when its conclusions hold.",
+    ),
+    t(
+      "用多轮对话和工具调用记录，检验智能体能否记住客户要求、选择合适的工具，并根据返回结果完成任务。",
+      "Use conversations and tool logs to check whether an agent remembers requirements, chooses the right tool and acts on its results.",
+    ),
+  ];
+  const checks = [
+    t(
+      "核对修改区域、图层边界和应保持不变的物体。",
+      "Check edited regions, layer boundaries and objects that should stay in place.",
+    ),
+    t(
+      "逐帧核对动作、遮挡和切镜时间，标出无法从原片确认的细节。",
+      "Check motion, occlusion and cuts frame by frame. Flag details the footage cannot confirm.",
+    ),
+    t(
+      "复算关键数值，检查评分标准能否区分计算错误和推理遗漏。",
+      "Recalculate key figures and check that the rubric distinguishes arithmetic errors from gaps in reasoning.",
+    ),
+    t(
+      "用反例检验论证，分别记录总分和关键证据是否齐全。",
+      "Test claims against counterexamples and report missing evidence separately from the total score.",
+    ),
+    t(
+      "逐次匹配工具调用与返回，并核对最终结果是否满足客户最初的要求。",
+      "Match each tool call to its result and check the final response against the original request.",
+    ),
+  ];
+  const steps = [
+    [
+      t("提供需求与验收标准", "Share your requirements"),
       t(
-        "Agent 工具调用与多轮对话轨迹",
-        "Agent Traces for Tool Use and Multi-Turn Dialogue",
+        "说明模型任务、数据规模和评分要求。双方核对数据来源、使用授权及保密与安全要求。",
+        "Describe the task, volume and scoring criteria. We review data sources, usage rights, confidentiality and security requirements with you.",
+      ),
+    ],
+    [
+      t("审核试制样本", "Review a sample batch"),
+      t(
+        "先约定试制范围和费用，再用一小批样本核对文件格式、标注和质量。",
+        "Agree on sample scope and cost, then review a small batch for file formats, annotations and quality.",
+      ),
+    ],
+    [
+      t("确认质量与报价", "Agree on quality and pricing"),
+      t(
+        "根据样本反馈确定评分细则、抽检方式、批量报价和交付时间。",
+        "Use your feedback to finalize the rubric, sampling plan, price and delivery schedule.",
+      ),
+    ],
+    [
+      t("批量制作与交付", "Begin batch production"),
+      t(
+        "按确认的规格分批制作、复核和交付，记录待确认项。",
+        "We produce, review and deliver each batch to the agreed specifications and flag unresolved items.",
       ),
     ],
   ];
-  const contact = t("讨论数据试做", "Discuss a data pilot");
-  const messages = await getMessages({ locale: lang });
   const deliverables = [
     t(
       "分层 PSD、修图前后图对、操作录屏和同步对照样例。",
       "Layered PSDs, before-and-after pairs, editing recordings and synchronized comparisons.",
     ),
     t(
-      "按片段交付可编辑工程、三路视频与逐帧复核记录。",
-      "An editable scene, three video files and a frame-level review log per clip.",
+      "可编辑的 Blender 工程、原片、白模视频、同步对照视频及逐帧复核记录。",
+      "An editable Blender scene, reference video, render, synchronized comparison and frame-level review log.",
     ),
     t(
       "任务说明、输入材料、参考解、分项评分标准与核验脚本。",
@@ -399,12 +470,20 @@ export default async function DataProduction({ params }: Props) {
               <h2 className="mb-5 mt-2 text-2xl font-bold sm:text-3xl">
                 {title}
               </h2>
+              <p className="mb-5 text-lg leading-7">{uses[i]}</p>
+              <h3 className="mb-2 font-semibold">
+                {t("项目示例", "Sample project")}
+              </h3>
               <div className="space-y-5 leading-7 text-neutral-700">
                 {contents[i]}
               </div>
+              <h3 className="mb-2 mt-5 font-semibold">
+                {t("质量检查", "Quality checks")}
+              </h3>
+              <p className="leading-7 text-neutral-700">{checks[i]}</p>
               <div className="mt-6 border-l-2 border-teal-600 bg-teal-50 px-4 py-3 text-sm leading-6 text-teal-950">
                 <strong className="block">
-                  {t("可选交付内容", "Sample deliverables")}
+                  {t("交付内容示例", "Sample deliverables")}
                 </strong>
                 {deliverables[i]}
               </div>
@@ -412,6 +491,22 @@ export default async function DataProduction({ params }: Props) {
           ))}
         </div>
       </div>
+      <section aria-labelledby="data-process" className="mt-6">
+        <h2 id="data-process" className="text-3xl font-bold">
+          {t("如何开展数据合作", "How to start a data project")}
+        </h2>
+        <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(([name, body], i) => (
+            <li key={name} className="border-t-2 border-purple-200 pt-4">
+              <span className="font-mono text-sm text-purple-700">
+                0{i + 1}
+              </span>
+              <h3 className="my-2 text-lg font-semibold">{name}</h3>
+              <p className="leading-7 text-neutral-600">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
       <NextIntlClientProvider
         locale={lang}
         messages={{ contact: messages.contact }}
@@ -419,12 +514,12 @@ export default async function DataProduction({ params }: Props) {
         <BusinessBrief
           id="pilot"
           title={t(
-            "说说你需要什么训练或评测数据",
-            "Tell us what data you need",
+            "提交训练与评测数据需求",
+            "Tell us about your data requirements",
           )}
           intro={t(
-            "留下邮箱，说明任务类型、样本数量和验收标准。例如，先用 10 秒授权视频试做三维重建，逐帧核对人物遮挡。试做前双方确认素材权限与交付格式。",
-            "Leave your email and describe the task, sample volume and acceptance criteria. A pilot could use ten seconds of authorized video to test occlusion in a 3D reconstruction. We confirm usage rights and file formats before work begins.",
+            "请留下邮箱，说明模型任务、样本数量和验收要求。我们会与你确认试制范围、交付格式和报价。",
+            "Tell us what your model needs to do, how many examples you need and how you’ll assess them. We’ll follow up by email to discuss the sample size, file formats and pricing.",
           )}
           source={`business:${lang}:data-production:pilot`}
           subject={titles[lang]}

@@ -138,7 +138,8 @@ export default function EnterpriseClient() {
           {c.commitIntro}
         </p>
 
-        <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <h3 className="mt-8 font-semibold text-neutral-900">{c.targetLabel}</h3>
+        <dl className="mt-4 grid gap-6 sm:grid-cols-3">
           {c.commitments.map((x) => (
             <div key={x.label}>
               <dt className="text-3xl font-extrabold tracking-tight text-purple-700">
@@ -151,6 +152,7 @@ export default function EnterpriseClient() {
             </div>
           ))}
         </dl>
+        <p className="mt-6 text-sm text-neutral-700">{c.languages}</p>
 
         <p className="mt-8 border-t border-neutral-200 pt-6 text-sm text-neutral-700">
           <span className="font-semibold text-neutral-900">
@@ -176,7 +178,7 @@ export default function EnterpriseClient() {
             </h3>
             <p className="mt-3 text-sm text-neutral-700">
               {c.teamBody}{" "}
-              <span className="text-neutral-500">{c.teamCaveat}</span>
+              <span className="mt-3 block text-neutral-600">{c.teamCaveat}</span>
             </p>
           </div>
         </div>
