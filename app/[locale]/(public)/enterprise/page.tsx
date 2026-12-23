@@ -11,13 +11,8 @@
 //
 // BILINGUAL: en + zh (see ./copy.ts). Other locales render the English copy.
 //
-// NOT AN SEO SURFACE (decision 2026-08-12). This page is deliberately absent
-// from the sitemap: every reader arrives from a conversation, a post or an
-// email, not from a query, and the CN half of the pipeline is entirely
-// relationship-sourced. We do NOT emit `noindex` — that would also break the
-// case where a bid lead or partnerships lead searches the company name to
-// check we're real, which is the one search path that matters here. Per-locale
-// canonicals + en/zh alternates below are correctness, not optimization.
+// The main sitemap lists the English canonical. Both authored languages
+// are advertised as alternates.
 
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
