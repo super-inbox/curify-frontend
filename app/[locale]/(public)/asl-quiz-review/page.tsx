@@ -1,10 +1,12 @@
+import { notFound } from "next/navigation";
 import type {Metadata} from 'next';
 import CdnImage from '@/app/[locale]/_components/CdnImage';
-import drop from '@/public/data/asl_quiz_content_drop.json';
+import drop from '@/lib/asl_quiz_content_drop.json';
 import {getCanonicalUrl} from '@/lib/canonical';
 
 export const metadata:Metadata={title:'ASL Quiz Content Review | Curify',description:'Review three reusable quiz layouts and 45 illustrated drafts before fluent-ASL approval.',robots:{index:false,follow:false},alternates:{canonical:getCanonicalUrl('en','/asl-quiz-review')}};
 export default async function AslQuizReview({params}:{params:Promise<{locale:string}>}){
+  if (process.env.VERCEL_ENV === "production") notFound();
  const {locale}=await params;const zh=locale==='zh';
  return <main className="mx-auto max-w-7xl px-4 py-10 text-slate-900" lang={zh?'zh':'en'}>
   <p className="text-sm text-slate-500">Curify · Content drop · 2026-12-20 · English artwork</p>
