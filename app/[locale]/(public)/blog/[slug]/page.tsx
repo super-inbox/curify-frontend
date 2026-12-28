@@ -1,3 +1,4 @@
+import { articleRecovery } from "./article-recovery";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import ShareButton from "@/app/[locale]/_components/ShareButton";
@@ -736,6 +737,9 @@ export default async function BlogPostPage({
 
       {/* Related Blogs */}
       <RelatedBlogs currentSlug={slug} locale={locale} />
+      {slug === "dieline-generator-guide" && (
+        <script data-article-recovery="" dangerouslySetInnerHTML={{ __html: articleRecovery }} />
+      )}
 
     </article>
   );
