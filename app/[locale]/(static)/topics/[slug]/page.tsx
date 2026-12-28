@@ -1,4 +1,5 @@
 import { toPromptCard } from "@/lib/prompt-card";
+import JapaneseEnfpCard from "@/app/[locale]/_components/JapaneseEnfpCard";
 import IntentReadingSection, { type IntentReading } from "@/app/[locale]/_components/IntentReadingSection";
 import CharacterCollections from "@/app/[locale]/_components/CharacterCollections";
 import { CHARACTER_COLLECTION_TEMPLATE_IDS, hasCharacterCollections } from "@/lib/character_collections";
@@ -529,6 +530,7 @@ export default async function Page({ params }: Props) {
           )}
 
           {reading && <IntentReadingSection content={reading} locale={localeStr} />}
+          {localeStr === "ja" && slug === "mbti-enfp" && <JapaneseEnfpCard />}
 
         </div>
       </section>

@@ -90,7 +90,7 @@ export default function BlogListPage() {
     });
   }, [blogPosts, selectedTag]);
 
-  const blogHref = (slug: string) => `/${locale}/blog/${slug}`;
+  const blogHref = (slug: string) => `${locale === "en" ? "" : `/${locale}`}/blog/${slug}`;
 
   // Per-post localized title from messages/<locale>/blog.json. Each post's
   // namespace is registered in blog-config.ts (slug → namespace map). Falls

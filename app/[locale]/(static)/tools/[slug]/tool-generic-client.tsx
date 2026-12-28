@@ -176,6 +176,7 @@ export default function ToolGenericClient({
   };
 
   const demo = tool.demo;
+  const englishAsl = slug === "asl-video-translator" && locale === "en";
   if (slug === "product-video" && demo?.type === "single_video" && demo.poster) {
     preload(demo.poster, { as: "image", fetchPriority: "high" });
   }
@@ -193,6 +194,21 @@ export default function ToolGenericClient({
       <SearchRedirectTracker surface="tool" />
       <h1 className="text-4xl font-bold mb-4 text-[var(--c1)]">{t("title")}</h1>
       <p className="text-lg mb-6">{t("description", toolCredits)}</p>
+      {englishAsl && tool.status === "create" && tool.action?.type === "modal" && (
+        <div className="mb-6 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={handleTryItClick}
+            className="rounded-lg bg-gradient-to-r from-[#5a50e5] to-[#7f76ff] px-6 py-3 font-bold text-white shadow-lg hover:opacity-90"
+          >
+            {t("cta")}
+            {clientMounted && !user && <span className="ml-2 text-xs opacity-80">🔒</span>}
+          </button>
+          {demo?.type === "single_video" && (
+            <a className="underline" href="#asl-video-example">{t("demo.caption")}</a>
+          )}
+        </div>
+      )}
       {slug === "packaging-mockup" && <Link href="/tools/mcp/packaging?source=packaging-tool" className="mb-6 inline-block text-[var(--p-blue)] underline">{locale === "zh" ? "在 Claude 或 Codex 中使用包装 MCP" : "Use Packaging MCP in Claude or Codex"}</Link>}
       {slug === "asl-video-translator" && (
         <Link href="/tools/mcp?source=asl-tool" className="mb-6 inline-block underline">
@@ -246,7 +262,9 @@ export default function ToolGenericClient({
               dominates the page). w-auto lets the video keep its aspect ratio
               within whichever bound binds first. */}
           <CdnVideo
-            className="w-auto max-w-[min(100%,42rem)] max-h-[70vh] mx-auto rounded-xl shadow mb-4"
+            id={englishAsl ? "asl-video-example" : undefined}
+            aria-label={englishAsl ? t("demo.aria") : undefined}
+            className="w-auto max-w-[min(100%,42rem)] max-h-[70vh] mx-auto rounded-xl shadow mb-4 [&:target]:scroll-mt-24"
             controls
             playsInline
             preload="metadata"

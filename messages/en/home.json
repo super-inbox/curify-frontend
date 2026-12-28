@@ -992,12 +992,12 @@
       "description": "Upload an ASL video to get a draft English transcript and SRT subtitles. Review the translation against the signing before sharing."
     },
     "title": "AI ASL Video Translator",
-    "description": "Translate American Sign Language video into English text or subtitles, automatically. {credits} credits per minute, and still experimental: upload your clip and check the result yourself — machine translation of sign language is unreliable and the output needs review.",
-    "example": "Example: a short conversational ASL clip translated into English subtitles in one pass. No interpreter, no manual transcription.",
-    "cta": "Try It",
+    "description": "Upload a recorded American Sign Language video for a draft English transcript and SRT subtitles. This experimental tool costs {credits} credits per minute. It can miss signs or change the meaning, so have a fluent ASL signer review the draft.",
+    "example": "ASL to English example. Compare the signing with the draft subtitles, especially names, numbers and timing.",
+    "cta": "Translate an ASL video",
     "demo": {
       "aria": "ASL sign language video translation demo",
-      "caption": "Watch the demo clip to see ASL translated into English subtitles.",
+      "caption": "Watch a subtitled example",
       "nowPlaying": "Now playing: {lang}"
     },
     "why": {
