@@ -28,6 +28,7 @@ export default function AppWrapper({ children, user }: Props) {
   // Header and WorkspaceClient read it and skip the pre-mount placeholder
   // on subsequent navigations, eliminating the flash.
   useEffect(() => {
+    window.dispatchEvent(new Event("curify:shell-mounted"));
     setClientMounted(true);
   }, [setClientMounted]);
 

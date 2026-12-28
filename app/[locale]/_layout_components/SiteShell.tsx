@@ -1,3 +1,4 @@
+import { publicShellRecovery } from "./public-shell-recovery";
 import BrowsePreviewLocal from "../_components/BrowsePreviewLocal";
 import CreateNewModal from "@/app/[locale]/(static)/tools/CreateNewModal";
 import "../../globals.css";
@@ -46,6 +47,7 @@ export default function SiteShell({
       <head>{/* keep existing scripts */}</head>
 
       <body suppressHydrationWarning>
+        <script data-shell-bootstrap="" dangerouslySetInnerHTML={{ __html: publicShellRecovery }} />
         <GoogleAnalyticsInit />
 
         {/* Reads useSearchParams to log page_view; it renders null, so a
