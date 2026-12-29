@@ -17,6 +17,7 @@ export const revalidate = false;
 import ExampleImagesGrid from "./ExampleImagesGrid";
 import NanoTemplateDetailClient from "./NanoTemplateDetailClient";
 
+import CopyPromptButton from "@/app/[locale]/_components/CopyPromptButton";
 import BulkDesignCallout from "@/app/[locale]/_components/BulkDesignCallout";
 import TopicNavRow from "@/app/[locale]/_components/TopicNavRow";
 import { resolveTopicPath } from "@/lib/topic_path_overrides";
@@ -188,6 +189,7 @@ export default async function NanoTemplatePage({ params }: Props) {
     orderedImageIds
   );
 
+  const showTravelPrompts = templateId === "template-travel" && localeStr === "en" && h2Prompts.length > 0;
   const isNailPilot = templateId === "template-fashion-nail-art-design";
   const otherNanoCards = buildOtherTemplateCards(
     reg,
@@ -212,6 +214,11 @@ export default async function NanoTemplatePage({ params }: Props) {
           <div>
             <h1 className="text-2xl font-bold text-neutral-900">{h1}</h1>
             <p className="mt-2 text-sm text-neutral-600">{intro}</p>
+            {showTravelPrompts && (
+              <a href="#travel-prompts" className="mt-3 inline-block text-sm font-semibold text-purple-700 underline">
+                Jump to the travel map prompts ↓
+              </a>
+            )}
             <CharacterCollectionLink templateId={templateId} locale={pageLocale} />
             <FashionSketchResourceLink templateId={templateId} locale={localeStr} />
 
@@ -265,6 +272,26 @@ export default async function NanoTemplatePage({ params }: Props) {
           imageContext={categoryLabel || undefined}
         />
 </section>
+      {showTravelPrompts && (
+        <section id="travel-prompts" aria-labelledby="travel-prompts-heading" className="mt-6 scroll-mt-32 rounded-2xl border border-purple-100 bg-purple-50/60 p-5">
+          <h2 id="travel-prompts-heading" className="text-lg font-bold text-neutral-900">Travel map prompts to copy</h2>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">
+            Replace the brackets with your own itinerary, or try a complete example in an image generator.
+          </p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+            {h2Prompts.map((prompt, i) => (
+              <div key={prompt} className="flex flex-col items-start rounded-2xl border border-neutral-200 bg-white p-4">
+                <h3 className="text-base font-semibold text-neutral-900">
+                  {["Travel map prompt for Gemini", "3-day Tokyo itinerary map", "India travel map: Delhi, Agra and Jaipur"][i] ?? `Travel map prompt ${i + 1}`}
+                </h3>
+                <p className="mt-2 mb-4 flex-1 text-sm leading-6 text-neutral-700">{prompt}</p>
+                <CopyPromptButton text={prompt} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {isNailPilot && ["en", "zh"].includes(localeStr) && (
         <section className="mt-6 rounded-2xl border border-purple-100 bg-purple-50/60 p-5" aria-labelledby="nail-browse-heading">
           <h2 id="nail-browse-heading" className="text-lg font-bold text-neutral-900">{localeStr === "zh" ? "先选一款美甲灵感" : "Find a nail idea before making your own"}</h2>
@@ -408,7 +435,7 @@ export default async function NanoTemplatePage({ params }: Props) {
             </div>
           ) : null}
 
-          {h2Prompts.length > 0 ? (
+          {!showTravelPrompts && h2Prompts.length > 0 ? (
             <div className="mt-5">
               <h3 className="text-base font-semibold text-neutral-900">
                 Example prompts

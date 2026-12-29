@@ -64,22 +64,21 @@
   },
   "template-travel": {
     "category": "Travel Planning Map",
-    "description": "Draw a cute hand-drawn travel map with daily route blocks, landmarks, food, lodging, and transport labeled in Simplified Chinese.",
-    "title": "Nano Banana Prompt: Hand-drawn Travel Map Generator | Curify AI",
+    "description": "Copy a ready-to-use travel map prompt or create a hand-drawn itinerary map with daily routes, landmarks, hotels and food stops. Customize your destination and dates.",
+    "title": "Travel Map Prompt & AI Itinerary Map Generator",
     "content": {
       "sections": {
-        "what": "This template utilizes Nano Banana prompts to transform travel itineraries into 'hand-drawn itinerary maps': displaying routes by day, featuring Q-version icons for attractions and food, creating an intuitive daily movement line.",
-        "who": "Suitable for travel guide sharing, Xiaohongshu/Douyin travel bloggers, families creating itinerary cards, travel agencies/B&Bs making recommendation posters, and users who want to explain their itineraries clearly and beautifully.",
+        "what": "Turn an itinerary into a single illustrated map with English labels. Each day gets a separate route, with icons for landmarks, meals and overnight stays.",
+        "who": "Share a trip plan with friends, add a route overview to a travel guide or print a keepsake for your family.",
         "how": [
-          "Enter destination + travel days + main locations for each day (in order).",
-          "Add preferences: food first/parent-child/photography spots/hiking/shopping, and list 3–5 must-visit spots.",
-          "Request map style: Q-version healing hand-drawn, Chinese annotations, daily routes distinguished by different colors/line types (can describe, no need to specify exact color values).",
-          "Check after generation: Is the route detoured, is each day too packed; if too packed, let the model 'split the itinerary into morning/afternoon/evening and reduce points'."
+          "Enter your destination and travel dates in the generator, or copy a prompt above into your image tool.",
+          "For a custom route, list each day’s stops in order and name the neighborhood where you’ll stay.",
+          "Check names, distances and transport connections against a navigation map before you travel."
         ],
         "prompts": [
-          "Generate a 'Tokyo 4-Day Hand-Drawn Travel Map': divided by Day 1–Day 4, marking attractions, food, accommodation, and transportation methods, Q-version healing style, fully Chinese annotations, 3:4 portrait printable.",
-          "Create a 'San Francisco 2-Day Family Travel Map': zoo/science museum/beach + restaurant recommendations, clear route, add tips (queue/time slots), Q-version hand-drawn, 3:4.",
-          "Generate a 'Chengdu 3-Day Food Route Map': Kuanzhai Alley/Jinli/Taikoo Li/hot pot skewers, daily routes + food icons highlighted, 3:4 portrait."
+          "Create a hand-drawn travel map of [destination] for [dates]. Follow these stops in order: [list stops by day]. Mark [hotel area] with a bed icon and [food stop] with a small plate. Use a different route color each day, numbered pins and short English labels. Leave room for a legend at the bottom of a 4:5 portrait image.",
+          "Draw a three-day Tokyo itinerary on one portrait map. Day 1 in red: Asakusa to Ueno. Day 2 in blue: Harajuku to Shibuya. Day 3 in green: Tsukiji to Ginza. Mark the hotel base at Tokyo Station with a bed icon. Add a small train symbol for rail journeys, one illustrated landmark per stop and a three-color key. Use English labels.",
+          "Illustrate India’s Golden Triangle on a 4:5 travel poster. Put Delhi at the top, Agra to the southeast and Jaipur to the southwest. Connect Delhi to Agra to Jaipur with numbered arrows. Draw India Gate, the Taj Mahal and Hawa Mahal beside their cities. Add overnight markers in Agra and Jaipur. Use warm sandstone colors, indigo route lines and clear English labels."
         ]
       }
     }
