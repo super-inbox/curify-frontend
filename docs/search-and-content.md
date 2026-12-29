@@ -1,5 +1,9 @@
 # Search + Content — Umbrella Tracker
 
+## 2026-12-29 · ACQ-01
+
+[Partial audit](https://github.com/super-inbox/visual-search-adhoc/blob/codex/acquisition-20261229/search-audits/2026-12-29/review.md). Batch review now ties previews, one-image quotes and required uploads to each selection. Single-reference pricing is unchanged. 41 targeted tests and typecheck passed locally. No new content, release or production outcome claimed. Weekly query inventory blocked by database connectivity.
+
 ## 2026-12-22 — Unified demand and delivery P0s
 
 [Unified opportunity table and evidence](https://github.com/super-inbox/visual-search-adhoc/blob/codex/content-demand-loop-20261222/search-audits/2026-12-22/review.md): latest final GSC through December20, complete Shanghai search days December15–21, 372 official Pin reads (READY through December19; seven December20 Pins still PROCESSING), and four-week site attribution. Distinguish missing supply from failed retrieval and handoff.

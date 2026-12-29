@@ -76,3 +76,21 @@ it('preserves an edited bilingual learning-card task across sign-in and requires
  await waitFor(()=>expect(mock.handoff).toHaveBeenCalledTimes(1));
  expect(mock.handoff).toHaveBeenCalledWith('en',expect.objectContaining({source:'search',title:'English Chinese weather cards',tasks:[expect.objectContaining({params:{topic_name:'weather and seasons',language_pair:'en-zh'}})]}));
 });
+
+it('shows one price per output and identifies the template requiring upload',async()=>{
+ vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,json:async()=>({requiresImage:true,parameters:[],credits:5})})));
+ mount();
+ const template=(await screen.findByText('1. Template · 1 image · 5 credits')).closest('section');
+ expect(screen.getByText('Subject image required for this template.').closest('section')).toBe(template);
+ expect(screen.getByText('2. Web reference · 1 image · 5 credits').closest('section')).not.toBe(template);
+});
+it('distinguishes two web previews even with identical titles and preserves the quote after a failed preview',async()=>{
+ const items=['a','b'].map(id=>({...directions[1],template_id:id,reference_image_url:'/api/search-reference-image?token='+id}));
+ render(<Provider store={store}><Surface directions={items} query="clint eastwood" locale="zh" onClose={()=>{}}/></Provider>);
+ const button=await screen.findByRole('button',{name:'生成 2 张 · 10 积分'});
+ const images=screen.getAllByRole('presentation');
+ expect(images.map(img=>img.getAttribute('src'))).toEqual(items.map(d=>d.reference_image_url));
+ fireEvent.error(images[0]);
+ expect(screen.getByText('1. 网页参考 · 1 张 · 5 积分')).toBeTruthy();
+ expect((button as HTMLButtonElement).disabled).toBe(false);
+});
