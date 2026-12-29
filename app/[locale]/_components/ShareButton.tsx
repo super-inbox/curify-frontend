@@ -219,7 +219,9 @@ export default function ShareButton({
   };
 
   const label =
-    status === "shared" ? "Shared" : status === "copied" ? "Copied!" : "Share";
+    url.startsWith("/zh/")
+      ? status === "shared" ? "已分享" : status === "copied" ? "已复制" : "分享"
+      : status === "shared" ? "Shared" : status === "copied" ? "Copied!" : "Share";
 
   const compactPanel = compact && isOpen && (inlinePanel || panelAnchor) ? (
     <div

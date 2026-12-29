@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { blogPosts } from "../[slug]/utils/blog-config";
 import { useMemo } from "react";
 import { ChevronRight } from "lucide-react";
 
@@ -23,6 +25,7 @@ function humanizeSlug(slug: string): string {
 
 export default function BlogTopBar({ locale }: { locale: string }) {
   const pathname = usePathname();
+  const t = useTranslations("blog");
 
   const breadcrumbItems = useMemo(() => {
     const path = stripLocale(pathname);
@@ -31,20 +34,22 @@ export default function BlogTopBar({ locale }: { locale: string }) {
     const localePrefix = locale === "en" ? "" : `/${locale}`;
 
     const items: { name: string; href?: string }[] = [
-      { name: "Home", href: `${localePrefix}/` },
-      { name: "Blog", href: `${localePrefix}/blog` },
+      { name: locale === "zh" ? "首页" : "Home", href: `${localePrefix}/` },
+      { name: locale === "zh" ? "博客" : "Blog", href: `${localePrefix}/blog` },
     ];
 
     if (segments[0] === "blog" && segments[1]) {
       const slug = decodeURIComponent(segments[1]);
       const entry = (blogs as BlogIndexEntry[]).find((b) => b.slug === slug);
-      items.push({ name: entry?.title ?? humanizeSlug(slug) });
+      const ns = blogPosts[slug]?.namespace;
+      const title = locale === "zh" && ns && t.has(`${ns}.title`) ? t(`${ns}.title`) : entry?.title;
+      items.push({ name: title ?? humanizeSlug(slug) });
     }
 
     // Mark the last entry as current (no href).
     items[items.length - 1] = { ...items[items.length - 1], href: undefined };
     return items;
-  }, [pathname, locale]);
+  }, [pathname, locale, t]);
 
   return (
     <div className="sticky top-0 z-40 bg-[#FDFDFD]/95 backdrop-blur px-4 pt-3 pb-3 -mx-4 -mt-4 mb-6 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 border-b border-neutral-200/60">

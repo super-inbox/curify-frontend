@@ -19,6 +19,13 @@ type BlogCategoryLabelProps = {
 // renders as a chip linking to /blog?category=<slug>. Display name +
 // underlying category-slug stay paired here so the chip text and the
 // /blog filter param align.
+const ZH_LABELS: Record<string, string> = {
+  "nano-template": "图片模板", "creator-tools": "创作者工具", "design-branding": "设计与品牌",
+  "merch-pod": "周边与按需印刷", "video-dubbing": "视频配音", "content-automation": "内容自动化",
+  "programmatic-seo": "程序化 SEO", "learning-education": "学习与教育",
+  "ds-ai-engineering": "数据科学与 AI 工程", "ai-strategy": "AI 策略",
+};
+
 const PILLARS: Array<{ slug: string; label: string }> = [
   { slug: "nano-template",       label: "Nano Template" },
   { slug: "creator-tools",       label: "Creator Tools" },
@@ -68,7 +75,7 @@ export default function BlogCategoryLabel({
             }`}
             aria-current={isActive ? "page" : undefined}
           >
-            {p.label}
+            {locale === "zh" ? ZH_LABELS[p.slug] ?? p.label : p.label}
           </Link>
         );
       })}

@@ -403,7 +403,7 @@ export default async function BlogPostPage({
 
   return (
     <article className="mx-auto xl:ml-16 xl:mr-64 max-w-6xl pt-4 pb-12 text-[18px] leading-8 px-4 md:px-8 lg:px-10">
-      <AutoTableOfContents />
+      <AutoTableOfContents label={locale === "zh" ? "本文目录" : undefined} />
 
       <header className="mb-6">
         <BlogCategoryLabel category={blogConfig.category} />
@@ -416,7 +416,7 @@ export default async function BlogPostPage({
             {tNamespace ? tNamespace(slug === 'mbti-character-generator' || slug === 'content-tagging-system' ? "publishedDate" : "date", { defaultValue: "Latest Article" }) : "Latest Article"} • {" "}
             {tNamespace ? tNamespace("readTime", { defaultValue: "5 min read" }) : "5 min read"}
           </div>
-          <ShareButton url={`/blog/${slug}`} compact />
+          <ShareButton url={locale === "zh" ? `/zh/blog/${slug}` : `/blog/${slug}`} ariaLabel={locale === "zh" ? "分享" : "Share"} compact />
         </div>
       </header>
 
@@ -718,7 +718,9 @@ export default async function BlogPostPage({
           right above this have been stripped from the content components. */}
       {blogConfig.category && (
         <BlogCTACard
-          primary={["ai-packaging-design-guide", "ai-industrial-design-concept-review"].includes(slug) ? { label: safeT("ctaText"), description: safeT("ctaDescription", safeT("intro")), href: `/${locale}/nano-template/${slug === "ai-packaging-design-guide" ? "food-product-packaging-design" : "industrial-design-concept-sketch"}` } : undefined}
+          primary={slug === "50-world-cup-2026-ai-prompts" && locale === "zh"
+            ? { label: "制作球队海报", description: "选一支球队，试试竖版群像构图。", href: "/zh/nano-template/celebrity-movie-group-poster" }
+            : ["ai-packaging-design-guide", "ai-industrial-design-concept-review"].includes(slug) ? { label: safeT("ctaText"), description: safeT("ctaDescription", safeT("intro")), href: `/${locale}/nano-template/${slug === "ai-packaging-design-guide" ? "food-product-packaging-design" : "industrial-design-concept-sketch"}` } : undefined}
           category={blogConfig.category}
           slug={slug}
           locale={locale}

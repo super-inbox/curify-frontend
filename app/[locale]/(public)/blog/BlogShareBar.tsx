@@ -14,7 +14,7 @@ export default function BlogShareBar() {
 
   return (
     <div className="mt-10 pt-6 border-t border-neutral-200">
-      <ShareButton url={path} />
+      <ShareButton url={pathname.startsWith("/zh/") ? pathname : path} ariaLabel={pathname.startsWith("/zh/") ? "分享" : "Share"} />
     </div>
   );
 }

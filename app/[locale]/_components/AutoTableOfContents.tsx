@@ -11,6 +11,7 @@ type AutoTableOfContentsProps = {
    * `<article>` element, so the default works without per-page wiring.
    */
   articleSelector?: string;
+  label?: string;
   /** Include h3 in addition to h2 when true. */
   includeH3?: boolean;
   /** Minimum headings before the TOC renders. Avoid showing a 1-item TOC. */
@@ -27,6 +28,7 @@ function slugify(text: string): string {
 }
 
 export default function AutoTableOfContents({
+  label = "On this page",
   articleSelector = "article",
   includeH3 = false,
   minHeadings = 3,
@@ -91,7 +93,7 @@ export default function AutoTableOfContents({
       aria-label="Table of contents"
     >
       <div className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">
-        On this page
+        {label}
       </div>
       <ul className="border-l border-gray-200">
         {headings.map((h) => (

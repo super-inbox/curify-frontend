@@ -56,9 +56,9 @@ export default function NanoBananaExamples({ locale, blogSlug }: NanoBananaExamp
 
   return (
     <section>
-      <h2 className="text-2xl font-bold mb-4">Popular Template Examples</h2>
+      <h2 className="text-2xl font-bold mb-4">{locale === "zh" ? "热门模板示例" : "Popular Template Examples"}</h2>
       <div className="mb-6">
-        <p className="text-gray-600 mb-6">Explore our most popular Nano Banana prompt templates to see what's possible:</p>
+        <p className="text-gray-600 mb-6"> {locale === "zh" ? "点击示例查看构图和提示词，换成你喜欢的主题。" : "Explore our most popular Nano Banana prompt templates to see what's possible:"}</p>
         
         <TemplateStrip
           cards={filteredCards.map(toTemplateStripCard)}
