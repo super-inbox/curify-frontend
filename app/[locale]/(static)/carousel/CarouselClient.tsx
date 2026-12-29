@@ -31,6 +31,7 @@ import PromptRightColumn from "./PromptRightColumn";
 import { toCdnUrl } from "@/app/[locale]/_components/CdnImage";
 import { trackGenerationStage, useGenerationExposure } from "@/services/generationFunnel";
 import { useTracking } from "@/services/useTracking";
+import { getCanonicalPath } from "@/lib/canonical";
 import { useIsMobileLikeDevice } from "@/lib/device";
 import { toSlug } from "@/lib/nano_pure";
 import type { TemplateParameter } from "@/lib/nano_pure";
@@ -341,7 +342,10 @@ export default function CarouselClient(props: Props) {
       if (tProps.gridIds) {
         params.set("ids", tProps.gridIds);
       }
-      url = `/${locale}/carousel/template-example/${slideSlug}/${encodeURIComponent(slide.id as string)}?${params.toString()}`;
+      url = getCanonicalPath(
+        locale,
+        `/carousel/template-example/${slideSlug}/${encodeURIComponent(slide.id as string)}?${params.toString()}`,
+      );
     } else {
       url = `/${locale}/carousel/prompt-gallery/${slide.id}`;
     }

@@ -37,7 +37,7 @@ import {
   VerticalAttributeChips,
   VerticalKnowledgeSection,
 } from "@/app/[locale]/_components/VerticalKnowledge";
-import { getCanonicalUrl } from "@/lib/canonical";
+import { getCanonicalPath, getCanonicalUrl } from "@/lib/canonical";
 import { SITE_URL } from "@/lib/constants";
 
 import { toSlug, getTemplateView, type RawNanoImageRecord } from "@/lib/nano_utils";
@@ -484,7 +484,8 @@ export default async function NanoExampleDetailPage({
             />
           ) : (
             <Link
-              href={`/${rawLocale}/carousel/template-example/${slug}/${rawExampleId}?media=image`}
+              href={getCanonicalPath(rawLocale, `/carousel/template-example/${slug}/${rawExampleId}?media=image`)}
+              prefetch={false}
               className="relative block h-full w-full cursor-zoom-in"
               aria-label="Open image in carousel"
             >

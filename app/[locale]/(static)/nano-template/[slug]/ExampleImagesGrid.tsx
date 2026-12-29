@@ -125,7 +125,10 @@ function ExampleImageCard({
   // (b) closes back to the originating page rather than the template-
   //     scoped example detail. carouselContext is computed once in the
   //     parent so every card on this grid shares the same slice.
-  const carouselHref = `/${locale}/carousel/template-example/${toSlug(item.templateId)}/${encodeURIComponent(item.id)}?media=${hasVideo ? "video" : "image"}${carouselContext}`;
+  const carouselHref = getCanonicalPath(
+    locale,
+    `/carousel/template-example/${toSlug(item.templateId)}/${encodeURIComponent(item.id)}?media=${hasVideo ? "video" : "image"}${carouselContext}`,
+  );
 
   // Desktop variant: skip the carousel, go straight to the example detail
   // page. Same URL pattern as the share URL but locale-prefixed for the
@@ -203,6 +206,7 @@ function ExampleImageCard({
           {/* Mobile: carousel (Pinterest-style binge stays available) */}
           <Link
             href={carouselHref}
+            prefetch={false}
             onClick={tileOnClick}
             className="block lg:hidden relative overflow-hidden rounded-t-3xl"
           >
@@ -222,6 +226,7 @@ function ExampleImageCard({
       ) : (
         <Link
           href={carouselHref}
+          prefetch={false}
           onClick={tileOnClick}
           className="block relative overflow-hidden rounded-t-3xl"
         >
