@@ -64,7 +64,7 @@
   },
   "template-travel": {
     "category": "Mapa de planificación de viajes",
-    "description": "Dibuja un mapa de viaje lindo a mano con bloques de ruta diaria, puntos de referencia, comida, alojamiento y transporte etiquetados en chino simplificado.",
+    "description": "Crea un mapa de viaje ilustrado con rutas diarias, lugares de interés y alojamientos. Las etiquetas se generan en inglés por defecto.",
     "title": "Nano Banana Prompts: Generador de mapas de viaje dibujados a mano｜Curify AI",
     "content": {
       "sections": {
@@ -73,7 +73,7 @@
         "how": [
           "Introduce el destino + días de viaje + principales lugares de cada día (en orden).",
           "Añade preferencias: comida prioritaria/familia/fotografía/caminatas/compras, y enumera 3-5 puntos que deben ser visitados.",
-          "Solicita un estilo de mapa: ilustración curativa en estilo chibi, anotaciones en chino, rutas diarias diferenciadas por diferentes colores/tipos de líneas (puedes describir, no es necesario especificar valores de color concretos).",
+          "Distingue cada día con un color y revisa los nombres de los lugares en inglés.",
           "Revisa después de generar: ¿las rutas son directas, cada día está sobrecargado? Si está sobrecargado, pide al modelo 'dividir el itinerario en mañana/tarde/noche y reducir puntos'."
         ],
         "prompts": [

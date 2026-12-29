@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { browseLabels } from "@/lib/browseLabels";
 import { Share, Link2, Check } from "lucide-react";
 import { isMobileLikeDevice } from "@/lib/device";
 
@@ -115,7 +116,7 @@ export default function ShareButton({
   onShared,
   compact = false,
   inlinePanel = false,
-  ariaLabel = "Share",
+  ariaLabel,
   iconOnly = false,
   onOpenChange,
 }: ShareButtonProps) {
@@ -218,16 +219,14 @@ export default function ShareButton({
     setIsOpen(false);
   };
 
-  const label =
-    url.startsWith("/zh/")
-      ? status === "shared" ? "已分享" : status === "copied" ? "已复制" : "分享"
-      : status === "shared" ? "Shared" : status === "copied" ? "Copied!" : "Share";
+  const copy = browseLabels(url.replace(/^https?:\/\/[^/]+/, "").split("/")[1]);
+  const label = status === "shared" ? copy.shared : status === "copied" ? copy.copied : copy.share;
 
   const compactPanel = compact && isOpen && (inlinePanel || panelAnchor) ? (
     <div
       ref={panelRef}
       role={inlinePanel ? "group" : "dialog"}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? copy.share}
       style={inlinePanel || !panelAnchor ? undefined : {
         position: "fixed",
         top: panelAnchor.top,
@@ -240,7 +239,7 @@ export default function ShareButton({
         <button
           key={platform.id}
           type="button"
-          aria-label={`Share on ${platform.label}`}
+          aria-label={`${copy.share} · ${platform.label}`}
           onClick={() => handleSocialClick(platform)}
           style={{ backgroundColor: platform.bg }}
           className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full text-white shadow hover:brightness-110 active:scale-95"
@@ -250,7 +249,7 @@ export default function ShareButton({
       ))}
       <button
         type="button"
-        aria-label="Copy link"
+        aria-label={copy.copy}
         onClick={handleCopyClick}
         className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full bg-neutral-700 text-white shadow hover:brightness-110 active:scale-95"
       >
@@ -298,7 +297,7 @@ export default function ShareButton({
                 isOpen ? "border-neutral-400 bg-neutral-50" : ""
               }`
         }
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ?? copy.share}
         aria-expanded={isOpen}
       >
         {iconOnly && (status === "shared" || status === "copied") ? (
@@ -324,7 +323,7 @@ export default function ShareButton({
           <button
             key={platform.id}
             type="button"
-            aria-label={`Share on ${platform.label}`}
+            aria-label={`${copy.share} · ${platform.label}`}
             onClick={() => handleSocialClick(platform)}
             style={{
               position: "absolute",
@@ -358,7 +357,7 @@ export default function ShareButton({
           <button
             key="copy"
             type="button"
-            aria-label="Copy link"
+            aria-label={copy.copy}
             onClick={handleCopyClick}
             style={{
               position: "absolute",

@@ -32,6 +32,8 @@ import {
 } from "@/lib/locale_utils";
 import { getCanonicalUrl, getLanguagesMap } from "@/lib/canonical";
 
+import { TravelHub } from "./TravelHub";
+import { browseLabels } from "@/lib/browseLabels";
 import { getTemplatesForTopic, getRelatedTopics, getFurtherExplorationTopics, getParentTopic, getTopicById, getNavigationalChildren, getTagChildren, getTier1Ancestor, getGalleryTag, getBlogTag, getBlogSlugsForTopic, isLocalizedTopic, getTopicNavList } from "@/lib/topicRegistry";
 import { getTopicWorkbenchPreset, isSelfieScopedTopic, SELFIE_TEMPLATE_IDS } from "@/lib/topic_workbench";
 import ImageWorkbench from "@/app/[locale]/_components/ImageWorkbench";
@@ -503,10 +505,10 @@ export default async function Page({ params }: Props) {
               the fused rail — matches the inspiration-hub row pattern. Broad
               topics keep the sr-only treatment (their visible content is the
               example grid + format block). */}
-          {isNicheStyleTopic || characterHub || reading ? (
+          {slug === "travel" || isNicheStyleTopic || characterHub || reading ? (
             <div className={characterHub ? "mb-6 w-full" : "mb-6 max-w-3xl"}>
               <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
-                {reading ? topicTitle : topicDisplayName}
+                {slug === "travel" ? browseLabels(localeStr).title : reading ? topicTitle : topicDisplayName}
               </h1>
               {topicDescription ? (
                 <p className="mt-2 text-base text-neutral-700">{topicDescription}</p>
@@ -541,6 +543,7 @@ export default async function Page({ params }: Props) {
         </section>
       )}
 
+      {slug === "travel" && <TravelHub locale={localeStr} translate={translateNano} />}
       {characterHub && <CharacterCollections locale={localeStr} contentLocale={contentLocale} translate={translateNano} />}
 
       {/* Niche style-exploration topics: one fused rail (template examples +
@@ -600,7 +603,7 @@ export default async function Page({ params }: Props) {
       {!isNicheStyleTopic && galleryPrompts.length > 0 && (
         <section className="mx-auto max-w-[1600px] px-4 pb-8 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 mb-4">
-            Gallery
+            {browseLabels(localeStr).gallery}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {galleryPrompts.map((prompt, i) => (
@@ -636,7 +639,7 @@ export default async function Page({ params }: Props) {
         </section>
       )}
 
-      <section className="mx-auto max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-8">
+      {slug !== "travel" && <section className="mx-auto max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-8">
         <div className={characterHub ? "rounded-2xl border border-neutral-200 bg-neutral-50 p-4 sm:p-6" : undefined}>
         <h2 className={characterHub ? "mb-2 text-xl font-semibold tracking-tight text-neutral-900" : "text-3xl font-semibold tracking-tight text-neutral-900 mb-4"}>
           {characterHub ? (localeStr === "zh" ? "更多人物视觉模板" : "More character visual templates") : templatesHeading}
@@ -650,7 +653,7 @@ export default async function Page({ params }: Props) {
           showOtherTemplateTitle={false}
         />
         </div>
-      </section>
+      </section>}
 
       {/* Visible authored body for visual-format topics (how-to + uses + FAQ).
           Below the template feed so the page still leads with visuals. */}

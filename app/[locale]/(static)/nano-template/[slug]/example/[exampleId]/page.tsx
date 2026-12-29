@@ -13,6 +13,7 @@ import { notFound } from "next/navigation";
 import ExampleImagesGrid from "../../ExampleImagesGrid";
 import NanoTemplateDetailClient from "../../NanoTemplateDetailClient";
 import ExampleReproduceSurface from "./ExampleReproduceSurface";
+import { browseLabels } from "@/lib/browseLabels";
 import ShareButton from "@/app/[locale]/_components/ShareButton";
 import ExampleVideoPlayer from "./ExampleVideoPlayer";
 import ExampleRelatedTopics from "./ExampleRelatedTopics";
@@ -411,7 +412,7 @@ export default async function NanoExampleDetailPage({
     <main className="mx-auto max-w-[1600px] px-4 py-2 sm:px-6 lg:px-8">
       {/* Breadcrumbs */}
       <nav className="mb-4 flex items-center gap-1.5 text-xs text-neutral-500">
-        <Link href={`/${rawLocale}`} className="hover:text-neutral-800">Home</Link>
+        <Link href={`/${rawLocale}`} className="hover:text-neutral-800">{browseLabels(rawLocale).home}</Link>
         <span>/</span>
         <Link href={`/${rawLocale}/nano-template/${slug}`} className="hover:text-neutral-800">
           {category || slug}

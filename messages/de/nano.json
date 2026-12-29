@@ -64,7 +64,7 @@
   },
   "template-travel": {
     "category": "Reiseplanung",
-    "description": "Zeichnen Sie eine niedliche handgezeichnete Reisekarte mit täglichen Routenblöcken, Sehenswürdigkeiten, Essen, Unterkünften und Transportmitteln, die in vereinfachtem Chinesisch beschriftet sind.",
+    "description": "Erstelle eine handgezeichnete Reisekarte mit Tagesrouten, Sehenswürdigkeiten und Unterkünften. Die Beschriftung ist standardmäßig auf Englisch.",
     "title": "Nano Banana Prompt: Handgezeichneter Reisekarten-Generator｜Curify AI",
     "content": {
       "sections": {
@@ -73,7 +73,7 @@
         "how": [
           "Geben Sie das Reiseziel + Reisetage + die Hauptorte jedes Tages (in Reihenfolge) ein.",
           "Fügen Sie Vorlieben hinzu: Essen zuerst/ Familienfreundlich/ Fotostellen/ Wandern/ Einkaufen und listen Sie 3–5 Punkte auf, die unbedingt besucht werden müssen.",
-          "Forderung nach Kartenstil: Q-Version, heilende Handzeichnung, chinesische Beschriftung, tägliche Routen in verschiedenen Farben/Linienarten unterscheiden (kann beschrieben werden, muss keine spezifischen Farbwerte angeben).",
+          "Nutze für jeden Tag eine andere Farbe und prüfe die englischen Ortsnamen.",
           "Überprüfen nach der Generierung: Ist die Route umständlich, ist jeder Tag überfüllt; wenn überfüllt, lassen Sie das Modell „die Reise in Vormittag/Nachmittag/Abend aufteilen und die Punkte reduzieren“."
         ],
         "prompts": [

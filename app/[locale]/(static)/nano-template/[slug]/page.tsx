@@ -14,6 +14,7 @@ import { toSlug } from "@/lib/nano_utils";
 // rebuilds every 4h with byte-identical output.
 export const revalidate = false;
 
+import { browseLabels } from "@/lib/browseLabels";
 import ExampleImagesGrid from "./ExampleImagesGrid";
 import NanoTemplateDetailClient from "./NanoTemplateDetailClient";
 
@@ -219,6 +220,7 @@ export default async function NanoTemplatePage({ params }: Props) {
                 Jump to the travel map prompts ↓
               </a>
             )}
+            {templateTopics.includes("travel") && <a className="mt-2 block text-sm font-semibold text-purple-700 hover:underline" href={localeStr === "en" ? "/topics/travel" : `/${localeStr}/topics/travel`}>{browseLabels(localeStr).title} →</a>}
             <CharacterCollectionLink templateId={templateId} locale={pageLocale} />
             <FashionSketchResourceLink templateId={templateId} locale={localeStr} />
 
@@ -405,7 +407,7 @@ export default async function NanoTemplatePage({ params }: Props) {
           {h2What ? (
             <div className="mt-4">
               <h3 className="text-base font-semibold text-neutral-900">
-                What is this template?
+                {browseLabels(localeStr).what}
               </h3>
               <p className="mt-2 text-sm leading-6 text-neutral-700">{h2What}</p>
             </div>
@@ -414,7 +416,7 @@ export default async function NanoTemplatePage({ params }: Props) {
           {h2Who ? (
             <div className="mt-5">
               <h3 className="text-base font-semibold text-neutral-900">
-                Who should use it?
+                {browseLabels(localeStr).who}
               </h3>
               <p className="mt-2 text-sm leading-6 text-neutral-700">{h2Who}</p>
             </div>
@@ -423,7 +425,7 @@ export default async function NanoTemplatePage({ params }: Props) {
           {h2How.length > 0 ? (
             <div className="mt-5">
               <h3 className="text-base font-semibold text-neutral-900">
-                How to use it
+                {browseLabels(localeStr).how}
               </h3>
               <ol className="mt-2 list-decimal pl-5 text-sm leading-6 text-neutral-700">
                 {h2How.map((s, i) => (
@@ -438,7 +440,7 @@ export default async function NanoTemplatePage({ params }: Props) {
           {!showTravelPrompts && h2Prompts.length > 0 ? (
             <div className="mt-5">
               <h3 className="text-base font-semibold text-neutral-900">
-                Example prompts
+                {browseLabels(localeStr).examples}
               </h3>
               <ul className="mt-2 list-disc pl-5 text-sm leading-6 text-neutral-700">
                 {h2Prompts.map((s, i) => (

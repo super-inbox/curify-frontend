@@ -64,7 +64,7 @@
   },
   "template-travel": {
     "category": "Seyahat Planlama Haritası",
-    "description": "Günlük rota blokları, simgeler, yiyecek, konaklama ve ulaşımın Basitleştirilmiş Çince ile etiketlendiği sevimli el çizimi seyahat haritası çizin.",
+    "description": "Günlük rotaları, gezilecek yerleri ve konaklama noktalarını gösteren el çizimi bir seyahat haritası hazırlayın. Etiketler varsayılan olarak İngilizcedir.",
     "title": "Nano Banana Anahtar Kelimeleri: El Yapımı Seyahat Haritası Üretici｜Curify AI",
     "content": {
       "sections": {
@@ -73,7 +73,7 @@
         "how": [
           "Hedef yeri + seyahat gün sayısını + her günün ana yerlerini (sırayla) girin.",
           "Tercihleri ekleyin: yemek öncelikli/çocuk dostu/fotoğraf noktaları/yürüyüş/alışveriş ve 3–5 zorunlu durak listeleyin.",
-          "Harita tarzı talep edin: Q versiyonu şifalı el çizimi, Çince etiketleme, günlük rotayı farklı renkler/çizgi stilleri ile ayırın (tanımlanabilir, belirli renk değerleri belirtmek zorunda değil).",
+          "Her gün için farklı bir renk seçin ve İngilizce yer adlarını kontrol edin.",
           "Üretim sonrası kontrol: rota dolambaçlı mı, her gün aşırı mı; eğer aşırıysa, modelden “programı sabah/öğleden sonra/gece olarak ayırmasını ve nokta sayısını azaltmasını” isteyin."
         ],
         "prompts": [

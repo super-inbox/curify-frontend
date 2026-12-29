@@ -3,6 +3,7 @@ import { EditorialHero, EditorialFooter } from "@/app/[locale]/_components/Edito
 import { getCanonicalUrl, getLanguagesMap } from "@/lib/canonical";
 import { recentBlogEntries } from "@/lib/recent-blog-entries";
 import blogs from "@/public/data/blogs.json";
+import { SkillDownload } from "../SkillDownload";
 import { PublishingWorkflowBody } from "./article";
 
 const slug = "social-media-publishing-workflow";
@@ -58,6 +59,7 @@ export default function SocialMediaPublishingWorkflow() {
             <p>The editor exports four videos. By the end of the day, two accounts have posted, one video is still processing, and a fourth is waiting for someone to sign in and publish it. The files are ready. The release status lives in three different places.</p>
           </header>
           <EditorialHero slug={slug} locale="en" ctaFirst />
+          <SkillDownload />
           <PublishingWorkflowBody />
         </article>
       <EditorialFooter

@@ -1,4 +1,6 @@
 "use client";
+import { browseLabels } from "@/lib/browseLabels";
+
 
 import detailGrid from "@/app/[locale]/_components/DetailBrowseGrid.module.css";
 import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
@@ -176,7 +178,7 @@ function ExampleImageCard({
       />
       {hasVideo && (
         <span
-          aria-label="Has video"
+          aria-label={browseLabels(locale).play}
           className="pointer-events-none absolute left-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white shadow-sm backdrop-blur-sm"
         >
           <Play className="h-3.5 w-3.5 fill-current" />
@@ -184,7 +186,7 @@ function ExampleImageCard({
       )}
       <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-4 opacity-0 transition-colors duration-200 group-hover:bg-black/20 group-hover:opacity-100">
         <span className="rounded-full bg-white/90 px-4 py-1.5 text-xs font-bold text-neutral-900 shadow backdrop-blur-sm">
-          {opensTemplate ? (locale === "zh" ? "查看模板 →" : "View template →") : hasVideo ? "Play video →" : "View prompt →"}
+          {opensTemplate ? browseLabels(locale).template : hasVideo ? browseLabels(locale).play : browseLabels(locale).prompt} →
         </span>
       </div>
     </>
@@ -273,7 +275,7 @@ function ExampleImageCard({
             className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            {intentCtaLabel(item.templateId, t("remixThis"))}
+            {locale === "en" ? intentCtaLabel(item.templateId, t("remixThis")) : t("remixThis")}
           </Link>
         )}
         <ShareButton

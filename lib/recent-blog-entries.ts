@@ -1,5 +1,16 @@
 type Entry = { image: string; imageSize?: { width: number; height: number }; target: string; category: string; en: [string,string,string]; zh?: [string,string,string] };
 export const recentBlogEntries: Record<string,Entry> = {
+  "animated-travel-map": {
+    image: "/illustrations/travel/still96.jpg",
+    imageSize: { width: 540, height: 960 },
+    target: "/topics/travel",
+    category: "content-automation",
+    en: [
+      "A train crossing the illustrated route from Tokyo to Kyoto, with Osaka ahead",
+      "Choose your city illustrations",
+      "Frame 96 of 360. The train is halfway through the first transition. The distances are schematic.",
+    ],
+  },
   "social-media-publishing-workflow": {
     image: "/illustrations/social-media-publishing-workbench.webp",
     imageSize: { width: 1600, height: 1000 },

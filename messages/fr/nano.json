@@ -64,7 +64,7 @@
   },
   "template-travel": {
     "category": "Planification de voyage",
-    "description": "Dessinez une carte de voyage mignonne et dessinée à la main avec des blocs de route quotidiens, des points de repère, de la nourriture, de l'hébergement et des transports étiquetés en chinois simplifié.",
+    "description": "Créez une carte de voyage illustrée avec vos étapes, visites et hébergements jour par jour. Les légendes sont en anglais par défaut.",
     "title": "Nano Banana Prompts : Générateur de cartes de voyage dessinées à la main｜Curify AI",
     "content": {
       "sections": {
@@ -73,7 +73,7 @@
         "how": [
           "Entrez la destination + le nombre de jours de voyage + les principaux lieux de chaque jour (dans l'ordre).",
           "Ajoutez vos préférences : priorité à la gastronomie / famille / points photo / randonnée / shopping, et listez 3 à 5 points incontournables.",
-          "Demandez un style de carte : dessin à la main en version chibi, annotations en chinois, itinéraire quotidien avec différentes couleurs / types de lignes (peut être décrit, pas besoin de spécifier des valeurs de couleur exactes).",
+          "Utilisez une couleur par jour et vérifiez les noms de lieux en anglais.",
           "Vérifiez après génération : l'itinéraire est-il détourné, chaque jour est-il trop chargé ; si trop chargé, demandez au modèle 'de diviser l'itinéraire en matinée / après-midi / soirée et de réduire les points'."
         ],
         "prompts": [

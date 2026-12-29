@@ -211,6 +211,7 @@ export const KNOWN_BLOG_SLUGS: string[] = [
   "ai-video-dubbing-tutorial",
   "ai-youtube-video-translator",
   "aiPlatform",
+  "animated-travel-map",
   "argentina-france-2022-world-cup-final",
   "asl-resources",
   "asl-video-translator",
