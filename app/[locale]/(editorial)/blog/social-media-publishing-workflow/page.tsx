@@ -56,7 +56,8 @@ export default function SocialMediaPublishingWorkflow() {
             <p className="text-sm text-slate-600">
               Curify · <time dateTime={publishedOn}>{article.date}</time> · {article.readTime}
             </p>
-            <p>The editor exports four videos. By the end of the day, two accounts have posted, one video is still processing, and a fourth is waiting for someone to sign in and publish it. The files are ready. The release status lives in three different places.</p>
+            <p>The editor exports four videos. By the end of the day, two accounts have posted, one video is still processing, and a fourth is waiting for someone to sign in and publish it. The files are ready. Which posts are actually live? Keep one row per episode, platform and account, and mark it published only after checking the live link.</p>
+            <p>This guide starts with a finished file. If you’re still assembling the video, start with the <a href="/blog/animated-travel-map">three-stop travel animation</a>. Then use the exported MP4 to test the queue below.</p>
           </header>
           <EditorialHero slug={slug} locale="en" ctaFirst />
           <SkillDownload />

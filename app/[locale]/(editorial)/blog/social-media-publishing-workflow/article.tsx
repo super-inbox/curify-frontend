@@ -166,6 +166,12 @@ export function PublishingWorkflowBody() {
 
       <p>A Codex, Antigravity or WorkBuddy workflow can turn the review into a short brief with the episode IDs, evidence, proposed edit and next review date. Use the shared queue to drive deadlines and status. A reusable skill can document how to interpret the data and generate the next brief. The operator decides which experiment enters production. <a href="/blog/agents-vs-workflows">Curify's guide to agents and workflows</a></p>
 
+      <h2>Three publishing mistakes to check before the next release</h2>
+      <ul className="list-disc space-y-2 pl-6">
+        <li><strong>One row for several accounts.</strong> If one upload fails, split the destinations and retry only the failed row.</li>
+        <li><strong>A scheduled time without a time zone.</strong> Save the offset alongside the intended release time, then check the platform preview.</li>
+        <li><strong>Metrics from different post ages.</strong> Compare two posts at the same age on the same platform. Leave a missing number blank.</li>
+      </ul>
       <h2>What does a small team need to run its social media workflow?</h2>
 
       <div className="my-6 overflow-x-auto rounded-xl border border-slate-200" tabIndex={0} role="region" aria-label="Workbench setup by team">
