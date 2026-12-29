@@ -637,6 +637,7 @@ _Living log of posts that underwent significant content rewriting to improve qua
 
 | Date | Slug | Scope | What changed |
 | --- | --- | --- | --- |
+| 2026-12-29 | `animated-travel-map` | Tutorial | Six steps for the three-city MP4, four production options, export checks and five reader questions. |
 | 2026-05-25 | `programmatic-seo-dtc-visual-first` | intro + market gap + curify section | Killed "AI marketing fluff" intro, labeled the two walls explicitly, acknowledged the market gap before pitching Curify. |
 | 2026-05-25 | `multimodal-ai-educational-publishing` | full rewrite | Condensed from a 5,000-CN-char whitepaper to a ~12-min English deep-dive anchored in real Curify capabilities (deterministic templates, F5-TTS cross-lingual, MuseTalk). |
 | 2026-05-25 | `ai-content-factory-for-agencies` | full rewrite | Original brief shipped; agency-buyer narrative anchored in batch-generation + autopost as proof. |

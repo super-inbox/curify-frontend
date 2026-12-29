@@ -3,11 +3,11 @@ export const recentBlogEntries: Record<string,Entry> = {
   "animated-travel-map": {
     image: "/illustrations/travel/still96.jpg",
     imageSize: { width: 540, height: 960 },
-    target: "/topics/travel",
+    target: "/nano-template/travel",
     category: "content-automation",
     en: [
       "A train crossing the illustrated route from Tokyo to Kyoto, with Osaka ahead",
-      "Choose your city illustrations",
+      "Create a static travel map",
       "Frame 96 of 360. The train is halfway through the first transition. The distances are schematic.",
     ],
   },
