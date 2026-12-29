@@ -8,7 +8,7 @@ Across ten message dictionaries, 21 of 23 have title, description and a nonempty
 
 ## Reproduction
 
-- From scripts/travel-route run node render.cjs with Sharp and FFmpeg. Copy route.mp4 and still*.jpg into public/illustrations/travel. Keep SKILL.md synced to public/skills/travel-route. Rebuild the download from this folder with zip -X ../../public/skills/travel-route.zip SKILL.md trip.json render.cjs assets/*.jpg.
+- From scripts/travel-route run node render.cjs with Sharp and FFmpeg. Copy route.mp4 and still*.jpg into public/illustrations/travel. Keep SKILL.md synced to private/skills/travel-route. Rebuild the download from this folder with zip -X ../../private/skills/travel-route.zip SKILL.md trip.json render.cjs assets/*.jpg.
 - Art sources are Curify nano_inspiration previews for template-city-miniature-tokyo, template-series-travel-kyoto-10-9-15-9-2026 and template-travel-osaka. The Japan map thumbnail belongs to template-3d-region-landmark-map-japan. No third-party renderer code is bundled.
 - Run node scripts/check-travel-hub.cjs against a local production server using TRAVEL_BASE. Inspect mobile layout, expand each group, play the video and download both Skills. The social handoff checklist has no publishing or account access.
 - After deployment verify HTML and crawl selection for /topics/travel and /blog/animated-travel-map. Track Image and Web separately. Compare complete 14/28-day windows after recrawl. Keep the prior map title change separate. The image query itinerary accommodation map infographic had 461 impressions, 0 clicks and position 4.2 (Nov 29–Dec 26). This is not a video demand estimate. Track download and generation only where instrumentation exists.
@@ -16,3 +16,5 @@ Across ten message dictionaries, 21 of 23 have title, description and a nonempty
 ## Next decision
 
 Use the article downloads to test reuse before adding a Skills directory. For coordinates, zoom and geography, compare the existing Remotion setup with https://www.remotion.dev/docs/maps and https://github.com/remotion-dev/skills. Compare https://github.com/heygen-com/hyperframes for an HTML-based motion workflow. Check licenses and external map tile terms before integrating.
+
+Keep the articles and MP4 public. Verify anonymous clicks open sign-in on the noindex download page, then confirm the chosen file downloads after sign-in. Never copy gated files to public/. Run scripts/check-travel-hub.cjs against next start and the skill-download unit tests.
