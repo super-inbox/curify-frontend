@@ -1,7 +1,8 @@
 "use client";
 
 
-import { toTemplateStripCard } from "@/lib/nano_pure";
+import type { HomePrompt } from "@/lib/home-card-payload";
+import type { NanoTemplateStripCard } from "@/lib/nano_pure";
 import { useCallback, useState, type ReactNode } from "react";
 import { Inter } from "next/font/google";
 import { useRequireAuth } from "@/services/useRequireAuth";
@@ -14,7 +15,7 @@ import HomeToolsStrip from "./HomeToolsStrip";
 import HomeHero from "./HomeHero";
 import HomeCreationTasks from "./HomeCreationTasks";
 import HomeSolutionsGrid from "./HomeSolutionsGrid";
-import HomeFusedRow, { type TopRemixPrompt, type HomeExampleTile } from "./HomeFusedRow";
+import HomeFusedRow, { type HomeExampleTile } from "./HomeFusedRow";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,7 +28,8 @@ function classNames(...xs: Array<string | false | undefined | null>) {
 
 export default function HomeClient({
   locale = "en",
-  nanoCards = [],
+  montageImages = [],
+  fallbackCards = [],
   homeExamples = [],
   topRemixPrompts = [],
   searchQueries = [],
@@ -36,10 +38,8 @@ export default function HomeClient({
   nicheTopics,
 }: {
   locale?: string;
-  /** Template-collage cards for the legacy fallback rail (used when
-   *  topRemixPrompts is empty / gallery snapshot hasn't run yet).
-   *  Also feeds the hero montage. */
-  nanoCards?: NanoInspirationCardType[];
+  montageImages?: string[];
+  fallbackCards?: NanoTemplateStripCard[];
   /** Individual examples (one inspiration per template, sorted by parent
    *  rank_score) — the new fused-row tile feed replacing template cards
    *  per the 2026-06-29 home-rail refresh. */
@@ -48,7 +48,7 @@ export default function HomeClient({
    *  from public/data/top_remix_prompts.json. When non-empty, the home
    *  rail switches to the fused variant. Empty → stays on the
    *  template-only NanoInspirationRow. */
-  topRemixPrompts?: TopRemixPrompt[];
+  topRemixPrompts?: HomePrompt[];
   /** 6-8 popular queries randomly picked server-side from
    *  lib/popularPrefillQueries.ts. Rendered as interleaved nudge tiles
    *  in the fused row. */
@@ -82,13 +82,6 @@ export default function HomeClient({
     setModalState((prev) => ({ ...prev, isOpen: false }));
     setTimeout(() => setModalState((prev) => ({ ...prev, card: null })), 200);
   }, []);
-
-  // Decorative montage pool for the hero — real generated outputs pulled from
-  // the same cards the rail renders below (no new assets/fetch).
-  const montageImages = nanoCards
-    .flatMap((c) => c.preview_image_urls ?? c.image_urls ?? [])
-    .filter(Boolean)
-    .slice(0, 18);
 
   return (
     <div className={classNames(inter.className, "w-full bg-[#FDFDFD] px-4 pb-10 pt-0 md:px-6 lg:px-10")}>
@@ -141,7 +134,7 @@ export default function HomeClient({
             // + save). Live rail (above) is the primary path; this branch
             // only fires when top_remix_prompts.json is empty.
             <TemplateStrip
-              cards={nanoCards.map(toTemplateStripCard)}
+              cards={fallbackCards}
               trackPrefix="home-fallback-template-strip"
               maxRows={24}
             />

@@ -25,7 +25,7 @@ export default function CuratedQueryCard({ card, locale, rank }: { card: Curated
     return () => observer.disconnect();
   }, [contentId, pathname, trackAction]);
   const zh = locale === 'zh';
-  return <Link ref={ref} href={curatedQueryHref(locale, card)} data-curated-query={card.id}
+  return <Link prefetch={false} ref={ref} href={curatedQueryHref(locale, card)} data-curated-query={card.id}
     aria-label={`${zh ? '搜索' : 'Search'}: ${card.query}`}
     onClick={() => trackAction({contentId, contentType: 'topic_capsule', viewMode: 'cards'}, 'click')}
     className="flex h-full min-h-56 flex-col justify-between rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50 via-white to-amber-50 p-4 shadow-sm transition hover:border-purple-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600">

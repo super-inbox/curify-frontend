@@ -15,9 +15,9 @@ export default function HomeCreationTasks({ surface = 'home' }: { surface?: 'hom
           <source src="/task-examples/sign-in-motion.mp4" type="video/mp4" />
         </video>
       </div>}
-      <Link locale={lang} href={taskHref(task.id)} onClick={() => trackAction({ contentId: `${surface}-task:${task.id}:${task.example}`, contentType: 'tool_card' }, 'click')} className="group block flex-1 cursor-pointer focus-visible:outline-none">
-        {task.id !== 'asl' && <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
-          <CdnImage unoptimized={false} src={task.image} alt={task.caption[ix]} priority={index === 0} fetchPriority={index === 0 ? "high" : undefined} fill sizes="(min-width: 1280px) 17vw, (min-width: 640px) 33vw, 50vw" className="object-cover object-center" />
+      <Link prefetch={surface === "home" ? false : undefined} locale={lang} href={taskHref(task.id)} onClick={() => trackAction({ contentId: `${surface}-task:${task.id}:${task.example}`, contentType: 'tool_card' }, 'click')} className="group block flex-1 cursor-pointer focus-visible:outline-none">
+        {task.id !== 'asl' && <div className="[content-visibility:auto] relative aspect-[3/4] overflow-hidden bg-neutral-100">
+          <CdnImage unoptimized={false} src={task.image} alt={task.caption[ix]} priority={index === 0} fetchPriority={index === 0 ? "high" : undefined} fill sizes="(min-width: 1680px) 257px, (min-width: 1280px) 17vw, (min-width: 640px) calc(33.33vw - 19px), calc(50vw - 22px)" className="object-cover object-center" />
         </div>}
         <div className="p-3"><h3 className="text-base font-bold leading-snug group-hover:text-purple-700">{task.title[ix]}</h3><p className="mt-2 text-sm leading-5 text-neutral-600">{task.description[ix]}</p></div>
       </Link>

@@ -31,7 +31,7 @@ export default function WcSearchQueryCard({ locale, query, className }: Props) {
   const trackClick = useClickTracking(`wc-query-card:${query}`, "topic_capsule", "cards");
 
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       onClick={trackClick}
       className={[

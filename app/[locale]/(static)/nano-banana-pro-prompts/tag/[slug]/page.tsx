@@ -266,7 +266,7 @@ export default async function TagPage({ params }: Props) {
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {prompts.map((prompt, i) => (
-                <PromptCard key={`${prompt.id}-${i}`} prompt={toPromptCard(prompt)} />
+                <PromptCard deferImage={i >= 6} key={`${prompt.id}-${i}`} prompt={toPromptCard(prompt)} />
               ))}
             </div>
           )}

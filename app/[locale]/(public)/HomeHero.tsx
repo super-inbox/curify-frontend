@@ -38,7 +38,7 @@ export default function HomeHero({ montageImages = [] }: { montageImages?: strin
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <VideoMaterialEntry locale={locale} variant="hero" />
-            <Link
+            <Link prefetch={false}
               href="/nano-banana-pro-prompts"
               onClick={trackSecondary}
               className="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-white px-5 py-3 text-sm font-bold text-neutral-800 transition-colors hover:bg-neutral-50"
@@ -64,7 +64,7 @@ export default function HomeHero({ montageImages = [] }: { montageImages?: strin
                         alt=""
                         width={320}
                         height={426}
-                        sizes="(min-width: 1024px) 16vw, 1px"
+                        sizes="(min-width: 1680px) 257px, (min-width: 1024px) 16vw, 1px"
                         loading="lazy"
                         className="aspect-[3/4] w-full object-cover"
                       />
