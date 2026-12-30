@@ -55,8 +55,8 @@ export default function AnimatedTravelMap() {
             <p className="text-sm text-slate-600">
               Curify · <time dateTime={publishedOn}>{article.date}</time> · {article.readTime}
             </p>
-            <p>How do you make an animated travel map for Reels when all you have is three pictures? Put the stops in order, draw a route between them and animate a train along the line. Our 15-second example takes you from Tokyo to Kyoto to Osaka, with each overnight stop visible even on mute.</p>
-            <p>For moving scenery, try our <a href="/blog/comfyui-image-to-video-workflow">image-to-video workflow</a>. Here the illustrations stay still so the labels stay readable.</p>
+            <p>Can three city images tell a travel story? Watch a train move from Tokyo to Kyoto to Osaka in 15 seconds. The route moves while the overnight stops stay readable.</p>
+            <p>For moving scenery, try our <a href="/blog/comfyui-image-to-video-workflow">image-to-video workflow</a>.</p>
           </header>
           <EditorialHero slug={slug} locale="en" ctaFirst />
           <h2>Watch the Japan rail itinerary in 15 seconds</h2>
