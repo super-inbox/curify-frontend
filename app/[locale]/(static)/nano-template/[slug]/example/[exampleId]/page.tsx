@@ -1,3 +1,4 @@
+import { englishExampleTitle } from "@/lib/exampleSearchTitle";
 import { getWinterGuide } from "@/lib/winterGuides";
 import IntentReadingSection from "@/app/[locale]/_components/IntentReadingSection";
 import { getNarutoCharacterReading } from "@/lib/naruto-character-reading";
@@ -172,6 +173,7 @@ async function getPageData(localeStr: string, slug: string, rawExampleId: string
   return {
     ...ctx,
     winterGuide,
+    authoredTitle: exampleI18n?.title,
     imageId,
     example,
     title,
@@ -236,7 +238,15 @@ export async function generateMetadata({
   const pageData = await getPageData(rawLocale, slug, rawExampleId);
   if (!pageData) return {};
 
-  const { title, category, example, templateTopics, allowI18n, metaDescription, templateIndexExamples, templateNeedsUserImage } = pageData;
+  const { category, example, templateTopics, allowI18n, metaDescription, templateIndexExamples, templateNeedsUserImage } = pageData;
+  const special = pageData.winterGuide || (slug === "fashion-nail-art-design" && ["en", "zh"].includes(rawLocale));
+  const title = rawLocale === "en" && !special
+    ? englishExampleTitle({
+        slug, id: example.id, authored: pageData.authoredTitle,
+        label: example.locales?.en?.title, category, fallback: pageData.title,
+        params: example.params ?? {},
+      })
+    : pageData.title;
   const ogImage = toAbsUrlMaybe(example.asset.preview_image_url);
 
   const topicText = templateTopics?.length ? templateTopics[0] : "";
@@ -282,13 +292,12 @@ export async function generateMetadata({
   // SERP title bolds the matched query ("kobe bryant mbti" etc).
   // Nail discovery examples describe the visible design; keep their existing
   // noindex/canonical-to-parent policy, without generator boilerplate in captions.
-  const isNailDiscovery = slug === "fashion-nail-art-design" && ["en", "zh"].includes(rawLocale);
-  const pageTitle = pageData.winterGuide || isNailDiscovery ? title : isMbtiTemplate
+  const pageTitle = special ? title : isMbtiTemplate
     ? (titleHasMbti ? title : `${mbtiTitle} — Nano Banana Character Card`)
-    : `${title} — Nano Banana Prompt Generator`;
-  const ogTitleStr = pageData.winterGuide || isNailDiscovery ? title : isMbtiTemplate
-    ? `${mbtiTitle} | Nano Banana`
-    : `${title} | Nano Banana`;
+    : rawLocale === "en" ? title : `${title} — Nano Banana Prompt Generator`;
+  const ogTitleStr = special ? title : rawLocale === "en"
+    ? (isMbtiTemplate ? mbtiTitle : title)
+    : `${isMbtiTemplate ? mbtiTitle : title} | Nano Banana`;
 
   return {
     title: pageTitle,
@@ -346,8 +355,7 @@ export default async function NanoExampleDetailPage({
   } = pageData;
 
   // Visible heading = SEO title with the "Nano Banana Prompt:" prefix + "| Curify
-  // AI" suffix stripped (those read as jargon on-page); the raw `title` still
-  // drives the <title> meta / OG in generateMetadata above.
+  // AI" suffix stripped. Search metadata has its own example-specific fallback.
   const displayTitle = buildNanoH1(title, category || slug);
   const characterReading = getNarutoCharacterReading(rawLocale, slug, example.id);
 
@@ -423,7 +431,7 @@ export default async function NanoExampleDetailPage({
 
       {/* Header — H1 + topic capsules. The visible heading strips the SEO-only
           "Nano Banana Prompt:" prefix + "| Curify AI" suffix (they belong in the
-          <title> tag, not the on-page H1); the raw `title` still drives the meta. */}
+          <title> tag, not the on-page H1); metadata is generated separately. */}
       <header className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         <h1 className="text-xl font-bold leading-snug text-neutral-900 sm:text-2xl">{displayTitle}</h1>
         {metaChips ? <div className="flex flex-wrap items-center gap-2">{metaChips}</div> : null}

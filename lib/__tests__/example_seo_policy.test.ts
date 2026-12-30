@@ -59,3 +59,19 @@ describe('detail and viewer SEO targets', () => {
     expect(getPromptGalleryCanonical('1416')).toBe(`${origin}/nano-banana-pro-prompts/1416`);
   });
 });
+
+describe('Travel social previews', () => {
+  it.each([
+    ['en', 'template-travel-dubai-7-1-7-5'],
+    ['zh', 'template-travel-xishuangbanna'],
+  ])('uses the selected %s image for OG and Twitter', (localeStr, id) => {
+    const example = examples.find(e => e.id === id)!;
+    expect(example.template_id).toBe('template-travel');
+    expect(example.locales).toHaveProperty(localeStr);
+    const metadata = buildNanoTemplateMetadata({
+      templateId: 'template-travel', localeStr, slug: 'travel', nanoMessages: {},
+    });
+    expect(metadata.openGraph?.images).toEqual([{url: expect.stringContaining(example.asset.preview_image_url!)}]);
+    expect(metadata.twitter?.images).toEqual([expect.stringContaining(example.asset.preview_image_url!)]);
+  });
+});

@@ -59,6 +59,7 @@ export type NanoMessagesDict = Record<string, NanoLocaleMessageEntry>;
 export type NanoTemplateCore = {
   id: string;
   og_image?: string;
+  og_image_by_locale?: Record<string, string>;
   locales?: Record<string, unknown>;
 };
 
@@ -203,7 +204,9 @@ export function buildNanoTemplateMetadata(opts: {
       .trim();
   const title = stripTitleBoilerplate(normalizeText(message?.title) || fallbackTitle);
   const description = normalizeText(message?.description) || fallbackDescription;
-  const ogImage = toAbsUrlMaybe(templateCore?.og_image);
+  const ogImage = toAbsUrlMaybe(
+    templateCore?.og_image_by_locale?.[localeStr] ?? templateCore?.og_image
+  );
 
   return {
     title,
@@ -241,8 +244,7 @@ export function buildNanoTemplateMetadata(opts: {
  * decorations that belong in the <title> tag but read as jargon in the
  * visible heading: the leading "Nano Banana Prompt:" prefix (English, the
  * French "Prompt :" spacing variant, and the Hindi translation) and the
- * trailing "| Curify AI" suffix. The <title> meta tag keeps the full string,
- * so the "nano banana" keyword is retained where it matters for SEO.
+ * trailing "| Curify AI" suffix. Template metadata strips the English prefix separately above.
  */
 export { buildNanoH1 } from "./templateDisplayName";
 
