@@ -225,8 +225,8 @@ export function PublishingWorkflowBody() {
       <h3>Can I track TikTok Shop GMV Max creative performance in this workflow?</h3>
       <p>Yes, when the seller has access to the relevant creative or product report. Use the creative and product IDs to join the report to the correct published versions. Track shop economics with a separate cost and order source.</p>
 
-      <h3>What is the smallest useful pilot?</h3>
-      <p>Use one account and one real finished episode. Schedule or publish it, record its live link, find the exact archived file and create one report from available data. Add the next account after another operator can repeat the process.</p>
+      <h2>Start with one account and one episode</h2>
+      <p>Choose a finished video. Schedule or publish it, record its live link, find the exact archived file and create one report from available data. Add the next account after another operator can repeat the process.</p>
     </>
   );
 }
