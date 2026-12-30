@@ -8,6 +8,7 @@ import { toTemplateStripCard } from "@/lib/nano_pure";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import TemplateStrip from "@/app/[locale]/_components/TemplateStrip";
 import NanoTemplateDetailClient from "@/app/[locale]/(static)/nano-template/[slug]/NanoTemplateDetailClient";
 import ExampleImagesGrid from "@/app/[locale]/(static)/nano-template/[slug]/ExampleImagesGrid";
 import TopicStrip from "@/app/[locale]/_components/TopicStrip";
@@ -32,7 +33,6 @@ import {
 } from "@/lib/locale_utils";
 import { getCanonicalUrl, getLanguagesMap } from "@/lib/canonical";
 
-import { TravelHub } from "./TravelHub";
 import { browseLabels } from "@/lib/browseLabels";
 import { getTemplatesForTopic, getRelatedTopics, getFurtherExplorationTopics, getParentTopic, getTopicById, getNavigationalChildren, getTagChildren, getTier1Ancestor, getGalleryTag, getBlogTag, getBlogSlugsForTopic, isLocalizedTopic, getTopicNavList } from "@/lib/topicRegistry";
 import { getTopicWorkbenchPreset, isSelfieScopedTopic, SELFIE_TEMPLATE_IDS } from "@/lib/topic_workbench";
@@ -288,6 +288,7 @@ export default async function Page({ params }: Props) {
   }), localeStr);
 
   const nanoCards = buildNanoFeedCards(reg, contentLocale, {
+    ...(slug === "travel" ? { templateIds: [...templateTaggedIds] } : {}),
     perTemplateMaxImages: 2,
     strictLocale: false,
     translate: translateNano,
@@ -543,7 +544,6 @@ export default async function Page({ params }: Props) {
         </section>
       )}
 
-      {slug === "travel" && <TravelHub locale={localeStr} translate={translateNano} />}
       {characterHub && <CharacterCollections locale={localeStr} contentLocale={contentLocale} translate={translateNano} />}
 
       {/* Niche style-exploration topics: one fused rail (template examples +
@@ -629,31 +629,35 @@ export default async function Page({ params }: Props) {
       {blogPosts.length > 0 && (
         <section className="mx-auto max-w-[1600px] px-4 pb-8 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 mb-4">
-            Related Articles
+            {slug === "travel" ? browseLabels(localeStr).skills : "Related Articles"}
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {blogPosts.slice(0, 6).map((blog: any) => (
-              <RelatedBlogCard key={blog.slug} blog={blog} locale={localeStr} category={blog.tag} />
+              <RelatedBlogCard key={blog.slug} blog={blog} locale={localeStr} category={slug === "travel" ? "Skill · EN" : blog.tag} />
             ))}
           </div>
         </section>
       )}
 
-      {slug !== "travel" && <section className="mx-auto max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-[1600px] px-4 pb-16 sm:px-6 lg:px-8">
         <div className={characterHub ? "rounded-2xl border border-neutral-200 bg-neutral-50 p-4 sm:p-6" : undefined}>
         <h2 className={characterHub ? "mb-2 text-xl font-semibold tracking-tight text-neutral-900" : "text-3xl font-semibold tracking-tight text-neutral-900 mb-4"}>
           {characterHub ? (localeStr === "zh" ? "更多人物视觉模板" : "More character visual templates") : templatesHeading}
         </h2>
         {characterHub && <p className="mb-4 text-sm text-neutral-600">{localeStr === "zh" ? "人物传记、海报与对比等更多形式；它们并非都属于角色卡。" : "Other formats include biographies, posters and comparisons; these are not all character cards."}</p>}
-        <NanoTemplateDetailClient
-          locale={localeStr}
-          otherNanoCards={nanoCards.filter(card => !characterHub || !CHARACTER_COLLECTION_TEMPLATE_IDS.has(card.template_id)).map(toTemplateStripCard)}
-          showReproduce={false}
-          showOtherTemplates={true}
-          showOtherTemplateTitle={false}
-        />
+        {slug === "travel" ? (
+          <TemplateStrip cards={nanoCards.map(toTemplateStripCard)} trackPrefix="other-templates-strip" />
+        ) : (
+          <NanoTemplateDetailClient
+            locale={localeStr}
+            otherNanoCards={nanoCards.filter(card => !characterHub || !CHARACTER_COLLECTION_TEMPLATE_IDS.has(card.template_id)).map(toTemplateStripCard)}
+            showReproduce={false}
+            showOtherTemplates={true}
+            showOtherTemplateTitle={false}
+          />
+        )}
         </div>
-      </section>}
+      </section>
 
       {/* Visible authored body for visual-format topics (how-to + uses + FAQ).
           Below the template feed so the page still leads with visuals. */}

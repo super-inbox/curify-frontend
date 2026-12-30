@@ -18,10 +18,16 @@ async function page(path) {
     assert(html.includes('rel="canonical" href="https://www.curify-ai.com'+path+'"'),path);
     for(const t of templates) assert(html.includes('href="'+prefix+'/nano-template/'+t.id.slice(9)+'"'),lang+' '+t.id);
     if(prefix)assert(!/View prompt|Make Wall Art|>Gallery<|template-travel\.category/.test(html),lang);
-    assert(html.includes('/illustrations/travel/route.mp4'));
+    assert(!html.includes('/illustrations/travel/route.mp4'));
+    assert(!html.includes('cursor-pointer font-semibold text-purple-700'));
+    for (const slug of ['animated-travel-map','social-media-publishing-workflow']){
+      assert.equal(html.split('href="/blog/'+slug+'"').length,2,lang+' '+slug);
+    }
+    assert.equal(html.split('Skill · EN').length,3,lang);
     console.log(lang,templates.length,'template routes');
   }
   const blog=await page('/blog/animated-travel-map');
+  assert(blog.includes('/illustrations/travel/route.mp4'));
   assert(blog.includes('/skill-download/travel-project') && blog.includes('/skill-download/travel-skill'));
   assert((await page('/blog/social-media-publishing-workflow')).includes('/skill-download/publishing-skill'));
   const detail=await page('/fr/nano-template/travel');

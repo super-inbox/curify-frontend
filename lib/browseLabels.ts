@@ -14,13 +14,7 @@ const labels = {
     "shared": "Shared",
     "copied": "Copied",
     "title": "Travel maps, guides and posters",
-    "maps": "Itineraries & maps",
-    "guides": "Destination guides",
-    "journals": "Travel journals",
-    "posters": "Posters & keepsakes",
-    "animation": "Animated route",
-    "english": "English guide",
-    "stay": "Accommodation & route"
+    "skills": "Skills for travel videos"
   },
   "zh": {
     "copy": "复制链接",
@@ -37,13 +31,7 @@ const labels = {
     "shared": "已分享",
     "copied": "已复制",
     "title": "旅行地图、攻略和海报",
-    "maps": "行程与地图",
-    "guides": "目的地攻略",
-    "journals": "旅行手账",
-    "posters": "海报与纪念品",
-    "animation": "旅行路线动画",
-    "english": "英文教程",
-    "stay": "住宿与路线"
+    "skills": "旅行视频制作与发布指南"
   },
   "fr": {
     "copy": "Copier le lien",
@@ -60,13 +48,7 @@ const labels = {
     "shared": "Partagé",
     "copied": "Copié",
     "title": "Cartes, guides et affiches de voyage",
-    "maps": "Itinéraires et cartes",
-    "guides": "Guides de voyage",
-    "journals": "Carnets de voyage",
-    "posters": "Affiches et souvenirs",
-    "animation": "Itinéraire animé",
-    "english": "Guide en anglais",
-    "stay": "Hébergement et trajet"
+    "skills": "Guides pour les vidéos de voyage"
   },
   "de": {
     "copy": "Link kopieren",
@@ -83,13 +65,7 @@ const labels = {
     "shared": "Geteilt",
     "copied": "Kopiert",
     "title": "Reisekarten, Reiseführer und Poster",
-    "maps": "Routen und Karten",
-    "guides": "Reiseführer",
-    "journals": "Reisetagebücher",
-    "posters": "Poster und Andenken",
-    "animation": "Animierte Reiseroute",
-    "english": "Englische Anleitung",
-    "stay": "Unterkunft und Route"
+    "skills": "Skills für Reisevideos"
   },
   "es": {
     "copy": "Copiar enlace",
@@ -106,13 +82,7 @@ const labels = {
     "shared": "Compartido",
     "copied": "Copiado",
     "title": "Mapas, guías y carteles de viaje",
-    "maps": "Itinerarios y mapas",
-    "guides": "Guías de viaje",
-    "journals": "Diarios de viaje",
-    "posters": "Carteles y recuerdos",
-    "animation": "Ruta animada",
-    "english": "Guía en inglés",
-    "stay": "Alojamiento y ruta"
+    "skills": "Guías para vídeos de viaje"
   },
   "hi": {
     "copy": "लिंक कॉपी करें",
@@ -129,13 +99,7 @@ const labels = {
     "shared": "साझा किया",
     "copied": "कॉपी किया",
     "title": "यात्रा के नक्शे, गाइड और पोस्टर",
-    "maps": "यात्रा कार्यक्रम और नक्शे",
-    "guides": "यात्रा गाइड",
-    "journals": "यात्रा डायरी",
-    "posters": "पोस्टर और स्मृति चिह्न",
-    "animation": "यात्रा मार्ग का ऐनिमेशन",
-    "english": "अंग्रेज़ी गाइड",
-    "stay": "ठहरने की जगह और मार्ग"
+    "skills": "यात्रा वीडियो बनाने और प्रकाशित करने की गाइड"
   },
   "ja": {
     "copy": "リンクをコピー",
@@ -152,13 +116,7 @@ const labels = {
     "shared": "共有済み",
     "copied": "コピー済み",
     "title": "旅行マップ・ガイド・ポスター",
-    "maps": "旅程と地図",
-    "guides": "観光ガイド",
-    "journals": "旅の記録",
-    "posters": "ポスターとお土産",
-    "animation": "ルートアニメーション",
-    "english": "英語ガイド",
-    "stay": "宿泊地とルート"
+    "skills": "旅行動画の制作・公開ガイド"
   },
   "ko": {
     "copy": "링크 복사",
@@ -175,13 +133,7 @@ const labels = {
     "shared": "공유됨",
     "copied": "복사됨",
     "title": "여행 지도, 가이드 및 포스터",
-    "maps": "일정과 지도",
-    "guides": "여행 가이드",
-    "journals": "여행 일지",
-    "posters": "포스터와 기념품",
-    "animation": "경로 애니메이션",
-    "english": "영어 가이드",
-    "stay": "숙소와 경로"
+    "skills": "여행 영상 제작 및 게시 가이드"
   },
   "ru": {
     "copy": "Копировать ссылку",
@@ -198,13 +150,7 @@ const labels = {
     "shared": "Отправлено",
     "copied": "Скопировано",
     "title": "Карты, путеводители и плакаты",
-    "maps": "Маршруты и карты",
-    "guides": "Путеводители",
-    "journals": "Дневники путешествий",
-    "posters": "Плакаты и сувениры",
-    "animation": "Анимация маршрута",
-    "english": "Гид на английском",
-    "stay": "Ночлег и маршрут"
+    "skills": "Руководства по созданию и публикации видео о путешествиях"
   },
   "tr": {
     "copy": "Bağlantıyı kopyala",
@@ -221,13 +167,7 @@ const labels = {
     "shared": "Paylaşıldı",
     "copied": "Kopyalandı",
     "title": "Seyahat haritaları, rehberleri ve posterleri",
-    "maps": "Rotalar ve haritalar",
-    "guides": "Gezi rehberleri",
-    "journals": "Gezi günlükleri",
-    "posters": "Posterler ve hediyelikler",
-    "animation": "Rota animasyonu",
-    "english": "İngilizce rehber",
-    "stay": "Konaklama ve rota"
+    "skills": "Seyahat videoları için rehberler"
   }
 };
 

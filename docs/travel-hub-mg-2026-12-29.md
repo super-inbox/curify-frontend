@@ -1,6 +1,6 @@
 # Travel hub and three-stop rail animation
 
-The Travel topic groups all 23 templates tagged travel in public/data/nano_templates.json. The map template keeps its existing URL and prompt copy flow. The itinerary is an illustrative five-night plan, not a hotel recommendation, train timetable or geographic map. Legacy artwork can contain unrelated dates and labels. Use fresh, rights-cleared city art for a dated campaign.
+The Travel topic uses the existing exploration chips and a single standard strip for all 23 templates tagged travel in public/data/nano_templates.json. The map template keeps its existing URL and prompt copy flow. The itinerary is an illustrative five-night plan, not a hotel recommendation, train timetable or geographic map. Legacy artwork can contain unrelated dates and labels. Use fresh, rights-cleared city art for a dated campaign.
 
 ## Indexing audit
 
@@ -10,7 +10,7 @@ Across ten message dictionaries, 21 of 23 have title, description and a nonempty
 
 - From scripts/travel-route run node render.cjs with Sharp and FFmpeg. Copy route.mp4 and still*.jpg into public/illustrations/travel. Keep SKILL.md synced to private/skills/travel-route. Rebuild the download from this folder with zip -X ../../private/skills/travel-route.zip SKILL.md trip.json render.cjs assets/*.jpg.
 - Art sources are Curify nano_inspiration previews for template-city-miniature-tokyo, template-series-travel-kyoto-10-9-15-9-2026 and template-travel-osaka. The Japan map thumbnail belongs to template-3d-region-landmark-map-japan. No third-party renderer code is bundled.
-- Run node scripts/check-travel-hub.cjs against a local production server using TRAVEL_BASE. Inspect mobile layout, expand each group, play the video and download both Skills. The social handoff checklist has no publishing or account access.
+- Run node scripts/check-travel-hub.cjs against a local production server using TRAVEL_BASE. Inspect mobile layout, open both Skill cards from the related articles section, play the video on the travel article and download both Skills. The social handoff checklist has no publishing or account access.
 - After deployment verify HTML and crawl selection for /topics/travel and /blog/animated-travel-map. Track Image and Web separately. Compare complete 14/28-day windows after recrawl. Keep the prior map title change separate. The image query itinerary accommodation map infographic had 461 impressions, 0 clicks and position 4.2 (Nov 29–Dec 26). This is not a video demand estimate. Track download and generation only where instrumentation exists.
 
 ## Next decision
