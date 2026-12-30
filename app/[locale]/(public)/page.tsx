@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { buildHomeCardPayload } from "@/lib/home-card-payload";
 import HomeClient from "./HomeClient";
 import HomeDiscoveryStrip from "./HomeDiscoveryStrip";
 import HomeDesignWorkflows from "./HomeDesignWorkflows";
@@ -308,9 +309,8 @@ export default async function HomePage({
 />
       <HomeClient
         locale={locale}
-        nanoCards={nanoCards}
+        {...buildHomeCardPayload(nanoCards, topRemixSnapshot.prompts)}
         homeExamples={homeExamples}
-        topRemixPrompts={topRemixSnapshot.prompts}
         searchQueries={searchQueries}
         discoveryStrip={<HomeDiscoveryStrip locale={locale} />}
         designWorkflows={<HomeDesignWorkflows locale={locale} />}

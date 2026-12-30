@@ -48,7 +48,7 @@ export default function HomeToolsStrip() {
           </h2>
           <p className="mt-1 text-sm text-neutral-600">{t("subtitle")}</p>
         </div>
-        <Link
+        <Link prefetch={false}
           href="/tools"
           className="shrink-0 text-sm font-semibold text-purple-700 hover:text-purple-900"
         >

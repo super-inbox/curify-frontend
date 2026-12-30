@@ -1,4 +1,5 @@
 "use client";
+import type { HomePrompt } from "@/lib/home-card-payload";
 import PromptCard from "@/app/[locale]/(static)/nano-banana-pro-prompts/PromptCard";
 
 import CuratedQueryCard from '@/app/[locale]/_components/CuratedQueryCard';
@@ -28,10 +29,7 @@ const GALLERY_INTERLEAVE_RATIO = 3;
 // 10 → one tile per 9 templates (~10% of a 40-tile rail).
 const SEARCH_QUERY_INTERLEAVE_RATIO = 10;
 
-export type TopRemixPrompt = {
-  id: number;
-  title: string;
-  image_url: string;
+export type TopRemixPrompt = HomePrompt & {
   tags: string[];
   unique_copies_30d: number;
   total_copies_30d: number;
@@ -49,7 +47,7 @@ export type HomeExampleTile = {
 
 type Props = {
   examples: HomeExampleTile[];
-  galleryPrompts: TopRemixPrompt[];
+  galleryPrompts: HomePrompt[];
   /** 6-8 random picks from POPULAR_PREFILL_QUERIES (server-side shuffled
    *  so each visit gets a fresh mix without hydration mismatch). */
   searchQueries?: string[];
@@ -62,14 +60,16 @@ type Props = {
 
 type FusedItem =
   | { kind: "example"; tile: HomeExampleTile }
-  | { kind: "gallery"; prompt: TopRemixPrompt }
+  | { kind: "gallery"; prompt: HomePrompt }
   | { kind: "search"; query: string }
   | { kind: "curated"; card: CuratedQueryCardData; rank: number };
 
 function ExampleTile({
+  deferImage,
   tile,
   locale,
 }: {
+  deferImage: boolean;
   tile: HomeExampleTile;
   locale: string;
 }) {
@@ -97,20 +97,22 @@ function ExampleTile({
   // surfaces all render the same affordances.
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:border-neutral-300 hover:shadow-lg">
-      <Link
+      <Link prefetch={false}
         data-browse-preview={JSON.stringify({title:tile.title,image:tile.preview,createHref:remixHref,detailHref:examplePageHref,kind:"template"})}
         href={examplePageHref}
         onClick={trackClick}
-        className="relative aspect-[1/1] shrink-0 overflow-hidden bg-neutral-50"
+        className="[content-visibility:auto] relative aspect-[1/1] shrink-0 overflow-hidden bg-neutral-50"
       >
         <CdnImage
           unoptimized={false}
-          sizes="(min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+          sizes="(min-width: 1680px) 257px, (min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 640px) calc(33.33vw - 19px), calc(50vw - 22px)"
           src={tile.preview}
           alt={tile.title || "Example"}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           loading="lazy"
+          decoding="async"
+          fetchPriority={deferImage ? "low" : undefined}
         />
       </Link>
       {tile.title ? (
@@ -122,7 +124,7 @@ function ExampleTile({
         </p>
       ) : null}
       <div className="mt-auto flex items-center justify-between px-3 py-2">
-        <Link
+        <Link prefetch={false}
           href={remixHref}
           onClick={trackClick}
           className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1 text-sm font-semibold text-purple-700 transition-colors hover:bg-purple-100"
@@ -144,13 +146,15 @@ function ExampleTile({
 }
 
 function GalleryPromptTile({
+  deferImage,
   prompt,
   locale,
 }: {
-  prompt: TopRemixPrompt;
+  deferImage: boolean;
+  prompt: HomePrompt;
   locale: string;
 }) {
-  return <PromptCard imageAspect="square" trackingId={`home-rail:${prompt.id}`} prompt={{id:Number(prompt.id),title:prompt.title,imageURL:prompt.image_url,tags:[]}}/>;
+  return <PromptCard deferImage={deferImage} imageAspect="square" trackingId={`home-rail:${prompt.id}`} prompt={{id:Number(prompt.id),title:prompt.title,imageURL:prompt.image_url,tags:[]}}/>;
 }
 
 // Search-query tile on the home fused row — adopts the WC slot's
@@ -230,11 +234,12 @@ export default function HomeFusedRow({
             {topRightCell}
           </div>
         ) : null}
-        {visible.map((item) => {
+        {visible.map((item, index) => {
           if (item.kind === "curated") return <CuratedQueryCard key={item.card.id} card={item.card} locale={locale} rank={item.rank} />;
           if (item.kind === "example") {
             return (
               <ExampleTile
+                deferImage={index >= 6}
                 key={`ex-${item.tile.id}`}
                 tile={item.tile}
                 locale={locale}
@@ -244,6 +249,7 @@ export default function HomeFusedRow({
           if (item.kind === "gallery") {
             return (
               <GalleryPromptTile
+                deferImage={index >= 6}
                 key={`gal-${item.prompt.id}`}
                 prompt={item.prompt}
                 locale={locale}

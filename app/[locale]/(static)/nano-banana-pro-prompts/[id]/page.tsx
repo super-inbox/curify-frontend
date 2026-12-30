@@ -255,7 +255,7 @@ export default async function PromptDetailPage({
           title={prompt.title}
         />
             </div>
-            {related.map(p => <PromptCard key={p.id} prompt={toPromptCard(p)} />)}
+            {related.map(p => <PromptCard deferImage key={p.id} prompt={toPromptCard(p)} />)}
           </div>
         </section>
         {/* Prev / next within the related set — kept for crawl + navigation

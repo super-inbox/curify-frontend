@@ -29,7 +29,7 @@ function CategoryLink({
   );
 
   return (
-    <Link
+    <Link prefetch={false}
       href={`/nano-banana-pro-prompts/tag/${encodeURIComponent(category)}`}
       onClick={handleClick}
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium shadow-sm transition ${

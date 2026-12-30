@@ -16,14 +16,14 @@ function RowHeader({ tag, locale }: { tag: string; locale: string }) {
   const href = `/${locale}/nano-banana-pro-prompts/tag/${encodeURIComponent(tag)}`;
   return (
     <div className="mb-2 flex items-baseline justify-between gap-3">
-      <Link
+      <Link prefetch={false}
         href={href}
         onClick={handleClick}
         className="text-base font-semibold text-gray-900 capitalize hover:text-indigo-700"
       >
         {tag}
       </Link>
-      <Link
+      <Link prefetch={false}
         href={href}
         onClick={handleClick}
         className="text-sm text-indigo-600 hover:text-indigo-800"
@@ -45,7 +45,7 @@ export default function PopularTagRows({ rows }: { rows: Row[] }) {
           <RowHeader tag={tag} locale={locale} />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {prompts.map((prompt) => (
-              <PromptCard key={prompt.id} prompt={prompt} />
+              <PromptCard deferImage key={prompt.id} prompt={prompt} />
             ))}
           </div>
         </div>

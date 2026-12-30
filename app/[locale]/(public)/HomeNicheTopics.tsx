@@ -131,7 +131,7 @@ export default async function HomeNicheTopics({ locale }: { locale: string }) {
               <div className="mb-2 flex items-end justify-between gap-3">
                 <div>
                   <h3 className="text-base font-bold text-neutral-900">
-                    <Link
+                    <Link prefetch={false}
                       href={`/${locale}/topics/${topic}`}
                       className="hover:text-purple-700"
                     >
@@ -144,7 +144,7 @@ export default async function HomeNicheTopics({ locale }: { locale: string }) {
                     </p>
                   ) : null}
                 </div>
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/topics/${topic}`}
                   className="shrink-0 whitespace-nowrap text-sm font-semibold text-purple-700 hover:text-purple-900"
                 >

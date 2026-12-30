@@ -42,7 +42,7 @@ function SolutionCard({ s }: { s: Solution }) {
   const t = useTranslations("home.solutions");
   const trackClick = useClickTracking(`home-solution:${s.key}`, "topic_capsule", "cards");
   return (
-    <Link
+    <Link prefetch={false}
       href={s.href}
       onClick={trackClick}
       className="group flex h-full flex-col gap-2.5 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-purple-400 hover:shadow-lg"
@@ -73,7 +73,7 @@ function ServiceCard({ service }: { service: Service }) {
   const lang = useLocale() === "zh" ? "zh" : "en";
   const trackClick = useClickTracking(`home-solution:${service.id}`, "menu_link", "cards");
   return (
-    <Link href={service.href} onClick={trackClick}
+    <Link prefetch={false} href={service.href} onClick={trackClick}
       className="group rounded-xl border border-white/20 p-4 text-white transition hover:bg-white/10 focus-visible:outline-white">
       <span className="flex items-center justify-between gap-2 font-semibold">
         {service[lang]} <ArrowUpRight aria-hidden="true" size={18} className="shrink-0" />
