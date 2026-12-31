@@ -1,22 +1,14 @@
 import { isAwaitingCredits, AwaitingCreditsError } from "@/lib/awaitingCredits";
-import { apiClient } from "./api";
+import { ApiError, apiClient } from "./api";
 
-// Anonymous "Chinese costume try-on" video generation. Mirrors
-// services/nanoGenerate.ts / services/productVideo.ts: generate() returns a
-// project_id; poll /projects/{id}/status for the mp4.
-//
-// This endpoint is ANONYMOUS (no auth required) — the raw photo is posted as
-// multipart/form-data directly to /costume-tryon/generate (we do NOT go through
-// the auth-gated /images/upload flow). apiClient still attaches a Bearer token
-// if one happens to exist, which is harmless.
+import { trackBrowseProject } from "./browseExperiment";
+
 export interface CostumeTryonRequest {
   file: File;
   gender: "male" | "female";
-  email?: string;
 }
 
 export interface CostumeTryonResponse {
-  success: boolean;
   project_id?: string;
   message?: string;
 }
@@ -38,20 +30,20 @@ export const costumeTryonService = {
     const form = new FormData();
     form.append("file", data.file);
     form.append("gender", data.gender);
-    if (data.email) form.append("email", data.email);
-    return apiClient.request<CostumeTryonResponse>("/costume-tryon/generate", {
+    const result = await apiClient.request<CostumeTryonResponse>("/costume-tryon/generate", {
       method: "POST",
       body: form,
     });
+    if (result.project_id) trackBrowseProject(result.project_id);
+    return result;
   },
 
   async getStatus(projectId: string): Promise<CostumeTryonStatus> {
-    // Anon-pollable endpoint (the /projects/{id}/status route requires auth).
-    // Returns the status object directly (not {data}-wrapped).
-    return apiClient.request<CostumeTryonStatus>(
-      `/costume-tryon/status/${encodeURIComponent(projectId)}`,
+    const response = await apiClient.request<{ data: CostumeTryonStatus }>(
+      `/projects/${encodeURIComponent(projectId)}/status`,
       { method: "GET" }
     );
+    return response.data;
   },
 
   // Poll until COMPLETED (returns the signed mp4 result_url) or FAILED
@@ -64,7 +56,10 @@ export const costumeTryonService = {
       let st: CostumeTryonStatus;
       try {
         st = await this.getStatus(projectId);
-      } catch {
+      } catch (error) {
+        if (error instanceof ApiError && [401, 403, 404].includes(error.status)) {
+          throw new Error("Sign in with the account that created this video to view it in Workspace.");
+        }
         await sleep(POLL_INTERVAL_MS); // transient network / 429 — retry
         continue;
       }

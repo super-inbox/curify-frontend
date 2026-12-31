@@ -3,7 +3,11 @@
 import { navigateToAwaitingCredits } from "@/lib/awaitingCredits";
 
 
-import { useRef, useState } from "react";
+import { useAtomValue, useSetAtom } from "jotai";
+import { userAtom, drawerAtom, clientMountedAtom } from "@/app/atoms/atoms";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 import { Loader2, Upload as UploadIcon, Wand2, Download, Share2, X } from "lucide-react";
 import CdnVideo from "@/app/[locale]/_components/CdnVideo";
 import { costumeTryonService } from "@/services/costumeTryon";
@@ -18,24 +22,65 @@ const DEMO_VIDEOS = [
   "/video/costume_tryon/bellingham_male_dynasty_tryon.mp4",
 ];
 
-const MAX_FILE_BYTES = 15 * 1024 * 1024; // 15MB
+const MAX_FILE_BYTES = 12 * 1024 * 1024;
 
-/**
- * Anonymous "Chinese costume try-on" video generator for
- * /tools/chinese-costume-tryon. Upload one photo → cinematic dynasty-costume
- * transformation video. NO sign-in required: the raw File is posted straight to
- * /costume-tryon/generate (multipart), bypassing the auth-gated /images/upload
- * flow — so we use a plain file input here instead of the shared
- * ReferenceImageUpload (which gates anon users behind a sign-in CTA).
- */
 export default function CostumeTryonGenerate() {
+  const user = useAtomValue(userAtom);
+  const mounted = useAtomValue(clientMountedAtom);
+  const setDrawer = useSetAtom(drawerAtom);
+  const t = useTranslations("costumeTryon");
+  return (
+    <div className="mx-auto max-w-3xl text-left">
+      {/* Hero */}
+      <div className="mb-8 text-center">
+        <h2 className="text-2xl font-bold text-[var(--c1)] sm:text-3xl">
+          {t("title")}
+        </h2>
+        <p className="mt-2 text-base text-neutral-600">
+          {t("description")}
+        </p>
+      </div>
+
+      {/* Demo videos — 9:16, muted/loop autoplay row */}
+      <div className="mb-10 grid grid-cols-3 gap-2 sm:gap-4">
+        {DEMO_VIDEOS.map((src) => (
+          <CdnVideo
+            key={src}
+            src={src}
+            className="aspect-[9/16] w-full rounded-xl border border-neutral-200 bg-black object-cover shadow-sm"
+            muted
+            loop
+            playsInline
+            controls
+            autoPlay
+          />
+        ))}
+      </div>
+
+      {mounted && user?.user_id ? (
+        <Generator key={user.user_id} />
+      ) : (
+        <div className="rounded-2xl border border-neutral-200 bg-white p-5 text-center">
+          <button type="button" disabled={!mounted} onClick={() => setDrawer("signin")}
+            className="w-full rounded-lg bg-[#5a50e5] px-4 py-3 font-semibold text-white hover:bg-[#463bd1]">
+            {t("signIn")}
+          </button>
+          <p className="mt-3 text-sm text-neutral-600">{t("accountHint")}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Generator() {
+  const t = useTranslations("costumeTryon");
   const { track } = useTracking();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [gender, setGender] = useState<"male" | "female">("female");
-  const [email, setEmail] = useState("");
+  const [projectId, setProjectId] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
@@ -43,9 +88,8 @@ export default function CostumeTryonGenerate() {
   const [dragging, setDragging] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
 
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const emailedNotice = emailValid;
-  const canGenerate = !!file && emailValid && !isGenerating;
+  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
+  const canGenerate = !!file && !isGenerating;
 
   const onPickFile = (f: File | null) => {
     setError(null);
@@ -55,17 +99,15 @@ export default function CostumeTryonGenerate() {
       return;
     }
     if (f.size > MAX_FILE_BYTES) {
-      setError("That image is over 15MB — please choose a smaller photo.");
+      setError("That image is over 12MB — please choose a smaller photo.");
       return;
     }
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
     setFile(f);
     setPreviewUrl(URL.createObjectURL(f));
     setResultUrl(null);
   };
 
   const clearFile = () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
     setFile(null);
     setPreviewUrl(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
@@ -75,11 +117,10 @@ export default function CostumeTryonGenerate() {
     if (!canGenerate || !file) return;
     setError(null);
     setPending(null);
+    setProjectId(null);
     setResultUrl(null);
     setIsGenerating(true);
-    setProgress(
-      `Dressing you in dynasty silk… ~1–2 minutes. You can close this tab — we'll email your video to ${email.trim()} when it's ready.`,
-    );
+    setProgress("Creating your video… This usually takes 1–2 minutes.");
     try {
       track({
         contentId: "chinese-costume-tryon:generate",
@@ -89,13 +130,11 @@ export default function CostumeTryonGenerate() {
       const res = await costumeTryonService.generate({
         file,
         gender,
-        email: email.trim(),
       });
-      // The anon /costume-tryon/generate endpoint returns { project_id } (no
-      // `success` flag) — gate on project_id, not a success field that isn't sent.
       if (!res.project_id) {
         throw new Error(res.message || "Couldn't start your costume video.");
       }
+      setProjectId(res.project_id);
       const url = await costumeTryonService.pollResult(res.project_id);
       trackFirstGeneration("costume-tryon");
       setResultUrl(url);
@@ -104,7 +143,7 @@ export default function CostumeTryonGenerate() {
       if ((e as { pending?: boolean } | undefined)?.pending) {
         // Render is still running server-side; it will be emailed. Reassure, don't error.
         setPending(
-          `Still rendering — we'll email your video to ${email.trim()} as soon as it's ready. You can safely close this tab.`,
+          `Check Workspace for the latest status. We'll email you when your video is ready.`,
         );
       } else {
         setError(e instanceof Error ? e.message : "Costume video generation failed. Please try again.");
@@ -153,34 +192,6 @@ export default function CostumeTryonGenerate() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl text-left">
-      {/* Hero */}
-      <div className="mb-8 text-center">
-        <h2 className="text-2xl font-bold text-[var(--c1)] sm:text-3xl">
-          Try on 5,000 years of Chinese fashion
-        </h2>
-        <p className="mt-2 text-base text-neutral-600">
-          Upload one photo → get a cinematic dynasty-costume transformation video.
-        </p>
-      </div>
-
-      {/* Demo videos — 9:16, muted/loop autoplay row */}
-      <div className="mb-10 grid grid-cols-3 gap-2 sm:gap-4">
-        {DEMO_VIDEOS.map((src) => (
-          <CdnVideo
-            key={src}
-            src={src}
-            className="aspect-[9/16] w-full rounded-xl border border-neutral-200 bg-black object-cover shadow-sm"
-            muted
-            loop
-            playsInline
-            controls
-            autoPlay
-          />
-        ))}
-      </div>
-
-      {/* Generator panel — anonymous, no sign-in required */}
       <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
         {/* Photo picker */}
         <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
@@ -227,7 +238,7 @@ export default function CostumeTryonGenerate() {
             <span className="text-sm font-semibold text-purple-700">
               {dragging ? "Drop your photo to start" : "Upload or drop a portrait photo"}
             </span>
-            <span className="text-xs text-neutral-500">Free — no sign-in needed. JPG or PNG, up to 15MB.</span>
+            <span className="text-xs text-neutral-500">Free. JPG or PNG, up to 12MB.</span>
           </button>
         )}
         <input
@@ -247,21 +258,13 @@ export default function CostumeTryonGenerate() {
           </div>
         </div>
 
-        {/* Email — required. We deliver the finished video here so you can close
-            the tab and still get it (renders take ~1–2 minutes). */}
-        <div className="mt-4">
-          <label className="mb-1.5 block text-xs font-semibold text-neutral-700">
-            Your email <span className="font-normal text-neutral-400">— we&apos;ll send your video here</span>
-          </label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-purple-200"
-          />
-        </div>
+        <p className="mt-4 text-sm text-neutral-600">{t("accountHint")}</p>
+        <p className="mt-1 text-xs text-neutral-500">{t("retention")}</p>
+        {projectId && (
+          <Link className="mt-3 block text-sm text-indigo-700 underline" href="/workspace">
+            {t("workspace")} · {projectId.slice(-8)}
+          </Link>
+        )}
 
         {/* Generate */}
         <button
@@ -273,14 +276,6 @@ export default function CostumeTryonGenerate() {
           {isGenerating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
           {isGenerating ? "Generating…" : "Generate my costume video"}
         </button>
-        {!isGenerating && (!file || !emailValid) && (
-          <p className="mt-1.5 text-center text-[11px] text-neutral-500">
-            {!file
-              ? "Upload a photo to get started — it's free."
-              : "Enter your email so we can send you the finished video."}
-          </p>
-        )}
-
         {progress && (
           <p className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-4 py-3 text-sm text-purple-700">
             <Loader2 className="h-4 w-4 animate-spin" /> {progress}
@@ -324,14 +319,8 @@ export default function CostumeTryonGenerate() {
                 <Share2 className="h-4 w-4" /> Share
               </button>
             </div>
-            {emailedNotice && (
-              <p className="mt-2 text-center text-[11px] text-neutral-500">
-                We&apos;ll email it to you too.
-              </p>
-            )}
           </div>
         )}
       </div>
-    </div>
   );
 }

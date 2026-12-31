@@ -191,7 +191,7 @@ export default function ProjectDetailsPage() {
         setProjectDetails(data);
         setExportFiles(buildExportFiles(data));
 
-        localStorage.setItem("selectedProjectDetails", JSON.stringify(data));
+        if (data.job_settings?.job_type !== "costume_tryon") localStorage.setItem("selectedProjectDetails", JSON.stringify(data));
       } catch (err) {
         console.error("Failed to load project by id:", err);
 
@@ -200,7 +200,7 @@ export default function ProjectDetailsPage() {
           const cached = localStorage.getItem("selectedProjectDetails");
           if (cached) {
             const parsed = JSON.parse(cached) as ProjectDetails;
-            if (parsed?.project_id === id) {
+            if (parsed?.project_id === id && !id.startsWith("costume_")) {
               setProjectDetails(parsed);
               setExportFiles(buildExportFiles(parsed));
             }
@@ -304,6 +304,22 @@ export default function ProjectDetailsPage() {
         </div>
         <div className="text-red-600">Unable to load project details.</div>
       </div>
+    );
+  }
+
+  if (projectDetails.job_settings?.job_type === "costume_tryon") {
+    const url = projectDetails.final_video_signed_url;
+    return (
+      <main className="mx-auto max-w-xl p-6">
+        <Link href="/workspace" className="text-indigo-700">← Return to Workspace</Link>
+        <h1 className="my-5 text-xl font-semibold">{projectDetails.name}</h1>
+        {url ? (
+          <>
+            <video controls playsInline src={url} className="mx-auto max-h-[65vh] rounded-xl" />
+            <a className="mt-4 block text-center text-indigo-700 underline" href={url} download>Download video</a>
+          </>
+        ) : <p>Video unavailable. Check the project status in Workspace.</p>}
+      </main>
     );
   }
 

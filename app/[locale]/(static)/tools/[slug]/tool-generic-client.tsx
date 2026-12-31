@@ -368,8 +368,6 @@ export default function ToolGenericClient({
             />
           </div>
         ) : tool.action?.type === "costume_tryon" ? (
-          // Anonymous viral costume try-on: upload one photo → dynasty-costume
-          // transformation mp4. No sign-in required (own multipart endpoint).
           <CostumeTryonGenerate />
         ) : tool.status === "create" && tool.action?.type === "modal" ? (
           <button

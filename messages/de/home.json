@@ -324,10 +324,10 @@
     },
     "costume_tryon": {
       "title": "Videogenerator für chinesische Kostüm-Anproben",
-      "desc": "Lade ein Foto hoch → ein filmreifes Video von dir in traditionellen chinesischen Dynastie-Kostümen. Kostenlos, ohne Anmeldung, bereit zum Teilen.",
+      "desc": "Melde dich an und lade ein Porträt hoch, um kostenlos ein Video mit Gewändern chinesischer Dynastien zu erstellen.",
       "meta": {
         "title": "Chinesische Kostüm-Anprobe – Videogenerator | Kostenlose KI-Hanfu-Anprobe | Curify",
-        "description": "Lade ein Foto hoch und sieh zu, wie eine KI dich in ein filmreifes Video im chinesischen Dynastie-Kostüm verwandelt. Probiere 5.000 Jahre chinesische Mode an – kostenlos, ohne Anmeldung, sofort teilbar."
+        "description": "Melde dich an und lade ein Porträt hoch, um kostenlos ein Video mit Gewändern chinesischer Dynastien zu erstellen."
       }
     },
     "worksheet_from_video": {
@@ -1266,21 +1266,21 @@
   "costumeTryon": {
     "metadata": {
       "title": "Chinesische Kostüm-Anprobe – Videogenerator | Kostenlose KI-Hanfu-Anprobe",
-      "description": "Lade ein Foto hoch und erhalte ein filmreifes Video von dir in traditionellen chinesischen Dynastie-Gewändern. Probiere 5.000 Jahre chinesische Mode an – kostenlos, anonym und sofort teilbar."
+      "description": "Melde dich an und lade ein Porträt hoch, um kostenlos ein Video mit Gewändern chinesischer Dynastien zu erstellen."
     },
     "title": "Probiere 5.000 Jahre chinesische Mode an",
-    "description": "Lade ein Foto hoch und erhalte ein filmreifes Verwandlungsvideo im Dynastie-Kostüm. Ohne Anmeldung, kostenloser Start und in etwa einer Minute bereit zum Teilen.",
+    "description": "Melde dich an und lade ein Porträt hoch, um kostenlos ein Video mit Gewändern chinesischer Dynastien zu erstellen.",
     "why": {
       "title": "Warum Curifys chinesische Kostüm-Anprobe nutzen?",
-      "point1": "Ein Foto rein, ein komplettes filmreifes Anprobe-Video raus – keine Bearbeitung, kein Greenscreen, keine Anmeldung nötig.",
+      "point1": "Melde dich an und lade ein Porträt hoch, um kostenlos ein Video mit Gewändern chinesischer Dynastien zu erstellen.",
       "point2": "Authentische, von Dynastien inspirierte Looks (Tang, Song, Ming und mehr), gerendert in fließender Hanfu-Seide, mit einem weiblichen und einem männlichen Styling.",
       "point3": "Vertikales 9:16-Format, gemacht für Reels, TikTok, Shorts und RedNote – herunterladen oder teilen, sobald es fertig ist.",
-      "point4": "Optional kannst du deine E-Mail-Adresse hinterlegen, und wir schicken dir das fertige Video, sobald das Rendering abgeschlossen ist."
+      "point4": "Dein Video erscheint im Arbeitsbereich. Benachrichtigungen gehen an deine Konto-E-Mail-Adresse."
     },
     "faq": {
       "title": "Häufig gestellte Fragen",
       "q1": "Muss ich mich anmelden oder bezahlen?",
-      "a1": "Nein. Die chinesische Kostüm-Anprobe ist kostenlos und anonym – lade einfach ein klares Porträtfoto hoch und generiere. Optional kannst du deine E-Mail-Adresse angeben, um das fertige Video ebenfalls zu erhalten.",
+      "a1": "Melde dich an und lade ein Porträt hoch, um kostenlos ein Video mit Gewändern chinesischer Dynastien zu erstellen. Dein Video erscheint im Arbeitsbereich. Benachrichtigungen gehen an deine Konto-E-Mail-Adresse.",
       "q2": "Wie lange dauert es und welches Foto eignet sich am besten?",
       "a2": "Ein Rendering dauert normalerweise ein bis zwei Minuten. Ein gut ausgeleuchtetes, frontales Foto einer einzelnen Person mit klar sichtbarem Gesicht liefert die beste Verwandlung."
     },
@@ -1289,13 +1289,13 @@
         "title": "Was ist der Videogenerator für chinesische Kostüm-Anproben?",
         "p1": "Es ist ein KI-Tool, das ein einzelnes Porträtfoto in ein kurzes, filmreifes Video verwandelt, in dem du traditionelle chinesische Kostüme trägst – die fließenden Roben und Silhouetten von Dynastien aus tausenden Jahren chinesischer Mode.",
         "p2": "Statt eines statischen Face-Swaps animiert der Generator die Verwandlung: Dein Ebenbild wird in Hanfu aus der Dynastie-Ära neu eingekleidet und als teilbarer vertikaler Clip mit filmreifer Bewegung präsentiert.",
-        "p3": "Da es anonym läuft und ein sofort postbares Video erzeugt, ist es als virales Top-of-Funnel-Spielzeug konzipiert – macht Spaß, ist sofort teilbar und braucht nichts weiter als ein Foto."
+        "p3": "Dein Video erscheint im Arbeitsbereich. Benachrichtigungen gehen an deine Konto-E-Mail-Adresse."
       },
       "how": {
         "title": "So erstellst du dein chinesisches Kostüm-Video",
-        "p1": "Lade ein klares Porträtfoto hoch – ein frontales Selfie funktioniert bestens. Kein Konto nötig.",
+        "p1": "Melde dich an und lade ein Porträt hoch, um kostenlos ein Video mit Gewändern chinesischer Dynastien zu erstellen.",
         "p2": "Wähle ein Kostüm-Styling: weibliche oder männliche Dynastie-Looks.",
-        "p3": "Gib optional deine E-Mail-Adresse ein, damit wir dir das fertige Video auch direkt in dein Postfach schicken können.",
+        "p3": "Dein Video erscheint im Arbeitsbereich. Benachrichtigungen gehen an deine Konto-E-Mail-Adresse.",
         "p4": "Tippe auf „Mein Kostüm-Video erstellen“ und warte etwa eine Minute, während die Verwandlung gerendert wird.",
         "p5": "Wenn es fertig ist, schau dir das Ergebnis an, lade es herunter oder teile es direkt in deinem Social-Feed."
       },
@@ -1306,9 +1306,13 @@
         "educationTitle": "Kultur- & Geschichtsfans",
         "educationBody": "Wer neugierig auf chinesische Geschichte und traditionelle Kleidung ist, kann buchstäblich in 5.000 Jahre Mode eintauchen und entdecken, wie Tang-, Song- und Ming-Looks zu ihm passen würden.",
         "businessTitle": "Marken & Event-Marketer",
-        "businessBody": "Kulturfestivals, Museen, Cosplay- und Kulturerbe-Marken nutzen die Anprobe als interaktiven, teilbaren Kampagnen-Aufhänger, der sich organisch verbreitet, weil er kostenlos ist und keinen Login erfordert."
+        "businessBody": "Museumsgäste können mit ihrem Porträt ein Kostümvideo erstellen und teilen."
       }
-    }
+    },
+    "signIn": "Zur Anprobe anmelden",
+    "accountHint": "Dein Video erscheint im Arbeitsbereich. Benachrichtigungen gehen an deine Konto-E-Mail-Adresse.",
+    "retention": "Für die Wiederherstellung speichern wir dein Foto und Zwischenbilder sieben Tage lang privat.",
+    "workspace": "Arbeitsbereich öffnen"
   },
   "worksheetFromVideo": {
     "metadata": {
