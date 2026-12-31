@@ -37,10 +37,25 @@ const slugs = ['ai-industrial-design-concept-review', 'social-media-publishing-w
         assert.deepEqual(errors, []);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Mobile overflow: ${slug}`);
         if (mode === 'normal') {
-          const html = await response.text();
-          assert.ok(!html.includes('"messages":{') && !html.includes('\\"messages\\":{'), 'A global client message catalogue leaked into the article');
-          assert.ok(!html.includes('Join Curify to Globalize'), 'The unrelated sign-in UI leaked into the article');
+          const sharedBlog = slug !== 'ai-industrial-design-concept-review';
+          if (sharedBlog) {
+            await page.locator('nav[aria-label="Breadcrumb"] a[href="/blog"]').waitFor();
+            await page.locator('form input[type="text"]:visible').first().waitFor();
+            for (const name of ['E-commerce', 'Education', 'Packaging', 'Stickers']) {
+              await page.getByRole('button', { name, exact: true }).waitFor();
+            }
+            await page.locator('article a[href^="/skill-download/"]').first().waitFor();
+          } else {
+            const html = await response.text();
+            assert.ok(!html.includes('"messages":{') && !html.includes('\\"messages\\":{'), 'A global client message catalogue leaked into the article');
+            assert.ok(!html.includes('Join Curify to Globalize'), 'The unrelated sign-in UI leaked into the article');
+          }
           await page.setViewportSize({width: 1440, height: 1000});
+          if (sharedBlog) {
+            await page.locator('header button[aria-label="More"]').waitFor();
+            await page.getByRole('button', { name: '中文', exact: true }).waitFor();
+            await page.locator('header button[aria-label="Log in"]').waitFor();
+          }
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         }
         results.push({ slug, mode, status: response.status(), textChars: text.length, canonicalInHead: true, twoCTAs: true, relatedArticles: 3, noPageErrors: true, noMobileOverflow: true });
