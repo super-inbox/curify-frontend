@@ -309,3 +309,15 @@ it('cancels a pending hover when submission starts',()=>{
   expect((screen.getByRole('radio',{name:/Translate ASL/}) as HTMLInputElement).checked).toBe(true);expect(mocks.create).not.toHaveBeenCalled();
  }finally{vi.useRealTimers();}
 });
+
+it('switches from the ASL hint to speech captions without another upload or a paid submission', async () => {
+  mocks.upload.mockResolvedValue({ video_id: 'speech', blob_url: 'https://test.invalid/video.mp4' });
+  const store = setup();
+  fireEvent.click(screen.getByText('Record video'));
+  fireEvent.click(screen.getByText('Confirm take'));
+  await waitFor(() => expect(store.get(modalAtom)).toBe('setting'));
+  fireEvent.click(screen.getByRole('button', {name:'Add subtitles'}));
+  expect(store.get(createJobContextAtom)?.job_type).toBe('subtitle_only');
+  expect(mocks.upload).toHaveBeenCalledTimes(1);
+  expect(mocks.create).not.toHaveBeenCalled();
+});

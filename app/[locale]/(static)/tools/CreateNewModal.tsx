@@ -11,6 +11,7 @@ import {
   userAtom,
   createJobContextAtom,
 } from "@/app/atoms/atoms";
+import AslInputCheck from "../../_components/AslInputCheck";
 import Modal from "../../_components/Modal";
 import Upload from "../../_components/Upload";
 import VideoSourceTabs, {type VideoSource} from "../../_components/VideoSourceTabs";
@@ -181,8 +182,8 @@ export function CreateNewModalV2() {
     if (job_type !== task.job) { setJobCtx({toolId:task.slug,slug:task.slug,job_type:task.job}); return; }
     importedMaterial.current = token;
     setVideoId(draft.videoId); setVideoBlobUrl(draft.url); setLocalPreviewUrl(materialFile.current ? URL.createObjectURL(materialFile.current) : videoPlaybackUrl(draft.url));
-    materialFile.current = null;
-    setUploadedFile(new File([], 'uploaded-video.mp4')); applyDuration(draft.seconds);
+    setUploadedFile(materialFile.current ?? new File([], 'uploaded-video.mp4'));
+    materialFile.current = null; applyDuration(draft.seconds);
     setTaskConfirmed(draft.task !== null);
     setHasAudio(draft.hasAudio !== false);
     setMaterialTask(task.id); setIsUploading(false); setModalState('setting');
@@ -641,6 +642,9 @@ export function CreateNewModalV2() {
               />
             ) : null}
 
+            {taskConfirmed && modalState === "setting" && job_type === "asl_translation" &&
+              <AslInputCheck key={videoId ?? "local"} file={uploadedFile} zh={zh}
+                disabled={isStarting} canSwitch={hasAudio} choose={chooseTask} />}
             {speechWithoutAudio && <p role="alert" className="text-sm text-amber-800">{zh?'这段录制没有声音。请重新录制声音或更换文件；仍可选择手语任务。':'This recording has no audio. Record with audio or replace the file; signing tasks remain available.'}</p>}
             {(ui.showSourceLang || ui.showTargetLang) ? (
               <>
