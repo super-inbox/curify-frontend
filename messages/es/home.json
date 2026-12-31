@@ -324,10 +324,10 @@
     },
     "costume_tryon": {
       "title": "Generador de videos de prueba de trajes chinos",
-      "desc": "Sube una foto → un video cinematográfico de ti con trajes tradicionales de las dinastías chinas. Gratis, sin registro, listo para compartir.",
+      "desc": "Inicia sesión y sube un retrato para crear gratis un video con trajes de las dinastías chinas.",
       "meta": {
         "title": "Generador de videos de prueba de trajes chinos | Prueba de hanfu con IA gratis | Curify",
-        "description": "Sube una foto y mira cómo una IA te transforma en un video cinematográfico con traje de dinastía china. Prueba 5.000 años de moda china: gratis, sin registro y listo para compartir al instante."
+        "description": "Inicia sesión y sube un retrato para crear gratis un video con trajes de las dinastías chinas."
       }
     },
     "worksheet_from_video": {
@@ -1266,21 +1266,21 @@
   "costumeTryon": {
     "metadata": {
       "title": "Generador de videos de prueba de trajes chinos | Prueba de hanfu con IA gratis",
-      "description": "Sube una foto y obtén un video cinematográfico de ti con trajes tradicionales de las dinastías chinas. Prueba 5.000 años de moda china: gratis, anónimo y listo para compartir al instante."
+      "description": "Inicia sesión y sube un retrato para crear gratis un video con trajes de las dinastías chinas."
     },
     "title": "Prueba 5.000 años de moda china",
-    "description": "Sube una foto y obtén un video cinematográfico de transformación con trajes de dinastía. Sin registro, gratis para empezar y listo para compartir en aproximadamente un minuto.",
+    "description": "Inicia sesión y sube un retrato para crear gratis un video con trajes de las dinastías chinas.",
     "why": {
       "title": "¿Por qué usar la prueba de trajes chinos de Curify?",
-      "point1": "Entra una foto, sale un video cinematográfico completo de prueba de vestuario: sin edición, sin croma y sin necesidad de registro.",
+      "point1": "Inicia sesión y sube un retrato para crear gratis un video con trajes de las dinastías chinas.",
       "point2": "Estilos auténticos inspirados en las dinastías (Tang, Song, Ming y más) recreados con seda de hanfu que fluye, con un estilo femenino y otro masculino.",
       "point3": "Formato vertical 9:16 pensado para Reels, TikTok, Shorts y RedNote: descárgalo o compártelo en cuanto esté listo.",
-      "point4": "Opcionalmente, déjanos tu correo y te enviaremos el video terminado en cuanto acabe el renderizado."
+      "point4": "El video aparecerá en tu espacio de trabajo. Enviaremos avisos al correo de tu cuenta."
     },
     "faq": {
       "title": "Preguntas frecuentes",
       "q1": "¿Necesito registrarme o pagar?",
-      "a1": "No. La prueba de trajes chinos es gratuita y anónima: solo sube una foto de retrato nítida y genera. Opcionalmente puedes añadir tu correo para recibir también el video terminado.",
+      "a1": "Inicia sesión y sube un retrato para crear gratis un video con trajes de las dinastías chinas. El video aparecerá en tu espacio de trabajo. Enviaremos avisos al correo de tu cuenta.",
       "q2": "¿Cuánto tarda y qué foto funciona mejor?",
       "a2": "El renderizado suele tardar entre uno y dos minutos. Una foto bien iluminada, de frente y de una sola persona con el rostro claramente visible da la mejor transformación."
     },
@@ -1289,13 +1289,13 @@
         "title": "¿Qué es el generador de videos de prueba de trajes chinos?",
         "p1": "Es una herramienta de IA que convierte una sola foto de retrato en un breve video cinematográfico en el que llevas trajes tradicionales chinos: las túnicas fluidas y siluetas de las dinastías que abarcan miles de años de moda china.",
         "p2": "En lugar de un cambio de cara estático, el generador anima la transformación: tu imagen se reviste con hanfu de la época de las dinastías y se presenta como un clip vertical listo para compartir, con movimiento cinematográfico.",
-        "p3": "Como funciona de forma anónima y produce un video listo para publicar, está diseñado para ser un juguete viral de captación: divertido de probar, instantáneo de compartir y no requiere más que una foto."
+        "p3": "El video aparecerá en tu espacio de trabajo. Enviaremos avisos al correo de tu cuenta."
       },
       "how": {
         "title": "Cómo crear tu video de traje chino",
-        "p1": "Sube una foto de retrato nítida: un selfie de frente funciona genial. No necesitas cuenta.",
+        "p1": "Inicia sesión y sube un retrato para crear gratis un video con trajes de las dinastías chinas.",
         "p2": "Elige un estilo de vestuario: looks de dinastía femeninos o masculinos.",
-        "p3": "Opcionalmente, escribe tu correo para que también podamos enviar el video terminado directo a tu bandeja de entrada.",
+        "p3": "El video aparecerá en tu espacio de trabajo. Enviaremos avisos al correo de tu cuenta.",
         "p4": "Toca «Generar mi video de vestuario» y espera aproximadamente un minuto mientras se renderiza la transformación.",
         "p5": "Cuando esté listo, mira el resultado y luego descárgalo o compártelo directamente en tus redes."
       },
@@ -1306,9 +1306,13 @@
         "educationTitle": "Aficionados a la cultura y la historia",
         "educationBody": "Cualquiera con curiosidad por la historia china y la vestimenta tradicional puede adentrarse literalmente en 5.000 años de moda, explorando cómo le sentarían los looks Tang, Song y Ming.",
         "businessTitle": "Marcas y organizadores de eventos",
-        "businessBody": "Festivales culturales, museos, marcas de cosplay y de patrimonio usan la prueba como un gancho de campaña interactivo y compartible que se difunde de forma orgánica porque es gratis y no requiere inicio de sesión."
+        "businessBody": "Los museos pueden invitar al público a crear y compartir un vídeo de trajes con su propio retrato."
       }
-    }
+    },
+    "signIn": "Inicia sesión para probar los trajes",
+    "accountHint": "El video aparecerá en tu espacio de trabajo. Enviaremos avisos al correo de tu cuenta.",
+    "retention": "Guardamos tu foto e imágenes intermedias de forma privada durante siete días para recuperar tareas interrumpidas.",
+    "workspace": "Abrir espacio de trabajo"
   },
   "worksheetFromVideo": {
     "metadata": {

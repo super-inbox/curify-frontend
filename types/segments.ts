@@ -13,6 +13,7 @@ export interface Segment {
 }
 
 export interface ProjectDetails {
+  job_settings?: { job_type?: string };
   asl_delivery_status?: "partial" | "available" | "no_result" | null;
   project_id: string;
   name: string;

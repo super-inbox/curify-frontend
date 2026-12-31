@@ -39,8 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function SocialMediaPublishingWorkflow() {
   return (
-    <div className="mx-auto max-w-5xl px-1 py-10 sm:px-6 md:py-16">
-        <article
+    <div className="mx-auto max-w-5xl">
+        <article id="article-content"
           lang="en"
           className="text-base leading-7 text-slate-800 md:text-lg md:leading-8
             [&_a]:text-purple-700 [&_a]:underline [&_a]:underline-offset-2

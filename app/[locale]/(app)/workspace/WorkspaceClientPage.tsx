@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "@/i18n/navigation";
 import Link from "next/link";
+import { Shirt } from "lucide-react";
 import { format } from "date-fns";
 import { useAtom } from "jotai";
 import { modalAtom, jobTypeAtom, userAtom, drawerAtom, clientMountedAtom } from "@/app/atoms/atoms";
@@ -270,7 +271,8 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
                 {videoProjects.map((project) => {
-                  const duration = formatDuration(project.video_duration_seconds);
+                  const costume = String(project.job_settings.job_type) === "costume_tryon";
+                  const duration = costume ? "MP4" : formatDuration(project.video_duration_seconds);
                   const createdAt = format(new Date(project.created_at), "yyyy/MM/dd hh:mm a");
                   return (
                     <div
@@ -286,14 +288,16 @@ export default function WorkspaceClient({ locale }: { locale: string }) {
                       className="relative border border-gray-200 rounded-xl overflow-visible shadow-sm bg-white cursor-pointer hover:shadow-md transition"
                     >
                       <div className="relative w-full aspect-video bg-gray-100">
-                        <CdnImage
-                          src={project.thumbnail_signed_url || "/mock-thumbnail.jpg"}
-                          alt={project.project_name}
-                          fill
-                          className="object-cover"
-                        />
+                        {costume ? (
+                          <div className="flex h-full items-center justify-center bg-violet-50 text-violet-600">
+                            <Shirt size={44} aria-hidden />
+                          </div>
+                        ) : (
+                          <CdnImage src={project.thumbnail_signed_url || "/mock-thumbnail.jpg"}
+                            alt={project.project_name} fill className="object-cover" />
+                        )}
                         <div className="absolute bottom-1 left-1 bg-black/70 text-white text-[11px] px-1.5 py-0.5 rounded">
-                          {project.job_settings.target_language?.toUpperCase() ?? ""} · {project.asl_delivery_status === "no_result" ? (aslT.has("aslNoResultLabel") ? aslT("aslNoResultLabel") : "No readable captions") : project.asl_delivery_status === "partial" ? (aslT.has("aslPartialLabel") ? aslT("aslPartialLabel") : "Partial captions") : isAwaitingCredits(project) ? waitingT("title") : formatStatus(project.status)}
+                          {!costume && project.job_settings.target_language && project.job_settings.target_language.toUpperCase() + " · "}{project.asl_delivery_status === "no_result" ? (aslT.has("aslNoResultLabel") ? aslT("aslNoResultLabel") : "No readable captions") : project.asl_delivery_status === "partial" ? (aslT.has("aslPartialLabel") ? aslT("aslPartialLabel") : "Partial captions") : isAwaitingCredits(project) ? waitingT("title") : formatStatus(project.status)}
                         </div>
                         <div className="absolute bottom-1 right-1 bg-black/70 text-white text-[11px] px-1.5 py-0.5 rounded">
                           {duration}

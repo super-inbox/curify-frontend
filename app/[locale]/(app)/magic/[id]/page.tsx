@@ -120,7 +120,7 @@ export default function Magic() {
           try {
             const fullProject = await projectService.getProject(projectId);
 
-            if (!isCancelled) {
+            if (!isCancelled && statusRes.job_type !== "costume_tryon") {
               localStorage.setItem(
                 "selectedProjectDetails",
                 JSON.stringify(fullProject)
