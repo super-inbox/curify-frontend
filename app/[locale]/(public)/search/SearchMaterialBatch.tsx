@@ -2,6 +2,7 @@
 import {openWorkspaceStudio,taskFromDirection} from '@/lib/workspaceStudio';
 import {useEffect,useRef,useState} from 'react';
 import {useAtom,useAtomValue,useSetAtom} from 'jotai';
+import {toCdnUrl} from '@/app/[locale]/_components/CdnImage';
 import Modal from '@/app/[locale]/_components/Modal';
 import ReferenceImageUpload from '@/app/[locale]/_components/ReferenceImageUpload';
 import {drawerAtom,modalAtom,topUpContextAtom,userAtom} from '@/app/atoms/atoms';
@@ -13,6 +14,23 @@ import {useTracking} from '@/services/useTracking';
 import {IMAGE_GENERATION_CREDITS} from '@/lib/pricing';
 
 type Config={requiresImage:boolean;credits:number;parameters:{name:string;label?:string}[]};
+function SelectionSummary({item,index,config,zh}:{item:SearchGenerationDirection;index:number;config?:Config;zh:boolean}) {
+ const web=item.kind==='web_reference';
+ const src=web
+   ? (item.reference_image_url?.startsWith('/api/search-reference-image?token=') ? item.reference_image_url : undefined)
+   : item.og_image ? toCdnUrl(item.og_image) : undefined;
+ const [failed,setFailed]=useState<string>();
+ const label=web?(zh?'网页参考':'Web reference'):item.preview_kind==='template_sample'?(zh?'模板示例':'Template sample'):(zh?'模板':'Template');
+ return <header className="flex items-center gap-3">
+   {src&&failed!==src&&<img src={src} alt="" className="h-16 w-14 shrink-0 rounded-lg bg-neutral-100 object-contain" onError={()=>setFailed(src)}/>}
+   <div className="min-w-0 text-sm">
+     <p className="font-semibold text-purple-700">{index+1}. {label}{config&&(zh?` · 1 张 · ${config.credits} 积分`:` · 1 image · ${config.credits} credits`)}</p>
+     <p className="break-words text-xs text-neutral-600">{item.title.replace(/^Nano Banana Prompt:\s*|\s*\| Curify AI$/g,"")}</p>
+     {config?.requiresImage&&<p className="font-medium">{zh?'此模板需要上传主体图片。':'Subject image required for this template.'}</p>}
+   </div>
+ </header>
+}
+
 export default function SearchMaterialBatch({directions,query,locale,onClose}:{directions:SearchGenerationDirection[];query:string;locale:string;onClose:()=>void}) {
  const zh=locale.startsWith('zh');
  const [user,setUser]=useAtom(userAtom);const drawer=useAtomValue(drawerAtom);const modal=useAtomValue(modalAtom);
@@ -62,9 +80,9 @@ export default function SearchMaterialBatch({directions,query,locale,onClose}:{d
    <p className="text-sm text-neutral-600">{zh?`已选 ${directions.length} 项，每项单独生成 1 张。`:directions.length===1?"Customize your design.":`${directions.length} designs selected. Each creates a separate image.`}</p>
    <fieldset disabled={busy} className="space-y-3 disabled:opacity-70">
     {directions.map((d,i)=><section key={d.template_id} className="space-y-2">
+      <SelectionSummary item={d} index={i} config={configs[i]} zh={zh}/>
       {configs[i]?.parameters.map(p=><label key={p.name} className="block text-sm font-semibold">{p.label??p.name}<input className="mt-1 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 font-normal" value={params[i][p.name]??''} onChange={e=>setParams(current=>current.map((v,n)=>n===i?{...v,[p.name]:e.target.value}:v))}/></label>)}
       {d.kind==='web_reference'&&<p className="mt-2 text-xs text-neutral-600">{subject?(zh?'保留你的主体，借鉴参考图的光线与构图。':'Preserve your subject; borrow the reference lighting and composition.'):query}</p>}
-     <p className="text-xs text-neutral-500">{d.title.replace(/^Nano Banana Prompt:\s*|\s*\| Curify AI$/g,"")}</p>
      </section>)}
     <ReferenceImageUpload value={preview} onPreviewChange={setPreview} onChange={setSubject} onUploadingChange={setUploading} variant="compact" required={required} optionalLabel={zh?'（选填）':'(optional)'} label={zh?'我的主体图片':'My subject image'} signInLabel={zh?'登录后上传图片':'Sign in to upload an image'} hint={required?(zh?'已选模板需要主体图片。':'A selected template requires a subject image.'):(zh?'不上传也可生成；上传后，将你的产品或人物用于每个效果。':'Generate without uploading, or use your product or person in every design.')} />
    </fieldset>
