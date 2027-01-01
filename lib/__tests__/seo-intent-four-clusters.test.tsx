@@ -47,8 +47,8 @@ describe("Scoped reading and existing generation contracts", () => {
   it("preserves the existing card labels and supports reciprocal comparison links", () => {
     const minato = getNarutoCharacterReading("en", "mbti-naruto", "template-mbti-naruto-Minato-Namikaze")!;
     const itachi = getNarutoCharacterReading("en", "mbti-naruto", "template-mbti-naruto-itachi")!;
-    expect(minato.intro).toContain("uses INFJ");
-    expect(itachi.intro).toContain("labels Itachi INTJ");
+    expect(minato.intro).toContain("shows Minato as ENFJ");
+    expect(itachi.intro).toContain("shows Itachi as INFJ");
     expect(minato.links.some(l => l.href.endsWith("template-mbti-naruto-itachi"))).toBe(true);
     expect(itachi.links.some(l => l.href.endsWith("template-mbti-naruto-Minato-Namikaze"))).toBe(true);
     for (const reading of [minato, itachi]) expect(reading.links.some(l => l.href.startsWith("https://naruto-official.com/"))).toBe(true);
@@ -113,7 +113,7 @@ describe("Complete supported-locale reading coverage", () => {
     characterIds.forEach((id, index) => {
       const reading = readings[index + 1];
       const english = getNarutoCharacterReading("en", "mbti-naruto", id)!;
-      const label = index === 0 ? "INFJ" : "INTJ";
+      const label = index === 0 ? "ENFJ" : "INFJ";
       expect(reading.intro).toContain(label);
       expect(reading.sections[0].text).toContain(index === 0 ? "498" : "590");
       expect(reading.links[2].href).toBe(`${prefix}/nano-template/mbti-naruto/example/${characterIds[1 - index]}`);

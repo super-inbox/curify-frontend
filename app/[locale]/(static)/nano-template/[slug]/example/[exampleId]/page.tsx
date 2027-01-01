@@ -1,7 +1,7 @@
 import { englishExampleTitle } from "@/lib/exampleSearchTitle";
 import { getWinterGuide } from "@/lib/winterGuides";
 import IntentReadingSection from "@/app/[locale]/_components/IntentReadingSection";
-import { getNarutoCharacterReading } from "@/lib/naruto-character-reading";
+import { getMbtiCardReading } from "@/lib/mbti-card-reading";
 import { getCharacterCollection, hasCharacterCollections } from "@/lib/character_collections";
 import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
 import { recommendCuratedQueries } from '@/lib/curatedSearchQueries';
@@ -357,7 +357,7 @@ export default async function NanoExampleDetailPage({
   // Visible heading = SEO title with the "Nano Banana Prompt:" prefix + "| Curify
   // AI" suffix stripped. Search metadata has its own example-specific fallback.
   const displayTitle = buildNanoH1(title, category || slug);
-  const characterReading = getNarutoCharacterReading(rawLocale, slug, example.id);
+  const characterReading = getMbtiCardReading(rawLocale, slug, example.id, bodyDescription);
 
   const examplePageUrl = `${SITE_URL}/${rawLocale}/nano-template/${slug}/example/${rawExampleId}`;
 
