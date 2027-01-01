@@ -1,5 +1,7 @@
+import PrimaryPageImage from "@/app/[locale]/_components/PrimaryPageImage";
 import { toPromptCard } from "@/lib/prompt-card";
-import JapaneseEnfpCard from "@/app/[locale]/_components/JapaneseEnfpCard";
+import JapaneseTypeCard, { japaneseTypeCard } from "@/app/[locale]/_components/JapaneseTypeCard";
+import { SITE_URL } from "@/lib/constants";
 import IntentReadingSection, { type IntentReading } from "@/app/[locale]/_components/IntentReadingSection";
 import CharacterCollections from "@/app/[locale]/_components/CharacterCollections";
 import { CHARACTER_COLLECTION_TEMPLATE_IDS, hasCharacterCollections } from "@/lib/character_collections";
@@ -148,6 +150,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const keywordsRaw = safeRaw<string[]>(`topics.${slug}.keywords`);
   const keywords = Array.isArray(keywordsRaw) && keywordsRaw.length > 0 ? keywordsRaw : undefined;
 
+  const card = japaneseTypeCard(locale, slug);
   const canonical = getCanonicalUrl(locale, `/topics/${slug}`);
   const languages = getLanguagesMap(`/topics/${slug}`);
 
@@ -157,9 +160,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords,
     alternates: { canonical, languages },
     openGraph: {
-      title: slug === "character" && hasCharacterCollections(locale) ? title : `${displayName} | Nano Banana`,
+      title: card || (slug === "character" && hasCharacterCollections(locale)) ? title : `${displayName} | Nano Banana`,
       description,
       url: canonical,
+      ...(card && { images: [{ url: new URL(card.src, SITE_URL).href, width: 1600, height: 1600, alt: card.alt }] }),
     },
   };
 }
@@ -169,6 +173,7 @@ export default async function Page({ params }: Props) {
   setRequestLocale(localeStr);
 
   const contentLocale = resolveContentLocale(localeStr);
+  const card = japaneseTypeCard(localeStr, slug);
   const characterHub = slug === "character" && hasCharacterCollections(localeStr);
 
   const tNano = await getTranslations({ locale: localeStr, namespace: "nano" });
@@ -506,10 +511,10 @@ export default async function Page({ params }: Props) {
               the fused rail — matches the inspiration-hub row pattern. Broad
               topics keep the sr-only treatment (their visible content is the
               example grid + format block). */}
-          {slug === "travel" || isNicheStyleTopic || characterHub || reading ? (
+          {slug === "travel" || isNicheStyleTopic || characterHub || reading || card ? (
             <div className={characterHub ? "mb-6 w-full" : "mb-6 max-w-3xl"}>
               <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
-                {slug === "travel" ? browseLabels(localeStr).title : reading ? topicTitle : topicDisplayName}
+                {slug === "travel" ? browseLabels(localeStr).title : reading || card ? topicTitle : topicDisplayName}
               </h1>
               {topicDescription ? (
                 <p className="mt-2 text-base text-neutral-700">{topicDescription}</p>
@@ -523,6 +528,7 @@ export default async function Page({ params }: Props) {
             </div>
           ) : (
             <>
+              {/^mbti-[ei][ns][tf][jp]$/.test(slug) && <h1 className="sr-only">{topicTitle}</h1>}
               {topicDescription ? (
                 <p className="sr-only">{topicDescription}</p>
               ) : null}
@@ -533,7 +539,12 @@ export default async function Page({ params }: Props) {
           )}
 
           {reading && <IntentReadingSection content={reading} locale={localeStr} />}
-          {localeStr === "ja" && slug === "mbti-enfp" && <JapaneseEnfpCard />}
+          {card && (
+            <>
+              <PrimaryPageImage url={getCanonicalUrl(localeStr, `/topics/${slug}`)} src={new URL(card.src, SITE_URL).href} name={topicTitle} />
+              <JapaneseTypeCard card={card} />
+            </>
+          )}
 
         </div>
       </section>

@@ -1,3 +1,4 @@
+import PrimaryPageImage from "@/app/[locale]/_components/PrimaryPageImage";
 import FashionSketchResourceLink from "@/app/[locale]/_components/FashionSketchResourceLink";
 import CuratedQueryFooter from "@/app/[locale]/_components/CuratedQueryFooter";
 import CharacterCollectionLink from "@/app/[locale]/_components/CharacterCollectionLink";
@@ -31,6 +32,7 @@ import {
   resolveVerticalSections,
   buildVerticalJsonLd,
   toAbsUrlMaybe,
+  resolveTemplateCore,
 } from "@/lib/nano_seo_utils";
 import { getCanonicalUrl } from "@/lib/canonical";
 import {
@@ -160,6 +162,9 @@ export default async function NanoTemplatePage({ params }: Props) {
     localizedEntry.category || template.category || template.template_id;
 
   const h1 = buildNanoH1(localizedEntry.title, categoryLabel);
+
+  const featured = localeStr === "en" && ["fashion-nail-art-design", "fashion-inspired-gown-design-sheet"].includes(slug)
+    ? resolveTemplateCore(templateId) : undefined;
 
   const intro =
     localizedEntry.description ||
@@ -373,6 +378,13 @@ export default async function NanoTemplatePage({ params }: Props) {
           to the generator. Renders only for MBTI templates. */}
       <MbtiGeneratorLink locale={localeStr} templateId={templateId} />
 
+      {featured && (
+        <PrimaryPageImage
+          url={getCanonicalUrl(pageLocale, `/nano-template/${slug}`)}
+          src={toAbsUrlMaybe(featured.og_image_by_locale?.en ?? featured.og_image)}
+          name={h1}
+        />
+      )}
       {verticalJsonLd ? (
         <script
           type="application/ld+json"

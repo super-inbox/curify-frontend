@@ -1,3 +1,4 @@
+import PrimaryPageImage from "@/app/[locale]/_components/PrimaryPageImage";
 import { englishExampleTitle } from "@/lib/exampleSearchTitle";
 import { getWinterGuide } from "@/lib/winterGuides";
 import IntentReadingSection from "@/app/[locale]/_components/IntentReadingSection";
@@ -227,6 +228,20 @@ export async function generateStaticParams() {
   );
 }
 
+function examplePolicy(rawLocale: string, slug: string, pageData: NonNullable<Awaited<ReturnType<typeof getPageData>>>) {
+  const { example, templateTopics, allowI18n, templateIndexExamples, templateNeedsUserImage } = pageData;
+  return getExampleSeoPolicy({
+    locale: rawLocale,
+    slug,
+    exampleId: example.id,
+    topics: templateTopics,
+    indexExamples: templateIndexExamples,
+    requiresImageUpload: templateNeedsUserImage,
+    allowI18n,
+    templateLocales: Object.keys(resolveTemplateCore(pageData.templateId)?.locales ?? {}),
+  });
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -238,7 +253,7 @@ export async function generateMetadata({
   const pageData = await getPageData(rawLocale, slug, rawExampleId);
   if (!pageData) return {};
 
-  const { category, example, templateTopics, allowI18n, metaDescription, templateIndexExamples, templateNeedsUserImage } = pageData;
+  const { category, example, templateTopics, metaDescription } = pageData;
   const special = pageData.winterGuide || (slug === "fashion-nail-art-design" && ["en", "zh"].includes(rawLocale));
   const title = rawLocale === "en" && !special
     ? englishExampleTitle({
@@ -277,16 +292,7 @@ export async function generateMetadata({
       ? `${mbtiTitle} personality type — AI-generated character card. Generate similar images with Nano Banana; full prompt + breakdown + example outputs.`
       : `Generate images like "${title}" with Nano Banana. See the full prompt, breakdown, and use cases for this ${categoryText} template.`);
 
-  const { canonical, languages, noindex } = getExampleSeoPolicy({
-    locale: rawLocale,
-    slug,
-    exampleId: example.id,
-    topics: templateTopics,
-    indexExamples: templateIndexExamples,
-    requiresImageUpload: templateNeedsUserImage,
-    allowI18n,
-    templateLocales: Object.keys(resolveTemplateCore(pageData.templateId)?.locales ?? {}),
-  });
+  const { canonical, languages, noindex } = examplePolicy(rawLocale, slug, pageData);
 
   // MBTI: inject "MBTI" head term right after the character name so the
   // SERP title bolds the matched query ("kobe bryant mbti" etc).
@@ -357,6 +363,7 @@ export default async function NanoExampleDetailPage({
   // Visible heading = SEO title with the "Nano Banana Prompt:" prefix + "| Curify
   // AI" suffix stripped. Search metadata has its own example-specific fallback.
   const displayTitle = buildNanoH1(title, category || slug);
+  const mbtiPolicy = slug.includes("mbti") ? examplePolicy(rawLocale, slug, pageData) : null;
   const characterReading = getMbtiCardReading(rawLocale, slug, example.id, bodyDescription);
 
   const examplePageUrl = `${SITE_URL}/${rawLocale}/nano-template/${slug}/example/${rawExampleId}`;
@@ -566,6 +573,9 @@ export default async function NanoExampleDetailPage({
             only for MBTI templates. */}
         <MbtiGeneratorLink locale={rawLocale} templateId={templateId} />
 
+        {mbtiPolicy && !mbtiPolicy.noindex && (
+          <PrimaryPageImage url={mbtiPolicy.canonical} src={toAbsUrlMaybe(example.asset.preview_image_url)} name={displayTitle} />
+        )}
         {verticalJsonLd ? (
           <script
             type="application/ld+json"
